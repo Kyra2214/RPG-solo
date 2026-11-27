@@ -1,3 +1,9 @@
+## Perfil do personagem, PF-07 planejado e dividido em módulos · 2026-11-27
+
+- Decisão do autor: integração completa PF-07, sem inventar NPCs, vendedores, estoque, estabelecimentos, rumores-canon ou serviços; manter compatibilidade com campanhas antigas; separar efeitos mecânicos de sugestões narrativas.
+- Sequência obrigatória: PF-07.1 modelo de dados compatível (identidade estruturada opcional de NPCs e comércio ligado a vendedor/local/item/serviço existente); PF-07.2 economia (ofertas, preços cobrados atomicamente e serviços reais); PF-07.3 interações sociais (reação contextual, regra mecânica do motor separada do texto); PF-07.4 rumores (proveniência e conhecimento existente, rumor nunca vira fato).
+- Cada módulo de PF-07 será implementado e validado isoladamente, com testes para referências inválidas, dados antigos, segurança de informação e ausência de oferta/preço/serviço sem validade; commit e push próprios ao término. Implementação ainda não iniciada; próximo: PF-07.1.1.
+
 ## Perfil do personagem, PF-06 (cobertura mecânica e origem no cartão de rolagem) · 2026-11-26
 
 - `CharacterCreationCatalog.originLabel`: origem legível do bônus ("Raça: Anão", "Classe: …", "Profissão: …", "Mestiço (teto)"). `AppModel.selectedCatalogBonuses` usa o rótulo em `ExternalBonus.source`; o cartão de rolagem mostra "· efeitos: Raça: Anão (atletismo +1)". `effectId`, deduplicação, teto do mestiço e balanceamento não mudaram.

@@ -1,6 +1,6 @@
 # RESUME_SESSION: motor local + mini LLM
 
-Última atualização: 2026-11-26 (CHECKPOINT_050; PF-06). Projeto não é repositório Git (zip sem .git); sem commit de referência.
+Última atualização: 2026-11-27 (PF-07 planejado após PF-06; checkpoint original 050). O ZIP original não continha `.git`; o projeto está atualmente versionado em `Kyra2214/RPG-solo`.
 
 ## Perfil do personagem (plano `PLANO_PERFIL_DO_PERSONAGEM.md`)
 - PF-00 a PF-02 concluídos, PF-03 parcial, PF-04, PF-05 e PF-06 concluídos (26/11/2026, CHECKPOINT_050; nada compilado nem executado). Próximo: PF-07 (NPCs e economia por origem, papel e ofício). Arquivos do PF-06: `app/.../ui/CharacterCreationCatalog.kt` (`originLabel`), `AppModel.kt` (`selectedCatalogBonuses` usa o rótulo), teste `app/src/test/.../CoberturaEscoposTest.kt`. Arquivos do PF-05: `ai/.../PerfilOpcoes.kt` (novo), `OpeningScene.kt` (`SceneOptions.forScene(perfil)`), `PerfilNarrador.kt` (`botaoDaCena`), `GameLoop.kt` (ação da cena e escopos no menu), `PlayController.kt` (`engineOptions`), teste `PerfilOpcoesTest`. Arquivos do PF-04: `ai/.../PerfilNarrador.kt` (novo), `Master.kt` (`ContextInput.perfil`), `GameLoop.kt` (`PlayInput.perfil`, formatação por narrador), `OpeningScene.kt` (`rewritePrompt(draft, perfil)`), `PlayController.kt` (`perfil = ...` em `openScene`, `submit`, `rollPending`), teste `PerfilNarradorTest`. Pendências do PF-03 no `PLANO_PERFIL_DO_PERSONAGEM.md`. Arquivos do PF-02: `rules/.../perfil-editorial.json`, `tools/gerar_perfil_editorial.py`, `app/.../ui/PerfilEditorial.kt`, `PerfilDoCatalogo.kt`, `PerfilPersonagem.kt` (`cenarios`, `botoes`), testes `PerfilEditorialTest`, `PerfilDoCatalogoTest`, `PerfilPersonagemTest`. Antes: Arquivos do PF-01: `ai/.../PerfilPersonagem.kt`, `app/.../ui/PerfilDoCatalogo.kt`, `PlayController.kt` (`perfil`, `perfilAtual()`), `AppModel.kt` (`perfilPersonagem()`), testes `PerfilPersonagemTest` e `PerfilDoCatalogoTest`. Pendência: CI verde e conferência em aparelho. Decisão do autor aberta: quem escreve a tabela do PF-02 (proposta: primeiro lote por mim, revisão do autor).
@@ -248,3 +248,11 @@
 - Limites de sonda 6/12 escolhidos pelos padrões de `ModelProbe`.
 - `BuildConfig` do módulo app, não do `:ai`, decide o loopback (o `:ai` só recebe a flag).
 - 5.4.2: o harness reaproveita o caminho de produção (`LiteProposalProvider(litePrompt = true)` → `LocalLlmProvider`), então medir o harness é medir o jogo. Os limites de `BenchLimits` são propostas, não medidas. Português, resultado e cânone são heurísticas por regex e palavras; servem para comparar candidatos, não para certificar texto. Memória: o pico (`VmHWM`) é do processo inteiro; rodar um modelo por processo. O `ModelCatalog` não foi alterado (Llama 3.2 1B sem fonte conferida). Cenários mudam só com aumento de `BenchScenarios.VERSION`.
+
+
+## Retomada do perfil do personagem — PF-07 · 2026-11-27
+
+- Decisão do autor: seguir a integração completa PF-07, com quatro módulos sequenciais: **PF-07.1 modelo de dados compatível → PF-07.2 integração econômica → PF-07.3 interações sociais → PF-07.4 rumores fundamentados**. Decomposição, critérios de aceite, validação e restrições estão em `docs/PLANO_PERFIL_DO_PERSONAGEM.md` §4.1.
+- Restrições: não inventar NPCs, vendedores, estoques, estabelecimentos, serviços, nem dados do mundo; manter compatibilidade com campanhas antigas; separar efeitos mecânicos de sugestões narrativas; testar ofertas/preços/serviços inválidos; registrar pendências.
+- Ainda é uma atualização do plano, não há implementação PF-07 no código. Próximo submódulo: **PF-07.1.1 — identidade estruturada e opcional de NPC, sem inferência por texto**, seguido de PF-07.1.2 — modelo de comércio ligado a referências existentes.
+- Política de entrega: concluir e validar um módulo antes de iniciar o seguinte; criar um commit e fazer push para `main` ao término de cada módulo. A validação Gradle anterior não executou por ausência do Android SDK no ambiente.
