@@ -3106,7 +3106,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                         query.contains(npc.id.lowercase())
                 )
             }.map { it.id }
-        return (inCombat + mentioned).toSet()
+        val present =
+            session.state.npcDossiers.values
+                .filter { session.state.currentPlaceId != null && it.presentPlaceId == session.state.currentPlaceId }
+                .map { it.npcId }
+        return (inCombat + mentioned + present).toSet()
     }
 
     /** Ficha mecânica privada enviada apenas para NPCs desta cena; textos de segredos ocultos nunca são enviados. */
@@ -3155,6 +3159,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 }
                 // MP-01: só o que este NPC viveu ou descobriu (o motor decide; UNKNOWN não entra).
                 dev.rpgsolo.engine.MilestoneContext.forNpc(session.state, id)?.let { append("; ").append(it.replace('\n', ' ')) }
+                dev.rpgsolo.ai.NpcInitialReaction.resolve(session.state, playerId, id, perfilPersonagem())?.let {
+                    append("; ").append(it.contextText())
+                }
                 append(". Nunca exponha estes números nem nomes de mecânica ao jogador.")
             }
         }

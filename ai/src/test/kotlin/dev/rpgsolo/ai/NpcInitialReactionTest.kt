@@ -8,7 +8,6 @@ import dev.rpgsolo.engine.NpcKnowledgeReference
 import dev.rpgsolo.engine.NpcKnowledgeVisibility
 import dev.rpgsolo.engine.NpcStructuredIdentity
 import dev.rpgsolo.engine.Place
-import dev.rpgsolo.engine.relationKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -42,7 +41,7 @@ class NpcInitialReactionTest {
                     presentPlaceId = presentPlaceId,
                 ),
             ),
-            relations = mapOf(relationKey("smith", "hero") to relation),
+            relations = mapOf("smith\u0000hero" to relation),
         )
     }
 
@@ -63,7 +62,7 @@ class NpcInitialReactionTest {
         val result = NpcInitialReaction.resolve(hostile, "hero", "smith", profile)
         assertEquals(NpcReactionTone.PROFESSIONAL_RESERVE, result?.tone)
         assertEquals(-45, result?.recordedRelation)
-        assertFalse(result?.guidance?.contains("apaga a hostilidade") == false)
+        assertTrue(result!!.guidance.contains("não apaga a hostilidade"))
         val friendly = NpcInitialReaction.resolve(state(relation = 40), "hero", "smith", profile)
         assertEquals(NpcReactionTone.PROFESSIONAL_WARMTH, friendly?.tone)
         assertEquals(40, friendly?.recordedRelation)

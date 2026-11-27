@@ -4,8 +4,6 @@ import dev.rpgsolo.engine.EntityKind
 import dev.rpgsolo.engine.GameState
 import dev.rpgsolo.engine.NpcKnowledgeVisibility
 import dev.rpgsolo.engine.NpcStructuredIdentity
-import dev.rpgsolo.engine.RelationAxis
-import dev.rpgsolo.engine.relationKey
 
 /** PF-07.3.1: reação social descritiva. Não altera relação, bônus, fatos ou estado. */
 enum class NpcReactionTone {
@@ -120,7 +118,7 @@ object NpcInitialReaction {
                 (candidate.heroProfessionId == null || "hero-profession:$heroId:${candidate.heroProfessionId}" in knownKeys)
         } ?: return null
 
-        val relation = state.relations[relationKey(npcId, heroId)] ?: 0
+        val relation = state.relations["$npcId\u0000$heroId"] ?: 0
         val tone =
             when {
                 relation <= -30 -> NpcReactionTone.PROFESSIONAL_RESERVE
