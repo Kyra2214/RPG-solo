@@ -3,6 +3,7 @@ package dev.rpgsolo.ai
 import dev.rpgsolo.engine.EntityKind
 import dev.rpgsolo.engine.GameState
 import dev.rpgsolo.engine.NpcKnowledgeVisibility
+import dev.rpgsolo.engine.npcSocialInteractionKey
 
 /** Um rumor candidato é sempre texto já existente em fato conhecido pelo NPC; nunca é criado pelo seletor. */
 data class NpcRumorCandidate(
@@ -46,6 +47,9 @@ object NpcRumorSelection {
         }
         return dossier.knowledge.mapNotNull { reference ->
             if (reference.visibility != NpcKnowledgeVisibility.PUBLIC || reference.placeId != placeId) return@mapNotNull null
+            if (reference.factKey in state.knowledge) return@mapNotNull null
+            val shareKey = npcSocialInteractionKey(npcId, "player", "rumor:${reference.factKey}")
+            if (state.npcSocialInteractions.keys.any { it.endsWith(":rumor:${reference.factKey}") && it.startsWith("npc-social:") }) return@mapNotNull null
             val topic = reference.rumorTopicId ?: return@mapNotNull null
             val relevance = relevanceByTopic[topic] ?: return@mapNotNull null
             val text = state.facts[reference.factKey]?.takeIf { it.isNotBlank() } ?: return@mapNotNull null

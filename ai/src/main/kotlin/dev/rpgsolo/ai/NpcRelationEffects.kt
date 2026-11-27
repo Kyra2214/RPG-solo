@@ -4,6 +4,7 @@ import dev.rpgsolo.engine.ChangeRelation
 import dev.rpgsolo.engine.GameState
 import dev.rpgsolo.engine.NpcSocialInteractionRecord
 import dev.rpgsolo.engine.RecordNpcSocialInteraction
+import dev.rpgsolo.engine.npcSocialInteractionKey
 
 /** Ação confirmada pelo jogo; a narração não escolhe nem aplica estes gatilhos sozinha. */
 enum class NpcSocialInteraction {
@@ -78,7 +79,7 @@ object NpcRelationEffects {
         rules: List<NpcRelationEffectRule> = DEFAULT_RULES,
     ): NpcRelationEffectPlan? {
         if (interactionId.isBlank() || interactionId.length > 80 || interactionId != interactionId.trim()) return null
-        val recordKey = "npc-social:${npcId.length}:$npcId:${heroId.length}:$heroId:$interactionId"
+        val recordKey = npcSocialInteractionKey(npcId, heroId, interactionId)
         if (recordKey in state.npcSocialInteractions) return null
         val matched =
             rules.firstNotNullOfOrNull { rule ->

@@ -338,3 +338,8 @@ data class NpcSocialInteractionRecord(
     val kind: String,
     val placeId: String,
 )
+
+
+/** Chave estável para idempotência de interações NPC→herói. */
+fun npcSocialInteractionKey(npcId: String, heroId: String, interactionId: String): String =
+    "npc-social:${npcId.length}:$npcId:${heroId.length}:$heroId:$interactionId"
