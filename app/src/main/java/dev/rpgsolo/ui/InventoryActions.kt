@@ -86,7 +86,7 @@ class InventoryActions(
                     val item = pkg.item(offer.itemId) ?: return@mapNotNull null
                     val basePrice = item.price ?: return@mapNotNull null
                     if (basePrice <= 0) return@mapNotNull null
-                    val unitPrice = pkg.discountedPrice(basePrice, pkg.tradePercent(hero))
+                    val unitPrice = pkg.npcOfferPrice(offer.itemId, hero) ?: return@mapNotNull null
                     NpcShopEntry(offer.id, vendor.id, npc.id, npc.name, offer.itemId, item.name, item.description, unitPrice, offer.remainingStock!!)
                 }
         }.sortedWith(compareBy<NpcShopEntry>({ it.npcName }, { it.name }, { it.offerId }))
@@ -110,9 +110,8 @@ class InventoryActions(
             val stock = requireNotNull(offer.remainingStock) { "estoque desconhecido; compra não permitida" }
             require(qty <= stock) { "estoque insuficiente" }
             val item = requireNotNull(pkg.item(offer.itemId)) { "item da oferta não existe no pacote ativo" }
-            val unitPrice = requireNotNull(item.price) { "item sem preço declarado no pacote" }
-            require(unitPrice > 0) { "preço inválido" }
-            val total = pkg.discountedPrice(Math.multiplyExact(unitPrice, qty), state.entities[playerId()]?.let { pkg.tradePercent(it) } ?: 0)
+            val buyer = requireNotNull(state.entities[playerId()]) { "personagem inexistente" }
+            val total = requireNotNull(pkg.npcOfferPrice(offer.itemId, buyer, qty)) { "preço ou quantidade inválidos para a oferta" }
             val currencyId = requireNotNull(pkg.currencyItemId) { "o pacote não define moeda" }
             val wallet = state.inventory[playerId()]
             val payment = pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)

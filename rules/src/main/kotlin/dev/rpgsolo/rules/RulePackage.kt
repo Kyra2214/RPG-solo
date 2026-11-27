@@ -243,6 +243,24 @@ class RulePackage internal constructor(val data: PackageData) {
         percent: Int,
     ): Int = if (total <= 0) total else maxOf(1, ((total.toLong() * (100 - percent.coerceIn(0, 100)) + 99) / 100).toInt())
 
+    /**
+     * PF-07.2.1: cotação determinística de uma oferta NPC. Reutilizada na exibição e na cobrança
+     * para impedir divergência de preço; null = item/preço/quantidade inválidos ou não negociáveis.
+     */
+    fun npcOfferPrice(
+        itemId: String,
+        buyer: dev.rpgsolo.engine.Entity,
+        qty: Int = 1,
+    ): Int? {
+        if (qty !in 1..999) return null
+        val base = item(itemId)?.price?.takeIf { it > 0 } ?: return null
+        return try {
+            discountedPrice(Math.multiplyExact(base, qty), tradePercent(buyer))
+        } catch (_: ArithmeticException) {
+            null
+        }
+    }
+
     /** N-23: valor total de venda com bônus de [percent]% (arredonda para baixo). */
     fun boostedSale(
         total: Int,
