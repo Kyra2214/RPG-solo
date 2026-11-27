@@ -72,6 +72,8 @@ class NpcInitialReactionTest {
     fun dadosAusentesNpcAusenteOuMortoMantemComportamentoNeutro() {
         assertNull(NpcInitialReaction.resolve(state(presentPlaceId = null), "hero", "smith", profile))
         assertNull(NpcInitialReaction.resolve(state(knowsProfession = false), "hero", "smith", profile))
+        val missingFactState = state().copy(facts = emptyMap())
+        assertNull(NpcInitialReaction.resolve(missingFactState, "hero", "smith", profile))
         assertNull(NpcInitialReaction.resolve(state(alive = false), "hero", "smith", profile))
         assertNull(NpcInitialReaction.resolve(state(), "hero", "unknown", profile))
     }

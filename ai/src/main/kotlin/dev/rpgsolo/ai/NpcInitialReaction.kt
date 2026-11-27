@@ -29,7 +29,9 @@ data class NpcInitialReactionRule(
 ) {
     init {
         require(id.isNotBlank())
-        require(listOf(heroOriginId, heroRoleId, heroProfessionId, npcOriginId, npcRoleId, npcProfessionId).any { !it.isNullOrBlank() })
+        require(listOf(heroOriginId, heroRoleId, heroProfessionId).any { !it.isNullOrBlank() })
+        require(listOf(npcOriginId, npcRoleId, npcProfessionId).any { !it.isNullOrBlank() })
+        require(guidance.isNotBlank())
     }
 }
 
@@ -104,7 +106,7 @@ object NpcInitialReaction {
         val heroRoles = profile.papeis.map { it.id }.toSet()
         val heroProfessions = profile.oficios.map { it.id }.toSet()
         val localKnowledge = dossier.knowledge.filter { it.placeId == null || it.placeId == placeId }
-        val knownKeys = localKnowledge.map { it.factKey }.toSet()
+        val knownKeys = localKnowledge.map { it.factKey }.filter { it in state.facts }.toSet()
 
         val rule = rules.firstOrNull { candidate ->
             (candidate.heroOriginId == null || candidate.heroOriginId in heroOrigins) &&
