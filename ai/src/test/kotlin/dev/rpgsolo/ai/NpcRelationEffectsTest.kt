@@ -69,7 +69,7 @@ class NpcRelationEffectsTest {
         assertNull(NpcRelationEffects.plan(absent, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-2"))
         val noKnowledge = state().copy(npcDossiers = mapOf("smith" to state().npcDossiers.getValue("smith").copy(knowledge = emptyList())))
         assertNull(NpcRelationEffects.plan(noKnowledge, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-3"))
-        val record = NpcSocialInteractionRecord("npc-social:smith:hero:greet-4", "smith", "hero", "greet-4", "PROFESSIONAL_GREETING", "forge")
+        val record = NpcSocialInteractionRecord("npc-social:5:smith:4:hero:greet-4", "smith", "hero", "greet-4", "PROFESSIONAL_GREETING", "forge")
         val repeated = state().copy(npcSocialInteractions = mapOf(record.key to record))
         assertNull(NpcRelationEffects.plan(repeated, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-4"))
     }

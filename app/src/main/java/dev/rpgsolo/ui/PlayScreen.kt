@@ -754,7 +754,7 @@ private fun NpcSocialPanel(
                 }) { Text("Cumprimentar") }
             }
         }
-        message?.let { ErrorText(it) }
+        message?.let { Muted(it) }
     }
 }
 
