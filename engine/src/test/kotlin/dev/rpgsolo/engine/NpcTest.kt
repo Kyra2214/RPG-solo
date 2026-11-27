@@ -90,11 +90,12 @@ class NpcTest {
             NpcDossier(
                 "guarda",
                 structuredIdentity = NpcStructuredIdentity("elfo", "sentinela", "guarda", originPublic = true),
-                knowledge = listOf(NpcKnowledgeReference("fato:ponte", NpcKnowledgeVisibility.PUBLIC, "aldeia")),
+                knowledge = listOf(NpcKnowledgeReference("fato:ponte", NpcKnowledgeVisibility.PUBLIC, "aldeia", "ferreiro")),
                 presentPlaceId = "aldeia",
             )
         val decoded = Codec.decodeEvent(Codec.encode(NpcDossierStored(dossier))) as NpcDossierStored
         assertEquals(dossier, decoded.dossier)
+        assertEquals("ferreiro", decoded.dossier.knowledge.single().rumorTopicId)
     }
 
     @Test fun conhecimentoNaoPodeReferenciarFatoOuLocalInexistente() {

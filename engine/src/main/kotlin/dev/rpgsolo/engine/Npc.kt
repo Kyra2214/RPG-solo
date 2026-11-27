@@ -23,6 +23,8 @@ data class NpcKnowledgeReference(
     val factKey: String,
     val visibility: NpcKnowledgeVisibility = NpcKnowledgeVisibility.PRIVATE,
     val placeId: String? = null,
+    /** PF-07.4.1: assunto editorial explícito do rumor; null = fato não selecionável como boato. */
+    val rumorTopicId: String? = null,
 )
 
 /** Fase 8.1.3: segredo ou informação falsa de um NPC. [falseInfo] = o NPC acredita/diz algo que não é verdade. */
@@ -79,6 +81,9 @@ fun NpcDossier.structuredDataProblems(): List<String> = buildList {
         add("referência de conhecimento exige chave de fato válida")
     }
     if (knowledge.map { it.factKey }.distinct().size != knowledge.size) add("referência de conhecimento duplicada")
+    if (knowledge.any { it.rumorTopicId != null && (it.rumorTopicId.isBlank() || it.rumorTopicId.length > 80 || it.rumorTopicId != it.rumorTopicId.trim()) }) {
+        add("referência de rumor contém tópico inválido")
+    }
     if (knowledge.any { it.placeId != null && (it.placeId.isBlank() || it.placeId.length > 80 || it.placeId != it.placeId.trim()) }) {
         add("referência de conhecimento contém ID de local inválido")
     }
