@@ -18,6 +18,24 @@ import org.junit.Test
 
 class NpcPresenceInstantiationTest {
     @Test
+    fun snapshotLimpaPresencaDeNpcDoMundoQueMorreuOuSaiuDaCidade() {
+        val session = CampaignSession.create(InMemoryEventStore(), CampaignRecord("campaign-2", "Teste", 2L, EngineConfig()))
+        session.execute(CreateEntity(Entity("npc.guarda", "Guarda", EntityKind.NPC)))
+        session.execute(AddPlace(Place("vila", "Vila")))
+        session.execute(SetNpcDossier(NpcDossier("npc.guarda", presentPlaceId = "vila")))
+        val scene = CenaInstanciavel(
+            "vila",
+            LocalCena("vila", "Vila", "Cidade"),
+            emptyList(),
+            emptyList(),
+            npcIdsConhecidosNoMundo = setOf("npc.guarda"),
+            npcIdsVivosNaCidade = emptySet(),
+        )
+        assertEquals(null, InstanciacaoCampanha.instanciar(session, scene))
+        assertEquals(null, session.state.npcDossiers.getValue("npc.guarda").presentPlaceId)
+    }
+
+    @Test
     fun cidadeMarcaPresencaSemSobrescreverIdentidadeOuDossieExistente() {
         val session = CampaignSession.create(InMemoryEventStore(), CampaignRecord("campaign", "Teste", 1L, EngineConfig()))
         session.execute(CreateEntity(Entity("npc.ferreiro", "Ferreiro", EntityKind.NPC)))

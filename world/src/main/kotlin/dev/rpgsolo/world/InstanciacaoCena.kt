@@ -14,6 +14,10 @@ class CenaInstanciavel(
     val faccoes: List<FaccaoCena>,
     /** Rumores que já chegaram à cidade pelo grafo de Ecos (MI-19). */
     val rumores: List<Rumor> = emptyList(),
+    /** IDs do molde usados para limpar presenças antigas quando o snapshot move ou mata um NPC. */
+    val npcIdsConhecidosNoMundo: Set<String> = emptySet(),
+    /** NPCs vivos que pertencem à cidade segundo o snapshot atual (não apenas os 5 selecionados para a cena). */
+    val npcIdsVivosNaCidade: Set<String> = emptySet(),
 )
 
 /**
@@ -105,6 +109,8 @@ object InstanciacaoCena {
                 )
             },
             RumoresEcos.doLugar(w, estado, cidadeId),
+            npcs.keys,
+            aqui.toSet(),
         )
     }
 }

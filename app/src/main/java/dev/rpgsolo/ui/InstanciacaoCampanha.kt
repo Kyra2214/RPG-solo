@@ -42,6 +42,11 @@ object InstanciacaoCampanha {
         val atual = state.currentPlaceId
         if (atual != null && atual != id && id !in state.placeLinks[atual].orEmpty()) cmds += ConnectPlaces(atual, id)
         if (id !in state.knownPlaces) cmds += DiscoverPlace(id)
+        for (dossier in state.npcDossiers.values) {
+            if (dossier.presentPlaceId == id && dossier.npcId in cena.npcIdsConhecidosNoMundo && dossier.npcId !in cena.npcIdsVivosNaCidade) {
+                cmds += SetNpcDossier(dossier.copy(presentPlaceId = null))
+            }
+        }
         for (n in cena.npcs) {
             if (n.id !in state.entities) cmds += CreateEntity(Entity(n.id, n.nome, EntityKind.NPC, concept = n.conceito, rulesValidated = false))
             val dossier = state.npcDossiers[n.id] ?: NpcDossier(n.id)
