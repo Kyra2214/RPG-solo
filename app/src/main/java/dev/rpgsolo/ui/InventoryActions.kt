@@ -63,6 +63,77 @@ class InventoryActions(
         )
     }
 
+    /**
+     * PF-07.2.1: ofertas de vendedores vinculados ao mercado do local atual.
+     * Estoque nulo é desconhecido e não aparece como oferta comprável; nenhum item é inferido.
+     */
+    fun npcShopView(): NpcShopView? {
+        val pkg = activePackage() ?: return null
+        val state = session().state
+        val placeId = state.currentPlaceId ?: return null
+        val hero = state.entities[playerId()] ?: return null
+        if (state.combat != null) return null
+        val markets = state.tradeMarkets.values.filter { it.placeId == placeId }.associateBy { it.id }
+        if (markets.isEmpty()) return null
+        val vendors = state.npcVendors.values
+            .filter { it.marketId in markets && state.entities[it.npcId]?.let { npc -> npc.kind == dev.rpgsolo.engine.EntityKind.NPC && npc.alive } == true }
+            .sortedBy { it.id }
+        val entries = vendors.flatMap { vendor ->
+            val npc = state.entities[vendor.npcId] ?: return@flatMap emptyList()
+            state.tradeOffers.values
+                .filter { it.vendorId == vendor.id && (it.remainingStock ?: 0) > 0 }
+                .mapNotNull { offer ->
+                    val item = pkg.item(offer.itemId) ?: return@mapNotNull null
+                    val basePrice = item.price ?: return@mapNotNull null
+                    if (basePrice <= 0) return@mapNotNull null
+                    val unitPrice = pkg.discountedPrice(basePrice, pkg.tradePercent(hero))
+                    NpcShopEntry(offer.id, vendor.id, npc.id, npc.name, offer.itemId, item.name, item.description, unitPrice, offer.remainingStock!!)
+                }
+        }.sortedWith(compareBy<NpcShopEntry>({ it.npcName }, { it.name }, { it.offerId }))
+        return NpcShopView(placeId, entries)
+    }
+
+    /** Compra de uma oferta real. Preço exibido e cobrado usam o mesmo resolvedor; pagamento, item e estoque são atômicos. */
+    fun buyNpcOffer(offerId: String, qty: Int = 1): String? =
+        try {
+            val pkg = requireNotNull(activePackage()) { "pacote de regras não está ativo" }
+            val state = session().state
+            require(state.combat == null) { "não é possível negociar durante o combate" }
+            require(qty in 1..999) { "quantidade inválida" }
+            val placeId = requireNotNull(state.currentPlaceId) { "o personagem não está em um mercado" }
+            val offer = requireNotNull(state.tradeOffers[offerId]) { "oferta inexistente: $offerId" }
+            val vendor = requireNotNull(state.npcVendors[offer.vendorId]) { "vendedor inexistente" }
+            val market = requireNotNull(state.tradeMarkets[vendor.marketId]) { "mercado inexistente" }
+            require(market.placeId == placeId) { "o vendedor não está no mercado deste local" }
+            val npc = requireNotNull(state.entities[vendor.npcId]) { "NPC vendedor inexistente" }
+            require(npc.kind == dev.rpgsolo.engine.EntityKind.NPC && npc.alive) { "vendedor indisponível" }
+            val stock = requireNotNull(offer.remainingStock) { "estoque desconhecido; compra não permitida" }
+            require(qty <= stock) { "estoque insuficiente" }
+            val item = requireNotNull(pkg.item(offer.itemId)) { "item da oferta não existe no pacote ativo" }
+            val unitPrice = requireNotNull(item.price) { "item sem preço declarado no pacote" }
+            require(unitPrice > 0) { "preço inválido" }
+            val total = pkg.discountedPrice(Math.multiplyExact(unitPrice, qty), state.entities[playerId()]?.let { pkg.tradePercent(it) } ?: 0)
+            val currencyId = requireNotNull(pkg.currencyItemId) { "o pacote não define moeda" }
+            val wallet = state.inventory[playerId()]
+            val payment = pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
+                ?: return "saldo insuficiente (compra custa $total)"
+            val commands = buildList<dev.rpgsolo.engine.Command> {
+                if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
+                if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
+                if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
+                add(dev.rpgsolo.engine.AddItem(playerId(), offer.itemId, qty))
+                add(dev.rpgsolo.engine.DecreaseTradeOfferStock(offer.id, stock, qty))
+            }
+            when (val result = session().executeAll(commands)) {
+                is dev.rpgsolo.engine.ExecResult.Accepted -> { onChanged(); null }
+                is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
+            }
+        } catch (e: IllegalArgumentException) {
+            e.message
+        } catch (e: ArithmeticException) {
+            "valor total excede o limite"
+        }
+
     /** Usa consumíveis apenas quando o pacote declara uma ação mecânica explícita. */
     fun useItem(itemId: String): String? {
         return try {
@@ -699,3 +770,20 @@ data class TattooView(val marks: List<TattooMarkView>, val limit: Int, val heroG
 data class GemsView(val slots: List<GemSlotView>, val stock: List<GemStockView>, val canSet: Boolean) {
     val isEmpty: Boolean get() = slots.all { it.gems.isEmpty() } && stock.isEmpty()
 }
+
+
+/** Oferta comercial estruturada para a interface; o estoque sempre é conhecido e positivo. */
+data class NpcShopEntry(
+    val offerId: String,
+    val vendorId: String,
+    val npcId: String,
+    val npcName: String,
+    val itemId: String,
+    val name: String,
+    val description: String,
+    val unitPrice: Int,
+    val remainingStock: Int,
+)
+
+/** Loja do mercado no local atual. Lista vazia significa que não há oferta comprável declarada. */
+data class NpcShopView(val placeId: String, val entries: List<NpcShopEntry>)
