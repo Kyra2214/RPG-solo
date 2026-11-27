@@ -1,6 +1,6 @@
 # Plano — Perfil do personagem em tudo (raça, sub-raça, híbrido, classe, profissão, vantagens)
 
-> **Anexo do plano único.** Estado, ordem e pendências ficam em `PLANO_RPG_SOLO.md`, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial); PF-07.1.1 e PF-07.1.2 implementados em código em 27/11/2026, com testes escritos e adiados para a validação final. PF-07.2.1 em implementação: motor de estoque e integração de ofertas NPC em `InventoryActions`; testes finais e ligação à tela pendentes. A auditoria PF-00 está em `docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md`.
+> **Anexo do plano único.** Estado, ordem e pendências ficam em `PLANO_RPG_SOLO.md`, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial); PF-07.1.1 e PF-07.1.2 implementados em código em 27/11/2026, com testes escritos e adiados para a validação final. PF-07.2.1 concluído em código em 27/11/2026: motor de estoque, cotação determinística, integração de ofertas NPC e painel na tela; testes escritos e adiados para a validação final. Próximo: PF-07.2.2. A auditoria PF-00 está em `docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md`.
 
 > **Assunções do PF-01:** raça, sub-raça, híbrido e profissão vêm das escolhas editoriais da ficha (não do loadout da árvore de habilidades); as classes seguem `heroClassIds()`; escolhas inválidas no catálogo mantêm os rótulos mas zeram `efeitos` (mesmo critério de `selectedCatalogBonuses`); `tags` e `ganchos` ficam vazios até o PF-02; o perfil não tem consumidor de jogo (PF-03 a PF-05).
 >
@@ -90,11 +90,11 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - Efeito percebido como bônus escondido: mitigado pela origem visível no cartão de rolagem (PF-06).
 
 
-### Registro de implementação PF-07.2.1 (27/11/2026)
+### PF-07.2.1 concluído em código (27/11/2026)
 
 - `TradeOffer.remainingStock` representa o estoque atual e usa `initialStock` como valor inicial/default compatível. `null` continua significando estoque desconhecido e não é comprável.
 - `DecreaseTradeOfferStock` valida existência da oferta, estoque conhecido, quantidade, valor esperado e disponibilidade; `TradeOfferStockChanged` registra a baixa no log event-sourced.
 - `InventoryActions.npcShopView()` filtra ofertas pelo mercado do local atual, NPC vendedor existente e vivo, item com preço declarado no pacote e estoque conhecido/positivo. Não cria vendedor, local, oferta ou item.
 - `InventoryActions.buyNpcOffer()` calcula o mesmo preço descontado que deve ser apresentado e aplica pagamento, entrega e decremento de estoque num único `executeAll`, aproveitando o rollback atômico do motor.
 - `AppModel` expõe `npcShopView()`/`buyNpcOffer()` e `PlayScreen` apresenta `NpcShopPanel` na aba de inventário, sem alterar a loja global do pacote.
-- Estado: código publicado; testes escritos para decremento, rollback transacional, compatibilidade de oferta legada e cotação determinística com desconto; **não executar build/testes antes da implementação integral do roadmap**. Pendências: adicionar testes de integração de preço/cobrança, saldo/estoque e rollback, e conferir o decode de campanhas legadas na fase final.
+- Estado: código publicado; testes escritos para decremento, rollback transacional, compatibilidade de oferta legada e cotação determinística com desconto; **não executar build/testes antes da implementação integral do roadmap**. Pendências de validação final: executar os testes escritos e conferir em aparelho o painel, a cobrança e o decode de campanhas legadas. Próximo submódulo: PF-07.2.2, serviços e reparos.
