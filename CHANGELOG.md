@@ -1,3 +1,11 @@
+## Perfil do personagem, PF-07.3.2 (interações sociais idempotentes) · 2026-11-27
+
+- `NpcRelationEffects` adiciona uma tabela explícita de efeitos para cumprimento, ajuda e ofensa profissionais, por IDs de ofício e tom da reação inicial. Sem NPC vivo/presente, identidade estruturada ou conhecimento explícito compatível, não há mudança.
+- O motor recebe `ChangeRelation` na direção NPC→herói e persiste a relação no intervalo -100..100. A chave idempotente combina NPC, herói e ID da interação; alteração e registro são aplicados atomicamente.
+- `AppModel` e `PlayScreen` apresentam o painel de interações e o cumprimento profissional. A IA não escolhe gatilho nem delta; sua orientação narrativa permanece separada.
+- Testes escritos em `NpcRelationEffectsTest` e `NpcTest` cobrem tabela, direção, limites, neutralidade sem dados, idempotência e round-trip. **Não executados**, conforme instrução do proprietário.
+- PF-07: 6/8 submódulos em código. Próximo: PF-07.4.1, seleção de fontes de rumores fundamentados.
+
 ## Perfil do personagem, PF-07.1.2 (modelo comercial vinculado) · 2026-11-27
 
 - `engine/Trade.kt`, `Model.kt`, `Events.kt` e `Commands.kt`: modelos, eventos e estado opcionais para mercados, vendedores NPC, ofertas e serviços; nenhuma entidade, loja, estoque ou serviço é criado por padrão. Validação exige local existente, NPC existente, vendedor existente, item existente no catálogo do pacote, estoque não negativo quando conhecido e serviço ligado a exatamente uma receita ou ação real suportada do pacote.
