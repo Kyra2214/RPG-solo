@@ -1,3 +1,10 @@
+## Perfil do personagem, PF-07.4.2 (circulação de rumor com proveniência) · 2026-11-27
+
+- `NpcRumorCirculation` compartilha somente candidato público e ainda desconhecido pelo herói. O jogador pergunta ao NPC vivo e presente; o conteúdo é armazenado em `Knowledge` com `believed = true`, sem criar/alterar fato canônico.
+- Canal explícito: conversa direta. Proveniência `npc-rumor:conversa:<npcId>` e registro idempotente `RUMOR_SHARED_CONVERSATION` guardam origem, destinatário, local e chave do fato; não repete o mesmo compartilhamento.
+- `NpcRumorPanel` apresenta a ação Perguntar e informa que o conteúdo não está confirmado. `privateNpcContext` impede apresentação automática e limita a narração à paráfrase fiel do candidato, sem acrescentar entidades ou acontecimentos.
+- Testes escritos em `NpcRumorSelectionTest` e `NpcRumorCirculationTest`; **não executados**. PF-07 concluído em código (8/8). Próximo: PF-08, missões e mundo.
+
 ## Perfil do personagem, PF-07.3.2 (interações sociais idempotentes) · 2026-11-27
 
 - `NpcRelationEffects` adiciona uma tabela explícita de efeitos para cumprimento, ajuda e ofensa profissionais, por IDs de ofício e tom da reação inicial. Sem NPC vivo/presente, identidade estruturada ou conhecimento explícito compatível, não há mudança.

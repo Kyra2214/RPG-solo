@@ -17,6 +17,11 @@ data class NpcRumorSharePlan(
  * O texto é aprendido como acreditado/não confirmado; compartilhar e registrar idempotência é atômico.
  */
 object NpcRumorCirculation {
+    /** PF-07.4.2: rumor compartilhado em conversa direta com o NPC presente. */
+    const val CHANNEL_ID = "CONVERSA_DIRETA"
+    const val SOURCE_PREFIX = "npc-rumor:conversa:"
+    const val INTERACTION_KIND = "RUMOR_SHARED_CONVERSATION"
+
     fun plan(state: GameState, npcId: String, heroId: String): NpcRumorSharePlan? {
         val hero = state.entities[heroId] ?: return null
         if (hero.kind != dev.rpgsolo.engine.EntityKind.PLAYER || !hero.alive) return null
@@ -28,13 +33,13 @@ object NpcRumorCirculation {
             npcId = npcId,
             heroId = heroId,
             interactionId = interactionId,
-            kind = "RUMOR_SHARED",
+            kind = INTERACTION_KIND,
             placeId = candidate.placeId,
         )
         return NpcRumorSharePlan(
             candidate,
             listOf(
-                LearnKnowledge(candidate.factKey, candidate.text, "npc-rumor:$npcId", believed = true),
+                LearnKnowledge(candidate.factKey, candidate.text, "$SOURCE_PREFIX$npcId", believed = true),
                 RecordNpcSocialInteraction(record),
             ),
         )

@@ -1,6 +1,6 @@
 # Plano — Perfil do personagem em tudo (raça, sub-raça, híbrido, classe, profissão, vantagens)
 
-> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial). PF-07.1.1, PF-07.1.2, PF-07.2.1, PF-07.2.2, PF-07.3.1 e PF-07.3.2 concluídos em código em 27/11/2026; testes escritos e reservados à validação final. Próximo: PF-07.4.1 (seleção determinística de fontes de rumores fundamentados). A auditoria PF-00 está em docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md.
+> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial). PF-07.1.1 a PF-07.4.2 concluídos em código em 27/11/2026 (8/8); testes escritos e reservados à validação final. Próximo: PF-08, missões e mundo. A auditoria PF-00 está em docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md.
 
 > **Assunções do PF-01:** raça, sub-raça, híbrido e profissão vêm das escolhas editoriais da ficha (não do loadout da árvore de habilidades); as classes seguem `heroClassIds()`; escolhas inválidas no catálogo mantêm os rótulos mas zeram `efeitos` (mesmo critério de `selectedCatalogBonuses`); `tags` e `ganchos` ficam vazios até o PF-02; o perfil não tem consumidor de jogo (PF-03 a PF-05).
 >
@@ -50,7 +50,7 @@ Meta: **um único resolvedor de perfil**, usado por todos os sistemas, para que 
 | PF-04 ✅ | **Narrador:** perfil enxuto no contexto (Lite com teto de tokens; API com mais detalhe) e no pedido de reescrita da abertura. **Feito em código (não compilado):** ver nota "Feito no PF-04" acima. | PF-01 |
 | PF-05 ✅ | **Opções de ação** por perfil e por cena (`SceneOptions`), e **menu de testes**: o mestre oferece o teste com o escopo que o perfil favorece. **Feito em código (não compilado):** ver nota "Feito no PF-05" acima. | PF-02 |
 | PF-06 ✅ (código) | **Cobertura mecânica:** teste que falha se algum dos 17 escopos não tiver consumidor; cartão de rolagem mostra a origem do bônus ("Raça: Anão"). | PF-01 |
-| PF-07 | **NPCs e economia**, dividido em PF-07.1 a PF-07.4 (§4.1): ampliar primeiro os dados estruturados e compatíveis, depois economia, interações sociais e rumores fundamentados. **Planejado; implementação ainda não iniciada.** | PF-02 |
+| PF-07 | **NPCs e economia**, dividido em PF-07.1 a PF-07.4 (§4.1): dados estruturados, economia, interações sociais e rumores fundamentados. **PF-07.1.1 a PF-07.4.2 concluídos em código (8/8); testes escritos e reservados à validação final.** | PF-02 |
 | PF-08 | **Missões e mundo:** `offer_quest` filtrada pelo perfil (missão de ferraria para ferreiro), instanciação da cena pede o perfil, guildas/facções por papel e ofício. | PF-02, PF-07 |
 | PF-09 | **Combate e habilidades:** conferir que classe e árvore de habilidades já ligadas (`wearerClassIds`, `SkillTrees`) valem também no combate unificado e nos companheiros. | PF-06 |
 | PF-10 | **Memória longa:** legado, memorial, lendas e NPCs recorrentes passam a citar origem e ofício do herói. | PF-01 |
@@ -121,15 +121,6 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 
 ### PF-07.3.2 concluído em código (27/11/2026)
 
-- `NpcRelationEffects` define uma tabela explícita para os seis ofícios já usados pelo PF-07.3.1 e três interações confirmadas: cumprimento profissional, ajuda profissional e ofensa profissional. A reação inicial (reconhecimento, cordialidade ou reserva) modula o delta; sem correspondência estruturada, NPC presente ou conhecimento explícito, não há efeito.
-- A relação é direcional NPC → herói. `ChangeRelation` aplica o delta no motor e mantém o intervalo global de -100 a 100; os deltas editoriais são pequenos e explícitos. O registro idempotente usa NPC, herói e ID estável da interação.
-- A mudança relacional e o registro são enviados no mesmo `executeAll`, de modo que não fica relação alterada sem o marcador idempotente nem marcador sem a mudança correspondente. O motor exige NPC e herói vivos, local atual existente e presença física explicitamente registrada.
-- `AppModel` e `PlayScreen` expõem as opções de cumprimento profissional no painel de interações sociais. O gatilho é uma ação confirmada do jogo; a IA recebe orientação descritiva separada e não escolhe nem aplica o delta.
-- Testes escritos em `NpcRelationEffectsTest` e `NpcTest` cobrem direção, tabela, limites, ausência de dados, idempotência e round-trip. Não executar build, lint ou testes antes de terminar todo o roadmap. Pendências para a validação final: executar os testes e conferir o fluxo no aparelho.
-
-
-### PF-07.3.2 concluído em código (27/11/2026)
-
 - `NpcRelationEffects` contém tabela explícita por ofício e interação: saudação profissional, ajuda profissional e ofensa profissional. Cada uma define delta por tom (reconhecimento, caloroso, reserva); o delta final respeita o limite de -100 a 100 do motor.
 - `ChangeRelation` altera a relação do NPC com o herói. `RecordNpcSocialInteraction` e `NpcSocialInteractionRecorded` guardam uma chave idempotente, no mesmo `executeAll`; uma segunda tentativa não repete o efeito.
 - `AppModel` expõe o executor de interações confirmadas e `NpcSocialPanel` apresenta o cumprimento profissional quando há regra aplicável. A narração não escolhe o gatilho nem o delta; ajuda/ofensa ficam disponíveis ao sistema de jogo por API explícita.
@@ -152,3 +143,12 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - Testes escritos para seleção/circulação/idempotência; não executados antes da conclusão do roadmap.
 
 **PF-07 concluído em código:** PF-07.1, PF-07.2, PF-07.3 e PF-07.4 implementados. A validação integrada (compilação, testes e teste em aparelho) permanece deliberadamente para a fase final, conforme Prompt Mestre.
+
+
+### PF-07.4.2 concluído em código (27/11/2026)
+
+- `NpcRumorCirculation` transforma um candidato público e ainda não conhecido pelo herói em conhecimento acreditado (`believed = true`), sem gravar um novo fato. O texto compartilhado é exatamente o fato já existente; não há geração livre de conteúdo.
+- Proveniência persistida: fonte `npc-rumor:conversa:<npcId>` e registro idempotente `RUMOR_SHARED_CONVERSATION`, vinculando NPC, herói, local e chave do fato. O canal é conversa direta com o NPC presente; o mesmo fato não é compartilhado novamente ao mesmo herói.
+- A seleção exclui conhecimento privado, fato já conhecido pelo herói, fonte ausente, NPC morto/ausente, outro local e tópico incompatível. O painel `NpcRumorPanel` só permite perguntar quando há candidato elegível; a resposta informa que o rumor não está confirmado.
+- `privateNpcContext` instrui o mestre a não apresentar candidatos automaticamente, usar apenas paráfrase fiel e não acrescentar fatos, pessoas, locais, serviços ou acontecimentos. Rumor permanece crença não confirmada, nunca é promovido a fato canônico.
+- Testes escritos em `NpcRumorSelectionTest` e `NpcRumorCirculationTest` para seleção, privacidade, local, tópico, ausência de fonte, limite, idempotência, destinatário e persistência como crença. **Não executados**, conforme regra do proprietário. PF-07 completo (8/8); próximo: PF-08.

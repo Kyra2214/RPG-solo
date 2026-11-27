@@ -3235,7 +3235,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 }
                 val rumorCandidates = dev.rpgsolo.ai.NpcRumorSelection.select(session.state, id, playerId)
                 if (rumorCandidates.isNotEmpty()) {
-                    append("; candidatos de rumor disponíveis ao sistema (não revelar na narração; apresentar somente após interação RUMOR_SHARED): ")
+                    append("; candidatos de rumor disponíveis ao sistema (canal: conversa direta; não apresentar automaticamente; só após interação RUMOR_SHARED_CONVERSATION). Se narrar, parafraseie fielmente apenas o texto fornecido, identifique-o como não confirmado e não acrescente fatos, pessoas, locais, serviços ou acontecimentos: ")
                     append(rumorCandidates.joinToString("; ") { "${it.factKey} [${it.topicId}]: ${it.text}" })
                 }
                 append(". Nunca exponha estes números nem nomes de mecânica ao jogador.")

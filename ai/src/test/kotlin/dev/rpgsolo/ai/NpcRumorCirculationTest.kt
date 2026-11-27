@@ -57,10 +57,12 @@ class NpcRumorCirculationTest {
         assertTrue(plan.commands.first() is LearnKnowledge)
         val learning = plan.commands.first() as LearnKnowledge
         assertTrue(learning.believed)
-        assertEquals("npc-rumor:smith", learning.source)
+        assertEquals("${NpcRumorCirculation.SOURCE_PREFIX}smith", learning.source)
         assertTrue(session.executeAll(plan.commands) is dev.rpgsolo.engine.ExecResult.Accepted)
         assertTrue(session.state.knowledge.getValue(factKey).believed)
         assertEquals(1, session.state.npcSocialInteractions.size)
+        assertEquals(NpcRumorCirculation.INTERACTION_KIND, session.state.npcSocialInteractions.values.single().kind)
+        assertEquals("Uma carga de ferro chegou à ferraria.", session.state.facts.getValue(factKey))
         assertNull(NpcRumorCirculation.plan(session.state, "smith", "hero"))
     }
 
