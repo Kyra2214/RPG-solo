@@ -103,7 +103,7 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 ### Registro de implementação PF-07.2.2 (27/11/2026)
 
 - `TradeService.price` guarda custo explícito na moeda base do pacote; ausência mantém compatibilidade de leitura, mas serviço legado sem preço não é executável. O registro recusa preço nulo/negativo.
-- `EngineConfig.tradeRepairRecipeIds` separa receitas `REPAIR` das demais. O motor não aceita receita de criação/preparo como serviço de reparo.
+- `EngineConfig.tradeRepairRecipeIds` separa receitas `REPAIR` das demais. O motor não aceita receita de criação/preparo como serviço de reparo; preço nulo ou negativo também é recusado.
 - `InventoryActions.npcServicesView()` expõe somente serviços de reparo ligados a vendedor, NPC vivo, mercado do local atual e receita real que o NPC atende. `useNpcService()` aplica o desconto comercial, cobra taxa, consome materiais e entrega o resultado numa seção atômica; falha/insuficiência de material estorna o pagamento. Tempo da receita é aplicado dentro da mesma seção.
 - `AppModel` e `PlayScreen` exibem o painel de serviços na aba de inventário.
 - Testes escritos para preço ausente/negativo, receita não reparável, classificação de receita, desconto e round-trip do custo. Nenhum teste/build executado.
