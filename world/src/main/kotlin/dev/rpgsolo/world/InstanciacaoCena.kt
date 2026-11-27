@@ -97,7 +97,7 @@ object InstanciacaoCena {
                 .sortedWith(
                     compareBy { faccao -> faccao["lideranca"]?.let { if (it in compativeisComPerfil) 0 else 1 } ?: 1 }
                         .thenBy { faccao -> faccao["lideranca"]?.let { if (it in escolhidos) 0 else 1 } ?: 1 }
-                        .thenBy { faccao -> faccao["id"].orEmpty() },
+                        // sortedWith é estável: em empate mantém a ordem canônica do molde.
                 ).take(maxFaccoes)
 
         val descricao =
