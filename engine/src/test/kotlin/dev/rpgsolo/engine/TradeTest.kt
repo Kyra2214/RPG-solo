@@ -59,6 +59,46 @@ class TradeTest {
     }
 
     @Test
+    fun compraEmLoteNaoAlteraPagamentoItemNemEstoqueSeUmComandoFalhar() {
+        val events = listOf<Event>(
+            EntityCreated(Entity("npc", "Mercador", EntityKind.NPC)),
+            EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
+            PlaceAdded(Place("town", "Vila")),
+            TradeMarketRegistered(TradeMarket("market", "town")),
+            NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
+            TradeOfferRegistered(TradeOffer("offer", "vendor", "pocao", initialStock = 3)),
+            ItemChanged("hero", "prata", 100),
+        )
+        val engine = GameEngine.restore(7L, config, events)
+        val beforeCount = engine.eventCount
+        val result = engine.executeAll(
+            listOf(
+                ConsumeItem("hero", "prata", 10),
+                AddItem("hero", "pocao", 1),
+                DecreaseTradeOfferStock("offer", expectedStock = 3, quantity = 1),
+                ConsumeItem("hero", "prata", 1000),
+            ),
+        )
+        assertTrue(result is ExecResult.Rejected)
+        assertEquals(beforeCount, engine.eventCount)
+        assertEquals(100, engine.state.inventory["hero"]?.get("prata"))
+        assertEquals(null, engine.state.inventory["hero"]?.get("pocao"))
+        assertEquals(3, engine.state.tradeOffers.getValue("offer").remainingStock)
+    }
+
+    @Test
+    fun ofertaLegadaMantemEstoqueInicialComoEstoqueAtual() {
+        val oldEvent = Codec.decodeEvent(
+            """{"t":"TradeOfferRegistered","offer":{"id":"old","vendorId":"vendor","itemId":"pocao","initialStock":5}}""",
+        ) as TradeOfferRegistered
+        assertEquals(5, oldEvent.offer.remainingStock)
+        val unknownEvent = Codec.decodeEvent(
+            """{"t":"TradeOfferRegistered","offer":{"id":"unknown","vendorId":"vendor","itemId":"pocao"}}""",
+        ) as TradeOfferRegistered
+        assertEquals(null, unknownEvent.offer.remainingStock)
+    }
+
+    @Test
     fun recusaServicoSemReferenciaOuComReceitaOuAcaoInexistente() {
         assertFalse(accepts(RegisterTradeService(TradeService("no-ref", "vendor"))))
         assertFalse(accepts(RegisterTradeService(TradeService("both", "vendor", recipeId = "reparo-armadura", actionItemId = "pocao", actionId = "cura"))))
