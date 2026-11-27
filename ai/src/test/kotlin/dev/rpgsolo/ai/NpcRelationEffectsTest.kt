@@ -10,6 +10,16 @@ import dev.rpgsolo.engine.NpcSocialInteractionRecord
 import dev.rpgsolo.engine.NpcStructuredIdentity
 import dev.rpgsolo.engine.Place
 import dev.rpgsolo.engine.ChangeRelation
+import dev.rpgsolo.engine.AddPlace
+import dev.rpgsolo.engine.CampaignRecord
+import dev.rpgsolo.engine.CampaignSession
+import dev.rpgsolo.engine.CreateEntity
+import dev.rpgsolo.engine.DiscoverPlace
+import dev.rpgsolo.engine.EngineConfig
+import dev.rpgsolo.engine.InMemoryEventStore
+import dev.rpgsolo.engine.MoveToPlace
+import dev.rpgsolo.engine.RecordFact
+import dev.rpgsolo.engine.SetNpcDossier
 import dev.rpgsolo.engine.RecordNpcSocialInteraction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -60,6 +70,34 @@ class NpcRelationEffectsTest {
         assertEquals(-5, insult?.delta)
         val capped = NpcRelationEffects.plan(state(relation = 99), "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-2")
         assertEquals(1, capped?.delta)
+    }
+
+    @Test
+    fun aplicacaoGravaRelacaoEChaveIdempotenteNoMesmoLote() {
+        val session = CampaignSession.create(InMemoryEventStore(), CampaignRecord("campaign", "Teste", 1L, EngineConfig()))
+        session.executeAll(
+            listOf(
+                CreateEntity(Entity("hero", "Herói", EntityKind.PLAYER)),
+                CreateEntity(Entity("smith", "Ferreiro", EntityKind.NPC)),
+                AddPlace(Place("forge", "Ferraria")),
+                DiscoverPlace("forge"),
+                MoveToPlace("forge"),
+                RecordFact(key, "O herói trabalha como ferreiro."),
+                SetNpcDossier(
+                    NpcDossier(
+                        "smith",
+                        structuredIdentity = NpcStructuredIdentity(professionId = "ferreiro"),
+                        knowledge = listOf(NpcKnowledgeReference(key, NpcKnowledgeVisibility.PUBLIC, "forge")),
+                        presentPlaceId = "forge",
+                    ),
+                ),
+            ),
+        )
+        val plan = NpcRelationEffects.plan(session.state, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-once")!!
+        assertTrue(session.executeAll(plan.commands) is dev.rpgsolo.engine.ExecResult.Accepted)
+        assertEquals(2, session.state.relations["smith\\u0000hero"])
+        assertEquals(1, session.state.npcSocialInteractions.size)
+        assertNull(NpcRelationEffects.plan(session.state, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-once"))
     }
 
     @Test
