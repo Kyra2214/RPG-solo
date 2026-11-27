@@ -110,6 +110,43 @@ class TradeTest {
     }
 
     @Test
+    fun taxaEReparoPodemSerConfirmadosJuntosOuEstornadosSeFaltarMaterial() {
+        fun engine(materialQty: Int) = GameEngine.restore(
+            11L,
+            config,
+            listOf(
+                EntityCreated(Entity("npc", "Ferreiro", EntityKind.NPC, skillTreeLevels = mapOf("profissao-ferreiro-1" to 1))),
+                EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
+                PlaceAdded(Place("town", "Vila")),
+                TradeMarketRegistered(TradeMarket("market", "town")),
+                NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
+                TradeServiceRegistered(TradeService("repair", "vendor", recipeId = "reparo-armadura", price = 10)),
+                ItemChanged("hero", "prata", 50),
+                ItemChanged("hero", "material", materialQty),
+            ),
+        )
+
+        val success = engine(1)
+        val successMark = success.mark()
+        assertTrue(success.execute(ConsumeItem("hero", "prata", 10)) is ExecResult.Accepted)
+        val repaired = success.attemptCraft("hero", CraftKind.REPAIR, mapOf("material" to 1), mapOf("armadura" to 1), 100)
+        assertTrue(repaired is CraftResult.Done && repaired.success)
+        assertEquals(40, success.state.inventory["hero"]?.get("prata"))
+        assertEquals(1, success.state.inventory["hero"]?.get("armadura"))
+        assertEquals(null, success.state.inventory["hero"]?.get("material"))
+        assertTrue(success.eventCount > successMark)
+
+        val insufficient = engine(0)
+        val mark = insufficient.mark()
+        assertTrue(insufficient.execute(ConsumeItem("hero", "prata", 10)) is ExecResult.Accepted)
+        assertTrue(insufficient.attemptCraft("hero", CraftKind.REPAIR, mapOf("material" to 1), mapOf("armadura" to 1), 100) is CraftResult.Refused)
+        insufficient.rollbackTo(mark)
+        assertEquals(50, insufficient.state.inventory["hero"]?.get("prata"))
+        assertEquals(null, insufficient.state.inventory["hero"]?.get("armadura"))
+        assertEquals(null, insufficient.state.inventory["hero"]?.get("material"))
+    }
+
+    @Test
     fun servicoSemPrecoOuComPrecoNegativoEhRecusado() {
         assertFalse(accepts(RegisterTradeService(TradeService("no-price", "vendor", recipeId = "reparo-armadura"))))
         assertFalse(accepts(RegisterTradeService(TradeService("negative-price", "vendor", recipeId = "reparo-armadura", price = -1))))
