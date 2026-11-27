@@ -71,18 +71,34 @@ object InstanciacaoCena {
             return p + (if (principal) setOf("principal") else emptySet())
         }
 
+        fun profissao(id: String): String? =
+            (ent[id]?.get("profissao")?.toString() ?: npcs[id]?.get("profissao"))
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() && it != "—" }
+
+        fun compativelPerfil(id: String): Boolean =
+            profissao(id)?.let { it in perfil.professionIds } == true ||
+                papeis(id).any { it in perfil.roleIds }
+
+
         val aqui = (npcs.keys + ent.keys.filter { it.startsWith("npc.") }).distinct().filter { cidadeDe(it) == cidadeId && vivo(it) }.sorted()
         val governante = ent[cidadeId]?.get("governante")?.toString() ?: cidade["governante"]
+        val compativeisComPerfil = aqui.filter(::compativelPerfil)
         val escolhidos =
             (
                 listOfNotNull(governante).filter { it in aqui } +
+                    compativeisComPerfil +
                     aqui.filter { "principal" in papeis(it) } +
                     aqui.filter { papeis(it).any { p -> p in Niveis.PAPEIS_N1 || p in Niveis.PAPEIS_N2 } }
             ).distinct().take(maxNpcs)
 
         val faccoes =
             w.t.getValue("faccao").filter { cidadeId in it.getValue("presenca_cidades").split(';').map { c -> c.trim() } }
-                .sortedBy { if (it["lideranca"] in escolhidos) 0 else 1 }.take(maxFaccoes)
+                .sortedWith(
+                    compareBy { faccao -> faccao["lideranca"]?.let { if (it in compativeisComPerfil) 0 else 1 } ?: 1 }
+                        .thenBy { faccao -> faccao["lideranca"]?.let { if (it in escolhidos) 0 else 1 } ?: 1 }
+                        .thenBy { faccao -> faccao["id"].orEmpty() },
+                ).take(maxFaccoes)
 
         val descricao =
             listOf(
