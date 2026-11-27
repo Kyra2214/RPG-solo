@@ -3110,6 +3110,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             session.state.npcDossiers.values
                 .filter { session.state.currentPlaceId != null && it.presentPlaceId == session.state.currentPlaceId }
                 .map { it.npcId }
+                .filter { id -> session.state.entities[id]?.let { it.kind == EntityKind.NPC && it.alive } == true }
         return (inCombat + mentioned + present).toSet()
     }
 
