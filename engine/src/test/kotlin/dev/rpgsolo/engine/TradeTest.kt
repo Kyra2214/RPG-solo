@@ -10,6 +10,7 @@ class TradeTest {
         EngineConfig(
             tradeItemIds = setOf("pocao", "bandagem"),
             tradeRecipeIds = setOf("reparo-armadura"),
+            tradeRepairRecipeIds = setOf("reparo-armadura"),
             tradeItemActions = mapOf("pocao" to setOf("cura")),
         )
 
@@ -34,6 +35,7 @@ class TradeTest {
         assertTrue(accepts(RegisterTradeOffer(TradeOffer("offer", "vendor", "pocao", initialStock = 3))))
         assertTrue(accepts(RegisterTradeService(TradeService("service-recipe", "vendor", recipeId = "reparo-armadura", price = 50))))
         assertTrue(accepts(RegisterTradeService(TradeService("service-action", "vendor", actionItemId = "pocao", actionId = "cura", price = 0))))
+        assertFalse(accepts(RegisterTradeService(TradeService("non-repair", "vendor", recipeId = "craft-item", price = 5))))
     }
 
     @Test

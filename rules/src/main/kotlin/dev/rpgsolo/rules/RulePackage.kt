@@ -605,6 +605,7 @@ class RulePackage internal constructor(val data: PackageData) {
                 },
             tradeItemIds = data.items.map { it.id }.toSet(),
             tradeRecipeIds = data.recipes.map { it.id }.toSet(),
+            tradeRepairRecipeIds = data.recipes.filter { it.kind == dev.rpgsolo.engine.CraftKind.REPAIR }.map { it.id }.toSet(),
             tradeItemActions =
                 data.items.mapNotNull { item ->
                     data.creation["item_${item.id}_acao"]

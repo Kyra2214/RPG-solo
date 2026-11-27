@@ -394,6 +394,8 @@ data class EngineConfig(
     /** Catálogo de comércio copiado do pacote de regras; vazio em campanhas antigas ou sem pacote. */
     val tradeItemIds: Set<String> = emptySet(),
     val tradeRecipeIds: Set<String> = emptySet(),
+    /** PF-07.2.2: apenas receitas de reparo podem ser contratadas como serviço NPC. */
+    val tradeRepairRecipeIds: Set<String> = emptySet(),
     val tradeItemActions: Map<String, Set<String>> = emptyMap(),
 ) {
     /** MU-07.2: total de slots de magia no [level] (um por nível-chave alcançado). */
@@ -1741,7 +1743,10 @@ fun decide(
             val problems = service.referenceProblems()
             if (problems.isNotEmpty()) return no(problems.joinToString("; "))
             if (service.price == null || service.price < 0) return no("serviço exige preço explícito não negativo")
-            service.recipeId?.let { if (it !in config.tradeRecipeIds) return no("receita do serviço não existe no pacote ativo: $it") }
+            service.recipeId?.let {
+                if (it !in config.tradeRecipeIds) return no("receita do serviço não existe no pacote ativo: $it")
+                if (it !in config.tradeRepairRecipeIds) return no("receita do serviço não é uma operação de reparo contratável: $it")
+            }
             if (service.actionItemId != null && (service.actionId == null || service.actionId !in config.tradeItemActions[service.actionItemId].orEmpty())) {
                 return no("ação de serviço não existe para o item no pacote ativo: ${service.actionItemId}/${service.actionId}")
             }
