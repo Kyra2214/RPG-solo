@@ -30,6 +30,7 @@ class TradePackageTest {
         assertEquals(null, pkg.npcOfferPrice("sem-preco", buyer, 1))
         assertEquals(null, pkg.npcOfferPrice("pocao", buyer, 0))
         assertEquals(null, pkg.npcOfferPrice("item-inexistente", buyer, 1))
+        assertEquals(null, pkg.planPayment(0, 0, 95))
     }
 
     @Test
