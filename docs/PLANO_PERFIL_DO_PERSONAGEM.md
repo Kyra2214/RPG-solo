@@ -1,6 +1,6 @@
 # Plano — Perfil do personagem em tudo (raça, sub-raça, híbrido, classe, profissão, vantagens)
 
-> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial). PF-07.1.1 a PF-07.4.2 concluídos em código em 27/11/2026 (8/8); testes escritos e reservados à validação final. Próximo: PF-08, missões e mundo. A auditoria PF-00 está em docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md.
+> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial). PF-07.1.1 a PF-07.4.2 concluídos em código (8/8). PF-08.1.1 concluído em código em 27/11/2026; próximo PF-08.2.1 (instanciação de cena com perfil). Testes escritos e reservados à validação final.
 
 > **Assunções do PF-01:** raça, sub-raça, híbrido e profissão vêm das escolhas editoriais da ficha (não do loadout da árvore de habilidades); as classes seguem `heroClassIds()`; escolhas inválidas no catálogo mantêm os rótulos mas zeram `efeitos` (mesmo critério de `selectedCatalogBonuses`); `tags` e `ganchos` ficam vazios até o PF-02; o perfil não tem consumidor de jogo (PF-03 a PF-05).
 >
@@ -51,7 +51,7 @@ Meta: **um único resolvedor de perfil**, usado por todos os sistemas, para que 
 | PF-05 ✅ | **Opções de ação** por perfil e por cena (`SceneOptions`), e **menu de testes**: o mestre oferece o teste com o escopo que o perfil favorece. **Feito em código (não compilado):** ver nota "Feito no PF-05" acima. | PF-02 |
 | PF-06 ✅ (código) | **Cobertura mecânica:** teste que falha se algum dos 17 escopos não tiver consumidor; cartão de rolagem mostra a origem do bônus ("Raça: Anão"). | PF-01 |
 | PF-07 | **NPCs e economia**, dividido em PF-07.1 a PF-07.4 (§4.1): dados estruturados, economia, interações sociais e rumores fundamentados. **PF-07.1.1 a PF-07.4.2 concluídos em código (8/8); testes escritos e reservados à validação final.** | PF-02 |
-| PF-08 | **Missões e mundo:** `offer_quest` filtrada pelo perfil (missão de ferraria para ferreiro), instanciação da cena pede o perfil, guildas/facções por papel e ofício. | PF-02, PF-07 |
+| PF-08 | **Missões e mundo:** PF-08.1.1 gancho de perfil em `request_quest` (ID editorial, filtro pelo local e persistência); PF-08.2.1 instanciação da cena recebe perfil; PF-08.3.1 NPCs/facções priorizados por papel e ofício do líder. | PF-02, PF-07 |
 | PF-09 | **Combate e habilidades:** conferir que classe e árvore de habilidades já ligadas (`wearerClassIds`, `SkillTrees`) valem também no combate unificado e nos companheiros. | PF-06 |
 | PF-10 | **Memória longa:** legado, memorial, lendas e NPCs recorrentes passam a citar origem e ofício do herói. | PF-01 |
 | PF-11 | Testes E2E, CI e conferência em aparelho (Lite real, 360 dp). | todas |
@@ -152,3 +152,11 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - A seleção exclui conhecimento privado, fato já conhecido pelo herói, fonte ausente, NPC morto/ausente, outro local e tópico incompatível. O painel `NpcRumorPanel` só permite perguntar quando há candidato elegível; a resposta informa que o rumor não está confirmado.
 - `privateNpcContext` instrui o mestre a não apresentar candidatos automaticamente, usar apenas paráfrase fiel e não acrescentar fatos, pessoas, locais, serviços ou acontecimentos. Rumor permanece crença não confirmada, nunca é promovido a fato canônico.
 - Testes escritos em `NpcRumorSelectionTest` e `NpcRumorCirculationTest` para seleção, privacidade, local, tópico, ausência de fonte, limite, idempotência, destinatário e persistência como crença. **Não executados**, conforme regra do proprietário. PF-07 completo (8/8); próximo: PF-08.
+
+
+### PF-08.1.1 concluído em código (27/11/2026)
+
+- `PerfilQuestOffers` disponibiliza o gancho editorial do perfil apenas quando o nome do local atual corresponde ao cenário existente, usando a mesma correspondência determinística do PF-03. O identificador `profileHookId` é derivado do cenário, nome do perfil e texto do gancho.
+- `request_quest` aceita `profileHookId` opcional; o prompt fornece o ID exato e proíbe inventar ganchos. O parser valida tipo e tamanho; o app confere o ID contra o perfil e o local atual antes de aceitar e persiste o vínculo em `Quest.profileHookId`.
+- Missões gerais continuam permitidas sem `profileHookId`; missões de legado/rival não podem combinar com esse campo. Nenhum local, profissão ou gancho é criado pelo pedido.
+- Testes escritos em `PerfilQuestOffersTest`, `ProposalParserTest` e `ChapterTest` para compatibilidade de cenário, parser e persistência/decodificação de campanhas antigas. **Não executados**. Próximo: PF-08.2.1.

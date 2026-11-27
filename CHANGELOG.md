@@ -1,3 +1,9 @@
+## Perfil do personagem, PF-08.1.1 (missão vinculada ao gancho do perfil) · 2026-11-27
+
+- `request_quest` aceita `profileHookId` opcional, derivado do gancho editorial que combina com o nome do local atual. O app valida a correspondência exata e salva o ID em `Quest.profileHookId`.
+- O mestre recebe apenas o gancho que já existe no perfil e no cenário atual. Missões gerais seguem possíveis sem vínculo; legado e rival não aceitam o campo.
+- Testes escritos em `PerfilQuestOffersTest`, `ProposalParserTest` e `ChapterTest`; **não executados**. Próximo: PF-08.2.1.
+
 ## Perfil do personagem, PF-07.4.2 (circulação de rumor com proveniência) · 2026-11-27
 
 - `NpcRumorCirculation` compartilha somente candidato público e ainda desconhecido pelo herói. O jogador pergunta ao NPC vivo e presente; o conteúdo é armazenado em `Knowledge` com `believed = true`, sem criar/alterar fato canônico.

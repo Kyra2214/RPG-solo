@@ -8,10 +8,8 @@
 - Roadmap ativo: `PLANO_RPG_SOLO.md`; anexo específico: `docs/PLANO_PERFIL_DO_PERSONAGEM.md`.
 - PF-00 a PF-06: implementados em código; PF-03 permanece parcial conforme pendências registradas.
 - PF-07.1.1 a PF-07.4.2: implementados em código (8/8). Testes escritos, não executados.
-- PF-07.4.1: `NpcKnowledgeReference.rumorTopicId` e `NpcRumorSelection` selecionam apenas fatos existentes, públicos, conhecidos pelo NPC, do local atual e compatíveis com profissão/papel/origem ou tópico local. Ordenação determinística por relevância e chave; limite máximo 5.
-- PF-07.4.2: `NpcRumorCirculation` entrega o fato como crença não confirmada ao herói, via conversa direta com NPC vivo e presente. Proveniência em `Knowledge.source = npc-rumor:conversa:<npcId>` e idempotência em `RUMOR_SHARED_CONVERSATION`, com NPC, herói, local e chave do fato. UI: `NpcRumorPanel`; IA não apresenta automaticamente e só pode parafrasear fielmente.
-- Último checkpoint de código consultado: `9c34659a531ad538685f0f5c9f04be7dd1d6a5a9` (chave idempotente do compartilhamento). Ajustes de prompt/UI e atualização documental deste checkpoint seguem este registro.
-- Próximo item obrigatório: **PF-08 — Missões e mundo**. Verificar a especificação existente antes de implementar: `offer_quest` filtrada pelo perfil, instanciação de cena pelo perfil e guildas/facções por papel e ofício.
+- PF-08.1.1: `request_quest.profileHookId` vincula missão a gancho editorial do perfil; o app valida o ID contra o cenário do local atual e persiste em `Quest.profileHookId`. Missões gerais continuam permitidas sem vínculo.
+- Próximo submódulo obrigatório: **PF-08.2.1 — passar perfil para a instanciação de cena**; depois PF-08.3.1 — priorização de NPCs e facções por papel/ofício do líder.
 - Não criar NPCs, vendedores, estoques, lojas, serviços, fontes ou fatos por inferência. Selecionar apenas dados existentes e explicitamente atribuídos.
 - Percentual geral não recalculado: 75,2% (118/157) é somente a linha-base da auditoria de 14/11/2026 e não inclui as entregas posteriores.
 - Validação final pendente: testes de todos os módulos, compatibilidade de campanhas antigas, serialização/replay, integração, build e conferência em aparelho.
