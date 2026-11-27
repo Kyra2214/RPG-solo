@@ -2,6 +2,29 @@ package dev.rpgsolo.engine
 
 import kotlinx.serialization.Serializable
 
+/** PF-07.1.1: dados editoriais explícitos; IDs vazios significam desconhecido, nunca inferido da prosa. */
+@Serializable
+data class NpcStructuredIdentity(
+    val originId: String = "",
+    val roleId: String = "",
+    val professionId: String = "",
+    val originPublic: Boolean = false,
+    val rolePublic: Boolean = false,
+    val professionPublic: Boolean = false,
+)
+
+/** Visibilidade do conhecimento atribuído ao NPC; privado é o padrão seguro. */
+@Serializable
+enum class NpcKnowledgeVisibility { PUBLIC, PRIVATE }
+
+/** Referência a fato já registrado na campanha; não duplica nem inventa o texto do fato. */
+@Serializable
+data class NpcKnowledgeReference(
+    val factKey: String,
+    val visibility: NpcKnowledgeVisibility = NpcKnowledgeVisibility.PRIVATE,
+    val placeId: String? = null,
+)
+
 /** Fase 8.1.3: segredo ou informação falsa de um NPC. [falseInfo] = o NPC acredita/diz algo que não é verdade. */
 @Serializable
 data class Secret(val id: String, val text: String, val falseInfo: Boolean = false)
@@ -28,7 +51,35 @@ data class NpcDossier(
     val longevityClass: String = "",
     /** O que qualquer um vê ao conhecer o NPC (aparência, idade aparente). Aparece para o jogador desde a apresentação. */
     val publicInfo: List<String> = emptyList(),
+    /** PF-07.1.1: identidade por IDs editoriais explícitos; vazia em dossiês/campanhas anteriores. */
+    val structuredIdentity: NpcStructuredIdentity = NpcStructuredIdentity(),
+    /** PF-07.1.1: fatos da campanha que este NPC conhece; a visibilidade nunca é inferida. */
+    val knowledge: List<NpcKnowledgeReference> = emptyList(),
 )
+
+/** Validação local do novo modelo; a existência de factKey/placeId é validada pelo motor contra o estado. */
+fun NpcDossier.structuredDataProblems(): List<String> = buildList {
+    val identityValues =
+        listOf(
+            "origem" to structuredIdentity.originId,
+            "papel" to structuredIdentity.roleId,
+            "profissão" to structuredIdentity.professionId,
+        )
+    if (identityValues.any { (_, id) -> id.length > 80 || id != id.trim() }) add("IDs de identidade devem ter até 80 caracteres e não conter espaços externos")
+    if (structuredIdentity.originPublic && structuredIdentity.originId.isBlank()) add("origem pública exige um ID de origem")
+    if (structuredIdentity.rolePublic && structuredIdentity.roleId.isBlank()) add("papel público exige um ID de papel")
+    if (structuredIdentity.professionPublic && structuredIdentity.professionId.isBlank()) add("profissão pública exige um ID de profissão")
+    if (knowledge.size > MAX_KNOWLEDGE_REFERENCES) add("conhecimento do NPC excede $MAX_KNOWLEDGE_REFERENCES referências")
+    if (knowledge.any { it.factKey.isBlank() || it.factKey.length > 160 || it.factKey != it.factKey.trim() }) {
+        add("referência de conhecimento exige chave de fato válida")
+    }
+    if (knowledge.map { it.factKey }.distinct().size != knowledge.size) add("referência de conhecimento duplicada")
+    if (knowledge.any { it.placeId != null && (it.placeId.isBlank() || it.placeId.length > 80 || it.placeId != it.placeId.trim()) }) {
+        add("referência de conhecimento contém ID de local inválido")
+    }
+}
+
+const val MAX_KNOWLEDGE_REFERENCES = 100
 
 class DossierBook {
     private val dossiers = mutableMapOf<String, NpcDossier>()

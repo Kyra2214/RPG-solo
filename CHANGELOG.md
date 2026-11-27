@@ -1,8 +1,10 @@
-## Perfil do personagem, PF-07 planejado e dividido em módulos · 2026-11-27
+## Perfil do personagem, PF-07.1.1 (identidade NPC estruturada) · 2026-11-27
 
-- Decisão do autor: integração completa PF-07, sem inventar NPCs, vendedores, estoque, estabelecimentos, rumores-canon ou serviços; manter compatibilidade com campanhas antigas; separar efeitos mecânicos de sugestões narrativas.
-- Sequência obrigatória: PF-07.1 modelo de dados compatível (identidade estruturada opcional de NPCs e comércio ligado a vendedor/local/item/serviço existente); PF-07.2 economia (ofertas, preços cobrados atomicamente e serviços reais); PF-07.3 interações sociais (reação contextual, regra mecânica do motor separada do texto); PF-07.4 rumores (proveniência e conhecimento existente, rumor nunca vira fato).
-- Cada módulo de PF-07 será implementado e validado isoladamente, com testes para referências inválidas, dados antigos, segurança de informação e ausência de oferta/preço/serviço sem validade; commit e push próprios ao término. Implementação ainda não iniciada; próximo: PF-07.1.1.
+- `engine/Npc.kt`: `NpcStructuredIdentity` (origem, papel, profissão, visibilidade pública explícita) e `NpcKnowledgeReference` (chave de fato, visibilidade pública/privada, local opcional), adicionados ao fim de `NpcDossier` com defaults vazios e privados. Nenhum campo é inferido de nome, conceito ou prosa.
+- `SetNpcDossier` recusa IDs malformados, visibilidade sem ID, referências repetidas e fatos/locais ausentes no estado. Conhecimento referencia fatos já registrados; não copia nem inventa conteúdo.
+- Novos testes em `engine/.../NpcTest.kt` cobrem evento antigo sem os campos novos, round-trip serializado e rejeição de referências inválidas; escritos, não executados, para validação final. A compatibilidade baseia-se nos defaults serializáveis e no `Codec` existente (`ignoreUnknownKeys`).
+- Atualizados o roadmap único, o anexo PF e `docs/RESUME_SESSION.md`. PF-07: 1/8 submódulos em código; o 75,2% da auditoria de 14/11 permanece como linha de base anterior, sem recálculo. Pendência: verificar catálogo real para IDs editoriais no consumidor; o módulo `engine` não acessa `app`/`rules`.
+- Próximo: PF-07.1.2 (comércio ligado a NPC, local, item/receita/ação reais).
 
 ## Perfil do personagem, PF-06 (cobertura mecânica e origem no cartão de rolagem) · 2026-11-26
 

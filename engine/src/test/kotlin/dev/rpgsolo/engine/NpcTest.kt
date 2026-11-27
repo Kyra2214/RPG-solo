@@ -76,4 +76,46 @@ class NpcTest {
         val j = journal(s.state)
         assertTrue(j[0].contains("acreditado") && !j[1].contains("acreditado"))
     }
+
+    @Test fun eventoAntigoDeDossieUsaDefaultsEstruturadosVazios() {
+        val event = Codec.decodeEvent("""{"t":"NpcDossierStored","dossier":{"npcId":"guarda","personality":"reservado"}}""")
+        val dossier = (event as NpcDossierStored).dossier
+        assertEquals(NpcStructuredIdentity(), dossier.structuredIdentity)
+        assertTrue(dossier.knowledge.isEmpty())
+    }
+
+    @Test fun identidadeEstruturadaEConhecimentoFazemRoundTrip() {
+        val dossier =
+            NpcDossier(
+                "guarda",
+                structuredIdentity = NpcStructuredIdentity("elfo", "sentinela", "guarda", originPublic = true),
+                knowledge = listOf(NpcKnowledgeReference("fato:ponte", NpcKnowledgeVisibility.PUBLIC, "aldeia")),
+            )
+        val decoded = Codec.decodeEvent(Codec.encode(NpcDossierStored(dossier))) as NpcDossierStored
+        assertEquals(dossier, decoded.dossier)
+    }
+
+    @Test fun conhecimentoNaoPodeReferenciarFatoOuLocalInexistente() {
+        val s = session()
+        val missingFact = NpcDossier("guarda", knowledge = listOf(NpcKnowledgeReference("inexistente")))
+        assertTrue(s.execute(SetNpcDossier(missingFact)) is ExecResult.Rejected)
+        s.execute(RecordFact("fato:ponte", "A ponte foi reparada."))
+        val missingPlace =
+            NpcDossier("guarda", knowledge = listOf(NpcKnowledgeReference("fato:ponte", placeId = "inexistente")))
+        assertTrue(s.execute(SetNpcDossier(missingPlace)) is ExecResult.Rejected)
+        assertTrue(s.state.npcDossiers.isEmpty())
+    }
+
+    @Test fun conhecimentoDuplicadoOuIdentidadePublicaSemIdSaoRecusados() {
+        val s = session()
+        val duplicate =
+            NpcDossier(
+                "guarda",
+                knowledge = listOf(NpcKnowledgeReference("fato:a"), NpcKnowledgeReference("fato:a", NpcKnowledgeVisibility.PUBLIC)),
+            )
+        assertTrue(s.execute(SetNpcDossier(duplicate)) is ExecResult.Rejected)
+        val missingIdentity = NpcDossier("guarda", structuredIdentity = NpcStructuredIdentity(originPublic = true))
+        assertTrue(s.execute(SetNpcDossier(missingIdentity)) is ExecResult.Rejected)
+        assertTrue(s.state.npcDossiers.isEmpty())
+    }
 }
