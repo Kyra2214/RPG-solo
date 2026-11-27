@@ -261,6 +261,10 @@ class RulePackage internal constructor(val data: PackageData) {
         }
     }
 
+    /** PF-07.2.2: custo de serviço NPC com o mesmo desconto mecânico usado nas compras. */
+    fun npcServicePrice(basePrice: Int, buyer: dev.rpgsolo.engine.Entity): Int? =
+        if (basePrice < 0) null else discountedPrice(basePrice, tradePercent(buyer))
+
     /** N-23: valor total de venda com bônus de [percent]% (arredonda para baixo). */
     fun boostedSale(
         total: Int,
