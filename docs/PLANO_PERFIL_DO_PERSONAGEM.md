@@ -1,6 +1,6 @@
 # Plano — Perfil do personagem em tudo (raça, sub-raça, híbrido, classe, profissão, vantagens)
 
-> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial). PF-07.1.1 a PF-07.4.2 concluídos em código (8/8). PF-08.1.1 e PF-08.2.1 concluídos em código em 27/11/2026; próximo PF-08.3.1 (NPCs e facções por papel/ofício). Testes escritos e reservados à validação final.
+> **Anexo do plano único.** Estado, ordem e pendências ficam em PLANO_RPG_SOLO.md, seção 9. Este arquivo guarda a especificação e as decisões deste tema. Criado em 26/11/2026. PF-00 a PF-06 concluídos em código (PF-03 parcial); PF-07.1.1 a PF-07.4.2 concluídos (8/8); PF-08.1.1 a PF-08.3.1 concluídos (3/3) em 27/11/2026. Próximo: PF-09, combate e habilidades. Testes escritos e reservados à validação final.
 
 > **Assunções do PF-01:** raça, sub-raça, híbrido e profissão vêm das escolhas editoriais da ficha (não do loadout da árvore de habilidades); as classes seguem `heroClassIds()`; escolhas inválidas no catálogo mantêm os rótulos mas zeram `efeitos` (mesmo critério de `selectedCatalogBonuses`); `tags` e `ganchos` ficam vazios até o PF-02; o perfil não tem consumidor de jogo (PF-03 a PF-05).
 >
@@ -51,7 +51,7 @@ Meta: **um único resolvedor de perfil**, usado por todos os sistemas, para que 
 | PF-05 ✅ | **Opções de ação** por perfil e por cena (`SceneOptions`), e **menu de testes**: o mestre oferece o teste com o escopo que o perfil favorece. **Feito em código (não compilado):** ver nota "Feito no PF-05" acima. | PF-02 |
 | PF-06 ✅ (código) | **Cobertura mecânica:** teste que falha se algum dos 17 escopos não tiver consumidor; cartão de rolagem mostra a origem do bônus ("Raça: Anão"). | PF-01 |
 | PF-07 | **NPCs e economia**, dividido em PF-07.1 a PF-07.4 (§4.1): dados estruturados, economia, interações sociais e rumores fundamentados. **PF-07.1.1 a PF-07.4.2 concluídos em código (8/8); testes escritos e reservados à validação final.** | PF-02 |
-| PF-08 | **Missões e mundo:** PF-08.1.1 gancho de perfil em `request_quest` (ID editorial, filtro pelo local e persistência); **PF-08.2.1 concluído:** `InstanciacaoCena` recebe e preserva `PerfilCena`, construído do perfil do herói; PF-08.3.1 NPCs/facções priorizados por papel e ofício do líder. | PF-02, PF-07 |
+| PF-08 | **Missões e mundo:** **PF-08.1.1 a PF-08.3.1 concluídos em código (3/3)**: `request_quest` usa gancho editorial validado pelo perfil/local; `InstanciacaoCena` recebe `PerfilCena`; NPCs e facções são priorizados por profissão/papel explícitos, e a cena expõe esses dados ao mestre. | PF-02, PF-07 |
 | PF-09 | **Combate e habilidades:** conferir que classe e árvore de habilidades já ligadas (`wearerClassIds`, `SkillTrees`) valem também no combate unificado e nos companheiros. | PF-06 |
 | PF-10 | **Memória longa:** legado, memorial, lendas e NPCs recorrentes passam a citar origem e ofício do herói. | PF-01 |
 | PF-11 | Testes E2E, CI e conferência em aparelho (Lite real, 360 dp). | todas |
@@ -167,3 +167,11 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - Criado `PerfilCena` no módulo `world`, contendo IDs explícitos de ofícios e papéis do herói. `InstanciacaoCena.cena` recebe o perfil e o preserva em `CenaInstanciavel`; chamadas antigas continuam usando perfil vazio por padrão.
 - `AppModel` converte o perfil editorial para `PerfilCena` e o envia tanto ao instanciar uma cidade quanto ao compor o contexto da cena para o mestre. A chave de cache inclui os IDs do perfil para não reutilizar contexto de outro personagem.
 - Testes escritos em `ViagemCidadeTest` para preservação do perfil e compatibilidade das chamadas antigas. **Não executados**. Próximo: PF-08.3.1, priorização de NPCs e facções por papel/ofício do líder.
+
+
+### PF-08.3.1 concluído em código (27/11/2026)
+
+- A seleção de NPCs prioriza entidades vivas da cidade cujo ID de ofício ou papel explícito coincide com `PerfilCena`; preserva governante e demais critérios existentes, sem inferir profissão a partir de cargo ou prosa.
+- Facções presentes na cidade são ordenadas primeiro pelas lideranças compatíveis com o perfil, depois pelas lideranças já selecionadas. Empates preservam a ordem canônica do molde. Nenhuma facção ou NPC é criado.
+- O contexto de NPC expõe ofício e papéis existentes; a descrição de facção inclui liderança, ofício e papéis quando constam do molde/snapshot. Perfil vazio preserva a seleção anterior.
+- Testes escritos em `ViagemCidadeTest` para compatibilidade por profissão e papel, prioridade de facções, dados exibidos e preservação da ordem com perfil vazio. **Não executados**. PF-08 completo (3/3); próximo: PF-09, combate e habilidades.

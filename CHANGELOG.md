@@ -1,3 +1,9 @@
+## Perfil do personagem, PF-08.3.1 (NPCs e facções por papel/ofício) · 2026-11-27
+
+- A cena prioriza NPCs vivos da cidade por correspondência exata de profissão/papel com o perfil. Facções da cidade são ordenadas pela compatibilidade de sua liderança, sem inferir campos ausentes; empates preservam a ordem do molde.
+- Contexto do mestre expõe ofício e papéis dos NPCs e a liderança das facções. Perfil vazio preserva a ordem anterior. Nenhum NPC/facção é criado.
+- Testes escritos em `ViagemCidadeTest`; **não executados**. PF-08 completo (3/3). Próximo: PF-09, combate e habilidades.
+
 ## Perfil do personagem, PF-08.2.1 (perfil enviado à instanciação de cena) · 2026-11-27
 
 - Criado `PerfilCena` com IDs explícitos de ofícios e papéis. `InstanciacaoCena.cena` recebe e preserva o perfil em `CenaInstanciavel`; chamadas antigas continuam compatíveis com perfil vazio.

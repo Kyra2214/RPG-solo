@@ -45,3 +45,5 @@
 - PF-08.1.1 concluído em código (27/11/2026): `PerfilQuestOffers` disponibiliza o gancho editorial compatível com o local atual; `request_quest.profileHookId` é parseado, validado no app e persistido em `Quest.profileHookId`. Missões gerais sem gancho continuam permitidas; legado/rival não combinam com o campo. Testes escritos, não executados. Próximo: PF-08.2.1.
 
 - PF-08.2.1 concluído em código (27/11/2026): `PerfilCena` atravessa a fronteira app/world; `InstanciacaoCena` recebe e preserva o perfil; `AppModel` envia ofícios/papéis e invalida o cache quando o perfil muda. Testes escritos, não executados. Próximo: PF-08.3.1.
+
+- PF-08.3.1 concluído em código (27/11/2026): `InstanciacaoCena` prioriza NPCs vivos por profissão/papel e facções pela compatibilidade explícita de seus líderes; contexto inclui profissão, papéis e liderança; perfil vazio preserva a ordem anterior. Testes escritos, não executados. PF-08 completo (3/3). Próximo: PF-09, combate e habilidades.
