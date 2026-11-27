@@ -127,6 +127,15 @@ class NpcTest {
         assertTrue(s.execute(RecordNpcSocialInteraction(other)) is ExecResult.Rejected)
     }
 
+    @Test
+    fun interacaoSocialPersistidaFazRoundTrip() {
+        val record = NpcSocialInteractionRecord("npc-social:5:guarda:4:hero:ola", "guarda", "hero", "ola", "PROFESSIONAL_GREETING", "aldeia")
+        val event = NpcSocialInteractionRecorded(record)
+        assertEquals(event, Codec.decodeEvent(Codec.encode(event)))
+        val state = GameState(npcSocialInteractions = mapOf(record.key to record))
+        assertEquals(state, Codec.decodeState(Codec.encode(state)))
+    }
+
     @Test fun conhecimentoDuplicadoOuIdentidadePublicaSemIdSaoRecusados() {
         val s = session()
         val duplicate =
