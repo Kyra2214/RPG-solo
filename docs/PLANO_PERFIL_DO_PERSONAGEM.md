@@ -98,3 +98,13 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - `InventoryActions.buyNpcOffer()` calcula o mesmo preço descontado que deve ser apresentado e aplica pagamento, entrega e decremento de estoque num único `executeAll`, aproveitando o rollback atômico do motor.
 - `AppModel` expõe `npcShopView()`/`buyNpcOffer()` e `PlayScreen` apresenta `NpcShopPanel` na aba de inventário, sem alterar a loja global do pacote.
 - Estado: código publicado; testes escritos para decremento, rollback transacional, compatibilidade de oferta legada e cotação determinística com desconto; **não executar build/testes antes da implementação integral do roadmap**. Pendências de validação final: executar os testes escritos e conferir em aparelho o painel, a cobrança e o decode de campanhas legadas. Próximo submódulo: PF-07.2.2, serviços e reparos.
+
+
+### Registro de implementação PF-07.2.2 (27/11/2026)
+
+- `TradeService.price` guarda custo explícito na moeda base do pacote; ausência mantém compatibilidade de leitura, mas serviço legado sem preço não é executável. O registro recusa preço nulo/negativo.
+- `EngineConfig.tradeRepairRecipeIds` separa receitas `REPAIR` das demais. O motor não aceita receita de criação/preparo como serviço de reparo.
+- `InventoryActions.npcServicesView()` expõe somente serviços de reparo ligados a vendedor, NPC vivo, mercado do local atual e receita real que o NPC atende. `useNpcService()` aplica o desconto comercial, cobra taxa, consome materiais e entrega o resultado numa seção atômica; falha/insuficiência de material estorna o pagamento. Tempo da receita é aplicado dentro da mesma seção.
+- `AppModel` e `PlayScreen` exibem o painel de serviços na aba de inventário.
+- Testes escritos para preço ausente/negativo, receita não reparável, classificação de receita, desconto e round-trip do custo. Nenhum teste/build executado.
+- Limite declarado: nesta etapa, somente serviços baseados em receita `REPAIR` são apresentados e executados. Serviços baseados em ação de item ainda não têm fluxo de execução no app e não são exibidos.
