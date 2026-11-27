@@ -148,6 +148,8 @@ data class Quest(
     val spellRewardId: String? = null,
     /** MU-07.3: true depois que a magia foi concedida (uma vez por missão). */
     val spellGranted: Boolean = false,
+    /** PF-08.1.1: gancho editorial de perfil que originou a missão; null = missão geral. */
+    val profileHookId: String? = null,
 )
 
 /** Fase 9.3: missões e linha do tempo. */

@@ -94,6 +94,8 @@ data class QuestRequest(
     val legacy: Boolean = false,
     /** RV-05: true quando a missão é a quest de rival oferecida pelo motor; o app recusa se não há oferta. */
     val rival: Boolean = false,
+    /** PF-08.1.1: ID exato do gancho editorial compatível com o local atual; null = missão geral. */
+    val profileHookId: String? = null,
 )
 
 sealed interface ParseResult {
@@ -112,7 +114,7 @@ object ProposalSchema {
         "request_npc" é opcional e usa os mesmos campos de create_npc, mais "id" (opcional, slug minúsculo com letras, números e hífen, 2 a 40 caracteres, ainda não usado) para você citar o NPC depois. Use quando a cena introduz um NPC relevante sem iniciar luta; o pacote valida a ficha e o motor cria o NPC. Envie sozinho, sem create_npc, proposals, request_combat, request_power, request_check ou request_roll.
         "request_combat" é opcional e booleano. Use true somente quando a cena realmente iniciar uma luta; nesse caso, envie também create_npc com um único adversário e deixe proposals, request_check e request_roll vazios/ausentes. O app valida a ficha pelo pacote, cria o NPC e o motor rola a iniciativa. Não use request_combat para ameaças ainda não hostis.
         "request_power" é opcional: {"power":"id-do-poder","target":"id-do-npc opcional"}. Use somente quando o jogador declarar que o personagem usa um dos poderes ou magias listados no contexto (magias têm id "magia:<id>"); o app valida traço, recurso e alvo, e o motor gasta o custo, rola o teste e aplica o efeito. Descreva só a tentativa; não invente o resultado nem números. Envie sozinho, sem proposals, create_npc, request_combat, request_check ou request_roll.
-        "request_quest" é opcional: {"title":"...","objectives":["..."],"xpReward":0,"masterySkill":"id opcional","spell":"id opcional","legacy":false}. Use quando a história oferece uma missão clara ao personagem (até 20 objetivos curtos). xpReward é só uma proposta de XP ao concluir (0 = sem XP); masterySkill e spell só com ids que existam no pacote. "legacy":true só para a quest de legado e "rival":true só para a quest de rival que o contexto do mestre oferecer (nunca por conta própria). O app valida e o motor limita e paga a recompensa na conclusão; nunca narre a recompensa como já recebida. Envie sozinho, sem proposals, create_npc, request_npc, request_combat, request_power, request_attack, request_check ou request_roll.
+        "request_quest" é opcional: {"title":"...","objectives":["..."],"xpReward":0,"masterySkill":"id opcional","spell":"id opcional","profileHookId":"id exato opcional do gancho no contexto","legacy":false}. Use quando a história oferece uma missão clara ao personagem (até 20 objetivos curtos). Se a missão usar o gancho editorial disponível para o perfil e local atuais, copie exatamente o profileHookId; não invente outro. Missões gerais podem omitir o campo. xpReward é só uma proposta de XP ao concluir (0 = sem XP); masterySkill e spell só com ids que existam no pacote. "legacy":true só para a quest de legado e "rival":true só para a quest de rival que o contexto do mestre oferecer (nunca por conta própria); não combine esses modos com profileHookId. O app valida e o motor limita e paga a recompensa na conclusão; nunca narre a recompensa como já recebida. Envie sozinho, sem proposals, create_npc, request_npc, request_combat, request_power, request_attack, request_check ou request_roll.
         "request_attack" é opcional: {"target":"id-do-npc"}. Use somente em combate ativo, no turno do jogador, quando ele declarar que ataca um adversário. O motor rola ataque e defesa, calcula o dano e avança o turno. Descreva só a tentativa; não invente acerto, dano nem números. Envie sozinho, sem proposals, create_npc, request_npc, request_combat, request_power, request_check ou request_roll.
         "suggestions" são as escolhas que o app mostra como botões: em TODA resposta em que o jogador decide o que fazer, envie de 2 a ${ProposalParser.MAX_SUGGESTIONS} opções curtas (até 8 palavras, na voz do personagem, ex.: "Ir até quem me chamou", "Fingir que não ouvi"), diferentes entre si (uma cautelosa, uma ousada, uma de observar). O jogador ainda pode escrever outra coisa. Omita só quando pedir um teste ou rolagem.
         "proposals" é a lista (pode ser vazia) de mudanças que você PROPÕE. O motor valida cada uma e pode recusar.
@@ -391,7 +393,21 @@ object ProposalParser {
                                 false
                             }
                         }
-                    title?.let { QuestRequest(it, objectives, xp, skill, spell, legacy, rival) }
+                    val profileHookId =
+                        when (val rawHook = rawQuest["profileHookId"]) {
+                            null, is JsonNull -> null
+                            is JsonPrimitive ->
+                                rawHook.takeIf { it.isString }?.content?.trim()?.takeIf { it.isNotEmpty() }
+                                    .also { if (it == null) errors += "request_quest: 'profileHookId' deve ser texto não vazio" }
+                            else -> {
+                                errors += "request_quest: 'profileHookId' deve ser texto"
+                                null
+                            }
+                        }
+                    if (profileHookId != null && profileHookId.length > PerfilQuestOffers.MAX_HOOK_ID_CHARS) {
+                        errors += "request_quest: 'profileHookId' excede ${PerfilQuestOffers.MAX_HOOK_ID_CHARS} caracteres"
+                    }
+                    title?.let { QuestRequest(it, objectives, xp, skill, spell, legacy, rival, profileHookId) }
                 }
                 else -> {
                     errors += "'request_quest' deve ser um objeto"

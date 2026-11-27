@@ -11,6 +11,13 @@ class ProposalParserTest {
 
     private fun errors(raw: String) = (ProposalParser.parse(raw) as ParseResult.Invalid).errors
 
+    @Test fun requestQuestPreservaGanchoDePerfil() {
+        val hook = "perfil-quest:ferraria|Ferreiro|Na ferraria, alguém procura Ferreiro."
+        val output = ok("""{"narrative":"O ferreiro recebe um pedido.","request_quest":{"title":"Reparar a forja","profileHookId":"$hook"}}""")
+        assertEquals(hook, output.questRequest?.profileHookId)
+        assertTrue(errors("""{"narrative":"x","request_quest":{"title":"x","profileHookId":42}}""").any { "profileHookId" in it })
+    }
+
     @Test fun jsonPuroComPropostas() {
         val o = ok("""{"narrative":"O orc recua.","proposals":[{"type":"damage","entityId":"orc","resource":"hp","amount":3}]}""")
         assertEquals("O orc recua.", o.narrative)

@@ -2978,12 +2978,14 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 attackExecutor = { targetId -> combatActions.unifiedAttack(targetId) },
                 questExecutor = {
                         q ->
-                    if (q.legacy) {
+                    if (q.profileHookId != null && (q.legacy || q.rival)) {
+                        "profileHookId não pode ser combinado com missão de legado ou rival"
+                    } else if (q.legacy) {
                         addLegacyQuest(q)
                     } else if (q.rival) {
                         addRivalQuest(q)
                     } else {
-                        addQuest(q.title, q.objectives, q.xpReward, q.masterySkillId, q.spellRewardId)
+                        addQuest(q.title, q.objectives, q.xpReward, q.masterySkillId, q.spellRewardId, profileHookId = q.profileHookId)
                     }
                 },
                 playerTraits = { activeFicha?.traits.orEmpty() },
@@ -3038,7 +3040,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             craftOpportunity = { activePackage?.recipes()?.isNotEmpty() == true },
             sourceContext = { text -> sourceContextForScene(text) },
             mundoContext = {
-                listOfNotNull(gameMode().instrucao, legacyContextForMaster(), bodyLootContextForMaster(), reencounterContextForMaster(), legendsContextForMaster(), fameContextForMaster(), wantedContextForMaster(), progressionContextForMaster(), mundoContextForScene()).joinToString(
+                listOfNotNull(gameMode().instrucao, legacyContextForMaster(), bodyLootContextForMaster(), reencounterContextForMaster(), legendsContextForMaster(), fameContextForMaster(), wantedContextForMaster(), progressionContextForMaster(), mundoContextForScene(), dev.rpgsolo.ai.PerfilQuestOffers.context(perfilPersonagem(), session.state.currentPlaceId?.let { session.state.places[it]?.name })).joinToString(
                     "\n\n",
                 ).ifBlank {
                     null
@@ -4165,6 +4167,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         masterySkillId: String? = null,
         spellRewardId: String? = null,
         idOverride: String? = null,
+        profileHookId: String? = null,
     ): String? =
         try {
             require(title.isNotBlank()) { "dê um título à missão" }
@@ -4176,6 +4179,16 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             }
             if (spellReward != null) {
                 require(activePackage?.spell(spellReward) != null) { "magia inexistente no pacote ativo: $spellReward" }
+            }
+            val cleanProfileHookId = profileHookId?.trim()?.takeIf { it.isNotEmpty() }
+            if (profileHookId != null) {
+                require(cleanProfileHookId != null && cleanProfileHookId.length <= dev.rpgsolo.ai.PerfilQuestOffers.MAX_HOOK_ID_CHARS) {
+                    "gancho de perfil inválido"
+                }
+                val placeName = session.state.currentPlaceId?.let { session.state.places[it]?.name }
+                require(dev.rpgsolo.ai.PerfilQuestOffers.matches(perfilPersonagem(), placeName, cleanProfileHookId)) {
+                    "gancho de missão não combina com o perfil ou com o local atual"
+                }
             }
             val cleanObjectives = objectives.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
             require(cleanObjectives.size <= 20 && cleanObjectives.all { it.length <= 300 }) {
@@ -4190,6 +4203,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     xpReward = xpReward,
                     masterySkillId = skillReward,
                     spellRewardId = spellReward,
+                    profileHookId = cleanProfileHookId,
                 ),
             )
             saveMetadata()

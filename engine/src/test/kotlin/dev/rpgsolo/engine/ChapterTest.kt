@@ -21,6 +21,12 @@ class ChapterTest {
             )
         }
 
+    @Test fun questPersisteGanchoDePerfilEContinuaCompativelComDadosAntigos() {
+        val quest = Quest("q-profile", "Reparar a forja", profileHookId = "perfil-quest:ferraria|Ferreiro|gancho")
+        assertEquals(quest, Codec.decodeQuest(Codec.encodeQuest(quest)))
+        assertNull(Codec.decodeQuest("""{"id":"q-old","title":"Missão antiga"}""").profileHookId)
+    }
+
     @Test fun abreEncerraEGuardaResumoUmaVez() {
         val s = session()
         val book = ChapterBook()
