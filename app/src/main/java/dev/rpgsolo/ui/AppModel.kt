@@ -140,6 +140,10 @@ data class InventoryView(
 
 data class ShopEntry(val id: String, val name: String, val price: Int, val description: String)
 
+/** Opção social disponível apenas para NPC vivo, presente e com regra de identidade/conhecimento aplicável. */
+data class NpcSocialGreetingView(val npcId: String, val npcName: String, val placeName: String, val toneLabel: String)
+
+
 data class SpellShopEntry(val id: String, val name: String, val price: Int, val learned: Boolean)
 
 data class ShopView(
@@ -1896,6 +1900,30 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun useNpcService(serviceId: String): String? = inventory.useNpcService(serviceId)
 
     /** PF-07.3.2: aplica somente após uma interação de jogo confirmada; a IA não escolhe o gatilho nem o delta. */
+    /** PF-07.3.2: cumprimentos profissionais possíveis no local atual; cada NPC só recebe um cumprimento inicial. */
+    fun npcSocialGreetingOptions(): List<NpcSocialGreetingView> {
+        val state = session.state
+        val profile = perfilPersonagem()
+        return state.npcDossiers.values
+            .filter { state.currentPlaceId != null && it.presentPlaceId == state.currentPlaceId }
+            .mapNotNull { dossier ->
+                val npc = state.entities[dossier.npcId] ?: return@mapNotNull null
+                if (npc.kind != EntityKind.NPC || !npc.alive) return@mapNotNull null
+                val reaction = dev.rpgsolo.ai.NpcInitialReaction.resolve(state, playerId, npc.id, profile) ?: return@mapNotNull null
+                val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(
+                    state, playerId, npc.id, profile,
+                    dev.rpgsolo.ai.NpcSocialInteraction.PROFESSIONAL_GREETING,
+                    "saudacao-profissional",
+                ) ?: return@mapNotNull null
+                val label = when (reaction.tone) {
+                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RECOGNITION -> "reconhecimento profissional"
+                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_WARMTH -> "reconhecimento caloroso"
+                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RESERVE -> "reserva profissional"
+                }
+                NpcSocialGreetingView(npc.id, npc.name, reaction.placeName, label)
+            }.sortedBy { it.npcName }
+    }
+
     fun applyNpcSocialInteraction(
         npcId: String,
         interaction: dev.rpgsolo.ai.NpcSocialInteraction,
@@ -1904,7 +1932,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(session.state, playerId, npcId, perfilPersonagem(), interaction, interactionId)
             ?: return "não há regra aplicável ou esta interação já foi resolvida"
         return when (val result = session.executeAll(plan.commands)) {
-            is dev.rpgsolo.engine.ExecResult.Accepted -> null
+            is dev.rpgsolo.engine.ExecResult.Accepted -> "Cumprimento registrado."
             is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
         }
     }

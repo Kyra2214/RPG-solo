@@ -506,6 +506,7 @@ private fun SheetDialog(
                             ShopPanel(model, enabled = !busy, act = act)
                             NpcShopPanel(model, enabled = !busy, act = act)
                             NpcServicesPanel(model, enabled = !busy, act = act)
+                            NpcSocialPanel(model, enabled = !busy, act = act)
                             BodyLootPanel(model, enabled = enabled, act = act)
                             GemsPanel(model, enabled = enabled, act = act)
                             TattooPanel(model, enabled = enabled, act = act)
@@ -716,6 +717,41 @@ private fun NpcServicesPanel(
                 TextButton(enabled = enabled, onClick = {
                     act({ model.useNpcService(service.serviceId) }) { message = it }
                 }) { Text("Contratar reparo") }
+            }
+        }
+        message?.let { ErrorText(it) }
+    }
+}
+
+
+@Composable
+private fun NpcSocialPanel(
+    model: AppModel,
+    enabled: Boolean,
+    act: (() -> String?, (String?) -> Unit) -> Unit,
+) {
+    @Suppress("UNUSED_VARIABLE")
+    val observeVersion = model.campaignVersion
+    var message by remember { mutableStateOf<String?>(null) }
+    val options = model.npcSocialGreetingOptions()
+    if (options.isEmpty()) return
+    AppCard {
+        Text("Interações sociais", style = MaterialTheme.typography.titleSmall)
+        options.forEach { npc ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(npc.npcName)
+                    Muted("${npc.placeName} · ${npc.toneLabel}")
+                }
+                TextButton(enabled = enabled, onClick = {
+                    act({
+                        model.applyNpcSocialInteraction(
+                            npc.npcId,
+                            dev.rpgsolo.ai.NpcSocialInteraction.PROFESSIONAL_GREETING,
+                            "saudacao-profissional",
+                        )
+                    }) { message = it }
+                }) { Text("Cumprimentar") }
             }
         }
         message?.let { ErrorText(it) }
