@@ -735,9 +735,10 @@ private fun NpcSocialPanel(
     val observeVersion = model.campaignVersion
     var message by remember { mutableStateOf<String?>(null) }
     val options = model.npcSocialGreetingOptions()
-    if (options.isEmpty()) return
+    if (options.isEmpty() && message == null) return
     AppCard {
         Text("Interações sociais", style = MaterialTheme.typography.titleSmall)
+        if (options.isEmpty()) Muted("Nenhuma interação nova disponível.")
         options.forEach { npc ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -770,9 +771,10 @@ private fun NpcRumorPanel(
     val observeVersion = model.campaignVersion
     var message by remember { mutableStateOf<String?>(null) }
     val options = model.npcRumorOptions()
-    if (options.isEmpty()) return
+    if (options.isEmpty() && message == null) return
     AppCard {
         Text("Rumores locais", style = MaterialTheme.typography.titleSmall)
+        if (options.isEmpty()) Muted("Nenhum rumor novo disponível.")
         options.forEach { option ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
