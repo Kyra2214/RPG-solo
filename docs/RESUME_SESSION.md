@@ -8,8 +8,9 @@
 - Roadmap ativo: `PLANO_RPG_SOLO.md`; anexo específico: `docs/PLANO_PERFIL_DO_PERSONAGEM.md`.
 - PF-00 a PF-06: implementados em código; PF-03 permanece parcial conforme pendências registradas.
 - PF-07.1.1 a PF-07.4.2: implementados em código (8/8). Testes escritos, não executados.
-- PF-08.1.1: `request_quest.profileHookId` vincula missão a gancho editorial do perfil; o app valida o ID contra o cenário do local atual e persiste em `Quest.profileHookId`. Missões gerais continuam permitidas sem vínculo.
-- Próximo submódulo obrigatório: **PF-08.2.1 — passar perfil para a instanciação de cena**; depois PF-08.3.1 — priorização de NPCs e facções por papel/ofício do líder.
+- PF-08.1.1: `request_quest.profileHookId` vincula missão a gancho editorial do perfil; o app valida o ID contra o cenário do local atual e persiste em `Quest.profileHookId`.
+- PF-08.2.1: `PerfilCena` é construído a partir dos IDs de ofício/papel do herói e enviado à instanciação de cidade e ao contexto da cena. A cache key inclui o perfil.
+- Próximo submódulo obrigatório: **PF-08.3.1 — priorizar NPCs e facções por papel e ofício do líder**, usando somente IDs explícitos dos dados do mundo.
 - Não criar NPCs, vendedores, estoques, lojas, serviços, fontes ou fatos por inferência. Selecionar apenas dados existentes e explicitamente atribuídos.
 - Percentual geral não recalculado: 75,2% (118/157) é somente a linha-base da auditoria de 14/11/2026 e não inclui as entregas posteriores.
 - Validação final pendente: testes de todos os módulos, compatibilidade de campanhas antigas, serialização/replay, integração, build e conferência em aparelho.

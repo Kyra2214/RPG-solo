@@ -1,3 +1,9 @@
+## Perfil do personagem, PF-08.2.1 (perfil enviado à instanciação de cena) · 2026-11-27
+
+- Criado `PerfilCena` com IDs explícitos de ofícios e papéis. `InstanciacaoCena.cena` recebe e preserva o perfil em `CenaInstanciavel`; chamadas antigas continuam compatíveis com perfil vazio.
+- `AppModel` converte o perfil do herói e o envia ao instanciar cidades e compor contexto da cena. O cache considera os IDs do perfil.
+- Testes escritos em `ViagemCidadeTest`; **não executados**. Próximo: PF-08.3.1.
+
 ## Perfil do personagem, PF-08.1.1 (missão vinculada ao gancho do perfil) · 2026-11-27
 
 - `request_quest` aceita `profileHookId` opcional, derivado do gancho editorial que combina com o nome do local atual. O app valida a correspondência exata e salva o ID em `Quest.profileHookId`.
