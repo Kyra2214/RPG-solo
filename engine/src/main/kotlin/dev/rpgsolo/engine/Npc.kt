@@ -55,6 +55,8 @@ data class NpcDossier(
     val structuredIdentity: NpcStructuredIdentity = NpcStructuredIdentity(),
     /** PF-07.1.1: fatos da campanha que este NPC conhece; a visibilidade nunca é inferida. */
     val knowledge: List<NpcKnowledgeReference> = emptyList(),
+    /** PF-07.3.1: presença física explícita do NPC; null = local desconhecido/não confirmado. */
+    val presentPlaceId: String? = null,
 )
 
 /** Validação local do novo modelo; a existência de factKey/placeId é validada pelo motor contra o estado. */
@@ -69,6 +71,9 @@ fun NpcDossier.structuredDataProblems(): List<String> = buildList {
     if (structuredIdentity.originPublic && structuredIdentity.originId.isBlank()) add("origem pública exige um ID de origem")
     if (structuredIdentity.rolePublic && structuredIdentity.roleId.isBlank()) add("papel público exige um ID de papel")
     if (structuredIdentity.professionPublic && structuredIdentity.professionId.isBlank()) add("profissão pública exige um ID de profissão")
+    if (presentPlaceId != null && (presentPlaceId.isBlank() || presentPlaceId.length > 80 || presentPlaceId != presentPlaceId.trim())) {
+        add("local de presença do NPC inválido")
+    }
     if (knowledge.size > MAX_KNOWLEDGE_REFERENCES) add("conhecimento do NPC excede $MAX_KNOWLEDGE_REFERENCES referências")
     if (knowledge.any { it.factKey.isBlank() || it.factKey.length > 160 || it.factKey != it.factKey.trim() }) {
         add("referência de conhecimento exige chave de fato válida")

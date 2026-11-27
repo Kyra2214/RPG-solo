@@ -82,6 +82,7 @@ class NpcTest {
         val dossier = (event as NpcDossierStored).dossier
         assertEquals(NpcStructuredIdentity(), dossier.structuredIdentity)
         assertTrue(dossier.knowledge.isEmpty())
+        assertEquals(null, dossier.presentPlaceId)
     }
 
     @Test fun identidadeEstruturadaEConhecimentoFazemRoundTrip() {
@@ -90,6 +91,7 @@ class NpcTest {
                 "guarda",
                 structuredIdentity = NpcStructuredIdentity("elfo", "sentinela", "guarda", originPublic = true),
                 knowledge = listOf(NpcKnowledgeReference("fato:ponte", NpcKnowledgeVisibility.PUBLIC, "aldeia")),
+                presentPlaceId = "aldeia",
             )
         val decoded = Codec.decodeEvent(Codec.encode(NpcDossierStored(dossier))) as NpcDossierStored
         assertEquals(dossier, decoded.dossier)
@@ -104,6 +106,10 @@ class NpcTest {
             NpcDossier("guarda", knowledge = listOf(NpcKnowledgeReference("fato:ponte", placeId = "inexistente")))
         assertTrue(s.execute(SetNpcDossier(missingPlace)) is ExecResult.Rejected)
         assertTrue(s.state.npcDossiers.isEmpty())
+        assertTrue(s.execute(SetNpcDossier(NpcDossier("guarda", presentPlaceId = "inexistente"))) is ExecResult.Rejected)
+        s.execute(AddPlace(Place("aldeia", "Aldeia")))
+        assertTrue(s.execute(SetNpcDossier(NpcDossier("guarda", presentPlaceId = "aldeia"))) is ExecResult.Accepted)
+        assertEquals("aldeia", s.state.npcDossiers.getValue("guarda").presentPlaceId)
     }
 
     @Test fun conhecimentoDuplicadoOuIdentidadePublicaSemIdSaoRecusados() {

@@ -1687,6 +1687,9 @@ fun decide(
             if (dossier.secrets.map { it.id }.distinct().size != dossier.secrets.size) return no("id de segredo repetido")
             val structuredProblems = dossier.structuredDataProblems()
             if (structuredProblems.isNotEmpty()) return no(structuredProblems.joinToString("; "))
+            if (dossier.presentPlaceId != null && dossier.presentPlaceId !in state.places) {
+                return no("local de presença do NPC não existe: ${dossier.presentPlaceId}")
+            }
             dossier.knowledge.forEach { reference ->
                 if (reference.factKey !in state.facts) return no("fato referenciado pelo NPC não existe: ${reference.factKey}")
                 if (reference.placeId != null && reference.placeId !in state.places) {
