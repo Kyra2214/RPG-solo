@@ -507,6 +507,7 @@ private fun SheetDialog(
                             NpcShopPanel(model, enabled = !busy, act = act)
                             NpcServicesPanel(model, enabled = !busy, act = act)
                             NpcSocialPanel(model, enabled = !busy, act = act)
+                            NpcRumorPanel(model, enabled = !busy, act = act)
                             BodyLootPanel(model, enabled = enabled, act = act)
                             GemsPanel(model, enabled = enabled, act = act)
                             TattooPanel(model, enabled = enabled, act = act)
@@ -752,6 +753,35 @@ private fun NpcSocialPanel(
                         )
                     }) { message = it }
                 }) { Text("Cumprimentar") }
+            }
+        }
+        message?.let { Muted(it) }
+    }
+}
+
+
+@Composable
+private fun NpcRumorPanel(
+    model: AppModel,
+    enabled: Boolean,
+    act: (() -> String?, (String?) -> Unit) -> Unit,
+) {
+    @Suppress("UNUSED_VARIABLE")
+    val observeVersion = model.campaignVersion
+    var message by remember { mutableStateOf<String?>(null) }
+    val options = model.npcRumorOptions()
+    if (options.isEmpty()) return
+    AppCard {
+        Text("Rumores locais", style = MaterialTheme.typography.titleSmall)
+        options.forEach { option ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(option.npcName)
+                    Muted("${option.availableCount} rumor(es) público(s) disponível(is)")
+                }
+                TextButton(enabled = enabled, onClick = {
+                    act({ model.shareNpcRumor(option.npcId) }) { message = it }
+                }) { Text("Perguntar") }
             }
         }
         message?.let { Muted(it) }

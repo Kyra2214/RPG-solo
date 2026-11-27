@@ -14,7 +14,6 @@ import dev.rpgsolo.engine.MoveToPlace
 import dev.rpgsolo.engine.NpcDossier
 import dev.rpgsolo.engine.NpcKnowledgeReference
 import dev.rpgsolo.engine.NpcKnowledgeVisibility
-import dev.rpgsolo.engine.NpcSocialInteractionRecord
 import dev.rpgsolo.engine.NpcStructuredIdentity
 import dev.rpgsolo.engine.Place
 import dev.rpgsolo.engine.RecordFact

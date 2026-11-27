@@ -143,6 +143,10 @@ data class ShopEntry(val id: String, val name: String, val price: Int, val descr
 /** Opção social disponível apenas para NPC vivo, presente e com regra de identidade/conhecimento aplicável. */
 data class NpcSocialGreetingView(val npcId: String, val npcName: String, val placeName: String, val toneLabel: String)
 
+/** NPC com rumores públicos ainda não ouvidos pelo herói. */
+data class NpcRumorOption(val npcId: String, val npcName: String, val availableCount: Int)
+
+
 
 data class SpellShopEntry(val id: String, val name: String, val price: Int, val learned: Boolean)
 
@@ -1899,6 +1903,30 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun useNpcService(serviceId: String): String? = inventory.useNpcService(serviceId)
 
+    /** PF-07.4.2: opções de NPCs presentes que possuem rumor público novo para este herói. */
+    fun npcRumorOptions(): List<NpcRumorOption> {
+        val state = session.state
+        return state.npcDossiers.values
+            .filter { state.currentPlaceId != null && it.presentPlaceId == state.currentPlaceId }
+            .mapNotNull { dossier ->
+                val npc = state.entities[dossier.npcId] ?: return@mapNotNull null
+                if (npc.kind != EntityKind.NPC || !npc.alive) return@mapNotNull null
+                val count = dev.rpgsolo.ai.NpcRumorSelection.select(state, npc.id, playerId, dev.rpgsolo.ai.NpcRumorSelection.MAX_RUMORS).size
+                if (count == 0) null else NpcRumorOption(npc.id, npc.name, count)
+            }.sortedBy { it.npcName }
+    }
+
+    /** Compartilha um candidato existente, registra o jogador como tendo ouvido um rumor não confirmado. */
+    fun shareNpcRumor(npcId: String): String? {
+        val plan = dev.rpgsolo.ai.NpcRumorCirculation.plan(session.state, npcId, playerId)
+            ?: return "Esse NPC não tem um rumor novo e compatível para compartilhar."
+        return when (val result = session.executeAll(plan.commands)) {
+            is dev.rpgsolo.engine.ExecResult.Accepted ->
+                "${session.state.entities[npcId]?.name ?: npcId} contou: ${plan.candidate.text} (rumor ainda não confirmado)."
+            is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
+        }
+    }
+
     /** PF-07.3.2: cumprimentos profissionais possíveis no local atual; cada NPC só recebe um cumprimento inicial. */
     fun npcSocialGreetingOptions(): List<NpcSocialGreetingView> {
         val state = session.state
@@ -3207,7 +3235,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 }
                 val rumorCandidates = dev.rpgsolo.ai.NpcRumorSelection.select(session.state, id, playerId)
                 if (rumorCandidates.isNotEmpty()) {
-                    append("; candidatos de rumor já conhecidos por este NPC (não apresentar automaticamente; usar apenas se a conversa/contexto permitir): ")
+                    append("; candidatos de rumor disponíveis ao sistema (não revelar na narração; apresentar somente após interação RUMOR_SHARED): ")
                     append(rumorCandidates.joinToString("; ") { "${it.factKey} [${it.topicId}]: ${it.text}" })
                 }
                 append(". Nunca exponha estes números nem nomes de mecânica ao jogador.")
