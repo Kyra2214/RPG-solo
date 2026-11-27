@@ -30,4 +30,23 @@ class ViagemCidadeTest {
         assertNotNull(cena)
         assertEquals(cidadeId, cena!!.local.id)
     }
+    @Test
+    fun cenaRecebeEPreservaPerfilDoHeroi() {
+        val mundo = Conformidade.mundo
+        val cidadeId = mundo.t.getValue("cidade").first().getValue("id")
+        val perfil = PerfilCena(professionIds = setOf("ferreiro"), roleIds = setOf("guerreiro"))
+        val cena = InstanciacaoCena.cena(mundo, null, cidadeId, perfil = perfil)
+        assertNotNull(cena)
+        assertEquals(perfil, cena!!.perfil)
+    }
+
+    @Test
+    fun chamadaLegadaUsaPerfilVazio() {
+        val mundo = Conformidade.mundo
+        val cidadeId = mundo.t.getValue("cidade").first().getValue("id")
+        val cena = InstanciacaoCena.cena(mundo, null, cidadeId)
+        assertNotNull(cena)
+        assertEquals(PerfilCena(), cena!!.perfil)
+    }
+
 }

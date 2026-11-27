@@ -320,6 +320,14 @@ class AppModel(application: Application) : AndroidViewModel(application) {
      * (ordem do despertar) ou as das escolhas, como em `heroClassIds`. Assunção: raça e profissão vêm das escolhas
      * editoriais da ficha, não do loadout da árvore de habilidades.
      */
+    private fun perfilCena(): dev.rpgsolo.world.PerfilCena {
+        val perfil = perfilPersonagem()
+        return dev.rpgsolo.world.PerfilCena(
+            professionIds = perfil.oficios.map { it.id }.toSet(),
+            roleIds = perfil.papeis.map { it.id }.toSet(),
+        )
+    }
+
     private fun perfilPersonagem(): dev.rpgsolo.ai.PerfilPersonagem {
         val fichaId = activeFichaId ?: activeFicha?.id.orEmpty()
         val pkg = activePackage
@@ -3340,7 +3348,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun instantiateCity(cityId: String): String? {
         val world = activeWorld() ?: return "a campanha não tem mundo persistente"
         val estado = worldStore.ultimoSnapshot(world.id)?.snapshot?.estado
-        val cena = dev.rpgsolo.world.InstanciacaoCena.cena(MythralisRuntime.mundo, estado, cityId) ?: return "cidade inexistente no mundo: $cityId"
+        val cena = dev.rpgsolo.world.InstanciacaoCena.cena(MythralisRuntime.mundo, estado, cityId, perfil = perfilCena()) ?: return "cidade inexistente no mundo: $cityId"
         val erro = InstanciacaoCampanha.instanciar(session, cena)
         val vida = VidaForaDeCena.comandos(session.state, estado)
         val erroVida =
@@ -3644,11 +3652,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     private fun mundoContextForScene(): String? {
         val place = session.state.currentPlaceId ?: return null
         val world = activeWorld() ?: return null.also { canonMundoAtual = emptyList() }
-        val chave = "${world.id}|${world.ultimoBloco}|$place"
+        val perfil = perfilCena()
+        val chave = "${world.id}|${world.ultimoBloco}|$place|${perfil.cacheKey()}"
         mundoContextCache?.let { if (it.first == chave) return it.second }
         val estado = runCatching { worldStore.ultimoSnapshot(world.id)?.snapshot?.estado }.getOrNull()
         val molde = MythralisRuntime.mundo
-        val cena = dev.rpgsolo.world.InstanciacaoCena.cena(molde, estado, place)
+        val cena = dev.rpgsolo.world.InstanciacaoCena.cena(molde, estado, place, perfil = perfil)
         val cronica = runCatching { worldStore.cronica(world.id) }.getOrDefault(emptyList())
         val canon = cena?.let { dev.rpgsolo.world.CanonMundo.fatos(molde, estado, it, cronica) }.orEmpty()
         canonMundoAtual = canon

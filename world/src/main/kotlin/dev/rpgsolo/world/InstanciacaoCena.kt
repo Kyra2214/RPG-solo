@@ -6,6 +6,14 @@ class NpcCena(val id: String, val nome: String, val conceito: String)
 
 class FaccaoCena(val id: String, val nome: String, val resumo: String)
 
+/** PF-08.2.1: recorte imutável do perfil do herói enviado à instanciação do mundo. */
+data class PerfilCena(
+    val professionIds: Set<String> = emptySet(),
+    val roleIds: Set<String> = emptySet(),
+) {
+    fun cacheKey(): String = professionIds.sorted().joinToString(",") + "|" + roleIds.sorted().joinToString(",")
+}
+
 /** O que uma cena numa cidade precisa que exista na campanha: o local, poucos NPCs vivos e as facções presentes. */
 class CenaInstanciavel(
     val cidadeId: String,
@@ -18,6 +26,8 @@ class CenaInstanciavel(
     val npcIdsConhecidosNoMundo: Set<String> = emptySet(),
     /** NPCs vivos que pertencem à cidade segundo o snapshot atual (não apenas os 5 selecionados para a cena). */
     val npcIdsVivosNaCidade: Set<String> = emptySet(),
+    /** Perfil que solicitou a cena; a seleção por papel/ofício é aplicada na etapa PF-08.3.1. */
+    val perfil: PerfilCena = PerfilCena(),
 )
 
 /**
@@ -45,6 +55,7 @@ object InstanciacaoCena {
         cidadeId: String,
         maxNpcs: Int = MAX_NPCS,
         maxFaccoes: Int = MAX_FACCOES,
+        perfil: PerfilCena = PerfilCena(),
     ): CenaInstanciavel? {
         val cidade = w.t.getValue("cidade").firstOrNull { it["id"] == cidadeId } ?: return null
         val ent = (estado?.get("ent") as? Map<String, Map<String, Any?>>).orEmpty()
@@ -111,6 +122,7 @@ object InstanciacaoCena {
             RumoresEcos.doLugar(w, estado, cidadeId),
             npcs.keys,
             aqui.toSet(),
+            perfil,
         )
     }
 }
