@@ -1,5 +1,6 @@
 package dev.rpgsolo.ui
 
+import dev.rpgsolo.engine.AddPlace
 import dev.rpgsolo.engine.CampaignRecord
 import dev.rpgsolo.engine.CampaignSession
 import dev.rpgsolo.engine.CreateEntity
@@ -9,6 +10,7 @@ import dev.rpgsolo.engine.EntityKind
 import dev.rpgsolo.engine.InMemoryEventStore
 import dev.rpgsolo.engine.NpcDossier
 import dev.rpgsolo.engine.NpcStructuredIdentity
+import dev.rpgsolo.engine.Place
 import dev.rpgsolo.engine.SetNpcDossier
 import dev.rpgsolo.world.CenaInstanciavel
 import dev.rpgsolo.world.LocalCena
