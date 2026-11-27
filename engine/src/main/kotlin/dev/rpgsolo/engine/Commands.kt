@@ -1740,6 +1740,7 @@ fun decide(
             if (service.vendorId !in state.npcVendors) return no("vendedor do serviço não existe: ${service.vendorId}")
             val problems = service.referenceProblems()
             if (problems.isNotEmpty()) return no(problems.joinToString("; "))
+            if (service.price == null || service.price < 0) return no("serviço exige preço explícito não negativo")
             service.recipeId?.let { if (it !in config.tradeRecipeIds) return no("receita do serviço não existe no pacote ativo: $it") }
             if (service.actionItemId != null && (service.actionId == null || service.actionId !in config.tradeItemActions[service.actionItemId].orEmpty())) {
                 return no("ação de serviço não existe para o item no pacote ativo: ${service.actionItemId}/${service.actionId}")

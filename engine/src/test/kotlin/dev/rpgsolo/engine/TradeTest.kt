@@ -32,8 +32,8 @@ class TradeTest {
         assertTrue(accepts(RegisterTradeMarket(TradeMarket("market-2", "town"))))
         assertTrue(accepts(RegisterNpcVendor(NpcVendor("vendor-2", "npc", "market"))))
         assertTrue(accepts(RegisterTradeOffer(TradeOffer("offer", "vendor", "pocao", initialStock = 3))))
-        assertTrue(accepts(RegisterTradeService(TradeService("service-recipe", "vendor", recipeId = "reparo-armadura"))))
-        assertTrue(accepts(RegisterTradeService(TradeService("service-action", "vendor", actionItemId = "pocao", actionId = "cura"))))
+        assertTrue(accepts(RegisterTradeService(TradeService("service-recipe", "vendor", recipeId = "reparo-armadura", price = 50))))
+        assertTrue(accepts(RegisterTradeService(TradeService("service-action", "vendor", actionItemId = "pocao", actionId = "cura", price = 0))))
     }
 
     @Test
@@ -100,11 +100,17 @@ class TradeTest {
 
     @Test
     fun recusaServicoSemReferenciaOuComReceitaOuAcaoInexistente() {
-        assertFalse(accepts(RegisterTradeService(TradeService("no-ref", "vendor"))))
-        assertFalse(accepts(RegisterTradeService(TradeService("both", "vendor", recipeId = "reparo-armadura", actionItemId = "pocao", actionId = "cura"))))
-        assertFalse(accepts(RegisterTradeService(TradeService("unknown-recipe", "vendor", recipeId = "receita-inventada"))))
-        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action", "vendor", actionItemId = "pocao", actionId = "acao-inventada"))))
-        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action-item", "vendor", actionItemId = "bandagem", actionId = "cura"))))
+        assertFalse(accepts(RegisterTradeService(TradeService("no-ref", "vendor", price = 5))))
+        assertFalse(accepts(RegisterTradeService(TradeService("both", "vendor", recipeId = "reparo-armadura", actionItemId = "pocao", actionId = "cura", price = 5))))
+        assertFalse(accepts(RegisterTradeService(TradeService("unknown-recipe", "vendor", recipeId = "receita-inventada", price = 5))))
+        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action", "vendor", actionItemId = "pocao", actionId = "acao-inventada", price = 5))))
+        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action-item", "vendor", actionItemId = "bandagem", actionId = "cura", price = 5))))
+    }
+
+    @Test
+    fun servicoSemPrecoOuComPrecoNegativoEhRecusado() {
+        assertFalse(accepts(RegisterTradeService(TradeService("no-price", "vendor", recipeId = "reparo-armadura"))))
+        assertFalse(accepts(RegisterTradeService(TradeService("negative-price", "vendor", recipeId = "reparo-armadura", price = -1))))
     }
 
     @Test

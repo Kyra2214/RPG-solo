@@ -36,6 +36,8 @@ data class TradeService(
     val recipeId: String? = null,
     val actionItemId: String? = null,
     val actionId: String? = null,
+    /** Custo explícito em unidades da moeda base do pacote; null = serviço legado sem preço executável. */
+    val price: Int? = null,
 )
 
 /** Validação local do formato; referências ao mundo e ao pacote são resolvidas nas respectivas camadas. */
