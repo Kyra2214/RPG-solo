@@ -1662,6 +1662,8 @@ fun decide(
             if (npc.kind != EntityKind.NPC || !npc.alive) return no("interação exige NPC vivo")
             if (hero.kind != EntityKind.PLAYER || !hero.alive) return no("interação exige herói vivo")
             if (record.key.isBlank() || record.key.length > 280 || record.key != record.key.trim()) return no("chave de interação inválida")
+            val expectedKey = "npc-social:${record.npcId.length}:${record.npcId}:${record.heroId.length}:${record.heroId}:${record.interactionId}"
+            if (record.key != expectedKey) return no("chave de interação não corresponde aos participantes")
             if (record.key in state.npcSocialInteractions) return no("interação já resolvida: ${record.key}")
             if (record.interactionId.isBlank() || record.interactionId.length > 80 || record.interactionId != record.interactionId.trim()) {
                 return no("id da interação inválido")
