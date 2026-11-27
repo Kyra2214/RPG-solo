@@ -71,6 +71,7 @@ class ViagemCidadeTest {
         )
         assertNotNull(cena)
         assertTrue(cena!!.npcs.any { it.id == npc.getValue("id") })
+        assertTrue(cena.npcs.single { it.id == npc.getValue("id") }.conceito.contains("Ofício:"))
     }
 
     @Test
@@ -104,6 +105,7 @@ class ViagemCidadeTest {
         assertNotNull(cena)
         assertTrue(cena!!.faccoes.isNotEmpty())
         assertTrue(cena.faccoes.first().id in idsCompativeis)
+        assertTrue(cena.faccoes.first().descricao.contains("Liderança:"))
     }
 
 
@@ -129,6 +131,7 @@ class ViagemCidadeTest {
         )
         assertNotNull(cena)
         assertTrue(cena!!.npcs.any { it.id == npc.getValue("id") })
+        assertTrue(cena.npcs.single { it.id == npc.getValue("id") }.conceito.contains("Papéis:"))
     }
 
 
@@ -165,6 +168,7 @@ class ViagemCidadeTest {
         assertNotNull(cena)
         assertTrue(cena!!.faccoes.isNotEmpty())
         assertTrue(cena.faccoes.first().id in idsCompativeis)
+        assertTrue(cena.faccoes.first().descricao.contains("Liderança:"))
     }
 
     @Test

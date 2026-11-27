@@ -120,26 +120,33 @@ object InstanciacaoCena {
             escolhidos.map { id ->
                 val r = npcs[id]
                 val nome = ent[id]?.get("nome")?.toString() ?: r?.get("nome") ?: id
+                val papeisTexto = papeis(id).filter { it != "principal" }.sorted().joinToString(", ")
                 val conceito =
-                    if (r != null) {
-                        listOf(
-                            r["cargo"],
-                            r["personalidade"],
-                            r["objetivo"]?.let {
-                                "Objetivo: $it"
-                            },
-                        ).filter { !it.isNullOrBlank() && it != "—" }.joinToString(". ")
-                    } else {
-                        (ent[id]?.get("cargo")?.toString() ?: "").takeIf { it != "—" }.orEmpty()
-                    }
+                    listOfNotNull(
+                        profissao(id)?.let { "Ofício: $it" },
+                        papeisTexto.takeIf { it.isNotBlank() }?.let { "Papéis: $it" },
+                        (ent[id]?.get("cargo")?.toString() ?: r?.get("cargo"))?.takeIf { !it.isNullOrBlank() && it != "—" },
+                        r?.get("personalidade")?.takeIf { !it.isNullOrBlank() && it != "—" },
+                        r?.get("objetivo")?.takeIf { !it.isNullOrBlank() && it != "—" }?.let { "Objetivo: $it" },
+                    ).joinToString(". ")
                 NpcCena(id, nome, conceito.take(600))
             },
-            faccoes.map {
-                FaccaoCena(
-                    it.getValue("id"),
-                    it.getValue("nome"),
-                    "${it.getValue("nome")}: ${it["objetivo"].orEmpty()}".take(500),
-                )
+            faccoes.map { faccao ->
+                val liderId = faccao["lideranca"]
+                val liderNome = liderId?.let { id -> ent[id]?.get("nome")?.toString() ?: npcs[id]?.get("nome") ?: id }
+                val papeisLider = liderId?.let { id -> papeis(id).filter { it != "principal" }.sorted().joinToString(", ") }
+                val detalhesLider = listOfNotNull(
+                    liderId?.let(::profissao)?.let { "ofício: $it" },
+                    papeisLider?.takeIf { it.isNotBlank() }?.let { "papéis: $it" },
+                ).joinToString("; ")
+                val liderTexto = liderNome?.let { nome ->
+                    "Liderança: $nome" + detalhesLider.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()
+                }
+                val descricaoFaccao = listOfNotNull(
+                    "${faccao.getValue("nome")}: ${faccao["objetivo"].orEmpty()}",
+                    liderTexto,
+                ).joinToString(". ")
+                FaccaoCena(faccao.getValue("id"), faccao.getValue("nome"), descricaoFaccao.take(500))
             },
             RumoresEcos.doLugar(w, estado, cidadeId),
             npcs.keys,
