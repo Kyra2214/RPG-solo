@@ -581,6 +581,14 @@ class RulePackage internal constructor(val data: PackageData) {
                             excludedTraits = skill.requires.filterIsInstance<Requirement.Excludes>().map { it.traitId }.toSet(),
                         )
                 },
+            tradeItemIds = data.items.map { it.id }.toSet(),
+            tradeRecipeIds = data.recipes.map { it.id }.toSet(),
+            tradeItemActions =
+                data.items.mapNotNull { item ->
+                    data.creation["item_${item.id}_acao"]
+                        ?.takeIf { it in setOf("cura", "remover-condicao", "aplicar-condicao", "encantar") }
+                        ?.let { item.id to setOf(it) }
+                }.toMap(),
         )
 
     /** Recursos derivados dos atributos (vida, mana...), cheios. */

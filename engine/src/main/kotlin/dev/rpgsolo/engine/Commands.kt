@@ -290,6 +290,14 @@ data class RemoveCondition(val entityId: String, val condition: String) : Comman
 /** Cria/atualiza o dossiê privado de um NPC; a ficha mecânica é validada pelo pacote antes do comando. */
 data class SetNpcDossier(val dossier: NpcDossier) : Command
 
+data class RegisterTradeMarket(val market: TradeMarket) : Command
+
+data class RegisterNpcVendor(val vendor: NpcVendor) : Command
+
+data class RegisterTradeOffer(val offer: TradeOffer) : Command
+
+data class RegisterTradeService(val service: TradeService) : Command
+
 /** Adaptação proposta: efeitos ficam inertes até ApproveRuleAddition. */
 data class ProposeRuleAddition(val rule: RegraAdicional) : Command
 
@@ -380,6 +388,10 @@ data class EngineConfig(
     val statDefaults: Map<String, Int> = emptyMap(),
     val skillCaps: Map<String, Int> = emptyMap(),
     val skillRequirements: Map<String, AdvancementRequirement> = emptyMap(),
+    /** Catálogo de comércio copiado do pacote de regras; vazio em campanhas antigas ou sem pacote. */
+    val tradeItemIds: Set<String> = emptySet(),
+    val tradeRecipeIds: Set<String> = emptySet(),
+    val tradeItemActions: Map<String, Set<String>> = emptyMap(),
 ) {
     /** MU-07.2: total de slots de magia no [level] (um por nível-chave alcançado). */
     fun spellSlotsFor(level: Int): Int = spellSlotLevels.count { it <= level }
@@ -1677,6 +1689,50 @@ fun decide(
                 }
             }
             return Decision.Ok(listOf(NpcDossierStored(dossier)))
+        }
+
+        is RegisterTradeMarket -> {
+            val market = cmd.market
+            if (market.id.isBlank() || market.id.length > 80 || market.id != market.id.trim()) return no("mercado exige ID válido")
+            if (market.placeId.isBlank() || market.placeId.length > 80 || market.placeId != market.placeId.trim()) return no("mercado exige ID de local válido")
+            if (market.id in state.tradeMarkets) return no("mercado já existe: ${market.id}")
+            if (market.placeId !in state.places) return no("local do mercado não existe: ${market.placeId}")
+            return Decision.Ok(listOf(TradeMarketRegistered(market)))
+        }
+
+        is RegisterNpcVendor -> {
+            val vendor = cmd.vendor
+            if (vendor.id.isBlank() || vendor.id.length > 80 || vendor.id != vendor.id.trim()) return no("vendedor exige ID válido")
+            if (vendor.id in state.npcVendors) return no("vendedor já existe: ${vendor.id}")
+            val npc = entity(vendor.npcId) ?: return no("NPC do vendedor não existe: ${vendor.npcId}")
+            if (npc.kind != EntityKind.NPC) return no("vendedor deve referenciar um NPC")
+            if (vendor.marketId !in state.tradeMarkets) return no("mercado do vendedor não existe: ${vendor.marketId}")
+            return Decision.Ok(listOf(NpcVendorRegistered(vendor)))
+        }
+
+        is RegisterTradeOffer -> {
+            val offer = cmd.offer
+            if (offer.id.isBlank() || offer.id.length > 80 || offer.id != offer.id.trim()) return no("oferta exige ID válido")
+            if (offer.id in state.tradeOffers) return no("oferta já existe: ${offer.id}")
+            if (offer.vendorId !in state.npcVendors) return no("vendedor da oferta não existe: ${offer.vendorId}")
+            if (offer.itemId.isBlank() || offer.itemId.length > 100 || offer.itemId != offer.itemId.trim()) return no("oferta exige ID de item válido")
+            if (offer.itemId !in config.tradeItemIds) return no("item da oferta não existe no pacote ativo: ${offer.itemId}")
+            if (offer.initialStock != null && offer.initialStock < 0) return no("estoque inicial não pode ser negativo")
+            return Decision.Ok(listOf(TradeOfferRegistered(offer)))
+        }
+
+        is RegisterTradeService -> {
+            val service = cmd.service
+            if (service.id.isBlank() || service.id.length > 80 || service.id != service.id.trim()) return no("serviço exige ID válido")
+            if (service.id in state.tradeServices) return no("serviço já existe: ${service.id}")
+            if (service.vendorId !in state.npcVendors) return no("vendedor do serviço não existe: ${service.vendorId}")
+            val problems = service.referenceProblems()
+            if (problems.isNotEmpty()) return no(problems.joinToString("; "))
+            service.recipeId?.let { if (it !in config.tradeRecipeIds) return no("receita do serviço não existe no pacote ativo: $it") }
+            if (service.actionItemId != null && (service.actionId == null || service.actionId !in config.tradeItemActions[service.actionItemId].orEmpty())) {
+                return no("ação de serviço não existe para o item no pacote ativo: ${service.actionItemId}/${service.actionId}")
+            }
+            return Decision.Ok(listOf(TradeServiceRegistered(service)))
         }
 
         is SetAmbientacao -> {

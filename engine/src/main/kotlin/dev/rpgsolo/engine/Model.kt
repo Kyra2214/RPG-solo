@@ -121,6 +121,11 @@ data class GameState(
     val eventCount: Int = 0,
     /** Dossiês privados e event-sourced de NPCs; a interface do jogador nunca os exibe diretamente. */
     val npcDossiers: Map<String, NpcDossier> = emptyMap(),
+    /** PF-07.1.2: mercados, vendedores, ofertas e serviços só entram por declarações explícitas. */
+    val tradeMarkets: Map<String, TradeMarket> = emptyMap(),
+    val npcVendors: Map<String, NpcVendor> = emptyMap(),
+    val tradeOffers: Map<String, TradeOffer> = emptyMap(),
+    val tradeServices: Map<String, TradeService> = emptyMap(),
     /** Regras adicionais propostas pela IA; efeitos só entram na mecânica após aprovação explícita. */
     val additionalRules: Map<String, RegraAdicional> = emptyMap(),
     /** Ambientação é independente da ficha e persistida no log da campanha. */

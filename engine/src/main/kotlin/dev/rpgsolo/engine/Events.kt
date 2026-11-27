@@ -325,6 +325,18 @@ data class ConditionRemoved(val entityId: String, val condition: String) : Event
 data class NpcDossierStored(val dossier: NpcDossier) : Event
 
 @Serializable
+data class TradeMarketRegistered(val market: TradeMarket) : Event
+
+@Serializable
+data class NpcVendorRegistered(val vendor: NpcVendor) : Event
+
+@Serializable
+data class TradeOfferRegistered(val offer: TradeOffer) : Event
+
+@Serializable
+data class TradeServiceRegistered(val service: TradeService) : Event
+
+@Serializable
 data class AdditionalRuleProposed(val rule: RegraAdicional) : Event
 
 @Serializable
@@ -1063,6 +1075,10 @@ fun GameState.apply(e: Event): GameState {
                         ),
                 )
             is NpcDossierStored -> copy(npcDossiers = npcDossiers + (e.dossier.npcId to e.dossier))
+            is TradeMarketRegistered -> copy(tradeMarkets = tradeMarkets + (e.market.id to e.market))
+            is NpcVendorRegistered -> copy(npcVendors = npcVendors + (e.vendor.id to e.vendor))
+            is TradeOfferRegistered -> copy(tradeOffers = tradeOffers + (e.offer.id to e.offer))
+            is TradeServiceRegistered -> copy(tradeServices = tradeServices + (e.service.id to e.service))
             is AdditionalRuleProposed -> copy(additionalRules = additionalRules + (e.rule.id to e.rule))
             is AdditionalRuleApproved -> {
                 val rule = requireNotNull(additionalRules[e.id]) { "adaptação inexistente: ${e.id}" }

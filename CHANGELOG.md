@@ -1,10 +1,17 @@
+## Perfil do personagem, PF-07.1.2 (modelo comercial vinculado) · 2026-11-27
+
+- `engine/Trade.kt`, `Model.kt`, `Events.kt` e `Commands.kt`: modelos, eventos e estado opcionais para mercados, vendedores NPC, ofertas e serviços; nenhuma entidade, loja, estoque ou serviço é criado por padrão. Validação exige local existente, NPC existente, vendedor existente, item existente no catálogo do pacote, estoque não negativo quando conhecido e serviço ligado a exatamente uma receita ou ação real suportada do pacote.
+- `RulePackage.engineConfig()` transfere ao motor somente IDs de itens, receitas e ações de item existentes e suportados; `engine` permanece independente de `rules`. Estoque `null` permanece desconhecido, sem autorização para vender. Novos campos do estado e da configuração usam defaults vazios para campanhas antigas.
+- Testes escritos (não executados): `engine/TradeTest.kt` e `rules/TradePackageTest.kt` cobrem referência válida/inválida, estoque desconhecido/zero/negativo, receita/ação ausente, serialização e compatibilidade. Nenhum build, teste, lint ou validação foi executado conforme instrução do proprietário.
+- PF-07: 2/8 submódulos em código. **Ainda não implementado:** cálculo/exibição/cobrança de preço, compra/venda, baixa de estoque, execução de serviços, UI e integração social. Próximo: PF-07.2.1 (ofertas e preços).
+
 ## Perfil do personagem, PF-07.1.1 (identidade NPC estruturada) · 2026-11-27
 
 - `engine/Npc.kt`: `NpcStructuredIdentity` (origem, papel, profissão, visibilidade pública explícita) e `NpcKnowledgeReference` (chave de fato, visibilidade pública/privada, local opcional), adicionados ao fim de `NpcDossier` com defaults vazios e privados. Nenhum campo é inferido de nome, conceito ou prosa.
 - `SetNpcDossier` recusa IDs malformados, visibilidade sem ID, referências repetidas e fatos/locais ausentes no estado. Conhecimento referencia fatos já registrados; não copia nem inventa conteúdo.
 - Novos testes em `engine/.../NpcTest.kt` cobrem evento antigo sem os campos novos, round-trip serializado e rejeição de referências inválidas; escritos, não executados, para validação final. A compatibilidade baseia-se nos defaults serializáveis e no `Codec` existente (`ignoreUnknownKeys`).
 - Atualizados o roadmap único, o anexo PF e `docs/RESUME_SESSION.md`. PF-07: 1/8 submódulos em código; o 75,2% da auditoria de 14/11 permanece como linha de base anterior, sem recálculo. Pendência: verificar catálogo real para IDs editoriais no consumidor; o módulo `engine` não acessa `app`/`rules`.
-- Próximo: PF-07.1.2 (comércio ligado a NPC, local, item/receita/ação reais).
+- PF-07.1.2 concluído em código; veja a entrada acima. Próximo: PF-07.2.1.
 
 ## Perfil do personagem, PF-06 (cobertura mecânica e origem no cartão de rolagem) · 2026-11-26
 
