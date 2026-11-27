@@ -138,5 +138,9 @@ class TradeTest {
         assertEquals(event, Codec.decodeEvent(Codec.encode(event)))
         val registered = state.apply(event)
         assertEquals(registered, Codec.decodeState(Codec.encode(registered)))
+        val serviceEvent = TradeServiceRegistered(TradeService("repair", "vendor", recipeId = "reparo-armadura", price = 75))
+        assertEquals(serviceEvent, Codec.decodeEvent(Codec.encode(serviceEvent)))
+        val withService = registered.apply(serviceEvent)
+        assertEquals(75, Codec.decodeState(Codec.encode(withService)).tradeServices.getValue("repair").price)
     }
 }
