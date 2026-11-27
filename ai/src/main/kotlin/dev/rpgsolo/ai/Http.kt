@@ -27,8 +27,11 @@ class CancelToken {
         action?.invoke()
     }
 
-    /** Registra o que fechar ao cancelar; se já cancelado, executa na hora. Passe null para soltar. */
-    internal fun attach(action: (() -> Unit)?) {
+    /**
+     * Registra o que fechar ao cancelar; se já cancelado, executa na hora. Passe null para soltar. Público desde a 5.2.1:
+     * o `:llm-local` o usa para parar a geração local entre tokens.
+     */
+    fun attach(action: (() -> Unit)?) {
         val runNow =
             synchronized(this) {
                 if (action != null && isCancelled) {

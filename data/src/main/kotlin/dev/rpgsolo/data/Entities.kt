@@ -133,6 +133,38 @@ data class SnapshotRow(
 )
 data class LinhaTempoRow(val campanhaId: String, val ordem: Int, val eventoIndice: Int, val texto: String)
 
+/**
+ * 4.3.1: diário de cenas. Uma linha por jogada narrada (prosa persistida, A7), para a retomada não depender de IA.
+ * [ordem] sequencial por campanha; [eventoIndice] = quantos eventos o motor tinha ao fim da jogada; [dia] = dia da campanha;
+ * [localId] = local atual (nulo se a campanha ainda não tinha); [npcIds] = ids dos NPCs da cena separados por `;`;
+ * [acao] = texto do jogador; [narracao] = prosa final; [narrador] = quem narrou (API, LOCAL ou TEMPLATE).
+ */
+@Entity(
+    tableName = "diario_cenas",
+    primaryKeys = ["campanhaId", "ordem"],
+    foreignKeys = [
+        ForeignKey(
+            entity = CampanhaRow::class,
+            parentColumns = ["id"],
+            childColumns = ["campanhaId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index("campanhaId")],
+)
+data class DiarioCenaRow(
+    val campanhaId: String,
+    val ordem: Int,
+    val eventoIndice: Int,
+    val dia: Int,
+    val localId: String?,
+    val npcIds: String,
+    val acao: String,
+    val narracao: String,
+    val narrador: String,
+    val criadoEm: Long,
+)
+
 /** Metadados de um documento-fonte importado (DC-02); o conteúdo binário é armazenado separadamente. */
 @Entity(tableName = "fontes")
 data class FonteRow(

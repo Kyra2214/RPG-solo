@@ -18,3 +18,8 @@
 # Anotações são necessárias para os processadores/runtime.
 -keepattributes *Annotation*
 -dontwarn javax.annotation.**
+
+# 5.1.2: a ponte JNI (llm_bridge.cpp) chama PieceSink.onPiece por nome e resolve os métodos nativos pelo nome da classe.
+-keep interface dev.rpgsolo.llm.PieceSink { *; }
+-keep class * implements dev.rpgsolo.llm.PieceSink { *; }
+-keep class dev.rpgsolo.llm.NativeBridge { *; }

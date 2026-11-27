@@ -33,7 +33,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     testOptions {
         animationsDisabled = true
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
@@ -51,9 +54,12 @@ android {
     buildTypes {
         getByName("debug") {
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+            // Só em debug: permite llama-server em http://127.0.0.1 (A2). Produção exige https://.
+            buildConfigField("boolean", "ALLOW_LOOPBACK_HTTP", "true")
         }
         getByName("release") {
             if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+            buildConfigField("boolean", "ALLOW_LOOPBACK_HTTP", "false")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -69,6 +75,8 @@ dependencies {
     implementation(project(":ai"))
     implementation(project(":rules"))
     implementation(project(":world"))
+    // 5.3.2: tela de gerenciamento do modelo GGUF (ModelManager) e religação do narrador local.
+    implementation(project(":llm-local"))
     implementation(libs.room.runtime)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

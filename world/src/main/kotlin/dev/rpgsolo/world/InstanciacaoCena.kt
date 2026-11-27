@@ -28,6 +28,12 @@ object InstanciacaoCena {
     const val MAX_NPCS = 5
     const val MAX_FACCOES = 3
 
+    /** 4.1.1: [id] é uma cidade do molde do mundo? (a viagem só instancia ids que o mundo conhece). */
+    fun ehCidade(
+        w: MundoMolde,
+        id: String,
+    ): Boolean = w.t["cidade"].orEmpty().any { it["id"] == id }
+
     @Suppress("UNCHECKED_CAST")
     fun cena(
         w: MundoMolde,

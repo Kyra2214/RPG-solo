@@ -1,0 +1,969 @@
+{
+ "status": "proposto",
+ "versao": 1,
+ "data": "2026-11-26",
+ "nota": "PF-02. Conteudo editorial proposto, aguardando revisao do autor. O texto nunca vira regra: so tags, cenario (tipo de lugar), gancho e botao. Id sem entrada = sem gancho. Gerado por tools/gerar_perfil_editorial.py.",
+ "profissoes": {
+  "subgrupos": {
+   "Metal, minas e armas": {
+    "tags": [
+     "metal",
+     "forja",
+     "oficio-pesado"
+    ],
+    "cenario": "ferraria",
+    "gancho": "Na lida com o metal, o seu ofício de {oficio} é conhecido por quem passa.",
+    "botao": "Examinar o trabalho em metal"
+   },
+   "Madeira, pedra e barro": {
+    "tags": [
+     "construcao-manual",
+     "oficina"
+    ],
+    "cenario": "oficina",
+    "gancho": "Na oficina, o seu ofício de {oficio} faz diferença.",
+    "botao": "Avaliar a obra com o olhar de {oficio}"
+   },
+   "Tecido e couro": {
+    "tags": [
+     "tecido",
+     "couro",
+     "oficina"
+    ],
+    "cenario": "oficina",
+    "gancho": "Entre panos e couros, o seu ofício de {oficio} é reconhecido.",
+    "botao": "Examinar o tecido e o couro"
+   },
+   "Joias e gemas": {
+    "tags": [
+     "gemas",
+     "luxo"
+    ],
+    "cenario": "joalheria",
+    "gancho": "Quem negocia pedras e joias respeita o seu ofício de {oficio}.",
+    "botao": "Avaliar a peça de perto"
+   },
+   "Artes e espetáculo": {
+    "tags": [
+     "palco",
+     "plateia"
+    ],
+    "cenario": "taverna",
+    "gancho": "Onde há plateia, o seu ofício de {oficio} chama a atenção.",
+    "botao": "Chamar a atenção do público"
+   },
+   "Preparados e fragrâncias": {
+    "tags": [
+     "preparados",
+     "essencias"
+    ],
+    "cenario": "oficina",
+    "gancho": "O cheiro e o preparo denunciam o seu ofício de {oficio}.",
+    "botao": "Cheirar e analisar a mistura"
+   },
+   "Cozinha e bebida": {
+    "tags": [
+     "cozinha",
+     "bebida"
+    ],
+    "cenario": "taverna",
+    "gancho": "Na cozinha, o seu ofício de {oficio} fala por si.",
+    "botao": "Provar e avaliar o preparo"
+   },
+   "Lavoura e criação": {
+    "tags": [
+     "campo",
+     "criacao"
+    ],
+    "cenario": "fazenda",
+    "gancho": "No campo, o seu ofício de {oficio} é conhecido.",
+    "botao": "Examinar a terra e os animais"
+   },
+   "Guias e caça": {
+    "tags": [
+     "trilha",
+     "caca",
+     "ermo"
+    ],
+    "cenario": "trilha",
+    "gancho": "Quem conhece o ermo reconhece o seu ofício de {oficio}.",
+    "botao": "Procurar rastros e trilhas"
+   },
+   "Animais": {
+    "tags": [
+     "animais",
+     "montaria"
+    ],
+    "cenario": "estabulo",
+    "gancho": "Os animais reagem ao seu ofício de {oficio}.",
+    "botao": "Observar o comportamento dos animais"
+   },
+   "Ciências da natureza": {
+    "tags": [
+     "natureza",
+     "estudo-de-campo"
+    ],
+    "cenario": "campo-aberto",
+    "gancho": "Para quem estuda a natureza, o seu ofício de {oficio} vale muito.",
+    "botao": "Examinar a natureza ao redor"
+   },
+   "Mar e pesca": {
+    "tags": [
+     "mar",
+     "porto"
+    ],
+    "cenario": "porto",
+    "gancho": "No porto, o seu ofício de {oficio} é bem-vindo.",
+    "botao": "Observar a água e os barcos"
+   },
+   "Estrada e correio": {
+    "tags": [
+     "estrada",
+     "mensagens"
+    ],
+    "cenario": "estalagem",
+    "gancho": "Quem vive na estrada conhece o seu ofício de {oficio}.",
+    "botao": "Perguntar por notícias da estrada"
+   },
+   "Letras e ensino": {
+    "tags": [
+     "letras",
+     "arquivos"
+    ],
+    "cenario": "biblioteca",
+    "gancho": "Entre livros e escritas, o seu ofício de {oficio} é respeitado.",
+    "botao": "Examinar os escritos"
+   },
+   "Passado e relíquias": {
+    "tags": [
+     "reliquias",
+     "antiguidades"
+    ],
+    "cenario": "ruinas",
+    "gancho": "Quem lida com o passado sabe o valor do seu ofício de {oficio}.",
+    "botao": "Examinar a relíquia"
+   },
+   "Construção": {
+    "tags": [
+     "construcao",
+     "obra"
+    ],
+    "cenario": "obra",
+    "gancho": "Numa obra, o seu ofício de {oficio} é procurado.",
+    "botao": "Avaliar a estrutura"
+   },
+   "Engenho e mecânica": {
+    "tags": [
+     "mecanismos",
+     "engenho"
+    ],
+    "cenario": "oficina",
+    "gancho": "Diante de um mecanismo, o seu ofício de {oficio} se destaca.",
+    "botao": "Examinar o mecanismo"
+   },
+   "Cuidados": {
+    "tags": [
+     "cuidados",
+     "feridos"
+    ],
+    "cenario": "casa-de-cura",
+    "gancho": "Onde há feridos, o seu ofício de {oficio} é chamado.",
+    "botao": "Cuidar de quem precisa"
+   },
+   "Comércio e contas": {
+    "tags": [
+     "comercio",
+     "contas"
+    ],
+    "cenario": "mercado",
+    "gancho": "No mercado, o seu ofício de {oficio} é bem visto.",
+    "botao": "Avaliar preços e mercadorias"
+   },
+   "Hospedagem e cuidados pessoais": {
+    "tags": [
+     "hospedagem",
+     "conversa"
+    ],
+    "cenario": "estalagem",
+    "gancho": "Na hospedaria, o seu ofício de {oficio} rende conversas.",
+    "botao": "Conversar com os frequentadores"
+   },
+   "Lei e diplomacia": {
+    "tags": [
+     "lei",
+     "corte"
+    ],
+    "cenario": "tribunal",
+    "gancho": "Onde a lei pesa, o seu ofício de {oficio} é ouvido.",
+    "botao": "Examinar os documentos e as regras"
+   },
+   "Investigação e segredos": {
+    "tags": [
+     "investigacao",
+     "segredos"
+    ],
+    "cenario": "cidade",
+    "gancho": "Quem guarda segredos teme o seu ofício de {oficio}.",
+    "botao": "Procurar pistas"
+   },
+   "Proteção e captura": {
+    "tags": [
+     "protecao",
+     "captura"
+    ],
+    "cenario": "cidade",
+    "gancho": "Quem precisa de proteção procura o seu ofício de {oficio}.",
+    "botao": "Vigiar os arredores"
+   }
+  },
+  "categorias": {
+   "Produção e ofícios": {
+    "tags": [
+     "producao"
+    ],
+    "cenario": "oficina",
+    "gancho": "O seu ofício de {oficio} é conhecido na vizinhança.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Criação e arte": {
+    "tags": [
+     "criacao"
+    ],
+    "cenario": "oficina",
+    "gancho": "O seu ofício de {oficio} atrai curiosos.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Comida e campo": {
+    "tags": [
+     "campo"
+    ],
+    "cenario": "mercado",
+    "gancho": "O seu ofício de {oficio} alimenta a vizinhança.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Natureza e animais": {
+    "tags": [
+     "natureza"
+    ],
+    "cenario": "campo-aberto",
+    "gancho": "O seu ofício de {oficio} serve em campo aberto.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Mar e estrada": {
+    "tags": [
+     "viagem"
+    ],
+    "cenario": "estalagem",
+    "gancho": "O seu ofício de {oficio} anda pelo mundo.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Saber e estudo": {
+    "tags": [
+     "estudo"
+    ],
+    "cenario": "biblioteca",
+    "gancho": "O seu ofício de {oficio} vem do estudo.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Engenharia e construção": {
+    "tags": [
+     "engenharia"
+    ],
+    "cenario": "obra",
+    "gancho": "O seu ofício de {oficio} constrói coisas que duram.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Cura e saúde": {
+    "tags": [
+     "saude"
+    ],
+    "cenario": "casa-de-cura",
+    "gancho": "O seu ofício de {oficio} salva vidas.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Comércio e serviços": {
+    "tags": [
+     "servicos"
+    ],
+    "cenario": "mercado",
+    "gancho": "O seu ofício de {oficio} atende a todos.",
+    "botao": "Usar o seu ofício de {oficio}"
+   },
+   "Lei, investigação e proteção": {
+    "tags": [
+     "ordem"
+    ],
+    "cenario": "cidade",
+    "gancho": "O seu ofício de {oficio} mantém a ordem.",
+    "botao": "Usar o seu ofício de {oficio}"
+   }
+  },
+  "excecoes": {
+   "ferreiro": {
+    "tags": [
+     "metal",
+     "forja",
+     "ferraria"
+    ],
+    "cenario": "ferraria",
+    "gancho": "Na ferraria, alguém procura um aventureiro que também entenda de {oficio}.",
+    "botao": "Pegar o martelo e examinar a forja"
+   }
+  }
+ },
+ "classes": {
+  "subgrupos": {
+   "Linha de frente": {
+    "tags": [
+     "combate-direto",
+     "defesa"
+    ],
+    "cenario": "campo-de-treino",
+    "gancho": "O treino de {papel} é reconhecido por quem luta ao seu lado.",
+    "botao": "Avaliar quem está por perto"
+   },
+   "Defensores e juramentados": {
+    "tags": [
+     "juramento",
+     "protecao"
+    ],
+    "cenario": "templo",
+    "gancho": "O juramento de {papel} pesa sobre você.",
+    "botao": "Procurar quem precisa de proteção"
+   },
+   "Lâmina e artes marciais": {
+    "tags": [
+     "duelo",
+     "disciplina"
+    ],
+    "cenario": "campo-de-treino",
+    "gancho": "Sua disciplina de {papel} não passa despercebida.",
+    "botao": "Medir a postura de quem está por perto"
+   },
+   "Furtivos": {
+    "tags": [
+     "furtividade",
+     "sombras"
+    ],
+    "cenario": "beco",
+    "gancho": "Os instintos de {papel} sentem o que se esconde por perto.",
+    "botao": "Procurar saídas e esconderijos"
+   },
+   "Arco e tiro": {
+    "tags": [
+     "distancia",
+     "pontaria"
+    ],
+    "cenario": "muralha",
+    "gancho": "O olhar de {papel} escolhe o melhor ponto de tiro.",
+    "botao": "Escolher uma posição elevada"
+   },
+   "Arcanistas": {
+    "tags": [
+     "magia",
+     "estudo-arcano"
+    ],
+    "cenario": "torre",
+    "gancho": "Os sinais do arcano chamam a atenção de {papel}.",
+    "botao": "Procurar vestígios de magia"
+   },
+   "Mente e ilusão": {
+    "tags": [
+     "mente",
+     "ilusao"
+    ],
+    "cenario": "feira",
+    "gancho": "A mente de {papel} percebe o que os outros escondem.",
+    "botao": "Ler as intenções de quem está por perto"
+   },
+   "Cura": {
+    "tags": [
+     "cura",
+     "feridos"
+    ],
+    "cenario": "casa-de-cura",
+    "gancho": "O dever de {papel} aponta para quem sofre.",
+    "botao": "Procurar quem precisa de cuidados"
+   },
+   "Fé e visão": {
+    "tags": [
+     "fe",
+     "visao"
+    ],
+    "cenario": "templo",
+    "gancho": "A fé de {papel} sente o que ronda o lugar.",
+    "botao": "Buscar sinais do sagrado"
+   },
+   "Exploração": {
+    "tags": [
+     "exploracao",
+     "ermo"
+    ],
+    "cenario": "trilha",
+    "gancho": "O faro de {papel} lê o terreno à frente.",
+    "botao": "Estudar o terreno"
+   },
+   "Feras e criaturas": {
+    "tags": [
+     "feras",
+     "natureza"
+    ],
+    "cenario": "campo-aberto",
+    "gancho": "As criaturas por perto reagem a {papel}.",
+    "botao": "Procurar sinais de criaturas"
+   },
+   "Mar": {
+    "tags": [
+     "mar",
+     "navegacao"
+    ],
+    "cenario": "porto",
+    "gancho": "O cheiro da maré chama {papel} de volta ao mar.",
+    "botao": "Observar os navios e a maré"
+   },
+   "Liderança e diplomacia": {
+    "tags": [
+     "lideranca",
+     "negociacao"
+    ],
+    "cenario": "praca",
+    "gancho": "Quem busca direção olha para {papel}.",
+    "botao": "Avaliar as lideranças do lugar"
+   },
+   "Estudo e investigação": {
+    "tags": [
+     "estudo",
+     "investigacao"
+    ],
+    "cenario": "biblioteca",
+    "gancho": "A curiosidade de {papel} fareja um mistério.",
+    "botao": "Examinar os detalhes do lugar"
+   },
+   "Engenho e arte": {
+    "tags": [
+     "engenho",
+     "arte"
+    ],
+    "cenario": "oficina",
+    "gancho": "O engenho de {papel} reconhece boas ideias.",
+    "botao": "Examinar o que há de curioso"
+   }
+  },
+  "categorias": {
+   "Combate corpo a corpo": {
+    "tags": [
+     "combate"
+    ],
+    "cenario": "campo-de-treino",
+    "gancho": "O treino de {papel} pesa na vizinhança.",
+    "botao": "Avaliar quem está por perto"
+   },
+   "Furtivos e distância": {
+    "tags": [
+     "sutileza"
+    ],
+    "cenario": "beco",
+    "gancho": "Os instintos de {papel} estão alertas.",
+    "botao": "Observar os arredores"
+   },
+   "Magia e mistérios": {
+    "tags": [
+     "misterio"
+    ],
+    "cenario": "torre",
+    "gancho": "O mistério chama {papel}.",
+    "botao": "Procurar sinais estranhos"
+   },
+   "Fé, cura e espírito": {
+    "tags": [
+     "espirito"
+    ],
+    "cenario": "templo",
+    "gancho": "O espírito de {papel} se inquieta.",
+    "botao": "Buscar sinais do sagrado"
+   },
+   "Natureza, viagem e mar": {
+    "tags": [
+     "viagem"
+    ],
+    "cenario": "trilha",
+    "gancho": "A estrada chama {papel}.",
+    "botao": "Observar o caminho"
+   },
+   "Intelecto, liderança e ofício": {
+    "tags": [
+     "intelecto"
+    ],
+    "cenario": "praca",
+    "gancho": "O intelecto de {papel} está atento.",
+    "botao": "Examinar os detalhes do lugar"
+   }
+  },
+  "excecoes": {}
+ },
+ "racas": {
+  "subgrupos": {
+   "Povos clássicos": {
+    "tags": [
+     "povo-classico"
+    ],
+    "semGancho": true
+   },
+   "Sangue lendário": {
+    "tags": [
+     "sangue-lendario"
+    ],
+    "semGancho": true
+   },
+   "Noite, sonho e artifício": {
+    "tags": [
+     "noite"
+    ],
+    "semGancho": true
+   },
+   "Felinos e aves": {
+    "tags": [
+     "bestial",
+     "felino-ave"
+    ],
+    "semGancho": true
+   },
+   "Cascos e chifres": {
+    "tags": [
+     "bestial",
+     "casco-chifre"
+    ],
+    "semGancho": true
+   },
+   "Caninos, roedores e ursos": {
+    "tags": [
+     "bestial",
+     "canino-roedor"
+    ],
+    "semGancho": true
+   },
+   "Escamados": {
+    "tags": [
+     "escamado"
+    ],
+    "semGancho": true
+   },
+   "Goblinoides": {
+    "tags": [
+     "goblinoide"
+    ],
+    "semGancho": true
+   },
+   "Artrópodes": {
+    "tags": [
+     "artropode"
+    ],
+    "semGancho": true
+   },
+   "Elementais": {
+    "tags": [
+     "elemental"
+    ],
+    "semGancho": true
+   },
+   "Florestas e fadas": {
+    "tags": [
+     "floresta-fada"
+    ],
+    "semGancho": true
+   },
+   "Pedra e águas": {
+    "tags": [
+     "pedra-agua"
+    ],
+    "semGancho": true
+   }
+  }
+ },
+ "lugaresPorCenario": {
+  "ferraria": [
+   "ferraria",
+   "forja",
+   "ferreiro",
+   "ferrador"
+  ],
+  "oficina": [
+   "oficina",
+   "atelie",
+   "carpintaria",
+   "marcenaria",
+   "tecelagem",
+   "curtume",
+   "olaria"
+  ],
+  "joalheria": [
+   "joalheria",
+   "joias",
+   "ourivesaria",
+   "lapidacao"
+  ],
+  "taverna": [
+   "taverna",
+   "bar",
+   "teatro",
+   "palco",
+   "cabare"
+  ],
+  "fazenda": [
+   "fazenda",
+   "sitio",
+   "granja",
+   "pomar",
+   "horta",
+   "curral"
+  ],
+  "trilha": [
+   "trilha",
+   "floresta",
+   "bosque",
+   "mata",
+   "montanha",
+   "serra",
+   "deserto"
+  ],
+  "estabulo": [
+   "estabulo",
+   "cocheira",
+   "canil",
+   "haras",
+   "celeiro"
+  ],
+  "campo-aberto": [
+   "campo",
+   "planicie",
+   "pradaria",
+   "descampado",
+   "vale"
+  ],
+  "porto": [
+   "porto",
+   "cais",
+   "doca",
+   "ancoradouro",
+   "estaleiro",
+   "praia"
+  ],
+  "estalagem": [
+   "estalagem",
+   "hospedaria",
+   "pousada",
+   "albergue",
+   "encruzilhada"
+  ],
+  "biblioteca": [
+   "biblioteca",
+   "arquivo",
+   "escola",
+   "academia",
+   "universidade",
+   "escritorio"
+  ],
+  "ruinas": [
+   "ruinas",
+   "ruina",
+   "tumba",
+   "cripta",
+   "escavacao",
+   "museu"
+  ],
+  "obra": [
+   "obra",
+   "canteiro",
+   "ponte",
+   "aqueduto"
+  ],
+  "casa-de-cura": [
+   "hospital",
+   "enfermaria",
+   "sanatorio",
+   "clinica",
+   "hospicio"
+  ],
+  "mercado": [
+   "mercado",
+   "bazar",
+   "emporio",
+   "armazem",
+   "loja"
+  ],
+  "tribunal": [
+   "tribunal",
+   "corte",
+   "forum",
+   "palacio",
+   "camara"
+  ],
+  "cidade": [
+   "cidade",
+   "vila",
+   "aldeia",
+   "povoado",
+   "vilarejo",
+   "bairro",
+   "burgo"
+  ],
+  "campo-de-treino": [
+   "quartel",
+   "arena",
+   "coliseu",
+   "caserna",
+   "guarnicao"
+  ],
+  "templo": [
+   "templo",
+   "igreja",
+   "capela",
+   "santuario",
+   "catedral",
+   "mosteiro",
+   "abadia"
+  ],
+  "beco": [
+   "beco",
+   "viela",
+   "ruela",
+   "esgoto",
+   "submundo",
+   "porao"
+  ],
+  "muralha": [
+   "muralha",
+   "atalaia",
+   "mirante",
+   "bastiao"
+  ],
+  "torre": [
+   "torre",
+   "observatorio",
+   "laboratorio",
+   "grimorio"
+  ],
+  "feira": [
+   "feira",
+   "circo",
+   "festival",
+   "quermesse"
+  ],
+  "praca": [
+   "praca",
+   "assembleia",
+   "salao",
+   "conselho"
+  ]
+ },
+ "vantagensPorGrupo": {
+  "alquimista": [
+   "bomba-de-fumaca",
+   "elixir-de-vigor",
+   "nariz-queimado"
+  ],
+  "arqueiro": [
+   "chuva-de-flechas",
+   "flecha-presa",
+   "dependencia-de-visao"
+  ],
+  "assassino": [
+   "veneno-de-lamina",
+   "sombra-na-multidao",
+   "mao-da-guilda"
+  ],
+  "bardo": [
+   "verso-afiado",
+   "repertorio-vasto",
+   "vaidade-de-artista"
+  ],
+  "batedor": [
+   "olho-de-aguia",
+   "passo-silencioso",
+   "aviso-a-tempo",
+   "inquietacao-de-trilha",
+   "avesso-a-multidoes"
+  ],
+  "cacador-de-monstros": [
+   "bestiario-vivo",
+   "armadilha-de-cacador",
+   "cheiro-de-sangue"
+  ],
+  "cacador-de-recompensas": [
+   "rastreador-nato",
+   "laco-de-captura",
+   "rosto-do-cartaz",
+   "bolso-vazio",
+   "alvos-vingativos"
+  ],
+  "cavaleiro": [
+   "cavalaria-treinada",
+   "armadura-de-campeao",
+   "cortesia-cega"
+  ],
+  "curandeiro": [
+   "maos-de-alivio",
+   "ervas-de-bolso",
+   "calma-no-caos",
+   "peso-do-paciente",
+   "estoque-curto"
+  ],
+  "detetive": [
+   "cena-do-crime",
+   "interrogatorio-sutil",
+   "desconfia-de-todos"
+  ],
+  "domador": [
+   "laco-com-a-fera",
+   "voz-calmante",
+   "comando-de-ataque",
+   "apego-ao-bicho",
+   "mais-bicho-que-gente"
+  ],
+  "druida": [
+   "fala-com-feras",
+   "casca-de-arvore",
+   "longe-do-verde"
+  ],
+  "duelista": [
+   "estocada-perfeita",
+   "finta-elegante",
+   "contra-ataque",
+   "vaidade-de-lamina",
+   "fama-de-desafiante"
+  ],
+  "espiao": [
+   "mascara-perfeita",
+   "escuta-de-parede",
+   "copia-de-chave",
+   "vida-dupla",
+   "segredo-guardado"
+  ],
+  "feiticeiro": [
+   "reflexo-arcano",
+   "sangue-arcano",
+   "marca-do-sangue"
+  ],
+  "ferreiro": [
+   "martelo-certeiro",
+   "arma-afiada",
+   "armadura-sob-medida",
+   "cheiro-de-forja",
+   "orgulho-da-obra"
+  ],
+  "gladiador": [
+   "golpe-teatral",
+   "rede-e-tridente",
+   "marcas-da-arena"
+  ],
+  "guardiao": [
+   "escudo-vivo",
+   "postura-firme",
+   "grito-de-guarda",
+   "dever-de-proteger",
+   "peso-da-armadura"
+  ],
+  "guerreiro": [
+   "postura-de-batalha",
+   "segundo-folego",
+   "dependente-de-equipamento"
+  ],
+  "ilusionista": [
+   "miragem",
+   "disfarce-instantaneo",
+   "distracao-brilhante",
+   "fama-de-trapaceiro",
+   "concentracao-fragil"
+  ],
+  "mago": [
+   "olho-de-arcanista",
+   "contramagia",
+   "cabeca-em-livros"
+  ],
+  "marinheiro": [
+   "pernas-do-mar",
+   "nos-e-velas",
+   "lingua-do-porto",
+   "saudade-do-mar",
+   "bebida-de-porto"
+  ],
+  "monge": [
+   "corpo-de-aco",
+   "passo-sem-peso",
+   "voto-de-silencio"
+  ],
+  "paladino": [
+   "maos-de-luz",
+   "aura-de-coragem",
+   "mal-a-vista"
+  ],
+  "pirata": [
+   "sabre-e-pistola",
+   "voz-de-capitao",
+   "maldicao-do-tesouro"
+  ],
+  "sacerdote": [
+   "palavra-de-conforto",
+   "escudo-de-fe",
+   "dizimo-pesado"
+  ],
+  "sobrevivente": [
+   "cheiro-de-perigo",
+   "improviso-de-abrigo",
+   "corpo-calejado",
+   "racao-contada",
+   "pesadelos-do-fim"
+  ],
+  "xama": [
+   "escudo-espiritual",
+   "visao-de-transe",
+   "espiritos-cobram"
+  ]
+ },
+ "gruposSemEntrada": [
+  "Acrobata",
+  "Androide",
+  "Anjo caído",
+  "Anão",
+  "Bruxo",
+  "Bárbaro",
+  "Ciborgue",
+  "Cientista",
+  "Dracônico",
+  "Elfo",
+  "Elfo negro",
+  "Engenheiro",
+  "Erudito",
+  "Explorador de ruínas",
+  "Fada",
+  "Goblin",
+  "Golem",
+  "Hacker",
+  "Inquisidor",
+  "Ladrão",
+  "Lobisomem",
+  "Lutador de rua",
+  "Mago de guerra",
+  "Meio-demônio",
+  "Mercador",
+  "Mercenário",
+  "Minotauro",
+  "Morto-vivo",
+  "Médico",
+  "Necromante",
+  "Ninja",
+  "Nobre",
+  "Orc",
+  "Patrulheiro",
+  "Pequenino",
+  "Piloto",
+  "Policial",
+  "Raposa espiritual",
+  "Samurai",
+  "Sereia ou tritão",
+  "Soldado",
+  "Vampiro",
+  "Viajante",
+  "Órfão das ruas"
+ ]
+}

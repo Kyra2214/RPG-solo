@@ -41,6 +41,8 @@ class FakeAiPlayTest {
         composeRule.onNodeWithText("Modelo").performScrollTo().performTextReplacement("fake-model")
         composeRule.onNodeWithText("Chave de API").performScrollTo().performTextReplacement("chave-falsa")
         composeRule.onNodeWithText("Salvar e usar").performScrollTo().performClick()
+        // 6.1.1: ligar o narrador externo exige confirmar o aviso de rede e cota.
+        composeRule.confirmExternalNarratorNotice()
         composeRule.onNodeWithText("Provedor ativo", substring = true).performScrollTo().assertIsDisplayed()
 
         // Ficha: usar um exemplo válido do pacote para que o motor aceite a ficha ao iniciar a campanha.

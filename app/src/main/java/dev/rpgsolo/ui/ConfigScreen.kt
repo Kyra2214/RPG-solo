@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import dev.rpgsolo.BuildConfig
 import dev.rpgsolo.R
 import dev.rpgsolo.ai.ProviderKind
 import dev.rpgsolo.ai.ProviderPreset
@@ -37,6 +39,9 @@ import kotlinx.coroutines.launch
 @Composable
 fun ConfigScreen(model: AppModel) {
     val stored = model.savedSettings()
+    val externalActive = model.externalNarratorActive()
+    // 6.1.1: ação que só roda depois de o jogador confirmar o aviso de rede e cota (null = nenhum aviso aberto).
+    var pendingExternalActivation by remember { mutableStateOf<(() -> Unit)?>(null) }
     var kind by remember {
         mutableStateOf(stored?.kind?.let { runCatching { ProviderKind.valueOf(it) }.getOrNull() } ?: ProviderKind.OPENAI_COMPATIBLE)
     }
@@ -235,14 +240,17 @@ fun ConfigScreen(model: AppModel) {
         }
         if (preset == null) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ProviderKind.values().forEach { k ->
+                ProviderKind.values().filter { it != ProviderKind.LOCAL }.forEach { k ->
                     FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text(k.label) })
                 }
             }
             OutlinedTextField(endpoint, {
                 endpoint = it
             }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.config_endpoint_label)) }, singleLine = true)
-            if (endpoint.trim().startsWith("http://", ignoreCase = true)) {
+            val loopbackDebug =
+                BuildConfig.ALLOW_LOOPBACK_HTTP &&
+                    (endpoint.trim().startsWith("http://127.0.0.1") || endpoint.trim().startsWith("http://localhost"))
+            if (endpoint.trim().startsWith("http://", ignoreCase = true) && !loopbackDebug) {
                 ErrorText(stringResource(R.string.config_http_error))
             }
             OutlinedTextField(modelName, {
@@ -293,49 +301,125 @@ fun ConfigScreen(model: AppModel) {
             ) { Text(stringResource(if (testing) R.string.config_testing_connection else R.string.config_test_connection)) }
         }
         if (preset == null || advanced) {
+            val saveNow: (Boolean) -> Unit = { acknowledged ->
+                fun parsePrice(value: String): Double? =
+                    if (value.isBlank()) {
+                        null
+                    } else {
+                        value.trim().replace(
+                            ',',
+                            '.',
+                        ).toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
+                    }
+                val input = parsePrice(inputPrice)
+                val output = parsePrice(outputPrice)
+                val cacheRead = parsePrice(cacheReadPrice)
+                val cacheCreation = parsePrice(cacheCreationPrice)
+                if ((!inputPrice.isBlank() && input == null) || (!outputPrice.isBlank() && output == null) ||
+                    (!cacheReadPrice.isBlank() && cacheRead == null) || (!cacheCreationPrice.isBlank() && cacheCreation == null)
+                ) {
+                    priceError = configPriceError
+                    saved = false
+                } else {
+                    priceError = null
+                    val baseInput = input ?: 0.0
+                    saved =
+                        model.applySettings(
+                            effKind, effEndpoint, modelName, key, effCheap, effPremium, effCache,
+                            baseInput, output ?: 0.0, cacheRead ?: baseInput, cacheCreation ?: baseInput,
+                            preset?.name.orEmpty(), freeModels.take(12).filter { it != modelName },
+                            System.currentTimeMillis(),
+                            acknowledgedNetworkNotice = acknowledged,
+                        )
+                }
+            }
             Button(
                 modifier = Modifier.fillMaxWidth(),
                 enabled =
                     !discovering && !testing &&
                         (preset == null || (modelName.isNotBlank() && modelName in freeModels.take(12))),
                 onClick = {
-                    fun parsePrice(value: String): Double? =
-                        if (value.isBlank()) {
-                            null
-                        } else {
-                            value.trim().replace(
-                                ',',
-                                '.',
-                            ).toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
-                        }
-                    val input = parsePrice(inputPrice)
-                    val output = parsePrice(outputPrice)
-                    val cacheRead = parsePrice(cacheReadPrice)
-                    val cacheCreation = parsePrice(cacheCreationPrice)
-                    if ((!inputPrice.isBlank() && input == null) || (!outputPrice.isBlank() && output == null) ||
-                        (!cacheReadPrice.isBlank() && cacheRead == null) || (!cacheCreationPrice.isBlank() && cacheCreation == null)
-                    ) {
-                        priceError = configPriceError
-                        saved = false
-                    } else {
-                        priceError = null
-                        val baseInput = input ?: 0.0
-                        saved =
-                            model.applySettings(
-                                effKind, effEndpoint, modelName, key, effCheap, effPremium, effCache,
-                                baseInput, output ?: 0.0, cacheRead ?: baseInput, cacheCreation ?: baseInput,
-                                preset?.name.orEmpty(), freeModels.take(12).filter { it != modelName },
-                                System.currentTimeMillis(),
-                            )
-                    }
+                    if (externalActive) saveNow(false) else pendingExternalActivation = { saveNow(true) }
                 },
             ) { Text(stringResource(R.string.config_save_and_use)) }
         }
+        Muted(stringResource(if (externalActive) R.string.config_local_inactive_help else R.string.config_local_active_help))
+        if (!externalActive) {
+            Muted(stringResource(R.string.config_external_off_help))
+            if (stored != null) {
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        pendingExternalActivation = {
+                            saved = model.activateExternalNarrator()
+                        }
+                    },
+                ) { Text(stringResource(R.string.config_external_activate)) }
+            }
+        }
+        Button(
+            modifier = Modifier.fillMaxWidth(),
+            enabled = externalActive,
+            onClick = {
+                model.useLocalNarrator()
+                saved = false
+            },
+        ) { Text(stringResource(R.string.config_use_local_narrator)) }
+        val (budgetLimit, budgetUsed, budgetLeft) = model.externalBudgetStatus()
+        AppCard {
+            Text(stringResource(R.string.config_external_budget_title), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.config_external_budget_status, budgetUsed, budgetLimit, budgetLeft))
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(50, 100, 150, 300, 600).forEach { option ->
+                    FilterChip(
+                        selected = budgetLimit == option,
+                        onClick = { model.setExternalDailyLimit(option) },
+                        label = { Text(stringResource(R.string.config_external_budget_option, option)) },
+                    )
+                }
+            }
+            Muted(stringResource(R.string.config_external_budget_help))
+        }
+        ModeloLocalSection(model)
         Button(modifier = Modifier.fillMaxWidth(), onClick = {
             model.forgetProvider()
             key = ""
             saved = false
         }) { Text(stringResource(R.string.config_forget_provider)) }
+        pendingExternalActivation?.let { confirm ->
+            val d =
+                if (stored != null && stored.endpoint.isNotBlank() && stored.preset == preset?.name.orEmpty()) {
+                    model.externalNarratorDisclosure(stored.endpoint, stored.preset, stored.premiumModel, stored.fallbackModels)
+                } else {
+                    model.externalNarratorDisclosure(effEndpoint, preset?.name.orEmpty(), effPremium, emptyList())
+                }
+            val where = d.host.ifBlank { stringResource(R.string.config_external_notice_host_unknown) }
+            AlertDialog(
+                onDismissRequest = { pendingExternalActivation = null },
+                title = { Text(stringResource(R.string.config_external_notice_title)) },
+                text = {
+                    Text(
+                        stringResource(R.string.config_external_notice_network, where) + "\n\n" +
+                            stringResource(
+                                if (d.freeTier) R.string.config_external_notice_quota_free else R.string.config_external_notice_quota_paid,
+                            ) +
+                            (if (d.mayTryMoreThanOneModel) "\n\n" + stringResource(R.string.config_external_notice_models) else "") +
+                            "\n\n" + stringResource(R.string.config_external_notice_fallback),
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        pendingExternalActivation = null
+                        confirm()
+                    }) { Text(stringResource(R.string.config_external_notice_confirm)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingExternalActivation = null }) {
+                        Text(stringResource(R.string.config_external_notice_cancel))
+                    }
+                },
+            )
+        }
         model.configError?.let { ErrorText(it) }
         testResult?.let { result ->
             if (result.success) {
@@ -344,7 +428,7 @@ fun ConfigScreen(model: AppModel) {
                 ErrorText(result.message)
             }
         }
-        if (saved && model.configError == null) {
+        if (saved && externalActive && model.configError == null) {
             AppCard(accent = MaterialTheme.colorScheme.tertiary) {
                 Text(stringResource(R.string.config_provider_active, maskKey(key)))
             }

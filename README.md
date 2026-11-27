@@ -8,11 +8,12 @@ Aplicativo Android nativo em Kotlin e Jetpack Compose para jogar RPG solo com um
 - Mecânica e equilíbrio dos dados: [`docs/MECANICA_DADOS.md`](docs/MECANICA_DADOS.md)
 - Plano de integração do mundo Mythralis (Fases 21 a 25, MI-01 a MI-27): [`docs/PLANO_INTEGRACAO_MYTHRALIS.md`](docs/PLANO_INTEGRACAO_MYTHRALIS.md)
 - Mundo e motor de simulação Mythralis (projeto e implementação independentes, com integração ao app): [`Mythralis/README.md`](Mythralis/README.md)
+- Roadmap do motor local + mini LLM (narrador local, narrador externo opcional) e pendências para a validação final: [`docs/ROADMAP_MOTOR_LOCAL_LLM.md`](docs/ROADMAP_MOTOR_LOCAL_LLM.md), [`docs/PENDENCIAS_VALIDACAO_FINAL_MOTOR_LOCAL.md`](docs/PENDENCIAS_VALIDACAO_FINAL_MOTOR_LOCAL.md) (42 de 42 submódulos em código, ≈99%; nada compilado nem testado nesse roadmap)
 - Estado do backup e validação desta sincronização: [`docs/ESTADO_REPOSITORIO_2026-11-14.md`](docs/ESTADO_REPOSITORIO_2026-11-14.md)
 
 ## Estado atual
 
-**Estado da validação em 14/11/2026:** a auditoria técnica estimou ≈75% (118 de 157 requisitos confirmados por inspeção; ver [`docs/relatorios/AUDITORIA_TECNICA_2026-11-14.md`](docs/relatorios/AUDITORIA_TECNICA_2026-11-14.md)). O Room está na **versão 13**; os esquemas versionados vão até o 12 (`13.json` deve ser gerado pelo build). No CI `43653473002`, Python, KtLint, WD-01, `:world:test`, suíte completa e build/upload do APK passaram. No emulador, 11 de 12 testes E2E passaram; o único restante foi o sorteio de nome não refletido imediatamente no campo/aviso. O nome agora usa estado observável do Compose, sincronizado com o rascunho; o lint local passou e a correção aguarda novo CI. Até ele passar, a validação completa está **pendente**.
+**Estado da validação em 14/11/2026:** a auditoria técnica estimou ≈75% (118 de 157 requisitos confirmados por inspeção; ver [`docs/relatorios/AUDITORIA_TECNICA_2026-11-14.md`](docs/relatorios/AUDITORIA_TECNICA_2026-11-14.md)). O Room está na **versão 14** (tabela `diario_cenas`, 4.3.1); os esquemas versionados vão até o 12 (`13.json` e `14.json` devem ser gerados pelo build). No CI `43653473002`, Python, KtLint, WD-01, `:world:test`, suíte completa e build/upload do APK passaram. No emulador, 11 de 12 testes E2E passaram; o único restante foi o sorteio de nome não refletido imediatamente no campo/aviso. O nome agora usa estado observável do Compose, sincronizado com o rascunho; o lint local passou e a correção aguarda novo CI. Até ele passar, a validação completa está **pendente**.
 
 O APK produzido pelo CI é de **debug**, destinado a testes, não uma versão release assinada para publicação na Play Store. A validação E2E em emulador não substitui a revisão visual e funcional em aparelhos físicos.
 
@@ -41,6 +42,7 @@ O histórico de validação anterior permanece disponível em [Android CI #40163
 - `engine` — estado canônico, comandos/eventos, dados, capítulos, diário e backup.
 - `rules` — catálogo, pacotes de regras, validação de fichas e criação de campanha.
 - `world` — porte Kotlin do motor de simulação do Mythralis, com testes de conformidade contra o Python; ligado ao `app` só pela escolha do mundo na nova campanha (MI-09; ver a seção Mythralis).
+- `llm-local` — módulo Android com NDK/CMake para o narrador local (ABIs `arm64-v8a` e `x86_64`). Hoje: ponte JNI com llama.cpp (tag b9999, obtida por `tools/obter_llama_cpp.sh`; não vem no repositório), provedor local, instalação do GGUF com SHA-256, a tela de gerenciamento do modelo (aba Config) e o harness da bateria Qwen2.5-1.5B × Llama 3.2 1B (`dev.rpgsolo.llm.bench`, protocolo em `docs/relatorios/BATERIA_LLM_LOCAL.md`; sem medições até haver motor e aparelho); o llama.cpp entra na 5.1.2 do `docs/ROADMAP_MOTOR_LOCAL_LLM.md`, e sem ele o modelo fica guardado e o jogo segue no narrador de frases-modelo. O narrador externo (premium) é opcional e começa desligado: só liga depois de você confirmar o aviso de rede e cota na aba Config, e há um limite diário de requisições externas ajustável (padrão 150).
 - `ai` — provedores, loop de jogo, contexto e parsing das propostas.
 - `data` — banco Room, adaptador de eventos e armazenamento privado dos documentos-fonte.
 

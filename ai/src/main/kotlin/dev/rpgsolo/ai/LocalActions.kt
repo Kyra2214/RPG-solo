@@ -55,7 +55,8 @@ object LocalActions {
             LocalAction.INN_REST to setOf("dormir na estalagem", "descansar na estalagem", "pousar", "dormir na pousada", "descansar na pousada"),
         )
 
-    private fun normalize(text: String): String =
+    /** 3.3.1: também usado pelo classificador por regras (mesma normalização de acentos e pontuação). */
+    internal fun normalize(text: String): String =
         Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "")
             .replace(Regex("[^a-z0-9 ]"), " ")

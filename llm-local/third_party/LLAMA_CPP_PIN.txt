@@ -1,0 +1,8 @@
+# 5.1.2: fixação do llama.cpp (https://github.com/ggml-org/llama.cpp, licença MIT).
+# O código-fonte NÃO está no repositório nem no ZIP (≈240 MB): obtenha com tools/obter_llama_cpp.sh, que clona a tag
+# em llm-local/third_party/llama.cpp e confere o commit e o SHA-256 da árvore (tools/verificar_llama_cpp.sh).
+# O CMake do módulo recusa configurar se a pasta existir e o pin estiver PENDENTE.
+# tag/commit: lidos de git ls-remote em 2026-11-26. tree_sha256: calculado sobre a cópia da tag (sem .git).
+tag=b9999
+commit=47c786924ad1ab7e91da2cdc72fcdb563780c2bd
+tree_sha256=308786651556c1816e02dfebbe2e22dbbee1cfa6a046bc68c725c1f869e7045b

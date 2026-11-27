@@ -187,9 +187,11 @@ private fun PlayContent(
         }
     val pendingRoll = lines.withIndex().any { (i, l) -> l.roll != null && !c.isRollRevealed(i) }
     val showsStreaming = busy && streamingText.isNotBlank()
+    // Indicador do narrador ativo (2.3.2): relido a cada jogada e ao terminar de narrar.
+    val narratorLabel = remember(version, busy) { model.narratorIndicator() }
     val feedItemCount =
         3 + (if (luckOffer != null) 1 else 0) + 1 + (if (lines.isEmpty()) 1 else visible.size) + clashes.size +
-            (if (showsStreaming) 1 else 0)
+            (if (showsStreaming) 1 else 0) + (if (narratorLabel != null) 1 else 0)
 
     LaunchedEffect(feedItemCount, pendingRoll, streamingText.length, busy) {
         if (visible.isEmpty() && !showsStreaming) return@LaunchedEffect
@@ -386,6 +388,11 @@ private fun PlayContent(
                         }
                         Text(streamingText)
                     }
+                }
+            }
+            if (narratorLabel != null) {
+                item(key = "narrador-ativo") {
+                    Text(narratorLabel, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }

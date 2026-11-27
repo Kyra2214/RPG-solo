@@ -254,6 +254,29 @@ object CharacterCreationCatalog {
         (races + subraces + hybrids + classes + professions + curses + cursedClassBranches).firstOrNull { it.id == id }
 
     /**
+     * PF-06: rótulo legível da origem de um efeito do catálogo para o cartão de rolagem ("Raça: Anão").
+     * [source] vem de [selectedEffects] (`idDaEntrada/origemDoEfeito`). O rótulo é só texto: não entra na identidade
+     * do efeito (`effectId`), então não muda a deduplicação nem o balanceamento. Entrada desconhecida devolve o texto
+     * original, para nunca esconder a origem real; o teto do mestiço livre vira "Mestiço (teto)".
+     */
+    fun originLabel(source: String): String {
+        if (source == "mestico/teto") return "Mestiço (teto)"
+        val entryId = source.substringBefore('/')
+        val entry = find(entryId) ?: return source
+        val kind =
+            when {
+                races.any { it.id == entryId } -> "Raça"
+                subraces.any { it.id == entryId } -> "Sub-raça"
+                hybrids.any { it.id == entryId } -> "Híbrido"
+                classes.any { it.id == entryId } -> "Classe"
+                professions.any { it.id == entryId } -> "Profissão"
+                curses.any { it.id == entryId } -> "Maldição"
+                else -> "Vertente"
+            }
+        return "$kind: ${entry.name}"
+    }
+
+    /**
      * Retorna somente efeitos explicitamente declarados nas escolhas atuais.
      * Não infere herança, não converte lore em regra e não deduplica efeitos de fontes distintas:
      * a política de acúmulo deve ser aplicada pelo resolvedor mecânico, não pelo catálogo.

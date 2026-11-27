@@ -54,6 +54,8 @@ class FakeAiConfigTest {
         assertTrue("o corpo enviado deve citar o modelo falso", fake.bodies.first().contains("fake-model"))
 
         composeRule.onNodeWithText("Salvar e usar").performScrollTo().performClick()
+        // 6.1.1: ligar o narrador externo exige confirmar o aviso de rede e cota.
+        composeRule.confirmExternalNarratorNotice()
         composeRule.onNodeWithText("Provedor ativo", substring = true).performScrollTo().assertIsDisplayed()
     }
 

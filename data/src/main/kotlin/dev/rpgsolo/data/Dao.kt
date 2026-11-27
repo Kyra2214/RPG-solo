@@ -156,6 +156,41 @@ interface LinhaTempoDao {
 }
 
 @Dao
+interface DiarioCenaDao {
+    @Query("SELECT * FROM diario_cenas WHERE campanhaId = :id ORDER BY ordem")
+    fun listar(id: String): List<DiarioCenaRow>
+
+    /** As [limite] cenas mais recentes, da mais antiga para a mais nova. */
+    @Query("SELECT * FROM (SELECT * FROM diario_cenas WHERE campanhaId = :id ORDER BY ordem DESC LIMIT :limite) ORDER BY ordem")
+    fun ultimas(
+        id: String,
+        limite: Int,
+    ): List<DiarioCenaRow>
+
+    @Query("SELECT COALESCE(MAX(ordem), -1) FROM diario_cenas WHERE campanhaId = :id")
+    fun ultimaOrdem(id: String): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun salvar(row: DiarioCenaRow)
+
+    /** Desfazer uma jogada: apaga as cenas com `eventoIndice` acima de [eventoIndice]. */
+    @Query("DELETE FROM diario_cenas WHERE campanhaId = :id AND eventoIndice > :eventoIndice")
+    fun apagarApos(
+        id: String,
+        eventoIndice: Int,
+    )
+
+    @Query("DELETE FROM diario_cenas WHERE campanhaId = :id AND ordem = :ordem")
+    fun apagarOrdem(
+        id: String,
+        ordem: Int,
+    )
+
+    @Query("DELETE FROM diario_cenas WHERE campanhaId = :id")
+    fun apagar(id: String)
+}
+
+@Dao
 interface FonteDao {
     @Query("SELECT * FROM fontes ORDER BY importedAt, id")
     fun listarFontes(): List<FonteRow>

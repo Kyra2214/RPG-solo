@@ -11,6 +11,8 @@ data class AiRoles(
     val cheap: AiProvider,
     val narrator: AiProvider,
     val premium: AiProvider = narrator,
+    /** false nos papéis locais ([ProviderFactory.buildLocalRoles]): o narrador não usa rede nem chave (submódulo 2.3.2). */
+    val external: Boolean = true,
 ) {
     val hasPremium: Boolean get() = premium !== narrator
 }

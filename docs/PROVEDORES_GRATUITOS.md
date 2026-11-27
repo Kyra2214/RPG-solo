@@ -1,5 +1,8 @@
 # Provedores gratuitos pré-configurados (OpenRouter e Groq)
 
+> **Opcional.** O jogo não exige chave nem rede: o narrador local é o padrão. Os provedores abaixo são uma opção premium, desligada por padrão. O botão **Usar narrador local** (aba Config) volta ao local sem apagar a chave; **Esquecer chave** apaga. Nenhuma busca de modelos roda sozinha (nem na abertura, nem após falha geral): só por toque em **Buscar/Atualizar modelos**, com limite de 6 modelos na cadeia e 12 sondas.
+> Em builds de **debug** o endpoint aceita `http://127.0.0.1` / `http://localhost` (llama-server de desenvolvimento); em release só `https://`.
+
 Na aba Config, **OpenRouter (grátis)** e **Groq (grátis)** já trazem o endereço do provedor. O usuário só cola a chave. **Personalizado** mantém o modo antigo (endpoint, modelo, modelos barato/melhor, Anthropic).
 
 ## Fluxo
@@ -27,5 +30,5 @@ Na aba Config, **OpenRouter (grátis)** e **Groq (grátis)** já trazem o endere
 ## Limites conhecidos
 
 - Modelos gratuitos mudam com frequência: se algo parar, buscar de novo.
-- A lista é guardada ao salvar; ela não se atualiza sozinha. Reservas aposentados saem da jogada pela troca automática.
+- A lista é guardada ao salvar; ela nunca se atualiza sozinha (só por toque do jogador). Reservas aposentados saem da jogada pela troca automática.
 - Não validado em rede real nem em aparelho (ver `docs/VALIDACAO_CI.md`).

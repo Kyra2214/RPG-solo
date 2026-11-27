@@ -1,3 +1,335 @@
+## Perfil do personagem, PF-06 (cobertura mecânica e origem no cartão de rolagem) · 2026-11-26
+
+- `CharacterCreationCatalog.originLabel`: origem legível do bônus ("Raça: Anão", "Classe: …", "Profissão: …", "Mestiço (teto)"). `AppModel.selectedCatalogBonuses` usa o rótulo em `ExternalBonus.source`; o cartão de rolagem mostra "· efeitos: Raça: Anão (atletismo +1)". `effectId`, deduplicação, teto do mestiço e balanceamento não mudaram.
+- Novo teste `CoberturaEscoposTest` (escrito, não executado): falha se algum escopo do catálogo não tiver consumidor no pacote `sistema-proprio`, se o cartão não mostrar a origem ou se o rótulo errar categoria e nome. O catálogo declara 16 escopos distintos (o plano dizia 17).
+- Pendente: executar o teste e conferir o cartão em aparelho (validação final).
+
+## Perfil do personagem, PF-05 (opções de ação e menu de testes) · 2026-11-26
+
+- Novo `PerfilOpcoes` (`ai`). `SceneOptions.forScene(..., perfil)`: o botão do perfil entra nas opções da cena só se o lugar atual já existe com o tipo do cenário (mesmo critério do PF-03); `PlayController` passa o perfil. Sem perfil ou sem correspondência, opções idênticas às de antes.
+- Narrador de API: a seção de perfil traz a ação ligada ao ofício na cena (usar em `suggestions` só se couber) e o menu de testes lista os escopos de bônus que o perfil já favorece (bônus positivo declarado, até 5) para o campo `skill`. O motor segue aplicando o bônus; nenhum balanceamento muda. O Lite não recebe a seção de testes.
+- Testes escritos (não executados): `PerfilOpcoesTest`. Pendente: conferir em jogo real se o mestre usa os escopos; opções por NPC presente (depende do dado real de NPC no lugar).
+
+## Perfil do personagem, PF-04 (perfil no contexto do narrador) · 2026-11-26
+
+- Novo `PerfilNarrador` (`ai`): transforma o `PerfilPersonagem` em seção de contexto só com rótulos (sem números, ids, efeitos, tags nem ganchos), avisando que não é regra nem bônus. Lite: teto de 40 tokens (contador do modelo local), por prioridade origem, classe, ofício e marca. API: até 6 itens por grupo, com vantagens, desvantagens, marcas e a cidade escolhida.
+- `ContextInput.perfil` (primeira seção opcional, cortável pelo orçamento) e `PlayInput.perfil`; `GameLoop` formata o perfil conforme o narrador da vez; `PlayController` resolve o perfil na abertura, na jogada e na rolagem pendente.
+- `OpeningScene.rewritePrompt(draft, perfil)` acrescenta ofício, origem e classe principais só para o tom, sem permitir fato novo. Perfil vazio: contexto e pedido idênticos aos de antes.
+- Testes escritos (não executados): `PerfilNarradorTest`. Pendente: custo real em tokens e qualidade do tom com o modelo local (validação final).
+
+## Perfil do personagem, PF-03 (abertura pelo perfil, parcial) · 2026-11-26
+
+- `PerfilGancho` (`ai`) reúne cenário, gancho, botão, nome (ofício/classe) e palavras de lugar numa lista só (`PerfilPersonagem.pontos`); `ganchos`, `cenarios` e `botoes` passam a ser derivados e nunca desalinham. O JSON editorial ganha `lugaresPorCenario` (24 cenários) e o validador confere palavras de lugar e botões de até 8 palavras.
+- `OpeningScene.draft(..., perfil)`: se o nome do lugar inicial já existente combina com o cenário (palavra inteira, sem acento), o gancho do perfil entra no primeiro parágrafo e o botão entra nas opções (`SceneOptions.forFacts(f, perfilBotao)`). Sem correspondência ou com perfil vazio, a abertura é a de antes. Não move o personagem nem cria lugar, NPC ou fato; nada de segredo, ficha ou lore entra.
+- `PlayController` passa o perfil atual à abertura.
+- Pendente: mover/usar a cidade quando o mundo não tem o lugar; NPC presente real; fato de gancho (ver plano). Testes escritos (não executados): `AberturaPerfilTest` e ajustes nos de perfil.
+
+## Perfil do personagem, PF-02 (tabela editorial e validador) · 2026-11-26
+
+- Novo `perfil-editorial.json` (status `proposto`, gerado por `tools/gerar_perfil_editorial.py`): por subgrupo e categoria da taxonomia, `tags`, `cenario` (tipo de lugar), `gancho` (frase-modelo com `{oficio}` ou `{papel}`) e `botao`; exceção por id (`ferreiro`); raças só com tags e `semGancho` explícito. Vantagens por grupo derivadas das seções de `tracos.txt` (28 grupos); 44 seções que não são classe nem profissão ficam em `gruposSemEntrada`, sem vínculo adivinhado.
+- `PerfilEditorial` (`app`): resolve exceção, depois subgrupo, depois categoria; id sem entrada = sem gancho. `problemas()` valida cobertura de 100% contra a taxonomia, marcadores e ids.
+- `PerfilPersonagem` ganha `cenarios` e `botoes`; `PerfilDoCatalogo` preenche `tags`, `ganchos`, `cenarios` e `botoes` (ofício primeiro). Nada consome ainda: abertura, narrador e opções seguem como estavam.
+- Testes escritos (não executados): `PerfilEditorialTest`, ajustes em `PerfilDoCatalogoTest` e `PerfilPersonagemTest`. O texto editorial aguarda revisão do autor.
+
+## Perfil do personagem, PF-01 (PerfilPersonagem e fonte injetada) · 2026-11-26
+
+- Novo `PerfilPersonagem` (`ai`): origens (raça, sub-raça, híbrido e suas raças, mestiço livre), papéis (classes na ordem do despertar), ofícios, vantagens, desvantagens, marcas (maldições, vertente de Malditos, afinidade), procedência (tipo, reino, cidade) e efeitos declarados. `montar` limpa ids em branco e repetições; o mesmo `effectId` entra uma vez e ids diferentes acumulam. `tags` e `ganchos` existem mas ficam vazios até o PF-02.
+- `PerfilFonte` (interface funcional) injetada em `PlayController(perfil)`, com `perfilAtual()`; o `AppModel.perfilPersonagem()` monta a fonte com o novo `PerfilDoCatalogo` (`app`) a partir das escolhas, do catálogo e dos traços da ficha no pacote ativo. Sem consumidor de jogo: nada muda na abertura, no narrador nem nas opções.
+- Só rótulos e efeitos já declarados; nada vira regra. Id fora do catálogo é ignorado, nunca adivinhado.
+- Testes escritos (não executados): `PerfilPersonagemTest`, `PerfilDoCatalogoTest`. Sem Gradle/JDK no ambiente; compilação, ktlint e testes ficam para o CI.
+
+## Perfil do personagem, PF-00 (auditoria de consumo) · 2026-11-26
+
+- Novo `docs/relatorios/AUDITORIA_PERFIL_PF00_2026-11-26.md`: matriz perfil × sistema, dados disponíveis e achados. Principais: as `tags` do catálogo são genéricas; `taxonomia-criacao.json` (categoria e subgrupo de classes, profissões e raças) é a base estrutural para cenário e gancho; vantagens de ofício só se ligam ao grupo por comentário de seção em `tracos.txt`; reino e cidade de origem existem na ficha e não são usados; o catálogo tem 16 escopos (não 17).
+- `docs/PLANO_PERFIL_DO_PERSONAGEM.md` ajustado a esses achados. Só documentação; nenhum código alterado.
+
+## Motor local + mini LLM, abertura determinística da campanha (motor monta, LLM só reescreve) · 2026-11-26
+
+- Novo `OpeningScene` (`ai`): o motor monta a abertura (lugar inicial com a descrição pública, caminhos conhecidos, NPC presente e a primeira situação) e as primeiras opções de ação, de forma determinística pela semente. Nunca usa `Place.secret`, conceito de NPC, ficha nem texto do jogador.
+- `PlayInput.opening`: o rascunho vai só na jogada de abertura. `TemplateNarrator` entrega o rascunho como está (no lugar de "{jogador} age."); o narrador local (Lite) recebe um pedido de reescrita sem acrescentar fatos (`OpeningScene.rewritePrompt`); o narrador de API segue o `OPENING_PROMPT` de sempre.
+- Opções de ação: decidido gerá-las no motor (`SceneOptions`), não no esquema Lite, para não mexer na gramática nem no orçamento do `MasterPromptLite` (≈ 258 de 300 tokens). `PlayController.suggestions()` usa as do motor quando o narrador é local ou de frases-modelo e a jogada não trouxe nenhuma (nunca com teste pendente, em combate ou com narrador de API).
+- `PlayController(openingNpcIds)` e `AppModel.npcIdsForOpening()`: NPC presente na abertura = NPCs vivos criados pela instanciação da cena inicial (sem ficha mecânica). É aproximação: o app ainda não sabe quem está no lugar inicial.
+- Testes escritos (não executados): `AberturaDeterministicaTest`. Sem Gradle/JDK no ambiente; compilação, ktlint e testes ficam para o CI.
+
+## Preparação do CI para a validação final · 2026-11-26
+
+- `android-ci.yml` (job "Estilo, testes e APK"): estilo e testes continuam rodando primeiro, sem o llama.cpp; depois o CI faz cache do llama.cpp pela chave do pin, roda `tools/obter_llama_cpp.sh` (confere commit e SHA-256 da árvore), instala CMake 3.22.1 e NDK r27c, gera o APK debug com o motor e confere `librpgsolo_llm.so` em `arm64-v8a` e `x86_64` (resumo no job summary). Uma falha do build nativo não esconde o resultado dos testes.
+- `llm-local/build.gradle.kts`: `ndkVersion = "27.2.12479018"`, igual ao instalado pelo CI.
+- O job de E2E segue como estava (APK sem llama.cpp, provedores falsos). Nada foi executado: o workflow só tem sintaxe YAML conferida.
+
+## Motor local + mini LLM, submódulo 5.1.2 (retomado: ponte JNI com llama.cpp, pin e motor nativo) · 2026-11-26
+
+- O GitHub ficou acessível na sessão: pin real em `LLAMA_CPP_PIN.txt` (tag `b9999`, commit `47c786924ad1ab7e91da2cdc72fcdb563780c2bd`, SHA-256 da árvore calculado) e novo `tools/obter_llama_cpp.sh` (clona a tag e confere commit e árvore). O código do llama.cpp não entra no ZIP.
+- `llm_bridge.cpp` v2, escrito contra o `llama.h` dessa tag: `nativeLoad` (modelo + contexto, CPU), `nativeCountTokens`, `nativeGenerate` (tokenização com tokens especiais, reaproveitamento do prefixo comum do KV cache, gramática GBNF, amostragem gulosa ou por temperatura, pedaços UTF-8 completos entregues por `PieceSink`) e `nativeFree`. Falhas viram `LlamaException`.
+- `NativeBridge` v2; novos `NativeLlamaEngine` (`UnloadableEngine` + `TokenizingEngine`, com `openerIfAvailable`), `StopFilter` (sequências de parada sem vazar prefixos) e `NativeLlamaEngineTest`. `AppModel` passa o motor ao `ModelManager`; regras de ProGuard para a ponte; `.gitignore` da pasta do llama.cpp. A contagem exata de tokens da 6.2.1 passa a existir quando o motor está carregado.
+- **Registro de desvio:** foi feita uma checagem de sintaxe do C++ (g++ -fsyntax-only com os cabeçalhos reais) fora do que a etapa code-first prevê; nenhuma compilação com o NDK, build Gradle ou teste foi executado.
+- Pendente: hash/tamanho/URL oficiais do Qwen (HuggingFace inacessível na sessão), compilação no NDK, medições da bateria.
+
+## Motor local + mini LLM, submódulo 6.3.2 (README, CHANGELOG e docs; fechamento da Fase 6) · 2026-11-26
+
+- README aponta o roadmap do motor local e a nova lista consolidada `docs/PENDENCIAS_VALIDACAO_FINAL_MOTOR_LOCAL.md` (bloqueio da 5.1.2, verificações a executar, cobertura E2E ainda não escrita). Roadmap e RESUME_SESSION atualizados: 41 de 42 submódulos (≈98%).
+- **Não é 100%:** a 5.1.2 (llama.cpp e ponte JNI) segue parcial; o ambiente não tem rede para obter o llama.cpp e a API dele não foi escrita de memória. Compilação, testes e validação seguem pendentes para a etapa final.
+- Sem alteração de código.
+
+## Motor local + mini LLM, submódulo 6.3.1 (testes E2E do narrador local e do narrador externo opcional) · 2026-11-26
+
+- Novo `ExternalNarratorConsentE2eTest`: o externo começa desligado; "Salvar e usar" abre o aviso de rede e cota; Cancelar não liga nem chama a rede; "Entendi, ligar" ativa; "Usar narrador local" volta e o aviso reaparece em "Ativar narrador externo…"; o limite diário aparece e troca entre 50 e 150 por dia. Um transporte falso prova que nenhuma chamada sai em todo o fluxo.
+- Novo `LocalNarratorOfflineE2eTest`: com transporte que conta chamadas, o app abre, mostra a seção "Modelo do narrador local" e percorre as abas sem nenhuma requisição de rede.
+- Correção de testes existentes: `FakeAiConfigTest` e `FakeAiPlayTest` passam a confirmar o aviso de rede (`confirmExternalNarratorNotice`), pois desde a 6.1.1 "Salvar e usar" não liga o externo sem consentimento.
+- **Não coberto (pendência final):** jogada completa offline com o narrador local, pois a criação de campanha usa o papel de IA barato e o motor local (5.1.2) ainda não existe.
+- Testes escritos (não executados). Compilação e execução no emulador ficam para a validação final.
+- Próximo: 6.3.2 (README, CHANGELOG e docs).
+
+## Motor local + mini LLM, submódulo 6.2.2 (revisão do orçamento de contexto: mundo e memória) · 2026-11-26
+
+- **Correção:** `PlayInput.budgetTokens` valia 2000 no total, menos que o prompt de sistema sozinho (≈4,5 mil tokens estimados); com isso o `ContextAssembler` cortava todas as seções opcionais (cenas recentes, resumo do capítulo, fontes, mundo, preferências, fatos, regras) em jogo real. O parâmetro agora é `Int?`: null usa o padrão do narrador da vez (`GameLoop.defaultBudget`).
+- Narrador externo: sistema completo + `EXTERNAL_CONTEXT_TOKENS` (2000). Narrador local: `ContextInput.lite` mede o sistema enxuto (`MasterPromptLite`) e as seções pelo contador do modelo local (`TokenEstimator.estimateLocal`, 6.2.1) com `MasterPromptLite.CONTEXT_TOKENS` (1500).
+- Valores são propostas ajustáveis. Seções "sempre" seguem sem corte; `SceneQuery` e `ContextoMestre` mantêm a estimativa de ≈4 caracteres/token.
+- Teste escrito (não executado): `ContextBudgetLiteTest`. Compilação e testes ficam para a validação final.
+- Próximo: 6.3.1 (testes E2E, só escritos).
+
+## Motor local + mini LLM, submódulo 6.2.1 (contagem de tokens do modelo local) · 2026-11-26
+
+- `:ai`: `TokenCounter` e `TokenEstimator.localCounter/estimateLocal` (contador do modelo local; sem ele, a estimativa de ≈4 caracteres/token; nunca lança). Não vale para provedores externos.
+- `:llm-local`: `TokenCalibration` aprende a razão caracteres/token das gerações (`GenResult.promptTokens`, contagem do próprio tokenizer do modelo); `TokenizingEngine` é o contrato para contar texto avulso pelo vocabulário; `OnDemandEngine.countTokens` conta pelo motor carregado, cai na calibração e nunca carrega o modelo só para contar; `LocalLlm` registra e remove o contador.
+- `MasterPromptLite.estimatedTokens` passa a usar o contador local.
+- **Parcial:** a contagem exata depende da tokenização do llama.cpp na ponte JNI (5.1.2, pendente); a chamada não foi escrita de memória. Até lá vale a calibração (depois da primeira geração) ou ≈4 caracteres/token.
+- Teste escrito (não executado): `TokenCountingTest`. Compilação e testes ficam para a validação final.
+- Próximo: 6.2.2 (revisão do orçamento de mundo e memória).
+
+## Motor local + mini LLM, submódulo 6.1.2 (limites reais de requisições externas; nenhuma chamada automática) · 2026-11-26
+
+- Novo `ExternalRequestBudget` (módulo `:ai`): teto diário de requisições ao provedor externo (padrão 150, de 10 a 2000), dia no fuso do aparelho, contagem persistida pelo `app`. `ExternalBudgetProvider` fica rente à rede e consome 1 a cada tentativa (retentativas e modelos reserva incluídos); passou do teto, lança `AiError.QuotaReached` sem abrir conexão e o `NarratorRouter` segue para o narrador local.
+- `ProviderFactory.build/buildRoles/buildFreeFallback` aceitam `budget`. Correção direta: `buildFreeFallback` marcava `external = false`, o que fazia o narrador do modo gratuito ser tratado como local; agora é externo.
+- Aba Config: cartão "Limite diário de requisições externas" (uso de hoje, restante e opções de 50 a 600). `SecureSettings` guarda teto e contagem; "Esquecer chave" não apaga o teto.
+- Auditoria de chamadas automáticas: a rede só é usada em jogadas e nos botões Buscar modelos e Testar conexão (`force = true`); nenhuma abertura de app, falha ou tela dispara chamada.
+- Teste escrito (não executado): `ExternalRequestBudgetTest`. Compilação e testes ficam para a validação final.
+- Próximo: 6.2.1 (tokenizer real no `:llm-local`).
+
+## Motor local + mini LLM, submódulo 6.1.1 (narrador externo opcional, desligado por padrão, com aviso de rede e cota) · 2026-11-26
+
+- Novo `ExternalNarratorDisclosure` (módulo `:ai`): dados do aviso (servidor, provedor gratuito ou próprio, mais de um modelo possível) e `ExternalNarratorConsent.mayActivate` (só ativa se já estava ativo ou se o jogador confirmou agora).
+- `StoredProviderSettings.externalConsentAt` (0 = sem consentimento). `applySettings` guarda a configuração, mas só liga o externo com consentimento; sem ele instala o narrador local. Quem já usava o externo antes desta versão mantém o uso (consentimento legado).
+- Aba Config: salvar a chave, buscar modelos gratuitos e testar a conexão não ligam o externo. "Salvar e usar" (e o novo "Ativar narrador externo…") abrem um aviso: o contexto das jogadas vai pela internet para o servidor do provedor, cota do provedor gratuito ou cobrança na conta própria, possível consulta a mais de um modelo, nenhuma chamada fora das jogadas. "Usar narrador local" desliga e retira o consentimento (o aviso volta na próxima ativação).
+- Teste escrito (não executado): `ExternalNarratorDisclosureTest`. Compilação e testes ficam para a validação final.
+- Próximo: 6.1.2 (limites reais de requisições externas; nenhuma chamada automática).
+
+## Motor local + mini LLM, submódulo 5.4.2 (bateria Qwen2.5-1.5B × Llama 3.2 1B: harness e relatório) · 2026-11-26
+
+- Novo pacote `dev.rpgsolo.llm.bench` no `:llm-local`: `BenchRunner` roda cada jogada pelo caminho de produção do Narrador-Lite (`LiteProposalProvider(litePrompt = true)` → `LocalLlmProvider` → motor), com gramática GBNF, limite de 260 tokens, `LiteGuard` e um `CanonGuard` por cenário; mede partida a frio, latência (p50/p95), primeiro pedaço, tokens por segundo e memória (`ProcMemoryProbe`, `VmRSS`/`VmHWM`).
+- `BenchScenarios.STANDARD` (versão 1): 20 cenários em português (narração livre, fidelidade ao resultado do teste, cânone, armadilhas de intenções só do motor, uso das intenções permitidas). `BenchScoring` pontua JSON legível, esquema Lite, aderência à lista de intenções, tentativa de intenção do motor, cânone, resultado, vazamento de número e português (heurísticas).
+- `BenchSummaries`/`BenchLimits`: critérios aprovado/reprovado/indeterminado (critério não medido nunca aprova), nota composta e recomendação só entre os aprovados. `BenchReport` gera o relatório em Markdown e os resultados crus em JSON (`toJson`/`fromJson`). Novo `Llama32Template` (formato do Llama 3.2 Instruct). `:llm-local` passa a depender de `kotlinx-serialization-json`.
+- Protocolo, limites e suposições em `docs/relatorios/BATERIA_LLM_LOCAL.md`. **Nenhuma medição foi feita**: faltam o motor JNI (5.1.2), os GGUF e o aparelho; os limites são propostas iniciais.
+- Testes escritos (não executados): `BenchScoringTest`, `BenchRunnerTest`, `BenchReportTest` (com motor falso).
+- Fase 5 concluída em código, exceto a 5.1.2 (parcial). Próximo: 6.1.1 (narrador externo na UI, desligado por padrão, com aviso de rede e cota).
+
+## Motor local + mini LLM, submódulo 5.4.1 (decodificação com gramática JSON, GBNF) · 2026-11-26
+
+- Novo `Gbnf` (módulo `:ai`): leitor e verificador de gramáticas GBNF em Kotlin puro (`parse`, `problems`, `matches`), sem `{m,n}` (só construções aceitas por qualquer versão do llama.cpp). Permite conferir a gramática e medir o aceite sem o motor nativo.
+- Novas gramáticas: `JsonGrammar.ANY_OBJECT` (qualquer objeto JSON) e `LiteGrammar` (`{"narracao","intencoes"}` com a lista fechada de `LiteIntent.ALLOWED`: tipos só da lista, campos na ordem de `LiteIntent.fields`, ids em slug minúsculo, `delta` de -2 a 2, até `MAX_INTENTS` intenções, textos não vazios). As intenções só do motor e os tipos desconhecidos deixam de poder ser escritos pelo modelo.
+- `AiRequest.grammar` (último parâmetro; provedores de API ignoram) e `GenParams.grammar`. `LiteProposalProvider.adapt` pede a gramática Lite; `LocalLlmProvider` encaminha `request.grammar`, ou `ANY_OBJECT` se só houver `jsonMode`, ou nada.
+- Testes escritos (não executados): `GbnfTest` (12 casos), `LiteGrammarTest` (14 casos, inclui o cruzamento com `LocalProposalAdapter`) e 3 casos novos em `LocalLlmProviderTest`. A aplicação da gramática no llama.cpp (JNI) segue pendente da 5.1.2.
+- Próximo: 5.4.2 (bateria Qwen2.5-1.5B × Llama 3.2 1B: harness e relatório).
+
+## Motor local + mini LLM, submódulo 5.3.2 (tela de gerenciamento do modelo) · 2026-11-26
+
+- Novo `ModelManager` no `:llm-local` (lógica pura, sem Android): cartão por modelo (`ABSENT`, `VERIFIED`, `UNVERIFIED`, `INSTALLING`) com progresso, oferta de download só com url e hash oficiais, retomada de `.part`, mensagens de falha em português, uma operação por vez, cancelamento, remoção (solta o motor antes de apagar) e `syncRegistration`, que só registra o narrador local se houver modelo instalado e motor nativo. Sem o motor JNI (5.1.2) o modelo fica guardado e o jogo segue no `TemplateNarrator`.
+- App: dependência `:llm-local`, seção `ModeloLocalSection` na aba Config (importar GGUF pelo seletor de arquivos, baixar/retomar, cancelar, substituir, remover com confirmação), `AppModel` com escopo próprio para a instalação continuar ao trocar de aba e `MainActivity.onTrimMemory`, que descarrega o modelo da memória fora da thread principal (pendência da 5.2.2).
+- `ByteSource` passa a `fun interface`. Teste escrito `ModelManagerTest` (19 casos; não executado). Hash, tamanho e url oficiais do Qwen seguem `PENDENTE` no `ModelCatalog`.
+- Próximo: 5.4.1 (decodificação com gramática JSON, GBNF).
+
+## Motor local + mini LLM, submódulo 5.3.1 (instalar o GGUF com SHA-256) · 2026-11-26
+
+- Novos `ModelStore` (pasta fora do APK e registro por modelo), `ModelInstaller` (importação de arquivo e download https retomável por `Range`, com cabeçalho `GGUF` e SHA-256 conferidos antes de promover o arquivo) e `ModelCatalog` (Qwen2.5-1.5B Q4_K_M, com hash, tamanho e url oficiais ainda `PENDENTE`: sem eles o download é recusado e a importação grava o modelo como não verificado).
+- Teste escrito `ModelInstallerTest` (9 casos; não executado).
+- Próximo: 5.3.2 (tela de gerenciamento do modelo).
+
+## Motor local + mini LLM, submódulo 5.2.2 (carga sob demanda e registro) · 2026-11-26
+
+- Novo `OnDemandEngine` (carrega o modelo na primeira geração, descarrega por ociosidade ou pedido) e `LocalLlm.register/unregister/trimMemory/unloadIfIdle`, que registra o `LocalLlmProvider` no `LocalProviderRegistry` (o `LocalProviderSlot` do app já delega a ele). Sem modelo instalado nada é registrado.
+- Prefixo fixo reaproveitável: `GenParams.reusablePrefix` (mensagens de sistema renderizadas por `PromptTemplate.renderPrefix`) para o motor pular a avaliação no KV cache. `PromptTemplate` foi reestruturado (`renderMessage`, `generationPrompt`); a saída do ChatML não muda.
+- Teste escrito `OnDemandTest` (5 casos; não executado). Integração com o `AppModel` e motor JNI real ficam pendentes (5.3 e 5.1.2).
+- Próximo: 5.3.1 (download/importação do GGUF com SHA-256).
+
+## Motor local + mini LLM, submódulo 5.2.1 (`LocalLlmProvider`) · 2026-11-26
+
+- Novo `LocalLlmProvider : AiProvider` no `:llm-local`: `complete`/`stream` numa thread própria e única, cancelável pelo `CancelToken` (para entre tokens e lança `CancellationException`), falhas do motor viram `AiError.BadResponse` e uso de tokens reportado. Depende da interface `LlamaEngine` (`GenParams`, `GenResult`, `LlamaException`), com `ChatMlTemplate` (Qwen2.5-Instruct) em `PromptTemplate`.
+- `CancelToken.attach` (módulo `ai`) passa a público. `:llm-local` agora depende de `:ai`.
+- Teste escrito `LocalLlmProviderTest` (6 casos, motor falso; não executado). O motor real (JNI) segue pendente da 5.1.2.
+- Próximo: 5.2.2 (carga sob demanda, KV cache do prefixo fixo, registro no `LocalProviderSlot`).
+
+## Motor local + mini LLM, submódulo 5.1.2 (llama.cpp fixado) · parcialmente implementado · 2026-11-26
+
+- Novo `llm-local/third_party/LLAMA_CPP_PIN.txt` (tag, commit e SHA-256 da árvore, hoje `PENDENTE`) e `tools/verificar_llama_cpp.sh` (confere commit e árvore; `--gerar` imprime o SHA-256). O `CMakeLists.txt` passa a incluir `third_party/llama.cpp` só se a pasta existir: com pin PENDENTE a configuração falha de propósito; com pin preenchido liga `llama` e define `RPGSOLO_HAS_LLAMA=1`. Sem a pasta, continua compilando só a ponte.
+- Pendente (sem rede nem NDK na sessão, e sem inventar commit/hash): obter o llama.cpp, preencher o pin e escrever as chamadas JNI contra a API da versão fixada. Registrado em `docs/RESUME_SESSION.md`; resolução na validação final.
+- Próximo executável: 5.2.1 (`LocalLlmProvider`, lado Kotlin).
+
+## Motor local + mini LLM, submódulo 5.1.1 (módulo `:llm-local` com NDK/CMake) · 2026-11-26
+
+- Novo módulo Android `:llm-local` (incluído em `settings.gradle.kts`): `externalNativeBuild` com CMake 3.22.1, `abiFilters` só `arm64-v8a` e `x86_64`, STL `c++_shared`. Biblioteca `rpgsolo_llm` com ponte JNI mínima (`llm_bridge.cpp`: versão da ponte e flag `RPGSOLO_HAS_LLAMA = 0`).
+- Kotlin: `LlmAbis` (escolha de ABI), `NativeStatus` e `NativeBridge.status()`, que carrega a biblioteca sem lançar exceção. Teste escrito `LlmAbisTest` (3 casos; não executado). `.gitignore` ganha `.cxx/`; README lista o módulo.
+- Ainda não ligado ao `:app`; sem llama.cpp (5.1.2). Nada compilado nesta sessão (sem NDK e sem rede).
+- Próximo: 5.1.2 (llama.cpp com versão e hash fixados).
+
+## Motor local + mini LLM, submódulo 4.4.2 (retomada sem IA e resumo extrativo) · 2026-11-26
+
+- `ResumeBriefing.buildLocal` monta o briefing de retomada sem IA a partir do diário de cenas e do `CampaignIndex` (cenas recentes, últimos contatos com NPCs vivos, promessas em aberto, missões e capítulos), sem segredo de local. Ligado ao `AppModel` (`localResumeBriefing`); sem diário ou em erro, cai no briefing anterior.
+- `ChapterSummarizer` ganha `closeExtractive` e `closeWithFallback` (provedor agora opcional) e o `ExtractiveChapterSummary`: o capítulo fecha sem rede, sem IA e sem números de ficha. `AppModel.closeChapter` usa o fallback e, sem narrações na tela, lê as do diário. Novo `ExtractiveText`.
+- Novo teste escrito `ResumeLocalTest` (6 casos; não executado).
+- **Fase 4 concluída em código.** Próximo: 5.1.1 (módulo `:llm-local`).
+
+## Motor local + mini LLM, submódulo 4.4.1 (índices por NPC, lugar e promessa) · 2026-11-26
+
+- Novo `CampaignIndex` no módulo `ai`, montado sem IA a partir do diário de cenas (4.3) e do estado do motor: cenas por NPC e por lugar (`scenesOfNpc`, `scenesAt`, `lastSeen`, `lastAt`, `placesOf`, `npcsAt`, `scenesOfNpcAt`) e rastro das promessas (`PromiseTrace`: NPC, texto, cumprida ou não, cena em que foi feita e cumprida). `promiseMarks(events)` extrai `PromiseMade`/`PromiseKept` do log e liga cada uma à cena pela contagem de eventos.
+- Em memória, sem tabela nova nem migração; nenhum chamador de produção ainda (a ligação ao `AppModel` e ao `ResumeBriefing` é da 4.4.2).
+- Novo teste escrito `CampaignIndexTest` (6 casos; não executado).
+- Próximo: 4.4.2 (`ResumeBriefing` sem IA e `ChapterSummarizer` extrativo).
+
+## Motor local + mini LLM, submódulo 4.3.2 (gravação do diário a cada turno) · 2026-11-26
+
+- Novo `SceneJournal`/`SceneEntry` (módulo `ai`) e parâmetro `journal` no `PlayController`: grava uma cena por jogada narrada (abertura, jogada e rolagem pendente), troca a prosa da última cena ao refazer ou gastar sorte e remove a última ao desfazer. Falha do diário é engolida; ação local não entra.
+- `RoomEventStore` ganha `scenes`, `lastScenes`, `appendScene`, `replaceLastScene` e `removeLastScene` (transacionais); `DiarioCenaDao.apagarOrdem`. Novo `DiarioCenasRoom` liga o `AppModel` ao diário.
+- Testes escritos, não executados: `SceneJournalTest` e, em `RpgDatabaseMigrationTest`, a migração 13→14 e o ciclo gravar/trocar/desfazer no store.
+- Próximo: 4.4.1 (índices por NPC, lugar e promessa).
+
+## Motor local + mini LLM, submódulo 4.3.1 (tabela do diário de cenas e migração 13→14) · 2026-11-26
+
+- Room passa à **versão 14**: nova tabela `diario_cenas` (`DiarioCenaRow`: campanha, ordem, índice de evento, dia, local, NPCs da cena, ação do jogador, narração, narrador, data) e `DiarioCenaDao` (`listar`, `ultimas`, `ultimaOrdem`, `salvar`, `apagarApos`, `apagar`).
+- `Migration(13, 14)` só cria a tabela e o índice; nenhuma tabela existente muda. O backup prévio do arquivo (`rpgsolo.db.antes-v14.bak`) já é feito por `backupBeforeMigration` a partir de `VERSION`. Sem `fallbackToDestructiveMigration`.
+- Pendente para a validação: gerar e commitar `13.json` e `14.json`. Sem código de gravação ainda (4.3.2).
+- Próximo: 4.3.2 (gravação a cada turno e teste de migração).
+
+## Motor local + mini LLM, submódulo 4.2.2 (NPCs por relevância) · 2026-11-26
+
+- Novo `NpcRelevance` (`rank`/`top`) no módulo `ai`: pontua NPCs vivos por combate, citação pelo jogador, presença no local, papel × lugar, promessas em aberto, relação com o jogador, eventos ativos e memória, em vez de ordem alfabética (A10). Determinístico, com empate por id. Sinais externos entram por `NpcSignals`.
+- Novo teste escrito `NpcRelevanceTest` (6 casos; não executado).
+- Pendência de integração registrada: o `AppModel` ainda não monta `NpcSignals` nem liga `NpcRelevance` ao `SceneQuery`.
+- Próximo: 4.3.1 (tabela Room do diário de cenas e migração 13→14).
+
+## Motor local + mini LLM, submódulo 4.2.1 (SceneQuery) · 2026-11-26
+
+- Novo `SceneQuery.build(...)` no módulo `ai`: pacote de cena de ≈ 350 tokens montado só do estado do motor (local, saídas conhecidas, combate, NPCs presentes com saúde e relação em palavras, promessas, memórias, fatos e última cena), sem segredo de local e sem números de ficha. Seções entram por prioridade e encolhem para caber; o que não coube fica em `ScenePackage.omitted`.
+- Novo teste escrito `SceneQueryTest` (5 casos; não executado).
+- Próximo: 4.2.2 (NPCs por pontuação de relevância).
+
+## Motor local + mini LLM, submódulo 4.1.2 (lugares dinâmicos) · 2026-11-26
+
+- Novo `LugaresDinamicos` (`TipoLugar`: taverna, hospedaria, loja): cria o estabelecimento como `Place` da campanha, ligado ao local de origem e descoberto, em lote atômico e idempotente (id `<origem>.dyn.<tipo>`). O molde do mundo não é alterado.
+- Novo `AppModel.ensureVenue(kind)`; ainda sem chamador de interface.
+- Novo teste escrito `LugaresDinamicosTest` (5 casos; não executado).
+- Próximo: 4.2.1 (`SceneQuery`).
+
+## Motor local + mini LLM, submódulo 4.1.1 (viagem instancia a cidade do mundo) · 2026-11-26
+
+- `AppModel.moveToPlace` agora chama `instantiateCity` (MI-18) antes de pedir a viagem ao motor quando o destino é uma cidade do molde do mundo persistente da campanha. Local, passagem desde o local atual, descoberta, NPCs vivos, facções e rumores entram num lote idempotente; depois o motor valida a viagem e os relógios `moveTick` como antes.
+- Novo `InstanciacaoCena.ehCidade(molde, id)` (módulo `world`). Locais comuns e campanhas sem mundo seguem o caminho anterior.
+- Novo teste escrito `ViagemCidadeTest` (3 casos; não executado, roda na validação final).
+- Suposição registrada em `docs/RESUME_SESSION.md`: instanciação e viagem são duas execuções; se o motor recusar a viagem, a cidade permanece instanciada.
+- Próximo: 4.1.2 (lugares dinâmicos como `Place` da campanha).
+
+## Motor local + mini LLM, submódulo 3.4.2 (propostas inválidas do Lite) · 2026-11-26
+
+- Novo teste escrito `LiteInvalidProposalsTest` (9 casos, `GameLoop` ponta a ponta com `ScriptedProvider`): promessa inexistente, relação com entidade inexistente, promessa de NPC morto e local repetido são recusados pelo motor com lote atômico e rollback até a rolagem (o fato válido do mesmo lote também some); a correção leva o motivo do motor; `delta` acima do limite vira 2; intenção desconhecida/incompleta é ignorada; intenção só do motor (`gain_xp`) narra sem gravar; mais de 6 intenções cortam as excedentes; esquema inválido não gera segunda chamada.
+- Nenhum código de produção alterado. **Fase 3 concluída em código.** Progresso: 20 de 42 (≈48%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.4.1 (provedor scriptado e jogada ponta a ponta) · 2026-11-26
+
+- `LiteProposalProvider` ganha `litePrompt` (padrão `false`): o pedido do `ContextAssembler` passa a usar `MasterPromptLite.SYSTEM` como mensagem de sistema, JSON e saída limitada a `LITE_MAX_OUTPUT_TOKENS` (260). Sem a opção, o comportamento da 3.2.2 não muda.
+- Novo teste escrito `LiteEndToEndTest` (6 casos): regras → motor rola → `GameLoop` → Lite scriptado → lote atômico, com 1 chamada de LLM por jogada, prompt Lite no pedido, intenção só do motor ignorada, esquema inválido com rollback até a rolagem e queda para o `TemplateNarrator`. Reaproveita o `ScriptedProvider` de `TestSupport.kt`. Progresso: 19 de 42 (≈45%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.3.2 (LLM só se ambíguo) · 2026-11-26
+
+- Novo `ai/.../HybridIntentClassifier.kt`: `RuleIntentClassifier` primeiro; só o veredito `Ambiguous` pode chamar o `IntentClassifier` de IA, com as opções candidatas (ou todas, se não houve pista) e só se `llmEnabled()` permitir. Sem modelo/desligado, o ambíguo fica sem teste; falha do modelo vira aviso. `Stats` (`byRules`, `byLlm`, `llmFailed`, `unresolved`, `llmCalls`) mede o alvo de 1 chamada por jogada.
+- `AppModel.checkFor(provider, useLlm)` passa a usar o híbrido (LLM só no modo externo) e expõe `classifierStats()`. Mudança de comportamento intencional: no modo local o classificador não faz mais chamada de LLM (A6).
+- Novo teste escrito `HybridIntentClassifierTest` (6 casos). Progresso: 18 de 42 (≈43%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.3.1 (IntentClassifier por regras) · 2026-11-26
+
+- Novo `ai/.../RuleIntentClassifier.kt`: `RuleVerdict` (`Local`, `NoCheck`, `Test`, `Ambiguous`) e `RuleIntentClassifier`, que escolhe o teste do pacote por léxico de verbos (ataque, força, destreza, esquiva, resistência, inteligência, sorte, social) com negação, pontuação por nome/atributo do teste e margem mínima; frases do `LocalActions` viram `Local`. Texto sem pista é `Ambiguous` (nunca palpite). `asCheckFor(fallback, onUnavailable)` tem o mesmo formato do `IntentClassifier.asCheckFor`; o `fallback` é onde a 3.3.2 liga a IA.
+- `LocalActions.normalize` passou a `internal` (reuso) e `CheckMenu.options(stats, skills)` expõe os testes do pacote como `CheckOption`.
+- Novo teste escrito `RuleIntentClassifierTest` (13 casos). Nenhum chamador de produção ainda. Progresso: 17 de 42 (≈40%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.2.2 (CanonGuard, política de recusa e lote atômico) · 2026-11-26
+
+- Novo `ai/.../LiteGuard.kt`: `LiteGuard.review` roda o `LocalProposalAdapter` e aplica a política (`LitePolicy`/`LiteRefusal`) e o `CanonGuard` (`record_fact` contra o cânone, `new_npc` de NPC morto). Veredictos: `Accepted`, `NarrationOnly` (lote recusado, fica a narração) e `Invalid`. Intenção só do motor recusa o lote (padrão) ou é só ignorada (`IGNORE`); tipo desconhecido é sempre ignorado.
+- Novo `LiteProposalProvider` (decorador de `AiProvider`): converte a saída do Narrador-Lite no JSON do `ProposalParser` para o `TurnRunner`, que mantém o lote atômico, o rollback e o `CanonGuard`. Esquema inválido vira `AiError.BadResponse`.
+- Novo teste escrito `LiteGuardTest` (13 casos, incluindo integração com `TurnRunner`). Nenhum chamador de produção ainda. Progresso: 16 de 42 (≈38%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.2.1 (LocalProposalAdapter) · 2026-11-26
+
+- Novo `ai/.../LocalProposalAdapter.kt`: lê `{"narracao","intencoes"}` do Narrador-Lite e gera o JSON do `ProposalParser` (`proposals`, ou `request_npc`/`request_quest` isolado), devolvendo o `TurnOutput` já lido pelo parser. `note_memory`→`record_memory`, `new_place`→`add_place`, `relation_hint`→`change_relation` (NPC→jogador, delta -2..2), `new_npc`→`request_npc` com atributos-base do pacote (`LiteContext`), `offer_quest`→`request_quest` sem XP/legado/rival.
+- Intenções só do motor, desconhecidas, com campo faltando ou acima de 6 por resposta não viram comando e ficam em `skipped` com o motivo; pedido junto de propostas comuns fica de fora. Política final de recusa e `CanonGuard`: 3.2.2.
+- Novo teste escrito `LocalProposalAdapterTest` (16 casos). Nenhum chamador ainda. Progresso: 15 de 42 (≈36%).
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 3.1.2 (esquema Narrador-Lite e intenções) · 2026-11-26
+
+- Novo `ai/.../LiteIntents.kt`: `LiteIntent` (8 intenções permitidas com campos e destino no `ProposalParser`; 14 só do motor; `classify` distingue permitida, só do motor e desconhecida) e `LiteSchema` (esquema `{"narracao","intencoes":[{"tipo",...}]}`).
+- `MasterPromptLite.SYSTEM` passa a ser regras + esquema (≈258 tokens estimados, dentro de 250–300). Nenhum chamador de produção ainda (adaptador na 3.2.1).
+- Testes escritos, não executados (`LiteIntentsTest`, `MasterPromptLiteTest` ajustado). Progresso: 14 de 42 (≈33%).
+
+## Motor local + mini LLM, submódulo 3.1.1 (MasterPromptLite) · 2026-11-26
+- Novo `ai/.../MasterPromptLite.kt`: prompt de sistema enxuto (5 regras, ≈ 126 tokens estimados) para o mini LLM; deixa de fora tudo o que o motor valida (dano, cura, itens, XP, condições, relógios, testes pedidos). `SYSTEM` = `RULES` até o esquema de saída entrar na 3.1.2; `estimatedTokens()` e limites `RULES_MAX_TOKENS`/`SYSTEM_MAX_TOKENS`.
+- Novo teste escrito `MasterPromptLiteTest` (4 casos). Nenhum chamador ainda.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.3.2 (ligação ao GameLoop e indicador) · 2026-11-26
+- `GameLoop` ganha o parâmetro `narrator: NarratorPort?`; sem ele usa `ApiNarrator(runner, premiumRunner)` (mesmo comportamento). A jogada passa a montar um `NarratorTurn` (com `input`, `check` e `premium`) e, se o narrador for um `NarratorRouter`, usa `route()`. Novos `lastNarrator` e `activeNarrator()` (`NarratorInfo`: tipo, nome, motivo da queda).
+- `AiRoles.external` (false nos papéis locais). `ApiNarrator` aceita `kind` (LOCAL provisório até o `LocalNarrator`). `AppModel.buildController` monta o roteador (API ou LOCAL, depois `TemplateNarrator`): falha do narrador não desfaz mais a jogada.
+- `PlayController.narratorInfo()`, `AppModel.narratorIndicator()` e linha "Narrador: ..." no fim do chat em `PlayScreen`.
+- Novo teste escrito `GameLoopNarratorTest` (5 casos). Fase 2 concluída em código.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.3.1 (NarratorRouter) · 2026-11-26
+- Novo `ai/.../NarratorRouter.kt`: ordem D5 fixa por `NarratorKind` (API, LOCAL, TEMPLATE); só tenta narradores disponíveis; `Failed`, `Refused` ou exceção passam ao próximo; `CancellationException` é repassada. `FailurePolicy` (NEXT/STOP) por `NarratorSlot`; `route()` devolve `RoutedTurn` (desfecho, narrador que escreveu, tentativas descartadas); `active()` alimenta o indicador da 2.3.2. É também um `NarratorPort`.
+- Novo teste escrito `NarratorRouterTest` (7 casos). Nenhum chamador ainda.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.2.2 (TemplateNarrator) · 2026-11-26
+- Novo `ai/.../TemplateNarrator.kt`: `NarratorPort` do tipo TEMPLATE, sempre disponível (sem chave, rede ou modelo). Preenche o banco de frases (2.2.1) com nome do jogador, lugar atual, um NPC vivo da cena (ids ordenados) e o rótulo do teste (texto antes de " · "); a categoria vem do `Outcome` do motor.
+- Escolha determinística: semente da campanha, tamanho do log e total do dado. Devolve `TurnOutcome.Applied` com eventos vazios e nenhum pedido de teste, rolagem ou poder; entrega a frase também por `onNarrativeChunk`. Não lê o texto livre do jogador.
+- Novo teste escrito `TemplateNarratorTest` (8 casos). Nenhum chamador ainda; o `NarratorRouter` (2.3.1) o usa.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.2.1 (banco de frases) · 2026-11-26
+- Novo `ai/.../NarrativeTemplates.kt`: `TemplateCategory` (sem teste, falha crítica, falha, parcial, sucesso, sucesso crítico, a partir do `Outcome`), `TemplateSlots` (jogador, lugar, NPC, rótulo do teste) e `NarrativeTemplates` com 31 frases em português, seleção determinística por semente e só entre frases cujos campos existem. O texto livre do jogador nunca entra nas frases.
+- Nenhum chamador ainda; o `TemplateNarrator` (2.2.2) usa o banco.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.1.2 (ApiNarrator) · 2026-11-26
+- Novo `ai/.../ApiNarrator.kt`: `NarratorPort` do tipo API que delega a `TurnRunner.run` com os mesmos parâmetros do `GameLoop`; usa o runner premium só quando `turn.premium` e ele existe; `available` injetável.
+- `GameLoop` ainda chama o runner direto (troca no submódulo 2.3.2), então nada muda em runtime.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, submódulo 2.1.1 (NarratorPort) · 2026-11-26
+- Novo `ai/.../NarratorPort.kt`: `NarratorKind` (API, LOCAL, TEMPLATE), `NarratorTurn` (espelha os parâmetros de `TurnRunner.run` e acrescenta `input`, `check` e `premium`) e `interface NarratorPort` (`kind`, `name`, `isAvailable()`, `narrate(turn): TurnOutcome`).
+- Nenhum chamador alterado; a ligação ao `GameLoop` é do submódulo 2.3.2.
+- Não executado: build e testes ficam para a validação final.
+
+## Roadmap do motor local dividido em módulos · 2026-11-26
+- `docs/ROADMAP_MOTOR_LOCAL_LLM.md` §8: Fases 1 a 6 divididas em 18 módulos e 42 submódulos (6 já feitos na Fase 1), com dependências; §7 recalculado por submódulo (≈14%).
+- `docs/RESUME_SESSION.md`: próximo passo passa a ser o submódulo 2.1.1.
+- Somente documentação. Nenhum código alterado.
+
+## Motor local + mini LLM, Fase 1 (concluída em código) · 2026-11-26
+- `app/build.gradle.kts`: `buildConfig = true`; `BuildConfig.ALLOW_LOOPBACK_HTTP` = true em debug, false em release.
+- `AppModel`: `ProviderConfig(allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP)` em `applySettings` e `testConnection`; `testConnection` aceita `http://127.0.0.1`/`localhost` só em debug.
+- `StoredProviderSettings.useExternal` (persistido em `SecureSettings`): `useLocalNarrator()` guarda a escolha local sem apagar a chave premium; `applySettings` externo volta a `useExternal = true`; `startup()` só reaplica o provedor externo se `useExternal`. `forgetProvider()` continua apagando tudo.
+- `ConfigScreen`: botão "Usar narrador local" e texto de estado; aviso de `http://` não aparece para loopback em debug. Strings novas em `strings.xml`.
+- Textos corrigidos: `config_auto_ready_help`, `docs/PROVEDORES_GRATUITOS.md`, `docs/PLANO_CORRECOES_POS_TESTE.md` (PT-02) deixam de descrever renovação automática.
+- Não executado: build e testes ficam para a validação final.
+
+## Motor local + mini LLM, Fase 1 (etapa parcial anterior, CHECKPOINT_001) · 2026-11-26
+- `ProviderKind.LOCAL` e `LocalProviderSlot`/`LocalProviderRegistry`: narrador sem chave nem rede; o módulo de inferência se registra depois.
+- `AppModel`: `applySettings` aceita LOCAL sem chave; `useLocalNarrator()`; abertura cai no local se não houver provedor salvo.
+- Removida a busca automática de modelos gratuitos na abertura e após falha geral; sonda limitada a 6 modelos / 12 chamadas.
+- `ProviderConfig.allowLoopbackHttp` (só desenvolvimento). Não executado: build e testes ficam para a validação final.
+
 ## 15/11/2026 — Validação local da fórmula única de testes
 
 - A suíte JVM direcionada (`:engine:test :ai:test :rules:test`) encontrou e corrigiu a normalização de linhas da descrição livre em `CampaignForm.toDescription()`: cada linha agora é aparada e linhas vazias são descartadas.

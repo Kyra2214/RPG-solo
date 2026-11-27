@@ -93,7 +93,16 @@ class PlayController(
     private val sourceContext: (String) -> String? = { null },
     /** MI-20: contexto do mundo da cena atual (resumos, presentes, rumores), já dentro do orçamento próprio. */
     private val mundoContext: () -> String? = { null },
+    /** 4.3.2: diário de cenas persistente (uma linha por jogada narrada). null = não grava. */
+    private val journal: SceneJournal? = null,
+    /** NPCs presentes no lugar inicial, para a abertura montada pelo motor. Padrão: os da cena de sempre (combate e citados). */
+    private val openingNpcIds: () -> Set<String> = { sceneNpcIds("") },
+    /** PF-01: perfil do personagem (raça, classe, ofício, vantagens). Consumidores: a abertura (PF-03) e o contexto do narrador (PF-04); opções e menu de testes ficam para o PF-05. */
+    private val perfil: PerfilFonte = PerfilFonte.VAZIA,
 ) {
+    /** Perfil atual, resolvido na hora da consulta (a ficha e as escolhas podem mudar entre jogadas). */
+    fun perfilAtual(): PerfilPersonagem = perfil.perfil()
+
     /** Uma jogada no chat: onde começa e, se foi ação local que gravou estado, a marca para desfazer. */
     private data class Entry(val start: Int, val localMark: Int? = null, val viaLoop: Boolean = true)
 
@@ -112,6 +121,9 @@ class PlayController(
 
     @Volatile private var openingTried = false
 
+    /** Opções do rascunho da abertura; valem enquanto a abertura for a única jogada (o narrador local não envia `suggestions`). */
+    @Volatile private var openingOptions: List<String> = emptyList()
+
     /**
      * Abertura da campanha: o mestre narra a cena inicial sozinho, sem o jogador digitar nada, e já oferece as primeiras
      * opções de ação. O pedido interno não aparece no chat. Chamada de rede.
@@ -125,11 +137,18 @@ class PlayController(
         openingTried = true
         val start = chat.size
         val sheetNow = sheetNow()
+        // Abertura própria do modo local: o motor monta o texto e as opções; o narrador local só reescreve e o de
+        // frases-modelo entrega como está. O narrador de API ignora o rascunho e segue o OPENING_PROMPT.
+        val npcIds = openingNpcIds()
+        val perfilNow = perfilAtual()
+        val openingDraft = OpeningScene.draft(session.state, playerId, npcIds, session.engine.seed * 31 + session.eventCount, perfilNow)
         val result =
             loop.play(
                 session,
                 PlayInput(
                     playerId, OPENING_PROMPT, null, healthResource,
+                    sceneNpcIds = npcIds,
+                    opening = openingDraft,
                     chapterSummary = chapterSummary(),
                     sourceContext = sourceContext(OPENING_PROMPT),
                     mundoContext = mundoContext(),
@@ -138,6 +157,7 @@ class PlayController(
                     generationPreferences = generationPreferences(),
                     playerSheet = sheetNow?.second,
                     sheetLevel = sheetNow?.first,
+                    perfil = perfilNow,
                 ),
                 onNarrativeChunk = onNarrativeChunk,
             )
@@ -145,7 +165,9 @@ class PlayController(
             is PlayResult.Played -> {
                 synchronized(chat) { entries.addLast(Entry(start)) }
                 showTurn(result)
+                openingOptions = openingDraft.options
                 session.execute(dev.rpgsolo.engine.RecordFact(OPENING_FACT, "sim"))
+                journalRecord(result, "(abertura da campanha)")
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
@@ -154,6 +176,12 @@ class PlayController(
 
     /** Executa uma ação local da interface (combate, inventário, lugares) com exclusividade de turno. Chamar fora da thread principal. */
     fun <T> exclusiveTurn(block: () -> T): T = loop.turnGate.exclusive(block)
+
+    /**
+     * Indicador do narrador (2.3.2): quem escreveu a última jogada; antes da primeira, quem seria tentado primeiro.
+     * Sem efeitos e sem a trava de turno, então a interface pode consultá-lo a qualquer momento.
+     */
+    fun narratorInfo(): NarratorInfo? = loop.lastNarrator ?: loop.activeNarrator()
 
     /** true enquanto uma jogada ou ação exclusiva está em andamento. */
     val busy: Boolean get() = loop.turnGate.busy
@@ -182,8 +210,21 @@ class PlayController(
     }
 
     /** Sugestões de ação da última narração (7.3.4). Opcionais; vazias após ação local ou desfazer tudo. */
-    fun suggestions(): List<String> =
-        if (synchronized(chat) { entries.lastOrNull()?.viaLoop } == true) loop.turns.lastOrNull()?.suggestions.orEmpty() else emptyList()
+    fun suggestions(): List<String> {
+        if (synchronized(chat) { entries.lastOrNull()?.viaLoop } != true) return emptyList()
+        return loop.turns.lastOrNull()?.suggestions.orEmpty().ifEmpty { engineOptions() }
+    }
+
+    /**
+     * Opções geradas pelo motor quando o narrador que escreveu a jogada não as dá (local Lite ou frases-modelo; o
+     * esquema Lite não tem `suggestions`). Nunca com teste pendente nem em combate, e nunca para o narrador de API.
+     */
+    private fun engineOptions(): List<String> {
+        val kind = narratorInfo()?.kind ?: return emptyList()
+        if (kind == NarratorKind.API || pending() != null || session.state.combat != null) return emptyList()
+        if (loop.turns.size == 1 && openingOptions.isNotEmpty()) return openingOptions
+        return SceneOptions.forScene(session.state, playerId, sceneNpcIds(""), perfilAtual())
+    }
 
     /** Teste ou rolagem que o mestre pediu e o jogador ainda não rolou. A tela mostra o botão de rolar enquanto houver um. */
     fun pending(): Pending? = loop.pending()
@@ -247,6 +288,7 @@ class PlayController(
                     generationPreferences = generationPreferences(),
                     playerSheet = sheetNow?.second,
                     sheetLevel = sheetNow?.first,
+                    perfil = perfilAtual(),
                 ),
                 onNarrativeChunk = onNarrativeChunk,
             )
@@ -254,6 +296,7 @@ class PlayController(
             is PlayResult.Played -> {
                 synchronized(chat) { entries.addLast(Entry(start)) }
                 showTurn(result)
+                journalRecord(result)
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
@@ -290,6 +333,7 @@ class PlayController(
                     generationPreferences = generationPreferences(),
                     playerSheet = sheetNow?.second,
                     sheetLevel = sheetNow?.first,
+                    perfil = perfilAtual(),
                 ),
                 useFortuneResource = useFortuneResource,
                 onNarrativeChunk = onNarrativeChunk,
@@ -298,6 +342,7 @@ class PlayController(
             is PlayResult.Played -> {
                 synchronized(chat) { entries.addLast(Entry(start)) }
                 showTurn(result)
+                journalRecord(result)
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
@@ -332,6 +377,7 @@ class PlayController(
                     revealedRolls.removeAll { it >= chat.size }
                 }
                 showTurn(result)
+                journalReplace(result)
             }
             is PlayResult.Failed -> {
                 if (loop.turns.size < synchronized(chat) { entries.count { it.viaLoop } }) truncateLastTurn()
@@ -391,6 +437,7 @@ class PlayController(
                     if (i >= 0) chat.removeAt(i)
                     chat += ChatLine(Author.MASTER, result.record.narrative)
                 }
+                journalReplace(result)
             }
             is PlayResult.Failed -> {
                 truncateLastTurn()
@@ -802,11 +849,42 @@ class PlayController(
     }
 
     private fun truncateLastTurn() {
-        synchronized(chat) {
-            val start = entries.removeLastOrNull()?.start ?: return
-            while (chat.size > start) chat.removeAt(chat.size - 1)
-            revealedRolls.removeAll { it >= chat.size }
+        val removed =
+            synchronized(chat) {
+                val entry = entries.removeLastOrNull() ?: return
+                while (chat.size > entry.start) chat.removeAt(chat.size - 1)
+                revealedRolls.removeAll { it >= chat.size }
+                entry
+            }
+        // 4.3.2: só jogadas narradas pelo ciclo têm cena no diário; ações locais não.
+        if (removed.viaLoop) runCatching { journal?.removeLast() }
+    }
+
+    /** 4.3.2: grava a cena da jogada narrada; falha do diário nunca afeta a jogada. */
+    private fun journalRecord(
+        r: PlayResult.Played,
+        action: String = r.record.input.text,
+    ) {
+        val j = journal ?: return
+        runCatching {
+            j.record(
+                SceneEntry(
+                    eventIndex = session.eventCount,
+                    day = session.state.day,
+                    placeId = session.state.currentPlaceId,
+                    npcIds = r.record.input.sceneNpcIds.toList().sorted(),
+                    action = action.trim(),
+                    narration = r.record.narrative,
+                    narrator = narratorInfo()?.kind?.name ?: "DESCONHECIDO",
+                ),
+            )
         }
+    }
+
+    /** 4.3.2: a prosa da última cena mudou (refazer ou gastar sorte). */
+    private fun journalReplace(r: PlayResult.Played) {
+        val j = journal ?: return
+        runCatching { j.replaceLast(session.eventCount, r.record.narrative, narratorInfo()?.kind?.name ?: "DESCONHECIDO") }
     }
 
     private fun showTurn(r: PlayResult.Played) {

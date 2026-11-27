@@ -4,3 +4,7 @@ local.properties
 .idea/
 *.iml
 .kotlin/
+.cxx/
+
+# 5.1.2: llama.cpp baixado por tools/obter_llama_cpp.sh (não faz parte do repositório)
+llm-local/third_party/llama.cpp/

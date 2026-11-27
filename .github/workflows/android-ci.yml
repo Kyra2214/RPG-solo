@@ -93,9 +93,40 @@ jobs:
         if: ${{ !cancelled() }}
         run: ./gradlew test --continue --stacktrace
 
-      - name: Build do APK debug
+      # 5.1.2: o llama.cpp não vai no repositório. Os passos acima rodam sem ele (só a ponte JNI), de modo que uma falha
+      # do build nativo não esconde o resultado de estilo e testes. O APK é gerado COM o llama.cpp fixado no pin.
+      - name: Cache do llama.cpp (chave = pin)
+        if: ${{ !cancelled() }}
+        uses: actions/cache@v4
+        with:
+          path: llm-local/third_party/llama.cpp
+          key: llama-cpp-${{ hashFiles('llm-local/third_party/LLAMA_CPP_PIN.txt') }}
+
+      - name: Obter e verificar o llama.cpp (commit e SHA-256 da árvore)
+        if: ${{ !cancelled() }}
+        run: tools/obter_llama_cpp.sh
+
+      - name: Componentes nativos do Android (NDK e CMake)
+        if: ${{ !cancelled() }}
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.22.1" "ndk;27.2.12479018"
+
+      - name: Build do APK debug (com llama.cpp)
         if: ${{ !cancelled() }}
         run: VERSION_CODE="${{ github.run_number }}" ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Conferir a biblioteca nativa no APK (arm64-v8a e x86_64)
+        if: ${{ !cancelled() }}
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          unzip -l "$apk" | grep -E 'lib/(arm64-v8a|x86_64)/librpgsolo_llm\.so' | tee native-libs.txt
+          test "$(wc -l < native-libs.txt)" -eq 2 || { echo "librpgsolo_llm.so ausente em alguma ABI" >&2; exit 1; }
+          {
+            echo "### Motor nativo"
+            echo "llama.cpp: $(grep '^tag=' llm-local/third_party/LLAMA_CPP_PIN.txt) $(grep '^commit=' llm-local/third_party/LLAMA_CPP_PIN.txt)"
+            echo '```'; cat native-libs.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Relatórios de teste e ktlint
         if: always()

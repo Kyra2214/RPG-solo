@@ -112,6 +112,15 @@ class CheckMenu(
     private val checks get() = pkg.data.checks
     private val difficulties get() = pkg.data.difficulties
 
+    /**
+     * 3.3.1: os testes do pacote como opções do classificador (o mesmo mapeamento que o `AppModel` faz hoje),
+     * com a ficha do jogador. Vazio se o pacote não define dificuldade (o motor não inventa mecânica).
+     */
+    fun options(
+        stats: Map<String, Int>,
+        skills: Map<String, Int> = emptyMap(),
+    ): List<CheckOption> = pkg.checkChoices(stats, skills = skills).map { CheckOption(it.id, it.description, it.spec) }
+
     /** Recurso de saúde do pacote (o que mata ao chegar a 0). null = o sistema não tem. */
     fun healthResource(): String? = pkg.manifest.deathResource
 

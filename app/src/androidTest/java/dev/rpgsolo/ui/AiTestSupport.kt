@@ -100,3 +100,9 @@ class ScriptedTransport(
         }
     }
 }
+
+/** 6.1.1: confirma o aviso de rede e cota que precede a ativação do narrador externo (botão "Entendi, ligar"). */
+fun ComposeTestRule.confirmExternalNarratorNotice() {
+    waitForText("Ligar o narrador externo?")
+    onNodeWithText("Entendi, ligar").performClick()
+}

@@ -30,6 +30,16 @@ data class StoredProviderSettings(
     val fallbackModels: List<String> = emptyList(),
     /** Instante (ms) da última montagem automática da cadeia gratuita; 0 = nunca. */
     val modelsRefreshedAt: Long = 0L,
+    /**
+     * false = o jogador escolheu o narrador local; a configuração externa (e a chave) fica guardada,
+     * mas não é usada até ele voltar a salvar um provedor externo.
+     */
+    val useExternal: Boolean = true,
+    /**
+     * 6.1.1: instante (ms) em que o jogador confirmou o aviso de rede e cota do narrador externo; 0 = sem consentimento
+     * (externo desligado). Zerado ao voltar para o narrador local, para o aviso aparecer de novo na próxima ativação.
+     */
+    val externalConsentAt: Long = 0L,
 )
 
 class SecureSettings(context: Context) {
@@ -60,6 +70,16 @@ class SecureSettings(context: Context) {
             preset = preferences.getString("preset", "").orEmpty(),
             fallbackModels = preferences.getString("fallback_models", "").orEmpty().lines().filter { it.isNotBlank() },
             modelsRefreshedAt = preferences.getLong("models_refreshed_at", 0L),
+            useExternal = preferences.getBoolean("use_external", true),
+            // ASSUMINDO: quem já usava o externo antes do 6.1.1 o ativou de propósito; vale como consentimento (1 = legado).
+            externalConsentAt =
+                if (preferences.contains("external_consent_at")) {
+                    preferences.getLong("external_consent_at", 0L)
+                } else if (preferences.getBoolean("use_external", true)) {
+                    1L
+                } else {
+                    0L
+                },
         )
     }
 
@@ -78,11 +98,36 @@ class SecureSettings(context: Context) {
             .putString("preset", settings.preset)
             .putString("fallback_models", settings.fallbackModels.joinToString("\n"))
             .putLong("models_refreshed_at", settings.modelsRefreshedAt)
+            .putBoolean("use_external", settings.useExternal)
+            .putLong("external_consent_at", settings.externalConsentAt)
             .putString("api_key", encrypt(settings.apiKey))
             .apply()
     }
 
-    fun clear() = preferences.edit().clear().apply()
+    /** 6.1.2: teto diário de requisições externas e a contagem do dia (sem segredo; fora da chave cifrada). */
+    data class BudgetState(val limit: Int, val day: Long, val used: Int)
+
+    fun loadBudget(): BudgetState =
+        BudgetState(
+            limit = preferences.getInt("budget_limit", dev.rpgsolo.ai.ExternalRequestBudget.DEFAULT_DAILY_LIMIT),
+            day = preferences.getLong("budget_day", -1L),
+            used = preferences.getInt("budget_used", 0),
+        )
+
+    fun saveBudget(state: BudgetState) {
+        preferences.edit()
+            .putInt("budget_limit", state.limit)
+            .putLong("budget_day", state.day)
+            .putInt("budget_used", state.used)
+            .apply()
+    }
+
+    /** Apaga só a chave e a configuração do provedor; o teto e a contagem do dia ficam (não são segredo). */
+    fun clear() {
+        val budget = loadBudget()
+        preferences.edit().clear().apply()
+        saveBudget(budget)
+    }
 
     private fun secretKey(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

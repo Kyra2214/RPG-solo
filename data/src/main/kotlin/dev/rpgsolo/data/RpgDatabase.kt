@@ -21,12 +21,12 @@ import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 
 /**
- * Versão 13. Ao mudar tabelas: aumente [version], escreva uma `Migration` e registre em [MIGRATIONS];
+ * Versão 14. Ao mudar tabelas: aumente [version], escreva uma `Migration` e registre em [MIGRATIONS];
  * os esquemas exportados ficam em `data/schemas/` (3.1.2). Nunca use fallbackToDestructiveMigration:
  * apagaria as campanhas do jogador.
  */
 @Database(
-    entities = [CampanhaRow::class, EventoRow::class, FichaRow::class, CampanhaMetaRow::class, CapituloRow::class, MissaoRow::class, SnapshotRow::class, LinhaTempoRow::class, FonteRow::class, FonteVinculoRow::class, FontePipelineRow::class, CanonFactsRow::class, MundoRow::class, MundoSnapshotRow::class, MundoCronicaRow::class, CampanhaMundoRow::class, CriacaoRascunhoRow::class, PersonagemRecorrenteRow::class],
+    entities = [CampanhaRow::class, EventoRow::class, FichaRow::class, CampanhaMetaRow::class, CapituloRow::class, MissaoRow::class, SnapshotRow::class, LinhaTempoRow::class, FonteRow::class, FonteVinculoRow::class, FontePipelineRow::class, CanonFactsRow::class, MundoRow::class, MundoSnapshotRow::class, MundoCronicaRow::class, CampanhaMundoRow::class, CriacaoRascunhoRow::class, PersonagemRecorrenteRow::class, DiarioCenaRow::class],
     version = RpgDatabase.VERSION,
     exportSchema = true,
 )
@@ -65,9 +65,11 @@ abstract class RpgDatabase : RoomDatabase() {
 
     abstract fun personagensRecorrentes(): PersonagemRecorrenteDao
 
+    abstract fun diarioCenas(): DiarioCenaDao
+
     companion object {
         /** Versão atual do esquema; a mesma da anotação [Database]. */
-        const val VERSION = 13
+        const val VERSION = 14
 
         val MIGRATIONS =
             arrayOf(
@@ -214,6 +216,16 @@ abstract class RpgDatabase : RoomDatabase() {
                         db.execSQL(
                             "CREATE TABLE IF NOT EXISTS `personagem_recorrente` (`mundoId` TEXT NOT NULL, `identityKey` TEXT NOT NULL, `kind` TEXT NOT NULL, `nome` TEXT NOT NULL, `json` TEXT NOT NULL, `atualizadoEm` INTEGER NOT NULL, PRIMARY KEY(`mundoId`, `identityKey`))",
                         )
+                    }
+                },
+                object : androidx.room.migration.Migration(13, 14) {
+                    // 4.3.1: só cria a tabela do diário de cenas; nenhuma tabela existente é alterada. O backup prévio do arquivo
+                    // (`<nome>.antes-v14.bak`) vem de [backupBeforeMigration] em [build], que usa [VERSION] como alvo.
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL(
+                            "CREATE TABLE IF NOT EXISTS `diario_cenas` (`campanhaId` TEXT NOT NULL, `ordem` INTEGER NOT NULL, `eventoIndice` INTEGER NOT NULL, `dia` INTEGER NOT NULL, `localId` TEXT, `npcIds` TEXT NOT NULL, `acao` TEXT NOT NULL, `narracao` TEXT NOT NULL, `narrador` TEXT NOT NULL, `criadoEm` INTEGER NOT NULL, PRIMARY KEY(`campanhaId`, `ordem`), FOREIGN KEY(`campanhaId`) REFERENCES `campanhas`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+                        )
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_diario_cenas_campanhaId` ON `diario_cenas` (`campanhaId`)")
                     }
                 },
             )
@@ -454,6 +466,68 @@ class RoomEventStore(private val db: RpgDatabase) : EventStore {
             db.linhaTempo().salvar(value.mapIndexed { i, (index, text) -> LinhaTempoRow(campaignId, i, index, text) })
         }
     }
+
+    /** 4.3.2: diário de cenas da campanha, da mais antiga para a mais nova. */
+    fun scenes(campaignId: String): List<DiarioCenaRow> = io { db.diarioCenas().listar(campaignId) }
+
+    /** 4.3.2: as [limit] cenas mais recentes, da mais antiga para a mais nova. */
+    fun lastScenes(
+        campaignId: String,
+        limit: Int,
+    ): List<DiarioCenaRow> = io { db.diarioCenas().ultimas(campaignId, limit) }
+
+    /** 4.3.2: acrescenta uma cena (ordem = última + 1) numa transação. Devolve a ordem gravada. */
+    fun appendScene(
+        campaignId: String,
+        eventIndex: Int,
+        day: Int,
+        placeId: String?,
+        npcIds: List<String>,
+        action: String,
+        narration: String,
+        narrator: String,
+    ): Int =
+        io {
+            db.runInTransaction<Int> {
+                val dao = db.diarioCenas()
+                val ordem = dao.ultimaOrdem(campaignId) + 1
+                dao.salvar(
+                    DiarioCenaRow(
+                        campaignId, ordem, eventIndex, day, placeId, npcIds.joinToString(";"), action, narration, narrator,
+                        System.currentTimeMillis(),
+                    ),
+                )
+                ordem
+            }
+        }
+
+    /** 4.3.2: troca a prosa (e o narrador) da última cena; sem cena, não faz nada. Devolve se trocou. */
+    fun replaceLastScene(
+        campaignId: String,
+        eventIndex: Int,
+        narration: String,
+        narrator: String,
+    ): Boolean =
+        io {
+            db.runInTransaction<Boolean> {
+                val dao = db.diarioCenas()
+                val last = dao.ultimas(campaignId, 1).firstOrNull() ?: return@runInTransaction false
+                dao.salvar(last.copy(eventoIndice = eventIndex, narracao = narration, narrador = narrator, criadoEm = System.currentTimeMillis()))
+                true
+            }
+        }
+
+    /** 4.3.2: remove a última cena (desfazer jogada). Devolve se havia o que remover. */
+    fun removeLastScene(campaignId: String): Boolean =
+        io {
+            db.runInTransaction<Boolean> {
+                val dao = db.diarioCenas()
+                val ordem = dao.ultimaOrdem(campaignId)
+                if (ordem < 0) return@runInTransaction false
+                dao.apagarOrdem(campaignId, ordem)
+                true
+            }
+        }
 
     fun metadata(campaignId: String): CampanhaMetaRow? = io { db.meta().buscar(campaignId) }
 

@@ -13,6 +13,9 @@ import dev.rpgsolo.engine.checkWithFortuneSpendingResource
 import dev.rpgsolo.engine.spendLuck
 import kotlin.math.roundToInt
 
+/** 6.2.2: tokens de contexto da jogada, além do prompt de sistema, para o narrador externo (padrão de [PlayInput.budgetTokens]). */
+const val EXTERNAL_CONTEXT_TOKENS = 2000
+
 data class PlayInput(
     val playerEntityId: String,
     val text: String,
@@ -28,7 +31,12 @@ data class PlayInput(
     val sheetLevel: SheetLevel? = null,
     /** Preenchido só na jogada que resolve um teste ou rolagem pedidos pelo mestre. */
     val resolving: Pending? = null,
-    val budgetTokens: Int = 2000,
+    /**
+     * Orçamento total do pedido (sistema + contexto). null = padrão do narrador da vez (6.2.2): o externo recebe
+     * [EXTERNAL_CONTEXT_TOKENS] além do prompt de sistema; o local, [MasterPromptLite.CONTEXT_TOKENS] além do dele.
+     * (Antes o padrão era 2000 no total, menos que o prompt de sistema sozinho, e nenhuma seção opcional cabia.)
+     */
+    val budgetTokens: Int? = null,
     /** IDs dos NPCs presentes nesta cena; evita enviar todos os NPCs da campanha. */
     val sceneNpcIds: Set<String> = emptySet(),
     val worldContext: String? = null,
@@ -43,6 +51,13 @@ data class PlayInput(
     val mundoContext: String? = null,
     /** Notas mecânicas privadas persistidas para regenerar a mesma narração sem perder imunidades aplicadas. */
     val mechanicalNotes: List<String> = emptyList(),
+    /**
+     * Só na jogada de abertura: o rascunho montado pelo motor ([OpeningScene]). O narrador de frases-modelo o entrega
+     * como está; o narrador local só o reescreve; o de API ignora e segue o pedido de abertura de sempre.
+     */
+    val opening: OpeningDraft? = null,
+    /** PF-04: perfil do herói resolvido na jogada; o [GameLoop] o formata para o narrador da vez (Lite com teto, API com mais detalhe). */
+    val perfil: PerfilPersonagem = PerfilPersonagem.VAZIO,
 )
 
 /** Marcas do log permitem desfazer a jogada inteira ou só refazer a narração mantendo os dados (7.4). */
@@ -104,7 +119,38 @@ class GameLoop(
     private val attackExecutor: ((String) -> String?)? = null,
     /** Missão proposta pela IA por request_quest (validada e registrada pelo app). null = não pode. */
     private val questExecutor: ((QuestRequest) -> String?)? = null,
+    /**
+     * Submódulo 2.3.2: quem escreve a narração. null = o caminho de sempre (um [ApiNarrator] sobre [runner] e
+     * [premiumRunner]), sem nenhuma mudança de comportamento. Com um [NarratorRouter], a falha de um narrador passa
+     * ao próximo (ordem D5) em vez de desfazer a jogada.
+     */
+    narrator: NarratorPort? = null,
 ) {
+    private val narratorPort: NarratorPort = narrator ?: ApiNarrator(runner, premiumRunner)
+
+    private fun defaultBudget(lite: Boolean): Int =
+        if (lite) {
+            MasterPromptLite.estimatedTokens() + MasterPromptLite.CONTEXT_TOKENS
+        } else {
+            TokenEstimator.estimate(MasterPrompt.SYSTEM) + EXTERNAL_CONTEXT_TOKENS
+        }
+
+    @Volatile
+    private var lastNarratorInfo: NarratorInfo? = null
+
+    /** Quem narrou a última jogada aceita (com o motivo da queda, se houve), ou null antes da primeira. */
+    val lastNarrator: NarratorInfo? get() = lastNarratorInfo
+
+    /** Narrador que seria tentado primeiro agora, sem efeitos; para o indicador antes da primeira jogada. */
+    fun activeNarrator(): NarratorInfo? {
+        val port = narratorPort
+        return if (port is NarratorRouter) {
+            port.active()?.narrator?.let { NarratorInfo(it.kind, it.name) }
+        } else {
+            if (runCatching { port.isAvailable() }.getOrDefault(false)) NarratorInfo(port.kind, port.name) else null
+        }
+    }
+
     /** Uma jogada por vez: protege mark() → rede → rollbackTo() (R-01). Compartilhado com o PlayController. */
     val turnGate = TurnGate()
 
@@ -711,6 +757,8 @@ class GameLoop(
                     event.filled - event.delta < clock.midpoint &&
                     event.filled >= clock.midpoint
             }.map { it.id }.toSet()
+        // 6.2.2: o pedido é montado para o narrador que tentaria primeiro (local = contexto menor e contador do modelo).
+        val lite = narratorPort.kind == NarratorKind.LOCAL
         val request =
             ContextAssembler.build(
                 ContextInput(
@@ -719,7 +767,7 @@ class GameLoop(
                     mechanicalNotes = input.mechanicalNotes,
                     state = session.state,
                     playerEntityId = input.playerEntityId,
-                    playerText = input.text,
+                    playerText = input.opening?.takeIf { lite }?.let { OpeningScene.rewritePrompt(it, input.perfil) } ?: input.text,
                     check = check,
                     healthResource = input.healthResource,
                     ruleSnippets = input.ruleSnippets,
@@ -732,6 +780,8 @@ class GameLoop(
                     checkMenu =
                         listOfNotNull(
                             menu?.describe(),
+                            // PF-05: escopos que o perfil favorece, só para o narrador de API (o Lite não pede testes).
+                            menu?.describe()?.takeIf { !lite }?.let { PerfilOpcoes.secaoDeTestes(input.perfil) },
                             powerMenu?.describe(playerTraits(), session.state.entities[input.playerEntityId]?.spells.orEmpty()),
                         ).joinToString("\n\n").ifBlank {
                             null
@@ -742,26 +792,46 @@ class GameLoop(
                     sourceContext = input.sourceContext,
                     mundoContext = input.mundoContext,
                     craftOpportunity = input.craftOpportunity,
-                    budgetTokens = input.budgetTokens,
+                    perfil =
+                        PerfilNarrador.texto(
+                            input.perfil,
+                            lite,
+                            botaoDaCena =
+                                if (lite) {
+                                    null
+                                } else {
+                                    PerfilOpcoes.botaoDaCena(input.perfil, session.state.currentPlaceId?.let { session.state.places[it]?.name })
+                                },
+                        ),
+                    budgetTokens = input.budgetTokens ?: defaultBudget(lite),
+                    lite = lite,
                 ),
             )
-        val chosen = if (premiumRunner != null && Importance.of(check) == NarrationTier.PREMIUM) premiumRunner else runner
-        // No máximo duas resoluções seguidas pedindo coisa nova: evita o mestre prender o jogador em pedidos.
-        return when (
-            val o =
-                chosen.run(
-                    session,
-                    request,
-                    menu,
-                    canRequest = depth < 2,
-                    playerEntityId = input.playerEntityId,
-                    onNarrativeChunk = onNarrativeChunk,
-                    sceneNpcIds = input.sceneNpcIds,
-                    powers = powerMenu?.let { PowerContext(it, playerTraits) },
-                    attacks = attackExecutor?.let { AttackContext(it) },
-                    quests = questExecutor?.let { QuestContext(it) },
-                )
-        ) {
+        val narratorTurn =
+            NarratorTurn(
+                session = session,
+                request = request,
+                input = input,
+                check = check,
+                menu = menu,
+                // No máximo duas resoluções seguidas pedindo coisa nova: evita o mestre prender o jogador em pedidos.
+                canRequest = depth < 2,
+                playerEntityId = input.playerEntityId,
+                sceneNpcIds = input.sceneNpcIds,
+                onNarrativeChunk = onNarrativeChunk,
+                powers = powerMenu?.let { PowerContext(it, playerTraits) },
+                attacks = attackExecutor?.let { AttackContext(it) },
+                quests = questExecutor?.let { QuestContext(it) },
+                premium = Importance.of(check) == NarrationTier.PREMIUM,
+            )
+        val routed = narratorPort.let { if (it is NarratorRouter) it.route(narratorTurn) else RoutedTurn(it.narrate(narratorTurn), it) }
+        if (routed.outcome is TurnOutcome.Applied) {
+            lastNarratorInfo =
+                routed.narrator?.let { n ->
+                    NarratorInfo(n.kind, n.name, routed.skipped.takeIf { it.isNotEmpty() }?.joinToString("; ") { "${it.name}: ${it.reason}" })
+                }
+        }
+        return when (val o = routed.outcome) {
             is TurnOutcome.Applied -> {
                 narrations += o.narrative
                 narratedUpTo = session.mark()

@@ -9,20 +9,30 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import dev.rpgsolo.BuildConfig
 import dev.rpgsolo.ai.AiError
 import dev.rpgsolo.ai.AiMessage
 import dev.rpgsolo.ai.AiProvider
 import dev.rpgsolo.ai.AiRequest
 import dev.rpgsolo.ai.AiRoles
+import dev.rpgsolo.ai.ApiNarrator
 import dev.rpgsolo.ai.Author
 import dev.rpgsolo.ai.CampaignInterpreter
 import dev.rpgsolo.ai.ChapterSummarizer
 import dev.rpgsolo.ai.CheckMenu
 import dev.rpgsolo.ai.CheckOption
+import dev.rpgsolo.ai.ExternalNarratorConsent
+import dev.rpgsolo.ai.ExternalNarratorDisclosure
+import dev.rpgsolo.ai.ExternalRequestBudget
 import dev.rpgsolo.ai.GameLoop
+import dev.rpgsolo.ai.HybridIntentClassifier
 import dev.rpgsolo.ai.IntentClassifier
+import dev.rpgsolo.ai.LocalProviderRegistry
 import dev.rpgsolo.ai.ModelDiscovery
 import dev.rpgsolo.ai.ModelProbe
+import dev.rpgsolo.ai.NarratorKind
+import dev.rpgsolo.ai.NarratorRouter
+import dev.rpgsolo.ai.NarratorSlot
 import dev.rpgsolo.ai.NewCampaignFlow
 import dev.rpgsolo.ai.PlayController
 import dev.rpgsolo.ai.PlayerSheet
@@ -32,6 +42,7 @@ import dev.rpgsolo.ai.ProviderKind
 import dev.rpgsolo.ai.ProviderPreset
 import dev.rpgsolo.ai.Role
 import dev.rpgsolo.ai.SourceContext
+import dev.rpgsolo.ai.TemplateNarrator
 import dev.rpgsolo.ai.TurnRunner
 import dev.rpgsolo.ai.UsageTracker
 import dev.rpgsolo.data.CampanhaMetaRow
@@ -72,10 +83,10 @@ import java.io.FileOutputStream
 
 /** Tamanho da cadeia de modelos gratuitos (ASSUMINDO 6; ver PLANO_CORRECOES_POS_TESTE.md) e prazos de renovação. */
 
-/** Cadeia de modelos gratuitos: todos os que respondem texto (decisão do autor em 14/11/2026), sem teto de quantidade nem de sondas. */
-private const val FREE_CHAIN_SIZE = Int.MAX_VALUE
+/** Cadeia de modelos gratuitos: limites reais (roadmap Fase 1); cada sonda é uma chamada de chat que gasta cota. */
+private const val FREE_CHAIN_SIZE = 6
+private const val FREE_PROBE_LIMIT = 12
 private const val MODELS_MAX_AGE_MS = 24L * 60L * 60L * 1000L
-private const val MODELS_RETRY_GAP_MS = 10L * 60L * 1000L
 
 data class ConnectionTestResult(val success: Boolean, val message: String)
 
@@ -183,10 +194,43 @@ private data class CampaignSourceContext(
  */
 class AppModel(application: Application) : AndroidViewModel(application) {
     private val sourceDocuments = SourceDocumentStore(File(application.filesDir, "source-documents"))
+
+    /** 5.3.2: contador que recompõe a tela do modelo local a cada mudança de estado da instalação. */
+    private var localModelTick by mutableStateOf(0)
+
+    /** 6.1.1: muda quando o narrador externo liga ou desliga, para a tela de Configuração recompor. */
+    private var externalTick by mutableStateOf(0)
+
+    /** Escopo próprio: a instalação do modelo continua ao trocar de aba e é cancelada em [onCleared]. */
+    private val modelScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+
+    /**
+     * 5.3.2: gerenciador do GGUF em `filesDir/modelos` (fora do APK). 5.1.2: `openEngine` é o motor llama.cpp quando a
+     * build o inclui; senão fica null, o modelo fica guardado e o jogo segue no `TemplateNarrator`.
+     */
+    private val modelManager =
+        dev.rpgsolo.llm.ModelManager(
+            store = dev.rpgsolo.llm.ModelStore(File(application.filesDir, "modelos")),
+            openEngine = dev.rpgsolo.llm.NativeLlamaEngine.openerIfAvailable(),
+            onChange = { localModelTick = localModelTick + 1 },
+        )
+
+    init {
+        modelManager.syncRegistration()
+    }
     val usage = UsageTracker()
     lateinit var content: Content
         private set
     private val secureSettings = SecureSettings(application)
+
+    /** 6.1.2: teto diário de requisições externas, persistido; cada tentativa de rede consome 1. */
+    private val externalBudget: ExternalRequestBudget =
+        secureSettings.loadBudget().let { b ->
+            ExternalRequestBudget(b.limit, b.day, b.used) { limit, day, used ->
+                secureSettings.saveBudget(SecureSettings.BudgetState(limit, day, used))
+                externalTick++
+            }
+        }
     private var storedSettings: StoredProviderSettings? = secureSettings.load()
     private val narrationPrefs = application.getSharedPreferences("rpg_narration_prefs", 0)
 
@@ -245,7 +289,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 dev.rpgsolo.rules.ExternalBonus(
                     scope = it.scope,
                     bonus = it.bonus,
-                    source = it.source,
+                    source = CharacterCreationCatalog.originLabel(it.source),
                     effectId = it.effectId,
                 )
             },
@@ -261,6 +305,19 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             catalogBonuses = { pkg -> selectedCatalogBonuses(pkg) },
             wearerClassIds = { heroClassIds() },
         )
+
+    /**
+     * PF-01: perfil do herói ativo (só rótulos e efeitos declarados, sem consumidor de jogo ainda). Resolvido a cada
+     * chamada a partir das escolhas, do catálogo e dos traços da ficha no pacote ativo. Classes: as da entidade
+     * (ordem do despertar) ou as das escolhas, como em `heroClassIds`. Assunção: raça e profissão vêm das escolhas
+     * editoriais da ficha, não do loadout da árvore de habilidades.
+     */
+    private fun perfilPersonagem(): dev.rpgsolo.ai.PerfilPersonagem {
+        val fichaId = activeFichaId ?: activeFicha?.id.orEmpty()
+        val pkg = activePackage
+        val tracos = activeFicha?.traits.orEmpty().mapNotNull { id -> pkg?.trait(id) }
+        return PerfilDoCatalogo.resolver(characterChoices(fichaId), heroClassIds(), tracos)
+    }
 
     /** N-13: classes do herói ativo (ordem salva na entidade, ou as escolhas da ficha) para peso e tipo de equipamento. */
     private fun heroClassIds(): List<String> {
@@ -555,6 +612,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     private val startupScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
 
     override fun onCleared() {
+        modelManager.cancel()
+        modelScope.cancel()
+        dev.rpgsolo.llm.LocalLlm.unregister()
         startupScope.cancel()
         super.onCleared()
     }
@@ -1435,9 +1495,19 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         }.sortedWith(compareByDescending<PlaceView> { it.current }.thenBy { it.name })
     }
 
-    /** A viagem e o avanço dos relógios `moveTick` são validados atomicamente pelo motor. */
-    fun moveToPlace(id: String): String? =
-        when (
+    /**
+     * A viagem e o avanço dos relógios `moveTick` são validados atomicamente pelo motor.
+     * 4.1.1: se [id] é uma cidade do mundo persistente da campanha, ela é instanciada antes (local, passagem desde o
+     * local atual, descoberta, NPCs, facções e rumores; idempotente, ver [instantiateCity]) e só então o motor valida a
+     * viagem. Local que não é cidade do mundo (ou campanha sem mundo) segue o caminho anterior, sem mudança.
+     * ASSUMINDO: se a instanciação passar e o motor recusar a viagem, a cidade continua instanciada (só ficou conhecida e
+     * ligada); a recusa é devolvida ao jogador.
+     */
+    fun moveToPlace(id: String): String? {
+        if (id != session.state.currentPlaceId && isWorldCity(id)) {
+            instantiateCity(id)?.let { return it }
+        }
+        return when (
             val result = session.execute(dev.rpgsolo.engine.MoveToPlace(id))
         ) {
             is dev.rpgsolo.engine.ExecResult.Accepted -> {
@@ -1446,6 +1516,21 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             }
             is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
         }
+    }
+
+    /**
+     * 4.1.2: cria (se faltar) a taverna, hospedaria ou loja do local atual como `Place` da campanha, ligada e descoberta,
+     * sem tocar no molde do mundo. Devolve (id, null) se deu certo ou (null, motivo) se o motor recusou.
+     * Chamada bloqueante; não viaja (para entrar, use [moveToPlace] com o id devolvido).
+     */
+    fun ensureVenue(kind: TipoLugar): Pair<String?, String?> {
+        val result = LugaresDinamicos.garantir(session, kind)
+        if (result.first != null) campaignVersion++
+        return result
+    }
+
+    /** 4.1.1: a campanha tem mundo persistente e [id] é uma cidade do molde dele? Chamada bloqueante (consulta o banco). */
+    private fun isWorldCity(id: String): Boolean = activeWorld() != null && dev.rpgsolo.world.InstanciacaoCena.ehCidade(MythralisRuntime.mundo, id)
 
     private fun approvedRuleBonus(scope: String): Int = bonuses.approvedRuleBonus(scope)
 
@@ -2281,8 +2366,10 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         preset: String = "",
         fallbackModels: List<String> = emptyList(),
         modelsRefreshedAt: Long = storedSettings?.modelsRefreshedAt ?: 0L,
+        acknowledgedNetworkNotice: Boolean = false,
     ): Boolean =
         try {
+            if (kind == ProviderKind.LOCAL) return useLocalNarrator()
             require(apiKey.isNotBlank()) { "informe a chave de API" }
             require(model.isNotBlank() || preset.isBlank()) { "toque em Buscar modelos gratuitos antes de salvar" }
             require(
@@ -2292,24 +2379,43 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             val r =
                 if (preset.isNotBlank()) {
                     ProviderFactory.buildFreeFallback(
-                        ProviderConfig(endpoint.trim(), model.trim(), apiKey.trim(), cacheSystemPrompt = false),
+                        ProviderConfig(
+                            endpoint.trim(), model.trim(), apiKey.trim(),
+                            cacheSystemPrompt = false,
+                            allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
+                        ),
                         fallbackModels,
                         usage,
                         AiTestHooks.transportOrDefault(),
-                        onAllFailed = ::requestModelsRefreshAfterFailure,
+                        onAllFailed = null,
+                        budget = externalBudget,
                     )
                 } else {
                     ProviderFactory.buildRoles(
                         kind,
-                        ProviderConfig(endpoint.trim(), model.trim(), apiKey.trim(), cacheSystemPrompt = cacheSystemPrompt),
+                        ProviderConfig(
+                            endpoint.trim(), model.trim(), apiKey.trim(),
+                            cacheSystemPrompt = cacheSystemPrompt,
+                            allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
+                        ),
                         cheapModel,
                         premiumModel,
                         usage,
                         AiTestHooks.transportOrDefault(),
+                        budget = externalBudget,
                     )
                 }
-            roles = r
-            controller = buildController(r)
+            // 6.1.1: o narrador externo é opcional e começa desligado. A configuração é guardada de qualquer jeito,
+            // mas só vale (rede e cota) se já estava ativa ou se o jogador confirmou o aviso agora.
+            val previous = storedSettings
+            val alreadyActive = previous != null && previous.useExternal && previous.externalConsentAt > 0L
+            val activate = ExternalNarratorConsent.mayActivate(alreadyActive, acknowledgedNetworkNotice)
+            if (activate) {
+                roles = r
+                controller = buildController(r)
+            } else {
+                installLocalRoles()
+            }
             storedSettings =
                 StoredProviderSettings(
                     kind = kind.name,
@@ -2326,7 +2432,15 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     preset = preset,
                     fallbackModels = fallbackModels.map { it.trim() }.filter { it.isNotEmpty() },
                     modelsRefreshedAt = modelsRefreshedAt,
+                    useExternal = activate,
+                    externalConsentAt =
+                        when {
+                            !activate -> 0L
+                            alreadyActive -> previous!!.externalConsentAt
+                            else -> System.currentTimeMillis()
+                        },
                 ).also(secureSettings::save)
+            externalTick++
             configError = null
             true
         } catch (e: IllegalArgumentException) {
@@ -2336,10 +2450,55 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun savedSettings(): StoredProviderSettings? = storedSettings
 
+    /** 6.1.1: o narrador externo está valendo (configurado, ligado e com o aviso de rede e cota confirmado)? */
+    fun externalNarratorActive(): Boolean {
+        @Suppress("UNUSED_VARIABLE")
+        val observe = externalTick
+        return storedSettings?.let { it.useExternal && it.externalConsentAt > 0L } == true
+    }
+
+    /** 6.1.2: teto diário, uso de hoje e o que resta de requisições externas (observável pela tela). */
+    fun externalBudgetStatus(): Triple<Int, Int, Int> {
+        @Suppress("UNUSED_VARIABLE")
+        val observe = externalTick
+        return Triple(externalBudget.limit, externalBudget.used(), externalBudget.remaining())
+    }
+
+    /** 6.1.2: o jogador muda o teto diário (10 a 2000); a contagem de hoje é mantida. */
+    fun setExternalDailyLimit(limit: Int) = externalBudget.setLimit(limit)
+
+    /** 6.1.1: dados do aviso de rede e cota para o provedor informado (ou, se vazio, o guardado). */
+    fun externalNarratorDisclosure(
+        endpoint: String,
+        preset: String = "",
+        premiumModel: String = "",
+        fallbackModels: List<String> = emptyList(),
+    ): ExternalNarratorDisclosure = ExternalNarratorDisclosure.of(endpoint, preset, premiumModel, fallbackModels)
+
+    /**
+     * 6.1.1: liga o narrador externo já guardado, depois de o jogador confirmar o aviso de rede e cota na tela.
+     * Nenhuma chamada de rede é feita aqui; só a próxima jogada usará o provedor.
+     */
+    fun activateExternalNarrator(): Boolean {
+        val s = storedSettings
+        if (s == null) {
+            configError = "salve um provedor antes de ativar o narrador externo"
+            return false
+        }
+        return applySettings(
+            ProviderKind.valueOf(s.kind), s.endpoint, s.model, s.apiKey,
+            s.cheapModel, s.premiumModel, s.cacheSystemPrompt,
+            s.inputPricePerMillion, s.outputPricePerMillion,
+            s.cacheReadPricePerMillion, s.cacheCreationPricePerMillion,
+            s.preset, s.fallbackModels, s.modelsRefreshedAt,
+            acknowledgedNetworkNotice = true,
+        )
+    }
+
     /** Progresso real do primeiro uso, derivado do provedor, ficha ativa e campanha ativa. */
     fun setupStatus(): SetupStatus =
         SetupStatus(
-            providerReady = controller != null && roles != null,
+            providerReady = controller != null && roles != null, // local por padrão: sempre há narrador
             heroReady = activeFicha != null || fichas.isNotEmpty(),
             campaignReady = session.campaignId != "demo" && activeFicha != null,
         )
@@ -2353,7 +2512,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         cacheSystemPrompt: Boolean = endpoint.trim().startsWith("https://api.anthropic.com/"),
     ): ConnectionTestResult =
         try {
-            require(endpoint.trim().startsWith("https://")) {
+            val trimmedEndpoint = endpoint.trim()
+            val loopbackOk =
+                BuildConfig.ALLOW_LOOPBACK_HTTP &&
+                    (trimmedEndpoint.startsWith("http://127.0.0.1") || trimmedEndpoint.startsWith("http://localhost"))
+            require(trimmedEndpoint.startsWith("https://") || loopbackOk) {
                 "o endpoint deve começar com https:// (http:// não é aceito: a chave trafegaria sem criptografia)"
             }
             require(model.isNotBlank()) { "informe o modelo" }
@@ -2361,7 +2524,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             val provider =
                 ProviderFactory.build(
                     kind,
-                    ProviderConfig(endpoint.trim(), model.trim(), apiKey.trim(), cacheSystemPrompt = cacheSystemPrompt),
+                    ProviderConfig(
+                        endpoint.trim(), model.trim(), apiKey.trim(),
+                        cacheSystemPrompt = cacheSystemPrompt,
+                        allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
+                    ),
                     usage = usage,
                     transport = AiTestHooks.transportOrDefault(),
                     maxRequestsPerMinute = 20,
@@ -2421,13 +2588,6 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     @Volatile
     private var lastAutoRefreshAttemptAt = 0L
 
-    /** Chamado pela cadeia quando nenhum modelo respondeu: pede nova busca, no máximo uma a cada 10 minutos. */
-    private fun requestModelsRefreshAfterFailure() {
-        val now = System.currentTimeMillis()
-        if (storedSettings?.preset.isNullOrBlank() || now - lastAutoRefreshAttemptAt < MODELS_RETRY_GAP_MS) return
-        startupScope.launch { refreshFreeModels(force = true) }
-    }
-
     /**
      * Monta sozinho a cadeia de modelos gratuitos: busca a lista do provedor, sonda os candidatos (só texto→texto) e
      * grava o principal e as reservas. Sem [force], não faz nada se a cadeia atual tem menos de 24 h.
@@ -2467,7 +2627,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                         found.map { it.id },
                         transport,
                         want = FREE_CHAIN_SIZE,
-                        maxProbes = FREE_CHAIN_SIZE,
+                        maxProbes = FREE_PROBE_LIMIT,
                     )
                 if (chain.isEmpty()) {
                     FreeModelsResult(false, emptyList(), "nenhum modelo gratuito respondeu agora; tente de novo em alguns minutos")
@@ -2498,12 +2658,67 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** 5.3.2: cartões dos modelos locais (catálogo), observáveis pela tela. */
+    fun localModelCards(): List<dev.rpgsolo.llm.ModelCardState> {
+        @Suppress("UNUSED_VARIABLE")
+        val observe = localModelTick
+        return modelManager.cards()
+    }
+
+    /** 5.3.2: importa o GGUF escolhido no seletor de arquivos. Roda fora da thread principal; o resultado aparece no cartão. */
+    fun importLocalModel(
+        spec: dev.rpgsolo.llm.ModelSpec,
+        uri: android.net.Uri,
+    ) {
+        val resolver = getApplication<Application>().contentResolver
+        modelScope.launch { modelManager.importFrom(spec) { resolver.openInputStream(uri) } }
+    }
+
+    /** 5.3.2: baixa ou retoma o modelo oficial (só se o catálogo tiver endereço e hash). */
+    fun downloadLocalModel(spec: dev.rpgsolo.llm.ModelSpec) {
+        modelScope.launch { modelManager.download(spec) }
+    }
+
+    /** 5.3.2: apaga o modelo do aparelho (arquivo, registro e download parcial). */
+    fun removeLocalModel(spec: dev.rpgsolo.llm.ModelSpec) {
+        modelScope.launch { modelManager.remove(spec) }
+    }
+
+    /** 5.3.2: cancela a importação ou o download em curso; o download parcial fica para retomar. */
+    fun cancelLocalModelInstall() = modelManager.cancel()
+
+    /**
+     * 5.2.2: solta o modelo da memória quando o sistema pede (chamado por `onTrimMemory`). Fora da thread principal: o
+     * descarregamento espera a geração em curso terminar (o motor usa um único bloqueio).
+     */
+    fun trimLocalModel() {
+        modelScope.launch { dev.rpgsolo.llm.LocalLlm.trimMemory() }
+    }
+
     /** Remove a chave cifrada e desativa o provedor atual. */
     fun forgetProvider() {
         secureSettings.clear()
         storedSettings = null
-        roles = null
-        controller = null
+        useLocalNarrator()
+    }
+
+    /**
+     * Narrador local: não precisa de chave nem de rede. A configuração externa (e a chave premium), se houver,
+     * continua guardada, só marcada como inativa; para apagá-la use [forgetProvider].
+     */
+    fun useLocalNarrator(): Boolean {
+        // Voltar ao local também retira o consentimento: o aviso de rede e cota reaparece na próxima ativação.
+        storedSettings = storedSettings?.copy(useExternal = false, externalConsentAt = 0L)?.also(secureSettings::save)
+        installLocalRoles()
+        externalTick++
+        return true
+    }
+
+    /** Instala o narrador local sem mexer na configuração salva (usado na abertura, se a salva não puder ser aplicada). */
+    private fun installLocalRoles() {
+        val r = ProviderFactory.buildLocalRoles(usage)
+        roles = r
+        controller = buildController(r)
         configError = null
     }
 
@@ -2595,12 +2810,35 @@ class AppModel(application: Application) : AndroidViewModel(application) {
      * 7.1.2: testes do pacote ativo (demo: sistema-proprio) com os atributos do herói. Sem pacote, sem testes:
      * toda ação segue sem teste e o mestre só narra. Falha do classificador vira aviso no chat, não erro.
      */
-    private fun checkFor(provider: AiProvider): (String) -> dev.rpgsolo.engine.CheckSpec? {
+    private fun checkFor(
+        provider: AiProvider,
+        useLlm: Boolean,
+    ): (String) -> dev.rpgsolo.engine.CheckSpec? {
         val pkg = activePackage ?: return { null }
         val stats = session.state.entities[playerId]?.stats.orEmpty()
         val skills = session.state.entities[playerId]?.skills.orEmpty()
         val options = pkg.checkChoices(stats, skills = skills).map { CheckOption(it.id, it.description, it.spec) }
-        return IntentClassifier(provider).asCheckFor(options) { classifierWarning = it }
+        // 3.3.2: regras primeiro; o modelo só entra em caso ambíguo e só com narrador externo (modo local = 1 chamada por jogada).
+        val classifier = HybridIntentClassifier(options, IntentClassifier(provider)) { useLlm }
+        hybridClassifier = classifier
+        return classifier.asCheckFor { classifierWarning = it }
+    }
+
+    private var hybridClassifier: HybridIntentClassifier? = null
+
+    /** 3.3.2: quantas ações as regras resolveram e quantas chamadas de LLM o classificador fez (null sem campanha/pacote). */
+    fun classifierStats(): HybridIntentClassifier.Stats? = hybridClassifier?.stats()
+
+    /** Texto do indicador do narrador ativo (2.3.2), ou null sem campanha aberta. */
+    fun narratorIndicator(): String? {
+        val info = controller?.narratorInfo() ?: return null
+        val label =
+            when (info.kind) {
+                NarratorKind.API -> "Narrador: provedor externo"
+                NarratorKind.LOCAL -> "Narrador: modelo local"
+                NarratorKind.TEMPLATE -> "Narrador: frases-modelo (sem IA)"
+            }
+        return info.fallbackReason?.let { "$label · o preferido não respondeu nesta jogada ($it)" } ?: label
     }
 
     private fun buildController(r: AiRoles): PlayController {
@@ -2625,11 +2863,36 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 systemRef,
             )
         }
+        val narratorRunner = TurnRunner(r.narrator, npcCreator = npcCreator, canonGuard = canonGuard)
+        val narratorPremiumRunner = if (r.hasPremium) TurnRunner(r.premium, npcCreator = npcCreator, canonGuard = canonGuard) else null
+        // Ordem D5 (roadmap 2.3.2): externo (se o jogador o ativou), local (se instalado) e modelos de frase como rede
+        // de segurança. Papéis locais não têm API; o provedor local registrado entra como narrador LOCAL provisório
+        // (ApiNarrator com kind = LOCAL) até o `LocalNarrator` das Fases 3 e 5.
+        val narratorRouter =
+            NarratorRouter(
+                listOf(
+                    NarratorSlot(
+                        if (r.external) {
+                            ApiNarrator(narratorRunner, narratorPremiumRunner)
+                        } else {
+                            ApiNarrator(
+                                narratorRunner,
+                                narratorPremiumRunner,
+                                name = "local",
+                                available = { LocalProviderRegistry.isAvailable() },
+                                kind = NarratorKind.LOCAL,
+                            )
+                        },
+                    ),
+                    NarratorSlot(TemplateNarrator()),
+                ),
+            )
         val loop =
             GameLoop(
                 r.narrator,
-                runner = TurnRunner(r.narrator, npcCreator = npcCreator, canonGuard = canonGuard),
-                premiumRunner = if (r.hasPremium) TurnRunner(r.premium, npcCreator = npcCreator, canonGuard = canonGuard) else null,
+                runner = narratorRunner,
+                premiumRunner = narratorPremiumRunner,
+                narrator = narratorRouter,
                 menu = activePackage?.let { CheckMenu(it, it.exceptionRegistry()) },
                 powerMenu = activePackage?.let { dev.rpgsolo.ai.PowerMenu(it, it.exceptionRegistry()) },
                 attackExecutor = { targetId -> combatActions.unifiedAttack(targetId) },
@@ -2659,7 +2922,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 activePackage?.manifest?.deathResource
                     ?: session.state.entities[playerId]?.resources?.keys?.firstOrNull()
                     ?: "pv",
-            checkFor = checkFor(r.cheap),
+            checkFor = checkFor(r.cheap, r.external),
             quests = quests,
             restResources =
                 activePackage?.data?.resources?.map { it.id }?.toSet()
@@ -2691,7 +2954,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 (packageRules + adaptationRules).take(5)
             },
             chapterSummary = { chapters.summaries().takeLast(3).joinToString("\n").ifBlank { null } },
-            resumeBriefing = { dev.rpgsolo.ai.ResumeBriefing.build(quests.all(), quests.timeline(), chapters.summaries()) },
+            resumeBriefing = { localResumeBriefing() },
             craftOpportunity = { activePackage?.recipes()?.isNotEmpty() == true },
             sourceContext = { text -> sourceContextForScene(text) },
             mundoContext = {
@@ -2703,6 +2966,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             },
             npcContext = { text -> privateNpcContext(text) },
             sceneNpcIds = { text -> npcIdsForScene(text) },
+            openingNpcIds = { npcIdsForOpening() },
+            perfil = { perfilPersonagem() },
+            journal = DiarioCenasRoom(store, session.campaignId),
             generationPreferences = {
                 buildString {
                     append(
@@ -2808,6 +3074,16 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             },
         )
     }
+
+    /**
+     * Abertura: NPCs vivos que a instanciação da cena inicial criou (sem ficha mecânica, ver `InstanciacaoCampanha`).
+     * Ainda não há o dado de quem está no lugar inicial; esta é a melhor aproximação do estado da campanha.
+     */
+    private fun npcIdsForOpening(): Set<String> =
+        session.state.entities.values
+            .filter { it.kind == EntityKind.NPC && it.alive && !it.rulesValidated && it.id != playerId }
+            .map { it.id }
+            .toSet()
 
     /** A cena inclui NPCs do combate e os nomes/ids mencionados explicitamente pelo jogador. */
     private fun npcIdsForScene(text: String): Set<String> {
@@ -3428,11 +3704,63 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         return openError
     }
 
+    /** 4.4.2: diário de cenas da campanha como [SceneEntry]; vazio sem id de campanha ou se o Room falhar. */
+    private fun diaryScenes(): List<dev.rpgsolo.ai.SceneEntry> =
+        if (session.campaignId.isBlank()) {
+            emptyList()
+        } else {
+            runCatching {
+                store.scenes(session.campaignId).map { r ->
+                    dev.rpgsolo.ai.SceneEntry(
+                        eventIndex = r.eventoIndice,
+                        day = r.dia,
+                        placeId = r.localId,
+                        npcIds = r.npcIds.split(';').filter { it.isNotBlank() },
+                        action = r.acao,
+                        narration = r.narracao,
+                        narrator = r.narrador,
+                    )
+                }
+            }.getOrDefault(emptyList())
+        }
+
+    /** 4.4.2: narrações do diário que caem no capítulo aberto (eventos depois do início dele). */
+    private fun chapterDiaryNarrations(): List<String> {
+        val start = chapters.current()?.startMark ?: return emptyList()
+        return diaryScenes().filter { it.eventIndex > start }.map { it.narration }
+    }
+
+    /** 4.4.2: briefing de retomada sem IA a partir do diário e dos índices; se algo falhar, usa o briefing antigo. */
+    private fun localResumeBriefing(): String? {
+        val legacy = { dev.rpgsolo.ai.ResumeBriefing.build(quests.all(), quests.timeline(), chapters.summaries()) }
+        return runCatching {
+            val scenes = diaryScenes()
+            if (scenes.isEmpty()) return@runCatching legacy()
+            val state = session.state
+            val index =
+                dev.rpgsolo.ai.CampaignIndex.build(
+                    scenes,
+                    state,
+                    dev.rpgsolo.ai.CampaignIndex.promiseMarks(session.events),
+                )
+            dev.rpgsolo.ai.ResumeBriefing.buildLocal(
+                state = state,
+                scenes = scenes,
+                index = index,
+                quests = quests.all(),
+                timeline = quests.timeline(),
+                chapterSummaries = chapters.summaries(),
+                playerId = playerId,
+            )
+        }.getOrElse { legacy() }
+    }
+
     /** Encerra o capítulo com resumo da IA. Chamada de rede: rode fora da thread principal. Devolve o erro, ou null. */
     fun closeChapter(): String? {
-        val p = roles?.cheap ?: return "configure o provedor de IA na aba Config"
-        val narrations = controller?.lines.orEmpty().filter { it.author == Author.MASTER }.map { it.text }
-        return when (val r = ChapterSummarizer(p).closeWithSummary(session, chapters, narrations)) {
+        // 4.4.2: sem provedor, ou se a IA falhar, o capítulo fecha com resumo extrativo local (sem IA).
+        val fromScreen = controller?.lines.orEmpty().filter { it.author == Author.MASTER }.map { it.text }
+        val narrations = fromScreen.ifEmpty { chapterDiaryNarrations() }
+        return when (val r = ChapterSummarizer(roles?.cheap).closeWithFallback(session, chapters, narrations)) {
             is ChapterSummarizer.Result.Closed -> {
                 // M-07: encerrar um capítulo faz o tempo passar; relógios com chapterTick avançam pelo motor.
                 session.advanceClocksAfterChapterClosure()
@@ -3853,7 +4181,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         restoreMetadata()
         restorePendingCombatNpcIds()
         if (chapters.chapters.isEmpty()) openChapter("Capítulo 1")
-        storedSettings?.let { saved ->
+        storedSettings?.takeIf { it.useExternal && it.externalConsentAt > 0L }?.let { saved ->
             runCatching {
                 applySettings(
                     ProviderKind.valueOf(saved.kind), saved.endpoint, saved.model, saved.apiKey,
@@ -3863,10 +4191,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     saved.preset, saved.fallbackModels, saved.modelsRefreshedAt,
                 )
             }
-            if (saved.preset.isNotBlank() && System.currentTimeMillis() - saved.modelsRefreshedAt > MODELS_MAX_AGE_MS) {
-                startupScope.launch { refreshFreeModels(force = true) }
-            }
+            // Sem busca automática de modelos: a sonda gasta cota e só roda por toque do jogador (Fase 1, A3/A4).
         }
+        if (roles == null) installLocalRoles()
     }
 
     init {

@@ -11,9 +11,13 @@ data class ProviderConfig(
     val extraHeaders: Map<String, String> = emptyMap(),
     /** Cache real do prefixo system na API oficial Anthropic; endpoints compatíveis ficam opt-in. */
     val cacheSystemPrompt: Boolean = endpoint.startsWith("https://api.anthropic.com/"),
+    /** Só para desenvolvimento (ex.: llama-server em 127.0.0.1). Produção continua exigindo https://. */
+    val allowLoopbackHttp: Boolean = false,
 ) {
     init {
-        require(endpoint.startsWith("https://")) { "o endpoint deve usar https://" }
+        require(endpoint.startsWith("https://") || (allowLoopbackHttp && isLoopbackHttp(endpoint))) {
+            "o endpoint deve usar https://"
+        }
         require(model.isNotBlank()) { "modelo vazio" }
     }
 
@@ -23,6 +27,9 @@ data class ProviderConfig(
             apiKey,
         )}, cacheSystemPrompt=$cacheSystemPrompt)"
 }
+
+private fun isLoopbackHttp(endpoint: String): Boolean =
+    endpoint.startsWith("http://127.0.0.1") || endpoint.startsWith("http://localhost")
 
 /** Mostra só o final da chave: `••••••••wxyz`. Chave curta demais some inteira. */
 fun maskKey(key: String): String = if (key.length <= 8) "••••••••" else "••••••••" + key.takeLast(4)

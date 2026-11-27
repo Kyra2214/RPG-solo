@@ -50,6 +50,11 @@ data class ContextInput(
     val checkMenu: String? = null,
     val resolving: Pending? = null,
     val budgetTokens: Int = 5000,
+    /**
+     * 6.2.2: o pedido vai para o narrador local (prompt de sistema enxuto). O custo do sistema passa a ser o do
+     * [MasterPromptLite] e as seções são medidas pelo contador do modelo local ([TokenEstimator.estimateLocal]).
+     */
+    val lite: Boolean = false,
     /** IDs de NPCs realmente presentes na cena, para não vazar estado de toda a campanha. */
     val sceneNpcIds: Set<String> = emptySet(),
     val worldContext: String? = null,
@@ -68,6 +73,8 @@ data class ContextInput(
     val mundoContext: String? = null,
     /** Há receitas de ofício no pacote ativo; liga o lembrete da regra 18 enquanto o fato [CRAFT_OFFER_FACT] não existe. */
     val craftOpportunity: Boolean = false,
+    /** PF-04: seção do perfil do herói, só rótulos (ver [PerfilNarrador]); cortável pelo orçamento, mas é a primeira das opcionais. */
+    val perfil: String? = null,
 )
 
 /** Fato gravado pelo mestre (record_fact) depois de oferecer a primeira oportunidade de ofício. */
@@ -183,6 +190,7 @@ object ContextAssembler {
             }
         val optional =
             listOfNotNull(
+                input.perfil?.takeIf { it.isNotBlank() },
                 "Personagens e estado:\n$present".takeIf { s.entities.isNotEmpty() },
                 s.combat?.let { "Combate: rodada ${it.round}, vez de ${s.entities[it.current]?.name ?: it.current}" },
                 s.openPromises().filter { it.npcId in sceneIds }.takeIf { it.isNotEmpty() }
@@ -259,12 +267,12 @@ object ContextAssembler {
                 input.mechanicalNotes.takeIf { it.isNotEmpty() }
                     ?.let { "Notas mecânicas desta resolução (obrigatórias; não exponha termos técnicos):\n" + it.joinToString("\n") { note -> "- $note" } },
             ) + input.npcPrivate
-        var used =
-            TokenEstimator.estimate(MasterPrompt.SYSTEM) + TokenEstimator.estimate(required) +
-                always.sumOf { TokenEstimator.estimate(it) }
+        val count: (String) -> Int = if (input.lite) TokenEstimator::estimateLocal else TokenEstimator::estimate
+        val systemCost = if (input.lite) MasterPromptLite.estimatedTokens() else TokenEstimator.estimate(MasterPrompt.SYSTEM)
+        var used = systemCost + count(required) + always.sumOf { count(it) }
         val kept = mutableListOf<String>()
         for (section in optional) {
-            val cost = TokenEstimator.estimate(section)
+            val cost = count(section)
             if (used + cost <= input.budgetTokens) {
                 kept += section
                 used += cost

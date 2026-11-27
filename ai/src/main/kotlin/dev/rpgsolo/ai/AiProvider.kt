@@ -11,6 +11,11 @@ data class AiRequest(
     val temperature: Double? = null,
     /** Pede saída em JSON, quando o provedor suporta. A validação do formato é sempre feita por nós. */
     val jsonMode: Boolean = false,
+    /**
+     * 5.4.1: gramática GBNF que restringe a saída (só o modelo local a aplica; provedores de API ignoram). Quando
+     * presente, vale mais que [jsonMode]. null = sem gramática própria.
+     */
+    val grammar: String? = null,
 )
 
 data class AiUsage(
@@ -37,6 +42,10 @@ sealed class AiError(message: String, val retryable: Boolean) : Exception(messag
 
     class BadRequest(detail: String) : AiError("O provedor recusou o pedido: $detail", false)
 
+    /** 6.1.2: o teto diário de requisições externas definido pelo jogador acabou; nenhuma chamada de rede foi feita. */
+    class QuotaReached(val limit: Int) :
+        AiError("Limite diário de requisições externas atingido ($limit). O jogo segue no narrador local.", false)
+
     class BadResponse(detail: String) : AiError("Resposta do provedor ilegível: $detail", false)
 }
 
@@ -53,9 +62,25 @@ interface AiProvider {
     ): AiResponse = complete(request).also { onChunk(it.text) }
 }
 
+/**
+ * 6.2.1: contagem de tokens de um modelo concreto (o local registrado em `:llm-local`). Devolve null quando não há
+ * como contar agora (modelo descarregado e sem calibração); quem chama usa então a estimativa padrão.
+ */
+fun interface TokenCounter {
+    fun count(text: String): Int?
+}
+
 /** Estimativa grosseira (~4 caracteres por token) para orçamento e custo (6.2.4, 7.2.4). */
 object TokenEstimator {
+    /** Contador do modelo local, registrado e removido por `LocalLlm`. Não serve para provedores externos. */
+    @Volatile var localCounter: TokenCounter? = null
+
     fun estimate(text: String): Int = (text.length + 3) / 4
 
     fun estimate(request: AiRequest): Int = request.messages.sumOf { estimate(it.content) }
+
+    /** Tokens de [text] no modelo local, se houver contador que responda; senão a estimativa padrão. Nunca lança. */
+    fun estimateLocal(text: String): Int = runCatching { localCounter?.count(text) }.getOrNull()?.coerceAtLeast(0) ?: estimate(text)
+
+    fun estimateLocal(request: AiRequest): Int = request.messages.sumOf { estimateLocal(it.content) }
 }

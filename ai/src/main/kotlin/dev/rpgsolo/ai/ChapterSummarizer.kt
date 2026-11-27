@@ -3,12 +3,14 @@ package dev.rpgsolo.ai
 import dev.rpgsolo.engine.CampaignSession
 import dev.rpgsolo.engine.Chapter
 import dev.rpgsolo.engine.ChapterBook
+import dev.rpgsolo.engine.ChapterDigest
+import dev.rpgsolo.engine.GameState
 import dev.rpgsolo.engine.digestOf
 
 /** Fase 9.2.2: o resumo é gerado uma vez. Se a IA falhar, o capítulo continua aberto e nada se perde. */
-class ChapterSummarizer(private val provider: AiProvider) {
+class ChapterSummarizer(private val provider: AiProvider? = null) {
     sealed interface Result {
-        data class Closed(val chapter: Chapter) : Result
+        data class Closed(val chapter: Chapter, val extractive: Boolean = false) : Result
 
         data class Failed(val reason: String, val error: AiError? = null) : Result
     }
@@ -19,6 +21,7 @@ class ChapterSummarizer(private val provider: AiProvider) {
         narrations: List<String>,
     ): Result {
         val cur = book.current() ?: return Result.Failed("não há capítulo aberto")
+        val provider = provider ?: return Result.Failed("sem provedor de IA")
         val d = digestOf(book.eventsOfCurrent(session))
         val prompt =
             buildString {
@@ -42,5 +45,74 @@ class ChapterSummarizer(private val provider: AiProvider) {
             }
         if (text.isBlank()) return Result.Failed("a IA devolveu resumo vazio")
         return Result.Closed(book.close(session, text))
+    }
+
+    /**
+     * 4.4.2: encerra o capítulo com resumo extrativo, sem IA (frases das cenas + resumo mecânico do que aconteceu).
+     * Nunca falha por rede; só falha se não há capítulo aberto.
+     */
+    fun closeExtractive(
+        session: CampaignSession,
+        book: ChapterBook,
+        narrations: List<String>,
+    ): Result {
+        val cur = book.current() ?: return Result.Failed("não há capítulo aberto")
+        val d = digestOf(book.eventsOfCurrent(session))
+        val text = ExtractiveChapterSummary.build(cur.title, d, narrations, session.state)
+        return Result.Closed(book.close(session, text), extractive = true)
+    }
+
+    /**
+     * 4.4.2: tenta a IA e, se não há provedor, se ela falha ou devolve vazio, fecha pelo caminho extrativo. O capítulo
+     * só continua aberto se não existe capítulo aberto.
+     */
+    fun closeWithFallback(
+        session: CampaignSession,
+        book: ChapterBook,
+        narrations: List<String>,
+    ): Result {
+        if (provider != null) {
+            val r = closeWithSummary(session, book, narrations)
+            if (r is Result.Closed) return r
+        }
+        return closeExtractive(session, book, narrations)
+    }
+}
+
+/** 4.4.2: texto do resumo extrativo de capítulo. Só palavras: sem números de ficha, ids de item com quantidade ou segredos. */
+object ExtractiveChapterSummary {
+    const val MAX_CHARS = 700
+
+    fun build(
+        title: String,
+        digest: ChapterDigest,
+        narrations: List<String>,
+        state: GameState,
+    ): String {
+        fun name(id: String) = state.entities[id]?.name ?: id
+
+        fun promiseLabel(id: String) = state.promises[id]?.let { "${it.text.trim().take(60)} (${name(it.npcId)})" } ?: id
+        val leads = pickScenes(narrations).map { ExtractiveText.lead(it, 140) }.filter { it.isNotEmpty() }
+        val gained = digest.itemDeltas.filterValues { it > 0 }.keys.map { it.substringAfter('/') }
+        val lost = digest.itemDeltas.filterValues { it < 0 }.keys.map { it.substringAfter('/') }
+        val parts =
+            buildList {
+                add("Capítulo \"${title.trim()}\".")
+                if (leads.isNotEmpty()) add(leads.joinToString(" "))
+                if (digest.deaths.isNotEmpty()) add("Morreram: ${digest.deaths.distinct().joinToString { name(it) }}.")
+                if (digest.promisesMade.isNotEmpty()) add("Promessas feitas: ${digest.promisesMade.distinct().joinToString("; ") { promiseLabel(it) }}.")
+                if (digest.promisesKept.isNotEmpty()) add("Promessas cumpridas: ${digest.promisesKept.distinct().joinToString("; ") { promiseLabel(it) }}.")
+                if (gained.isNotEmpty()) add("Ganhou: ${gained.joinToString()}.")
+                if (lost.isNotEmpty()) add("Perdeu: ${lost.joinToString()}.")
+            }
+        val joined = parts.joinToString(" ")
+        return if (joined.length <= MAX_CHARS) joined else joined.take(MAX_CHARS - 1).trimEnd() + "…"
+    }
+
+    /** Primeira, uma do meio e a última cena (sem repetir), na ordem. */
+    internal fun pickScenes(narrations: List<String>): List<String> {
+        val n = narrations.filter { it.isNotBlank() }
+        if (n.size <= 3) return n
+        return listOf(n.first(), n[n.size / 2], n.last())
     }
 }
