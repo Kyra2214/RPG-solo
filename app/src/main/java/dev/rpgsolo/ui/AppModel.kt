@@ -1895,6 +1895,20 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun useNpcService(serviceId: String): String? = inventory.useNpcService(serviceId)
 
+    /** PF-07.3.2: aplica somente após uma interação de jogo confirmada; a IA não escolhe o gatilho nem o delta. */
+    fun applyNpcSocialInteraction(
+        npcId: String,
+        interaction: dev.rpgsolo.ai.NpcSocialInteraction,
+        interactionId: String,
+    ): String? {
+        val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(session.state, playerId, npcId, perfilPersonagem(), interaction, interactionId)
+            ?: return "não há regra aplicável ou esta interação já foi resolvida"
+        return when (val result = session.executeAll(plan.commands)) {
+            is dev.rpgsolo.engine.ExecResult.Accepted -> null
+            is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
+        }
+    }
+
     fun buyItem(
         itemId: String,
         qty: Int = 1,

@@ -78,7 +78,7 @@ object NpcRelationEffects {
         rules: List<NpcRelationEffectRule> = DEFAULT_RULES,
     ): NpcRelationEffectPlan? {
         if (interactionId.isBlank() || interactionId.length > 80 || interactionId != interactionId.trim()) return null
-        val recordKey = "npc-social:$npcId:$heroId:$interactionId"
+        val recordKey = "npc-social:${npcId.length}:$npcId:${heroId.length}:$heroId:$interactionId"
         if (recordKey in state.npcSocialInteractions) return null
         val matched =
             rules.firstNotNullOfOrNull { rule ->
