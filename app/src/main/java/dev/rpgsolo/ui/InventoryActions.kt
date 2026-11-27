@@ -139,7 +139,7 @@ class InventoryActions(
         val state = session().state
         val placeId = state.currentPlaceId ?: return emptyList()
         val hero = state.entities[playerId()] ?: return emptyList()
-        if (state.combat != null) return emptyList()
+        if (pkg.currencyItemId == null || state.combat != null) return emptyList()
         val marketIds = state.tradeMarkets.values.filter { it.placeId == placeId }.map { it.id }.toSet()
         if (marketIds.isEmpty()) return emptyList()
         return state.tradeServices.values.mapNotNull { service ->
@@ -262,7 +262,7 @@ class InventoryActions(
                 val base = pkg.data.creation["item_${baseId}_quantidade"]?.toIntOrNull()?.takeIf { it > 0 } ?: return null
                 val current = hero.resources[resource] ?: return null
                 if (current.current >= current.max) return null
-                val amount = pkg.healAmount(itemId, current.max) ?: pkg.scaleByQuality(base, itemId)
+                val amount = (pkg.healAmount(itemId, current.max) ?: pkg.scaleByQuality(base, itemId)).takeIf { it > 0 } ?: return null
                 NpcActionServiceOperation(item.name, "Restaura $amount de $resource", listOf(dev.rpgsolo.engine.Heal(hero.id, resource, amount)))
             }
             "remover-condicao" -> {
@@ -275,6 +275,7 @@ class InventoryActions(
                 val definition = pkg.data.conditions.firstOrNull { it.id == condition } ?: return null
                 if (condition in state.conditions[hero.id].orEmpty()) return null
                 val duration = pkg.data.creation["item_${baseId}_duracao"]?.toIntOrNull() ?: definition.durationRounds
+                if (duration != null && duration <= 0) return null
                 val scaledDuration = duration?.let { pkg.scaleByQuality(it, itemId) }
                 NpcActionServiceOperation(
                     item.name,
@@ -284,7 +285,7 @@ class InventoryActions(
             }
             "encantar" -> {
                 val elementText = pkg.data.creation["item_${baseId}_elemento"] ?: return null
-                val element = dev.rpgsolo.engine.ElementChart.parse(elementText)
+                val element = runCatching { dev.rpgsolo.engine.ElementChart.parse(elementText) }.getOrNull() ?: return null
                 val days = pkg.data.creation["item_${baseId}_dias"]?.toIntOrNull()?.takeIf { it > 0 } ?: return null
                 val equipped = state.equipped[hero.id].orEmpty()
                 val slot = listOf(dev.rpgsolo.rules.CHEST_SLOT, dev.rpgsolo.rules.WEAPON_SLOT)
