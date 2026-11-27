@@ -1899,7 +1899,6 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun useNpcService(serviceId: String): String? = inventory.useNpcService(serviceId)
 
-    /** PF-07.3.2: aplica somente após uma interação de jogo confirmada; a IA não escolhe o gatilho nem o delta. */
     /** PF-07.3.2: cumprimentos profissionais possíveis no local atual; cada NPC só recebe um cumprimento inicial. */
     fun npcSocialGreetingOptions(): List<NpcSocialGreetingView> {
         val state = session.state
@@ -1910,11 +1909,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 val npc = state.entities[dossier.npcId] ?: return@mapNotNull null
                 if (npc.kind != EntityKind.NPC || !npc.alive) return@mapNotNull null
                 val reaction = dev.rpgsolo.ai.NpcInitialReaction.resolve(state, playerId, npc.id, profile) ?: return@mapNotNull null
-                val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(
+                if (dev.rpgsolo.ai.NpcRelationEffects.plan(
                     state, playerId, npc.id, profile,
                     dev.rpgsolo.ai.NpcSocialInteraction.PROFESSIONAL_GREETING,
                     "saudacao-profissional",
-                ) ?: return@mapNotNull null
+                ) == null) return@mapNotNull null
                 val label = when (reaction.tone) {
                     dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RECOGNITION -> "reconhecimento profissional"
                     dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_WARMTH -> "reconhecimento caloroso"
@@ -1924,6 +1923,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             }.sortedBy { it.npcName }
     }
 
+    /** Aplica uma interação já confirmada pelo jogador/sistema, nunca por inferência da narração. */
     fun applyNpcSocialInteraction(
         npcId: String,
         interaction: dev.rpgsolo.ai.NpcSocialInteraction,
@@ -1932,7 +1932,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(session.state, playerId, npcId, perfilPersonagem(), interaction, interactionId)
             ?: return "não há regra aplicável ou esta interação já foi resolvida"
         return when (val result = session.executeAll(plan.commands)) {
-            is dev.rpgsolo.engine.ExecResult.Accepted -> "Cumprimento registrado."
+            is dev.rpgsolo.engine.ExecResult.Accepted -> "Interação social registrada."
             is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
         }
     }
