@@ -24,6 +24,8 @@ data class TradeOffer(
     val vendorId: String,
     val itemId: String,
     val initialStock: Int? = null,
+    /** Estoque atual; campanhas antigas usam initialStock como valor inicial. null = desconhecido. */
+    val remainingStock: Int? = initialStock,
 )
 
 /** Serviço explícito do pacote, ligado a uma receita ou ação de item existente. */

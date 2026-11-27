@@ -296,6 +296,9 @@ data class RegisterNpcVendor(val vendor: NpcVendor) : Command
 
 data class RegisterTradeOffer(val offer: TradeOffer) : Command
 
+/** PF-07.2.1: decremento otimista de estoque, protegido pelo valor esperado para evitar compra concorrente obsoleta. */
+data class DecreaseTradeOfferStock(val offerId: String, val expectedStock: Int, val quantity: Int) : Command
+
 data class RegisterTradeService(val service: TradeService) : Command
 
 /** Adaptação proposta: efeitos ficam inertes até ApproveRuleAddition. */
@@ -1719,6 +1722,15 @@ fun decide(
             if (offer.itemId !in config.tradeItemIds) return no("item da oferta não existe no pacote ativo: ${offer.itemId}")
             if (offer.initialStock != null && offer.initialStock < 0) return no("estoque inicial não pode ser negativo")
             return Decision.Ok(listOf(TradeOfferRegistered(offer)))
+        }
+
+        is DecreaseTradeOfferStock -> {
+            val offer = state.tradeOffers[cmd.offerId] ?: return no("oferta inexistente: ${cmd.offerId}")
+            val current = offer.remainingStock ?: return no("estoque da oferta é desconhecido")
+            if (cmd.quantity !in 1..999) return no("quantidade de compra inválida")
+            if (cmd.expectedStock != current) return no("estoque da oferta mudou; atualize a loja")
+            if (cmd.quantity > current) return no("estoque insuficiente")
+            return Decision.Ok(listOf(TradeOfferStockChanged(offer.id, current - cmd.quantity)))
         }
 
         is RegisterTradeService -> {

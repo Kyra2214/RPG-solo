@@ -333,6 +333,10 @@ data class NpcVendorRegistered(val vendor: NpcVendor) : Event
 @Serializable
 data class TradeOfferRegistered(val offer: TradeOffer) : Event
 
+/** PF-07.2.1: estoque atual após uma compra confirmada. */
+@Serializable
+data class TradeOfferStockChanged(val offerId: String, val remainingStock: Int) : Event
+
 @Serializable
 data class TradeServiceRegistered(val service: TradeService) : Event
 
@@ -1078,6 +1082,10 @@ fun GameState.apply(e: Event): GameState {
             is TradeMarketRegistered -> copy(tradeMarkets = tradeMarkets + (e.market.id to e.market))
             is NpcVendorRegistered -> copy(npcVendors = npcVendors + (e.vendor.id to e.vendor))
             is TradeOfferRegistered -> copy(tradeOffers = tradeOffers + (e.offer.id to e.offer))
+            is TradeOfferStockChanged -> {
+                val offer = requireNotNull(tradeOffers[e.offerId]) { "oferta inexistente: ${e.offerId}" }
+                copy(tradeOffers = tradeOffers + (e.offerId to offer.copy(remainingStock = e.remainingStock)))
+            }
             is TradeServiceRegistered -> copy(tradeServices = tradeServices + (e.service.id to e.service))
             is AdditionalRuleProposed -> copy(additionalRules = additionalRules + (e.rule.id to e.rule))
             is AdditionalRuleApproved -> {
