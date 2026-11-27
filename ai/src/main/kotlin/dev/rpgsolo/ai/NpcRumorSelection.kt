@@ -29,6 +29,7 @@ object NpcRumorSelection {
     fun select(
         state: GameState,
         npcId: String,
+        heroId: String,
         maxResults: Int = 3,
     ): List<NpcRumorCandidate> {
         if (maxResults <= 0) return emptyList()
@@ -48,8 +49,8 @@ object NpcRumorSelection {
         return dossier.knowledge.mapNotNull { reference ->
             if (reference.visibility != NpcKnowledgeVisibility.PUBLIC || reference.placeId != placeId) return@mapNotNull null
             if (reference.factKey in state.knowledge) return@mapNotNull null
-            val shareKey = npcSocialInteractionKey(npcId, "player", "rumor:${reference.factKey}")
-            if (state.npcSocialInteractions.keys.any { it.endsWith(":rumor:${reference.factKey}") && it.startsWith("npc-social:") }) return@mapNotNull null
+            val shareKey = npcSocialInteractionKey(npcId, heroId, "rumor:${reference.factKey}")
+            if (shareKey in state.npcSocialInteractions) return@mapNotNull null
             val topic = reference.rumorTopicId ?: return@mapNotNull null
             val relevance = relevanceByTopic[topic] ?: return@mapNotNull null
             val text = state.facts[reference.factKey]?.takeIf { it.isNotBlank() } ?: return@mapNotNull null

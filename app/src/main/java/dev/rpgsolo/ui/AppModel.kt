@@ -3205,7 +3205,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 dev.rpgsolo.ai.NpcInitialReaction.resolve(session.state, playerId, id, perfilPersonagem())?.let {
                     append("; ").append(it.contextText())
                 }
-                val rumorCandidates = dev.rpgsolo.ai.NpcRumorSelection.select(session.state, id)
+                val rumorCandidates = dev.rpgsolo.ai.NpcRumorSelection.select(session.state, id, playerId)
                 if (rumorCandidates.isNotEmpty()) {
                     append("; candidatos de rumor já conhecidos por este NPC (não apresentar automaticamente; usar apenas se a conversa/contexto permitir): ")
                     append(rumorCandidates.joinToString("; ") { "${it.factKey} [${it.topicId}]: ${it.text}" })

@@ -48,7 +48,7 @@ class NpcRumorSelectionTest {
 
     @Test
     fun selecionaSomenteConhecimentoPublicoDoLocalETopicoCompativel() {
-        val selected = NpcRumorSelection.select(state(), "smith")
+        val selected = NpcRumorSelection.select(state(), "smith", "hero")
         assertEquals(listOf("fact:profession", "fact:role", "fact:local"), selected.map { it.factKey })
         assertEquals(listOf(3, 2, 0), selected.map { it.relevance })
         assertTrue(selected.none { it.factKey == "fact:private" || it.factKey == "fact:other-place" || it.factKey == "fact:missing" })
@@ -56,14 +56,14 @@ class NpcRumorSelectionTest {
 
     @Test
     fun limiteEhDeterministicoENaoUltrapassaCinco() {
-        assertEquals(2, NpcRumorSelection.select(state(), "smith", 2).size)
-        assertTrue(NpcRumorSelection.select(state(), "smith", 99).size <= NpcRumorSelection.MAX_RUMORS)
+        assertEquals(2, NpcRumorSelection.select(state(), "smith", "hero", 2).size)
+        assertTrue(NpcRumorSelection.select(state(), "smith", "hero", 99).size <= NpcRumorSelection.MAX_RUMORS)
     }
 
     @Test
     fun semPresencaOuNpcVivoNaoHaRumor() {
-        assertTrue(NpcRumorSelection.select(state(presentPlaceId = null), "smith").isEmpty())
-        assertTrue(NpcRumorSelection.select(state(alive = false), "smith").isEmpty())
-        assertTrue(NpcRumorSelection.select(state(), "unknown").isEmpty())
+        assertTrue(NpcRumorSelection.select(state(presentPlaceId = null), "smith", "hero").isEmpty())
+        assertTrue(NpcRumorSelection.select(state(alive = false), "smith", "hero").isEmpty())
+        assertTrue(NpcRumorSelection.select(state(), "unknown", "hero").isEmpty())
     }
 }
