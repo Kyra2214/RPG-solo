@@ -133,6 +133,98 @@ class InventoryActions(
             "valor total excede o limite"
         }
 
+    /** PF-07.2.2: serviços de reparo declarados para vendedores existentes no mercado atual. */
+    fun npcServicesView(): List<NpcServiceEntry> {
+        val pkg = activePackage() ?: return emptyList()
+        val state = session().state
+        val placeId = state.currentPlaceId ?: return emptyList()
+        val hero = state.entities[playerId()] ?: return emptyList()
+        if (state.combat != null) return emptyList()
+        val marketIds = state.tradeMarkets.values.filter { it.placeId == placeId }.map { it.id }.toSet()
+        if (marketIds.isEmpty()) return emptyList()
+        return state.tradeServices.values.mapNotNull { service ->
+            val vendor = state.npcVendors[service.vendorId] ?: return@mapNotNull null
+            if (vendor.marketId !in marketIds) return@mapNotNull null
+            val npc = state.entities[vendor.npcId] ?: return@mapNotNull null
+            if (npc.kind != dev.rpgsolo.engine.EntityKind.NPC || !npc.alive) return@mapNotNull null
+            val price = service.price ?: return@mapNotNull null
+            val recipe = service.recipeId?.let(pkg::recipe) ?: return@mapNotNull null
+            if (recipe.kind != dev.rpgsolo.engine.CraftKind.REPAIR || recipe.inputs.isEmpty() || recipe.outputs.isEmpty()) return@mapNotNull null
+            if (pkg.recipeBlock(recipe, npc) != null) return@mapNotNull null
+            val fee = pkg.npcServicePrice(price, hero) ?: return@mapNotNull null
+            fun describe(items: Map<String, Int>) =
+                items.entries.sortedBy { it.key }.joinToString(", ") { (id, qty) -> "$qty× ${pkg.item(id)?.name ?: id}" }
+            NpcServiceEntry(service.id, vendor.id, npc.id, npc.name, recipe.name, fee, describe(recipe.inputs), describe(recipe.outputs))
+        }.sortedWith(compareBy<NpcServiceEntry>({ it.npcName }, { it.name }, { it.serviceId }))
+    }
+
+    /** Executa reparo contratado: taxa, materiais e resultado ficam numa única seção atômica da sessão. */
+    fun useNpcService(serviceId: String): String? =
+        try {
+            val pkg = requireNotNull(activePackage()) { "pacote de regras não está ativo" }
+            val activeSession = session()
+            activeSession.atomically {
+                val state = activeSession.state
+                require(state.combat == null) { "não é possível contratar serviço durante o combate" }
+                val placeId = requireNotNull(state.currentPlaceId) { "o personagem não está no local do serviço" }
+                val service = requireNotNull(state.tradeServices[serviceId]) { "serviço inexistente: $serviceId" }
+                val vendor = requireNotNull(state.npcVendors[service.vendorId]) { "vendedor do serviço inexistente" }
+                val market = requireNotNull(state.tradeMarkets[vendor.marketId]) { "mercado do serviço inexistente" }
+                require(market.placeId == placeId) { "serviço não está disponível neste local" }
+                val npc = requireNotNull(state.entities[vendor.npcId]) { "NPC prestador inexistente" }
+                require(npc.kind == dev.rpgsolo.engine.EntityKind.NPC && npc.alive) { "prestador indisponível" }
+                val recipe = requireNotNull(service.recipeId?.let(pkg::recipe)) { "receita do serviço inexistente no pacote" }
+                require(recipe.kind == dev.rpgsolo.engine.CraftKind.REPAIR && recipe.inputs.isNotEmpty() && recipe.outputs.isNotEmpty()) {
+                    "o serviço não aponta para uma receita real de reparo"
+                }
+                pkg.recipeBlock(recipe, npc)?.let { return@atomically it }
+                val price = requireNotNull(service.price) { "serviço sem custo declarado" }
+                val buyer = requireNotNull(state.entities[playerId()]) { "personagem inexistente" }
+                val total = requireNotNull(pkg.npcServicePrice(price, buyer)) { "custo do serviço inválido" }
+                val currencyId = requireNotNull(pkg.currencyItemId) { "o pacote não define moeda" }
+                val wallet = state.inventory[playerId()]
+                val payment = pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
+                    ?: return@atomically "saldo insuficiente (serviço custa $total)"
+                val mark = activeSession.mark()
+                val paymentCommands = buildList<dev.rpgsolo.engine.Command> {
+                    if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
+                    if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
+                    if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
+                }
+                when (val paid = activeSession.executeAll(paymentCommands)) {
+                    is dev.rpgsolo.engine.ExecResult.Rejected -> return@atomically paid.reason
+                    is dev.rpgsolo.engine.ExecResult.Accepted -> Unit
+                }
+                when (val repaired = activeSession.attemptCraft(playerId(), recipe.kind, recipe.inputs, recipe.outputs, 100, recipe.keepOnFailure)) {
+                    is dev.rpgsolo.engine.CraftResult.Refused -> {
+                        activeSession.rollbackTo(mark)
+                        return@atomically repaired.reason
+                    }
+                    is dev.rpgsolo.engine.CraftResult.Done -> {
+                        if (!repaired.success) {
+                            activeSession.rollbackTo(mark)
+                            return@atomically "o reparo não foi concluído; pagamento estornado"
+                        }
+                    }
+                }
+                if (recipe.days > 0) {
+                    when (val elapsed = activeSession.execute(dev.rpgsolo.engine.AdvanceDays(recipe.days))) {
+                        is dev.rpgsolo.engine.ExecResult.Rejected -> {
+                            activeSession.rollbackTo(mark)
+                            return@atomically elapsed.reason
+                        }
+                        is dev.rpgsolo.engine.ExecResult.Accepted -> Unit
+                    }
+                }
+                onChanged()
+                null
+            }
+        } catch (e: IllegalArgumentException) {
+            e.message
+        } catch (e: ArithmeticException) {
+            "valor total excede o limite"
+        }
+
     /** Usa consumíveis apenas quando o pacote declara uma ação mecânica explícita. */
     fun useItem(itemId: String): String? {
         return try {
@@ -786,3 +878,16 @@ data class NpcShopEntry(
 
 /** Loja do mercado no local atual. Lista vazia significa que não há oferta comprável declarada. */
 data class NpcShopView(val placeId: String, val entries: List<NpcShopEntry>)
+
+
+/** Serviço de reparo oferecido por NPC existente, com custo em moeda base e receita real. */
+data class NpcServiceEntry(
+    val serviceId: String,
+    val vendorId: String,
+    val npcId: String,
+    val npcName: String,
+    val name: String,
+    val fee: Int,
+    val inputs: String,
+    val outputs: String,
+)

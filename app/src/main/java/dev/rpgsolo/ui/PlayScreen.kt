@@ -505,6 +505,7 @@ private fun SheetDialog(
                             InventoryPanel(model, enabled = !busy, act = act)
                             ShopPanel(model, enabled = !busy, act = act)
                             NpcShopPanel(model, enabled = !busy, act = act)
+                            NpcServicesPanel(model, enabled = !busy, act = act)
                             BodyLootPanel(model, enabled = enabled, act = act)
                             GemsPanel(model, enabled = enabled, act = act)
                             TattooPanel(model, enabled = enabled, act = act)
@@ -687,6 +688,34 @@ private fun NpcShopPanel(
                 TextButton(enabled = enabled && balance >= entry.unitPrice && entry.remainingStock > 0, onClick = {
                     act({ model.buyNpcOffer(entry.offerId) }) { message = it }
                 }) { Text(stringResource(R.string.shop_buy)) }
+            }
+        }
+        message?.let { ErrorText(it) }
+    }
+}
+
+
+@Composable
+private fun NpcServicesPanel(
+    model: AppModel,
+    enabled: Boolean,
+    act: (() -> String?, (String?) -> Unit) -> Unit,
+) {
+    @Suppress("UNUSED_VARIABLE")
+    val observeVersion = model.campaignVersion
+    var message by remember { mutableStateOf<String?>(null) }
+    val services = model.npcServicesView()
+    if (services.isEmpty()) return
+    AppCard {
+        Text("Serviços dos comerciantes", style = MaterialTheme.typography.titleSmall)
+        services.forEach { service ->
+            Column(Modifier.fillMaxWidth()) {
+                Text("${service.name} · ${service.npcName}")
+                Muted("Materiais: ${service.inputs}")
+                Muted("Resultado: ${service.outputs} · custo: ${service.fee}")
+                TextButton(enabled = enabled, onClick = {
+                    act({ model.useNpcService(service.serviceId) }) { message = it }
+                }) { Text("Contratar reparo") }
             }
         }
         message?.let { ErrorText(it) }

@@ -1890,6 +1890,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun buyNpcOffer(offerId: String, qty: Int = 1): String? = inventory.buyNpcOffer(offerId, qty)
 
+    /** PF-07.2.2: serviços de reparo declarados no mercado atual. */
+    fun npcServicesView(): List<NpcServiceEntry> = inventory.npcServicesView()
+
+    fun useNpcService(serviceId: String): String? = inventory.useNpcService(serviceId)
+
     fun buyItem(
         itemId: String,
         qty: Int = 1,
