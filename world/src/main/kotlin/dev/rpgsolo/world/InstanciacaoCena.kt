@@ -95,9 +95,15 @@ object InstanciacaoCena {
         val faccoes =
             w.t.getValue("faccao").filter { cidadeId in it.getValue("presenca_cidades").split(';').map { c -> c.trim() } }
                 .sortedWith(
-                    compareBy { faccao -> faccao["lideranca"]?.let { if (it in compativeisComPerfil) 0 else 1 } ?: 1 }
-                        .thenBy { faccao -> faccao["lideranca"]?.let { if (it in escolhidos) 0 else 1 } ?: 1 }
-                        // sortedWith é estável: em empate mantém a ordem canônica do molde.
+                    compareBy { faccao ->
+                        val lider = faccao["lideranca"]
+                        when {
+                            lider != null && lider in compativeisComPerfil && lider in escolhidos -> 0
+                            lider != null && lider in compativeisComPerfil -> 1
+                            lider != null && lider in escolhidos -> 2
+                            else -> 3
+                        }
+                    }, // sortedWith é estável: em empate mantém a ordem canônica do molde.
                 ).take(maxFaccoes)
 
         val descricao =

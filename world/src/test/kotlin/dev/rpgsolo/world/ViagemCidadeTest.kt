@@ -106,6 +106,67 @@ class ViagemCidadeTest {
         assertTrue(cena.faccoes.first().id in idsCompativeis)
     }
 
+
+    @Test
+    fun npcCompativelComPapelDoPerfilESelecionadoNaCena() {
+        val mundo = Conformidade.mundo
+        val cidadeEPapel = mundo.t.getValue("cidade").firstNotNullOf { cidade ->
+            val cidadeId = cidade.getValue("id")
+            val npc = mundo.t.getValue("npc")
+                .filter { it["cidade"] == cidadeId && it["vivo"] == "sim" }
+                .filter { !it["papeis"].isNullOrBlank() && it["papeis"] != "—" }
+                .sortedBy { it["id"] }
+                .firstOrNull()
+            val papel = npc?.get("papeis")?.split(';')?.map(String::trim)?.firstOrNull { it.isNotBlank() && it != "—" }
+            if (npc == null || papel == null) null else Triple(cidadeId, npc, papel)
+        }
+        val (cidadeId, npc, papel) = cidadeEPapel
+        val cena = InstanciacaoCena.cena(
+            mundo,
+            null,
+            cidadeId,
+            perfil = PerfilCena(roleIds = setOf(papel)),
+        )
+        assertNotNull(cena)
+        assertTrue(cena!!.npcs.any { it.id == npc.getValue("id") })
+    }
+
+
+    @Test
+    fun faccaoLideradaPorNpcComPapelDoPerfilGanhaPrioridade() {
+        val mundo = Conformidade.mundo
+        val escolha = mundo.t.getValue("cidade").firstNotNullOf { cidade ->
+            val cidadeId = cidade.getValue("id")
+            val faccoes = mundo.t.getValue("faccao").filter {
+                cidadeId in it.getValue("presenca_cidades").split(';').map(String::trim)
+            }
+            val idsLideres = faccoes.mapNotNull { it["lideranca"] }.toSet()
+            val lider = mundo.t.getValue("npc")
+                .filter { it["id"] in idsLideres && it["cidade"] == cidadeId && it["vivo"] == "sim" }
+                .filter { !it["papeis"].isNullOrBlank() && it["papeis"] != "—" }
+                .sortedBy { it["id"] }
+                .firstOrNull()
+            val papel = lider?.get("papeis")?.split(';')?.map(String::trim)?.firstOrNull { it.isNotBlank() && it != "—" }
+            if (faccoes.size < 2 || lider == null || papel == null) null else Triple(cidadeId, faccoes, papel)
+        }
+        val (cidadeId, faccoes, papel) = escolha
+        val idsCompativeis = faccoes.filter { faccao ->
+            val liderId = faccao["lideranca"]
+            mundo.t.getValue("npc").any { npc ->
+                npc["id"] == liderId && npc["papeis"]?.split(';')?.map(String::trim)?.contains(papel) == true
+            }
+        }.mapNotNull { it["id"] }.toSet()
+        val cena = InstanciacaoCena.cena(
+            mundo,
+            null,
+            cidadeId,
+            perfil = PerfilCena(roleIds = setOf(papel)),
+        )
+        assertNotNull(cena)
+        assertTrue(cena!!.faccoes.isNotEmpty())
+        assertTrue(cena.faccoes.first().id in idsCompativeis)
+    }
+
     @Test
     fun perfilVazioPreservaOrdemAnteriorDaCena() {
         val mundo = Conformidade.mundo
