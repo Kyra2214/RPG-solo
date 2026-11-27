@@ -118,6 +118,7 @@ class NpcTest {
         s.execute(AddPlace(Place("aldeia", "Aldeia")))
         s.execute(SetNpcDossier(NpcDossier("guarda", presentPlaceId = "aldeia")))
         s.execute(DiscoverPlace("aldeia"))
+        s.execute(MoveToPlace("aldeia"))
         val record = NpcSocialInteractionRecord("guarda:hero:ola-1", "guarda", "hero", "ola-1", "PROFESSIONAL_GREETING", "aldeia")
         assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Accepted)
         assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Rejected)
