@@ -1885,6 +1885,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun shopView(): ShopView? = inventory.shopView()
 
+    /** PF-07.2.1: ofertas explícitas de NPC no mercado do local atual. */
+    fun npcShopView(): NpcShopView? = inventory.npcShopView()
+
+    fun buyNpcOffer(offerId: String, qty: Int = 1): String? = inventory.buyNpcOffer(offerId, qty)
+
     fun buyItem(
         itemId: String,
         qty: Int = 1,

@@ -504,6 +504,7 @@ private fun SheetDialog(
                         1 -> {
                             InventoryPanel(model, enabled = !busy, act = act)
                             ShopPanel(model, enabled = !busy, act = act)
+                            NpcShopPanel(model, enabled = !busy, act = act)
                             BodyLootPanel(model, enabled = enabled, act = act)
                             GemsPanel(model, enabled = enabled, act = act)
                             TattooPanel(model, enabled = enabled, act = act)
@@ -655,6 +656,36 @@ private fun ShopPanel(
                 }
                 TextButton(enabled = enabled && shop.balance >= entry.price, onClick = {
                     act({ model.buyItem(entry.id) }) { message = it }
+                }) { Text(stringResource(R.string.shop_buy)) }
+            }
+        }
+        message?.let { ErrorText(it) }
+    }
+}
+
+
+@Composable
+private fun NpcShopPanel(
+    model: AppModel,
+    enabled: Boolean,
+    act: (() -> String?, (String?) -> Unit) -> Unit,
+) {
+    @Suppress("UNUSED_VARIABLE")
+    val observeVersion = model.campaignVersion
+    var message by remember { mutableStateOf<String?>(null) }
+    val shop = model.npcShopView() ?: return
+    if (shop.entries.isEmpty()) return
+    val balance = model.shopView()?.balance ?: 0
+    AppCard {
+        Text("Comerciantes deste local", style = MaterialTheme.typography.titleSmall)
+        shop.entries.forEach { entry ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("${entry.name} · ${entry.npcName}")
+                    Muted("${entry.description} · ${entry.unitPrice} por unidade · estoque: ${entry.remainingStock}")
+                }
+                TextButton(enabled = enabled && balance >= entry.unitPrice && entry.remainingStock > 0, onClick = {
+                    act({ model.buyNpcOffer(entry.offerId) }) { message = it }
                 }) { Text(stringResource(R.string.shop_buy)) }
             }
         }
