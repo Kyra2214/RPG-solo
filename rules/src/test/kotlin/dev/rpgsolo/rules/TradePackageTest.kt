@@ -56,6 +56,7 @@ class TradePackageTest {
         val config = pkg.engineConfig()
         assertEquals(setOf("pocao", "bandagem"), config.tradeItemIds)
         assertEquals(setOf("reparo"), config.tradeRecipeIds)
+        assertEquals(setOf("reparo"), config.tradeRepairRecipeIds)
         assertEquals(mapOf("pocao" to setOf("cura")), config.tradeItemActions)
     }
 }

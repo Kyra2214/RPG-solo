@@ -9,7 +9,7 @@ class TradeTest {
     private val config =
         EngineConfig(
             tradeItemIds = setOf("pocao", "bandagem"),
-            tradeRecipeIds = setOf("reparo-armadura"),
+            tradeRecipeIds = setOf("reparo-armadura", "craft-item"),
             tradeRepairRecipeIds = setOf("reparo-armadura"),
             tradeItemActions = mapOf("pocao" to setOf("cura")),
         )
