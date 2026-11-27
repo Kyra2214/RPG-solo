@@ -121,6 +121,8 @@ data class GameState(
     val eventCount: Int = 0,
     /** Dossiês privados e event-sourced de NPCs; a interface do jogador nunca os exibe diretamente. */
     val npcDossiers: Map<String, NpcDossier> = emptyMap(),
+    /** PF-07.3.2: interações sociais já resolvidas, para impedir reaplicação do mesmo efeito. */
+    val npcSocialInteractions: Map<String, NpcSocialInteractionRecord> = emptyMap(),
     /** PF-07.1.2: mercados, vendedores, ofertas e serviços só entram por declarações explícitas. */
     val tradeMarkets: Map<String, TradeMarket> = emptyMap(),
     val npcVendors: Map<String, NpcVendor> = emptyMap(),

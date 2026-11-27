@@ -321,3 +321,15 @@ fun GameState.npcSheet(id: String): NpcSheetView? {
         secrets = dossier?.secrets?.map { it.text },
     )
 }
+
+
+/** PF-07.3.2: chave idempotente de uma interação social confirmada. */
+@Serializable
+data class NpcSocialInteractionRecord(
+    val key: String,
+    val npcId: String,
+    val heroId: String,
+    val interactionId: String,
+    val kind: String,
+    val placeId: String,
+)

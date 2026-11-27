@@ -112,6 +112,20 @@ class NpcTest {
         assertEquals("aldeia", s.state.npcDossiers.getValue("guarda").presentPlaceId)
     }
 
+    @Test
+    fun interacaoSocialExigeNpcPresenteEChaveUnica() {
+        val s = session()
+        s.execute(AddPlace(Place("aldeia", "Aldeia")))
+        s.execute(SetNpcDossier(NpcDossier("guarda", presentPlaceId = "aldeia")))
+        s.execute(DiscoverPlace("aldeia"))
+        val record = NpcSocialInteractionRecord("guarda:hero:ola-1", "guarda", "hero", "ola-1", "PROFESSIONAL_GREETING", "aldeia")
+        assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Accepted)
+        assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Rejected)
+        assertEquals(record, s.state.npcSocialInteractions[record.key])
+        val other = record.copy(key = "guarda:hero:ola-2", interactionId = "ola-2", placeId = "outro")
+        assertTrue(s.execute(RecordNpcSocialInteraction(other)) is ExecResult.Rejected)
+    }
+
     @Test fun conhecimentoDuplicadoOuIdentidadePublicaSemIdSaoRecusados() {
         val s = session()
         val duplicate =

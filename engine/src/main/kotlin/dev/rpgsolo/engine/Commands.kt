@@ -290,6 +290,9 @@ data class RemoveCondition(val entityId: String, val condition: String) : Comman
 /** Cria/atualiza o dossiê privado de um NPC; a ficha mecânica é validada pelo pacote antes do comando. */
 data class SetNpcDossier(val dossier: NpcDossier) : Command
 
+/** PF-07.3.2: registra uma interação confirmada; a chave impede duplicar o efeito relacional. */
+data class RecordNpcSocialInteraction(val record: NpcSocialInteractionRecord) : Command
+
 data class RegisterTradeMarket(val market: TradeMarket) : Command
 
 data class RegisterNpcVendor(val vendor: NpcVendor) : Command
@@ -1651,6 +1654,23 @@ fun decide(
 
         EndCombat ->
             return if (state.combat == null) no("não há combate ativo") else Decision.Ok(combatEndEvents(state))
+
+        is RecordNpcSocialInteraction -> {
+            val record = cmd.record
+            val npc = entity(record.npcId) ?: return no("NPC inexistente: ${record.npcId}")
+            val hero = entity(record.heroId) ?: return no("herói inexistente: ${record.heroId}")
+            if (npc.kind != EntityKind.NPC || !npc.alive) return no("interação exige NPC vivo")
+            if (hero.kind != EntityKind.PLAYER || !hero.alive) return no("interação exige herói vivo")
+            if (record.key.isBlank() || record.key.length > 160 || record.key != record.key.trim()) return no("chave de interação inválida")
+            if (record.key in state.npcSocialInteractions) return no("interação já resolvida: ${record.key}")
+            if (record.interactionId.isBlank() || record.interactionId.length > 80 || record.interactionId != record.interactionId.trim()) {
+                return no("id da interação inválido")
+            }
+            if (record.kind.isBlank() || record.kind.length > 60 || record.kind != record.kind.trim()) return no("tipo de interação inválido")
+            if (record.placeId != state.currentPlaceId || record.placeId !in state.places) return no("local da interação não é o local atual")
+            if (state.npcDossiers[record.npcId]?.presentPlaceId != record.placeId) return no("NPC não está marcado como presente neste local")
+            return Decision.Ok(listOf(NpcSocialInteractionRecorded(record)))
+        }
 
         is SetNpcDossier -> {
             val dossier = cmd.dossier

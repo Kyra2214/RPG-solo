@@ -324,6 +324,10 @@ data class ConditionRemoved(val entityId: String, val condition: String) : Event
 @Serializable
 data class NpcDossierStored(val dossier: NpcDossier) : Event
 
+/** PF-07.3.2: grava a interação social confirmada junto do efeito de relação. */
+@Serializable
+data class NpcSocialInteractionRecorded(val record: NpcSocialInteractionRecord) : Event
+
 @Serializable
 data class TradeMarketRegistered(val market: TradeMarket) : Event
 
@@ -1079,6 +1083,7 @@ fun GameState.apply(e: Event): GameState {
                         ),
                 )
             is NpcDossierStored -> copy(npcDossiers = npcDossiers + (e.dossier.npcId to e.dossier))
+            is NpcSocialInteractionRecorded -> copy(npcSocialInteractions = npcSocialInteractions + (e.record.key to e.record))
             is TradeMarketRegistered -> copy(tradeMarkets = tradeMarkets + (e.market.id to e.market))
             is NpcVendorRegistered -> copy(npcVendors = npcVendors + (e.vendor.id to e.vendor))
             is TradeOfferRegistered -> copy(tradeOffers = tradeOffers + (e.offer.id to e.offer))
