@@ -134,3 +134,11 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - `ChangeRelation` altera a relação do NPC com o herói. `RecordNpcSocialInteraction` e `NpcSocialInteractionRecorded` guardam uma chave idempotente, no mesmo `executeAll`; uma segunda tentativa não repete o efeito.
 - `AppModel` expõe o executor de interações confirmadas e `NpcSocialPanel` apresenta o cumprimento profissional quando há regra aplicável. A narração não escolhe o gatilho nem o delta; ajuda/ofensa ficam disponíveis ao sistema de jogo por API explícita.
 - Valores iniciais (+2/+1/0; +4/+3/+1; -4/-5/-3) são propostas conservadoras e devem ser revistos na bateria de balanceamento final. Testes escritos; não executados.
+
+
+### PF-07.4.1 concluído em código (27/11/2026)
+
+- `NpcKnowledgeReference.rumorTopicId` associa um fato conhecido a assunto editorial explícito; `null` não é inferido.
+- `NpcRumorSelection` exige NPC vivo e presente no local atual, referência de conhecimento `PUBLIC`, fato existente e tópico compatível com profissão (prioridade 3), papel (2), origem (1) ou `local` (0). Ordena por relevância e chave, com limite configurável e teto absoluto 5.
+- O seletor não cria nem reescreve rumor: retorna apenas texto de fatos já existentes e conhecidos pelo NPC. Conhecimento privado, de outro local, sem tópico ou sem fato é excluído.
+- `AppModel.privateNpcContext` passa candidatos ao mestre como opções, sem apresentá-los automaticamente. Testes escritos; execução fica para a validação final.
