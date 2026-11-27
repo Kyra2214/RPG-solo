@@ -142,3 +142,13 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - `NpcRumorSelection` exige NPC vivo e presente no local atual, referência de conhecimento `PUBLIC`, fato existente e tópico compatível com profissão (prioridade 3), papel (2), origem (1) ou `local` (0). Ordena por relevância e chave, com limite configurável e teto absoluto 5.
 - O seletor não cria nem reescreve rumor: retorna apenas texto de fatos já existentes e conhecidos pelo NPC. Conhecimento privado, de outro local, sem tópico ou sem fato é excluído.
 - `AppModel.privateNpcContext` passa candidatos ao mestre como opções, sem apresentá-los automaticamente. Testes escritos; execução fica para a validação final.
+
+
+### PF-07.4.2 concluído em código (27/11/2026)
+
+- `NpcRumorCirculation` escolhe o rumor elegível mais relevante ainda não ouvido pelo herói. Compartilhar gera `LearnKnowledge(..., believed=true)` e `RecordNpcSocialInteraction` no mesmo lote atômico.
+- O jogador solicita o rumor pelo painel da aba de inventário. A interface mostra o texto recebido e o marca explicitamente como não confirmado.
+- O sistema não repete rumor já conhecido ou compartilhado pelo mesmo NPC; fatos privados, de outro local ou sem tópico continuam excluídos. O contexto privado da IA informa que candidatos não devem ser revelados espontaneamente.
+- Testes escritos para seleção/circulação/idempotência; não executados antes da conclusão do roadmap.
+
+**PF-07 concluído em código:** PF-07.1, PF-07.2, PF-07.3 e PF-07.4 implementados. A validação integrada (compilação, testes e teste em aparelho) permanece deliberadamente para a fase final, conforme Prompt Mestre.
