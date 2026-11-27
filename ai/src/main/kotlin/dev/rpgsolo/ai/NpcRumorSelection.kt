@@ -33,6 +33,8 @@ object NpcRumorSelection {
         maxResults: Int = 3,
     ): List<NpcRumorCandidate> {
         if (maxResults <= 0) return emptyList()
+        val hero = state.entities[heroId] ?: return emptyList()
+        if (hero.kind != EntityKind.PLAYER || !hero.alive) return emptyList()
         val npc = state.entities[npcId] ?: return emptyList()
         if (npc.kind != EntityKind.NPC || !npc.alive) return emptyList()
         val placeId = state.currentPlaceId ?: return emptyList()

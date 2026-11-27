@@ -24,7 +24,10 @@ class NpcRumorSelectionTest {
             NpcKnowledgeReference("fact:missing", NpcKnowledgeVisibility.PUBLIC, "forge", "ferreiro"),
         )
         return GameState(
-            entities = mapOf("smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive)),
+            entities = mapOf(
+                "hero" to Entity("hero", "Herói", EntityKind.PLAYER),
+                "smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive),
+            ),
             places = mapOf("forge" to Place("forge", "Ferraria"), "village" to Place("village", "Vila")),
             currentPlaceId = "forge",
             facts = mapOf(
