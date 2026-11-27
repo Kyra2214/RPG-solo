@@ -126,3 +126,11 @@ Ordem recomendada: PF-00, PF-01, PF-02, PF-03 (primeiro resultado visível), dep
 - A mudança relacional e o registro são enviados no mesmo `executeAll`, de modo que não fica relação alterada sem o marcador idempotente nem marcador sem a mudança correspondente. O motor exige NPC e herói vivos, local atual existente e presença física explicitamente registrada.
 - `AppModel` e `PlayScreen` expõem as opções de cumprimento profissional no painel de interações sociais. O gatilho é uma ação confirmada do jogo; a IA recebe orientação descritiva separada e não escolhe nem aplica o delta.
 - Testes escritos em `NpcRelationEffectsTest` e `NpcTest` cobrem direção, tabela, limites, ausência de dados, idempotência e round-trip. Não executar build, lint ou testes antes de terminar todo o roadmap. Pendências para a validação final: executar os testes e conferir o fluxo no aparelho.
+
+
+### PF-07.3.2 concluído em código (27/11/2026)
+
+- `NpcRelationEffects` contém tabela explícita por ofício e interação: saudação profissional, ajuda profissional e ofensa profissional. Cada uma define delta por tom (reconhecimento, caloroso, reserva); o delta final respeita o limite de -100 a 100 do motor.
+- `ChangeRelation` altera a relação do NPC com o herói. `RecordNpcSocialInteraction` e `NpcSocialInteractionRecorded` guardam uma chave idempotente, no mesmo `executeAll`; uma segunda tentativa não repete o efeito.
+- `AppModel` expõe o executor de interações confirmadas e `NpcSocialPanel` apresenta o cumprimento profissional quando há regra aplicável. A narração não escolhe o gatilho nem o delta; ajuda/ofensa ficam disponíveis ao sistema de jogo por API explícita.
+- Valores iniciais (+2/+1/0; +4/+3/+1; -4/-5/-3) são propostas conservadoras e devem ser revistos na bateria de balanceamento final. Testes escritos; não executados.
