@@ -121,17 +121,17 @@ Sem D-104, o reino 4 usa só o molde do §1 e escolhe cada epíteto sem família
 
 Reservados (entram na lista de não repetição do reino 5): estações Pasto Magro, Rebrota, Pasto Alto e Reunião dos Rebanhos; Dias de Marco; Contagem dos Marcos.
 
-## 11. Reino 5, Azeroth (R5-0.3, D-141)
+## 11. Reino 5, Mythralis (R5-0.3, D-141)
 
 **[PROPOSTO D-141]** Sem lista de nomes de pessoas: só regras, direção de tom e reservas.
 
 **Regras de não repetição para o reino 5**
 
 1. Valem as listas dos §2, §5, §6 (itens 2 a 4), §7, §8, §9 e §10 e os nomes de lugar, pessoa e facção dos registros mestres dos reinos 1 a 4.
-2. "Azeroth" fica reservado para o reino; ele não vira nome de lugar, pessoa ou facção.
+2. "Mythralis" fica reservado para o reino; ele não vira nome de lugar, pessoa ou facção.
 3. Não usar o prefixo "Passo-" nem "Calar"; evitar o excesso de "Maré", "Sal" e "Âmbar" (muito usados em Thalanor); "Pacto" não nomeia coroa, lugar nem facção (os pactos de Aeltharyn e do Véu têm outro sentido).
 4. As coroas são rivais entre si e **não** se chamam "de Pedra" nem repetem o nome das Coroas de Pedra; cada coroa, lugar e facção nova é conferido contra os registros dos reinos 1 a 4 (R5-2.1), inclusive IDs de canal.
-5. Raça não determina nome (W-01, regra 4); ser humano não define quem é de Azeroth.
+5. Raça não determina nome (W-01, regra 4); ser humano não define quem é de Mythralis.
 
 **Direção por povo nativo (só tom, não são regras nem nomes)**
 
@@ -155,11 +155,11 @@ Reservados (entram na lista de não repetição de qualquer reino futuro): lugar
 
 ## 13. Nomes novos do reino 5 (R5-1.3)
 
-Reservados (entram na lista de não repetição de qualquer reino futuro), pessoas de Azeroth: Odile Medida-Cheia, Corlan Cais-Primeiro, Brevo Rumo-Alto, Tomlin Horta-Larga, Rilla Espuma-Fina, Astrel Noite-Clara, Solenne Vigília-Longa, Dorgan Escudo-Lento, Nerella Canto-da-Barra, Garvane Remo-Firme, Tolla Mesa-Posta, Auriven Porta-Acesa; tríade: Wendra Aterro-Primeiro, Helion Vigília-do-Celeiro, Dodda Prato-Cheio, Ebbo Praia-Rasa, Larkin Barcaça-Cheia, Halvard Limite-Firme, Sabeth Pátio-Aberto, Sundar Licença-de-Cais, Marnu Espuma-Dada, Perrin Farol-Aceso, Ressan Concha-Aberta, Mossa Casco-Primeiro, Orrume Abrigo-de-Casco, Corali Fundo-de-Coral, Raffe Sopro-Primeiro, Casimar Código-Limpo, Clarel Lume-de-Torre, Orbane Rota-Perdida, Eloh Cúpula-Acesa, Ixra Noite-Aberta, Zefir Pipa-Caída, Hollis Torre-do-Meio, Poppel Mesa-de-Viajante, Ostrel Chave-Primeira. Conferidos contra os registros dos reinos 1 a 4 (0 colisão exata, 0 quase-igual por edição de uma letra); cinco candidatos trocados antes de entrar por ficarem quase iguais a nomes de outros reinos.
+Reservados (entram na lista de não repetição de qualquer reino futuro), pessoas de Mythralis: Odile Medida-Cheia, Corlan Cais-Primeiro, Brevo Rumo-Alto, Tomlin Horta-Larga, Rilla Espuma-Fina, Astrel Noite-Clara, Solenne Vigília-Longa, Dorgan Escudo-Lento, Nerella Canto-da-Barra, Garvane Remo-Firme, Tolla Mesa-Posta, Auriven Porta-Acesa; tríade: Wendra Aterro-Primeiro, Helion Vigília-do-Celeiro, Dodda Prato-Cheio, Ebbo Praia-Rasa, Larkin Barcaça-Cheia, Halvard Limite-Firme, Sabeth Pátio-Aberto, Sundar Licença-de-Cais, Marnu Espuma-Dada, Perrin Farol-Aceso, Ressan Concha-Aberta, Mossa Casco-Primeiro, Orrume Abrigo-de-Casco, Corali Fundo-de-Coral, Raffe Sopro-Primeiro, Casimar Código-Limpo, Clarel Lume-de-Torre, Orbane Rota-Perdida, Eloh Cúpula-Acesa, Ixra Noite-Aberta, Zefir Pipa-Caída, Hollis Torre-do-Meio, Poppel Mesa-de-Viajante, Ostrel Chave-Primeira. Conferidos contra os registros dos reinos 1 a 4 (0 colisão exata, 0 quase-igual por edição de uma letra); cinco candidatos trocados antes de entrar por ficarem quase iguais a nomes de outros reinos.
 
 ## 14. Nomes novos do reino 5 (R5-1.4)
 
-Reservados: pessoas Pelmo Balança-de-Porto e Ruvane Chave-Contada (ambos Humanos); facções Conselho dos Celeiros, Guarnição do Limite, Casa dos Barqueiros, Alfândega das Marés, Guarda da Corrente, Irmandade dos Faroleiros, Pilotos da Enseada, Construtores de Concha, Guardas do Santuário, Casa dos Sinais, Leitores do Céu, Vigília da Cúpula, Posto dos Pipeiros, Albergue dos Chegados e Mesa Estreita; leis e figuras Costume da Porta, Salão das Medidas, Casa do Cais, Torre-Mestra, Livro dos Chegados. "Pilotos da Barra" foi evitado (aparece em textos do Véu). "Pacto" não nomeia nada em Azeroth: os entendimentos entre coroas se chamam **acordos**. Conferidos contra os registros dos reinos 1 a 4 (0 colisão).
+Reservados: pessoas Pelmo Balança-de-Porto e Ruvane Chave-Contada (ambos Humanos); facções Conselho dos Celeiros, Guarnição do Limite, Casa dos Barqueiros, Alfândega das Marés, Guarda da Corrente, Irmandade dos Faroleiros, Pilotos da Enseada, Construtores de Concha, Guardas do Santuário, Casa dos Sinais, Leitores do Céu, Vigília da Cúpula, Posto dos Pipeiros, Albergue dos Chegados e Mesa Estreita; leis e figuras Costume da Porta, Salão das Medidas, Casa do Cais, Torre-Mestra, Livro dos Chegados. "Pilotos da Barra" foi evitado (aparece em textos do Véu). "Pacto" não nomeia nada em Mythralis: os entendimentos entre coroas se chamam **acordos**. Conferidos contra os registros dos reinos 1 a 4 (0 colisão).
 
 ## 15. Nomes novos do reino 5 (R5-1.5)
 

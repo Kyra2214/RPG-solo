@@ -1,4 +1,4 @@
-# Validador de reino (VALIDADOR_DE_REINO.md). Uso: python validar_reino.py <pasta dados> [saida.txt]  (reino 2 por padrão; reino 3: reinos/03-veu-dos-malditos/dados; reino 5: reinos/05-azeroth/dados; reino 4: reinos/04-vale-palancar/dados)
+# Validador de reino (VALIDADOR_DE_REINO.md). Uso: python validar_reino.py <pasta dados> [saida.txt]  (reino 2 por padrão; reino 3: reinos/03-veu-dos-malditos/dados; reino 5: reinos/05-mythralis/dados; reino 4: reinos/04-vale-palancar/dados)
 import sys,os,re,csv,json,glob
 from collections import defaultdict,Counter
 P=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','reinos','02-coroas-de-pedra-reino-das-montanhas','dados')
@@ -131,7 +131,7 @@ for pap in('heroi','general'):
     n=len([r for r in vivos if pap in toks(r['papeis'])])
     if n<2: F('V-33',MIN,K,'menos de 2 NPCs vivos com papel '+pap)
 if not [r for r in vivos if 'governante' in toks(r['papeis'])]: F('V-34',MIN,K,'sem NPC governante')
-if not [r for r in T['npc.txt'] if 'herdeiro' in toks(r['papeis'])]: F('V-34','A',K,'sem herdeiro; sucessão do presidente do Concílio é lacuna explícita (doc 04 §8)' if 'coroas' in K else ('sem herdeiro; reino sem rei: o Capitão de Marcha é escolhido por prova ou aclamação e o desfecho da sucessão é desconhecido (doc 04 §5)' if 'palancar' in K else ('sem herdeiro; sucessão por coroa, desfecho desconhecido (doc 04 §2.2)' if 'azeroth' in K else 'sem herdeiro; sucessão só pela Provação das Armas, desfecho desconhecido (doc 04 §5)')))
+if not [r for r in T['npc.txt'] if 'herdeiro' in toks(r['papeis'])]: F('V-34','A',K,'sem herdeiro; sucessão do presidente do Concílio é lacuna explícita (doc 04 §8)' if 'coroas' in K else ('sem herdeiro; reino sem rei: o Capitão de Marcha é escolhido por prova ou aclamação e o desfecho da sucessão é desconhecido (doc 04 §5)' if 'palancar' in K else ('sem herdeiro; sucessão por coroa, desfecho desconhecido (doc 04 §2.2)' if 'mythralis' in K else 'sem herdeiro; sucessão só pela Provação das Armas, desfecho desconhecido (doc 04 §5)')))
 F('V-31','A','mundo','mundo com 1 reino em composição (reinos 3 a 5 e Aeltharyn fora deste conjunto); mínimo 5 só no nível mundo')
 # facções
 for r in T['faccao.txt']:

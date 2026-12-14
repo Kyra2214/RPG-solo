@@ -15,7 +15,7 @@ class SorteioNomesTest {
             "kingdom.coroas-de-pedra",
             "kingdom.veu-dos-malditos",
             "kingdom.vale-palancar",
-            "kingdom.azeroth",
+            "kingdom.mythralis",
             null,
             "",
         )
@@ -42,7 +42,7 @@ class SorteioNomesTest {
     fun reservado_ignoraMaiusculasEEpiteto() {
         assertTrue(SorteioNomes.reservado("tik"))
         assertTrue(SorteioNomes.reservado("Saelith Arco-de-Chuva"))
-        assertTrue(SorteioNomes.reservado("Azeroth"))
+        assertTrue(SorteioNomes.reservado("Mythralis"))
         assertFalse(SorteioNomes.reservado("Zorvalen"))
     }
 

@@ -49,6 +49,6 @@ R2-3.4 define: nome da contagem de anos, número de luas ou divisões locais, es
 **[PROPOSTO W-02, D-119]** A última coluna do reino 4 da tabela do §3: 12 luas numeradas, quatro estações (Pasto Magro, Rebrota, Pasto Alto, Reunião dos Rebanhos) e cinco Dias de Marco. Contagem local: **Contagem dos Marcos**; o dia 1 de Silêncio, Lua 1, do ano 742 de Aeltharyn corresponde ao ano **611** dos Marcos (diferença 131, ASSUMINDO, sem fonte; reversível sem efeito nos textos). A época da contagem é `desconhecida`. Detalhe e proibições: `reinos/04-vale-palancar/01-reino-do-vale-palancar.md`, parte 5.
 
 
-## 9. Divisão local de Azeroth (R5-3.4)
+## 9. Divisão local de Mythralis (R5-3.4)
 
-**[PROPOSTO W-02, D-156]** A última coluna do reino 5 da tabela do §3: 12 luas numeradas, quatro estações (Pousio, Sementeira, Ceifa, Ventania) e cinco Dias de Cruzamento. Contagem local: **Contagem das Chaves**; o dia 1 de Silêncio, Lua 1, do ano 742 de Aeltharyn corresponde ao ano **457** das Chaves (diferença 285, ASSUMINDO, sem fonte; reversível sem efeito nos textos). A época da contagem é `desconhecida`. Detalhe e proibições: `reinos/05-azeroth/01-reino-de-azeroth.md`, parte 5.
+**[PROPOSTO W-02, D-156]** A última coluna do reino 5 da tabela do §3: 12 luas numeradas, quatro estações (Pousio, Sementeira, Ceifa, Ventania) e cinco Dias de Cruzamento. Contagem local: **Contagem das Chaves**; o dia 1 de Silêncio, Lua 1, do ano 742 de Aeltharyn corresponde ao ano **457** das Chaves (diferença 285, ASSUMINDO, sem fonte; reversível sem efeito nos textos). A época da contagem é `desconhecida`. Detalhe e proibições: `reinos/05-mythralis/01-reino-de-mythralis.md`, parte 5.

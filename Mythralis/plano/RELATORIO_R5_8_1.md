@@ -1,6 +1,6 @@
-# Relatório R5-8.1 — Revisão final de Azeroth (07/11/2026)
+# Relatório R5-8.1 — Revisão final de Mythralis (07/11/2026)
 
-**Escopo:** as 11 portas de `MODELO_DE_REINO.md` §6 contra os dados atuais (`reinos/05-azeroth/`, CSVs, `dados/` e docs 01 a 15). Estado: **[PROPOSTO]**, para aprovação do autor (D-173). Nenhum lore alterado; nenhuma contradição acidental nova.
+**Escopo:** as 11 portas de `MODELO_DE_REINO.md` §6 contra os dados atuais (`reinos/05-mythralis/`, CSVs, `dados/` e docs 01 a 15). Estado: **[PROPOSTO]**, para aprovação do autor (D-173). Nenhum lore alterado; nenhuma contradição acidental nova.
 
 ## a) Portas do checklist
 
@@ -10,7 +10,7 @@
 | 2 | 8 a 12 principais (≥ 2 heróis, ≥ 2 generais), agenda e pressão distintas | **ok** | 12 principais; 2 heróis vivos (Garvane, Nerella), 2 comandantes (Solenne, Dorgan); 12 agendas e 12 pressões distintas; 0 campo vazio ou `?` nas 12 fichas |
 | 3 | Rotas com tempo ou desconhecidas; sem rota inventada | **ok, com ressalva** | 14 ligações (10 documentadas, 4 sugeridas por dependência), todas `desconhecida` (D-63, D-153); nenhuma rota com Aeltharyn, Véu, Coroas ou Vale |
 | 4 | Recursos e dependências; nenhuma cidade isolada | **ok** | 24 dependências (17 críticas, 7 de apoio), cada lugar com ao menos uma crítica; 4 fluxos qualitativos do lado de cá (docs 08 e 09) |
-| 5 | Povos alinhados ao catálogo | **ok** | 9 nativos, 8 sub-raças e 25 forasteiros (`ALINHAMENTO_AZEROTH.md`); 38 de 38 pessoas com raça, sub-raça (só no doc 10 §2), classe e profissão; 0 ID fora do catálogo |
+| 5 | Povos alinhados ao catálogo | **ok** | 9 nativos, 8 sub-raças e 25 forasteiros (`ALINHAMENTO_MYTHRALIS.md`); 38 de 38 pessoas com raça, sub-raça (só no doc 10 §2), classe e profissão; 0 ID fora do catálogo |
 | 6 | Facções com objetivo, métodos, aliados, rivais e conflito concreto | **ok, com lacuna explícita** | 15/15 com objetivo, métodos e tensão; 0 aliado assimétrico, 0 rival assimétrico, 0 aliado e rival ao mesmo tempo; 1 rival `desconhecido` (Pilotos da Enseada, F-07, motivo no doc 04 §10) |
 | 7 | Relógios cruzados, sem avanço automático | **ok** | 10 relógios, progresso inicial 2/6 ou 3/6, gatilho observável em 10 de 10; 12 eventos-tipo ligados a relógio ou gatilho; 0 entidade inexistente; estação nunca é prazo |
 | 8 | Mistérios sem solução predefinida | **ok** | 10 mistérios (MA-01 a MA-10), 4 hipóteses abertas cada, "a verdade não pode ser" e evidência para resolver em todos |
@@ -28,7 +28,7 @@
 5. Crime grave, exílio e pena de morte não fixados; sucessão por coroa com desfecho `desconhecido` (CI-05, CI-06).
 6. 13 acúmulos de cargo, intencionais e propostos (CI-07).
 7. 1 rival `desconhecido` (CI-08).
-8. Origem e sentido de "Azeroth" `desconhecidos`, com duas versões (CI-09).
+8. Origem e sentido de "Mythralis" `desconhecidos`, com duas versões (CI-09).
 9. Lacunas de papel por povo e 17 forasteiros sem lugar fixo (CI-10, CI-11).
 10. 8 heróis lendários **falecidos**, sem ressurreição; a lenda existe, o feito é `desconhecido`.
 11. Pontos abertos do contrato de fronteira P-2 (qual pântano) e P-3 (fronteira com o Véu na foz) (CI-12).

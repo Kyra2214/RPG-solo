@@ -8,7 +8,7 @@ Data: 14/11/2026. Fonte: `rules/src/main/resources/mundos/mythralis/reinos/*/dad
 | 2 Coroas de Pedra | 12 | 12 | 0 | 0 | 0 |
 | 3 Véu dos Malditos | 11 | 11 | 0 | 0 | 0 |
 | 4 Vale Palancar | 12 | 12 | 0 | 0 | 0 |
-| 5 Azeroth | 9 | 9 | 0 | 0 | 0 |
+| 5 Mythralis | 9 | 9 | 0 | 0 | 0 |
 
 **Resultado:** as contagens de originários coincidem com a regra de M-05 em todos os reinos; toda cidade citada existe no molde.
 

@@ -32,7 +32,7 @@ object CriacaoReinos {
             "02-coroas-de-pedra-reino-das-montanhas",
             "03-veu-dos-malditos",
             "04-vale-palancar",
-            "05-azeroth",
+            "05-mythralis",
         )
 
     /** Os cinco reinos de Mythralis, na ordem editorial; lista vazia se os arquivos não estiverem no pacote. */

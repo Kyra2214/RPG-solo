@@ -1,12 +1,12 @@
-# Plano do Reino 5 — Azeroth (antes "Pacto Humano")
+# Plano do Reino 5 — Mythralis (antes "Pacto Humano")
 
 **Objetivo:** escrever e fechar o reino 5, o último do anel, nos mesmos moldes dos reinos 1 a 4, com as lições dos quatro já aplicadas desde o início. Depois do fechamento 6, o mundo tem os cinco reinos escritos; a integração ao RPG Solo segue `INTEGRACAO_FUTURA_RPG_SOLO.md`.
 **Regra:** nada aqui inventa nome, segredo ou fato sem fonte. O que não tem fonte fica `desconhecido` ou vira decisão do autor. Um reino por vez (`PLANO_DOS_REINOS.md` §1).
 **Escala (D-63):** distância, tamanho e produção são **qualitativos**. **A camada de números não será escrita**: sem duração de rota, sem faixa numérica de população, sem nível fino de recurso. Avisos do validador sobre esses campos (V-27 e afins) são esperados.
 **Mestiços (D-64):** não são alocados a lugar, facção nem reino; o doc 10 só repete a regra.
 **Legenda:** prioridade P0 (bloqueia o resto), P1 (importante), P2 (desejável). Etiquetas **[CANÔNICO]** (já aprovado em `mundo/` ou nos reinos 1 a 4) e **[PROPOSTO]** (precisa de aprovação). Módulos usam o prefixo `R5-`.
-**Nome (D-139, parcial):** **Azeroth**, escolhido pelo autor em 07/11/2026; "Pacto Humano" é o nome de trabalho antigo, que os reinos 1 a 4, M-04 e M-05 ainda usam. Escala, governo e Estelar decididos no R5-0.3 (D-141).
-**Pasta:** `reinos/05-azeroth/` (a criar com o R5-1.1), com as peças de `MODELO_DE_REINO.md` §1 (o doc 02 de arquitetura vale para todos e não se repete).
+**Nome (D-139, parcial):** **Mythralis**, escolhido pelo autor em 07/11/2026; "Pacto Humano" é o nome de trabalho antigo, que os reinos 1 a 4, M-04 e M-05 ainda usam. Escala, governo e Estelar decididos no R5-0.3 (D-141).
+**Pasta:** `reinos/05-mythralis/` (a criar com o R5-1.1), com as peças de `MODELO_DE_REINO.md` §1 (o doc 02 de arquitetura vale para todos e não se repete).
 **Liberação:** o autor aprovou o fechamento 5 do Vale Palancar e liberou o reino 5 em 07/11/2026 (D-138, opção A de D-137).
 
 ## 0. Ponto de partida (o que já existe sobre o reino 5)
@@ -77,12 +77,12 @@ Decisões herdadas, conferidas em `DECISOES.md` e aplicadas a este plano, sem de
 Novo `plano/CONTRATO_DE_FRONTEIRA_PACTO_HUMANO.md` (D-140): fixos de Aeltharyn (13), Coroas (5), Véu (7) e Vale (4) que tocam o reino 5; 7 afirmações permitidas; 16 vedadas; 7 ganchos; 6 pontos abertos. Contato: Aeltharyn e Véu são vizinhos plenos; Coroas e Vale **não tocam** o reino 5 (elo "nenhuma"). Só As Costas e As Fugas do Véu chegam ao reino 5.
 
 - **Abertos:** P-1 Estelar e P-6 escala e governo (R5-0.3, autor); P-2 qual pântano na frase das Fugas; P-3 fronteira Véu × costa humana na foz do Argente. **Aceitos:** P-4 (linhagens próprias, regra de D-110). **Herdado:** P-5 (Lessa Cervo-Manso).
-- **ASSUMINDO:** o arquivo mantém o nome previsto no plano (`..._PACTO_HUMANO.md`) para preservar referências; o texto usa Azeroth.
+- **ASSUMINDO:** o arquivo mantém o nome previsto no plano (`..._PACTO_HUMANO.md`) para preservar referências; o texto usa Mythralis.
 
 ## Resultado do R5-0.3 (07/11/2026) — D-141
 
 - **a) Escala (ASSUMINDO):** **10 lugares principais** (`city.*`), qualitativos (D-63), como Aeltharyn e as Coroas; atende V-30. Tipos a definir na F1: capitais das coroas, portos do Mar Austral e da costa, cidades de rio e de planície, sem número de população.
-- **b) Nome:** Azeroth (D-139).
+- **b) Nome:** Mythralis (D-139).
 - **c) Governo (autor):** **várias coroas rivais**, sem rei único. ASSUMINDO: **3 coroas**; cada uma com governante e herdeiro (V-34 por coroa), residência explícita (D-19), aliados e rivais preenchidos (D-23, D-99). Quem domina, a origem da rivalidade e o nome de cada coroa ficam para R5-1.1 a R5-1.5; a rivalidade não envolve outros reinos (contrato §6).
 - **d) Nomes:** nova seção 11 de `mundo/M-10-nomes-minimo.md` (molde mantido, não repetição ampliada, famílias de epíteto só como tom).
 - **e) Estelar (ASSUMINDO):** **mantido como nativo**; a matriz não muda. Encaixe e linhagem na F1 (R5-1.6). Reversível.
@@ -90,38 +90,38 @@ Novo `plano/CONTRATO_DE_FRONTEIRA_PACTO_HUMANO.md` (D-140): fixos de Aeltharyn (
 
 ## Resultado do R5-1.1 (07/11/2026) — D-142
 
-Nova pasta `reinos/05-azeroth/` (README e `01-reino-de-azeroth.md`, parte 1). **10 lugares fixos** em três coroas e um lugar comum: Trigal (Campoalvo, Vaudouro, Torrefronte), Cais (Alvamar, Enseada-Vigia, Concharia), Vento (Torreclara, Estrelado, Pouso-das-Brisas) e **Meiovau** (cidade livre, Mesa das três chaves). Rios nomeados: Trigueiro e Corre-Largo. Função × geografia conferida (planície, rio, costa, céu aberto, limite). Só As Costas (Enseada-Vigia, Alvamar) e As Fugas do Véu (Meiovau) tocam outros reinos, sem rota, número ou causa; foz do Argente e fronteira com o Véu não afirmadas (P-3). Nomes: 0 colisão contra os registros dos reinos 1 a 4.
+Nova pasta `reinos/05-mythralis/` (README e `01-reino-de-mythralis.md`, parte 1). **10 lugares fixos** em três coroas e um lugar comum: Trigal (Campoalvo, Vaudouro, Torrefronte), Cais (Alvamar, Enseada-Vigia, Concharia), Vento (Torreclara, Estrelado, Pouso-das-Brisas) e **Meiovau** (cidade livre, Mesa das três chaves). Rios nomeados: Trigueiro e Corre-Largo. Função × geografia conferida (planície, rio, costa, céu aberto, limite). Só As Costas (Enseada-Vigia, Alvamar) e As Fugas do Véu (Meiovau) tocam outros reinos, sem rota, número ou causa; foz do Argente e fronteira com o Véu não afirmadas (P-3). Nomes: 0 colisão contra os registros dos reinos 1 a 4.
 
 - **ASSUMINDO:** nomes de lugares, coroas, rios e órgãos; faixas de população; Pouso-das-Brisas e a linha de torres como função da Coroa do Vento; Meiovau como lugar comum. Reversível, sem efeito nos reinos fechados.
 - O doc 03 é do R5-1.2; facções e leis de acolhida, do R5-1.4.
 
 ## Resultado do R5-1.2 (07/11/2026) — D-143
 
-Novo `reinos/05-azeroth/03-assentamentos-e-rede-politica.md`: fichas políticas dos **10 lugares** (lugar-mãe, liderança por papel, obrigação, interesse, tensão), posição relativa qualitativa, vínculos das coroas e de Meiovau, e rede política (três rivalidades: Trigal × Cais, Cais × Vento, Vento × Trigal). Nenhum campo vazio; todo lugar-mãe existe (as três capitais). Sem assentamentos menores (aviso V-31, como nos reinos 3 e 4). **ASSUMINDO:** lugar-mãe como vínculo de tributo; `—` nas capitais e em Meiovau. Nada novo além do doc 01.
+Novo `reinos/05-mythralis/03-assentamentos-e-rede-politica.md`: fichas políticas dos **10 lugares** (lugar-mãe, liderança por papel, obrigação, interesse, tensão), posição relativa qualitativa, vínculos das coroas e de Meiovau, e rede política (três rivalidades: Trigal × Cais, Cais × Vento, Vento × Trigal). Nenhum campo vazio; todo lugar-mãe existe (as três capitais). Sem assentamentos menores (aviso V-31, como nos reinos 3 e 4). **ASSUMINDO:** lugar-mãe como vínculo de tributo; `—` nas capitais e em Meiovau. Nada novo além do doc 01.
 
 ## Resultado do R5-1.3 (07/11/2026) — D-144
 
-`reinos/05-azeroth/01-reino-de-azeroth.md`, parte 2: **12 principais** (D-22 cumprido: 2 heróis vivos, 2 generais; governante e herdeiro nas três coroas, V-34), **8 heróis lendários** e tríade dos **10 lugares** (36 pessoas, 9 nativos cobertos, mestiços 0). Todo NPC com ID, povo em ID do catálogo, agenda, pressão, limite, confirmado, suspeita e desconhecido; nomes conferidos contra os reinos 1 a 4 (0 colisão); `mundo/M-10` §13. Residência explícita nas fichas; governantes e herdeiros fora da tríade. **ASSUMINDO:** nomes, faixas etárias, feitos dos heróis vivos e residência dos herdeiros. Sucessão, facções, aliados e rivais: R5-1.4.
+`reinos/05-mythralis/01-reino-de-mythralis.md`, parte 2: **12 principais** (D-22 cumprido: 2 heróis vivos, 2 generais; governante e herdeiro nas três coroas, V-34), **8 heróis lendários** e tríade dos **10 lugares** (36 pessoas, 9 nativos cobertos, mestiços 0). Todo NPC com ID, povo em ID do catálogo, agenda, pressão, limite, confirmado, suspeita e desconhecido; nomes conferidos contra os reinos 1 a 4 (0 colisão); `mundo/M-10` §13. Residência explícita nas fichas; governantes e herdeiros fora da tríade. **ASSUMINDO:** nomes, faixas etárias, feitos dos heróis vivos e residência dos herdeiros. Sucessão, facções, aliados e rivais: R5-1.4.
 
 ## Resultado do R5-1.4 (07/11/2026) — D-145
 
-Novo `reinos/05-azeroth/04-instituicoes-justica-pactos.md`: governo e sucessão por coroa (três costumes distintos), Mesa de Meiovau (três chaves; não decide a precedência), acordos entre coroas (sem o termo "pacto"), justiça, Costume da Porta (acolhida local própria), tributo qualitativo, governo dos 10 lugares e **15 facções** com aliados e rivais preenchidos (conferido por script: matriz simétrica, 0 aliado também rival; 1 rival `desconhecido`, F-07, com motivo). Nomes e IDs sem colisão com os reinos 1 a 4; `mundo/M-10` §14. **ASSUMINDO:** regras de sucessão, Mesa, Costume da Porta e dois líderes novos.
+Novo `reinos/05-mythralis/04-instituicoes-justica-pactos.md`: governo e sucessão por coroa (três costumes distintos), Mesa de Meiovau (três chaves; não decide a precedência), acordos entre coroas (sem o termo "pacto"), justiça, Costume da Porta (acolhida local própria), tributo qualitativo, governo dos 10 lugares e **15 facções** com aliados e rivais preenchidos (conferido por script: matriz simétrica, 0 aliado também rival; 1 rival `desconhecido`, F-07, com motivo). Nomes e IDs sem colisão com os reinos 1 a 4; `mundo/M-10` §14. **ASSUMINDO:** regras de sucessão, Mesa, Costume da Porta e dois líderes novos.
 
 ## Resultado do R5-1.5 (07/11/2026) — D-146
 
-Parte 3 do doc 01 e novo `05-economia-leis-e-fluxos.md`: 4 eras locais, origem do nome "Azeroth" (2 versões, origem `desconhecida`), lendas dos 10 lugares, cronologia relativa, defesa e vulnerabilidades (nenhum inimigo afirmado), **10 leis** com lacuna, economia qualitativa e os fluxos **As Costas** e **As Fugas do Véu** só do lado de cá (conferidos contra M-05 por script; fluxos 1 a 3 fora). Sem datas, sem número, sem sincronia com outros reinos; `mundo/M-10` §15. **ASSUMINDO:** leis como costume, versões do nome, sal e madeira sem origem.
+Parte 3 do doc 01 e novo `05-economia-leis-e-fluxos.md`: 4 eras locais, origem do nome "Mythralis" (2 versões, origem `desconhecida`), lendas dos 10 lugares, cronologia relativa, defesa e vulnerabilidades (nenhum inimigo afirmado), **10 leis** com lacuna, economia qualitativa e os fluxos **As Costas** e **As Fugas do Véu** só do lado de cá (conferidos contra M-05 por script; fluxos 1 a 3 fora). Sem datas, sem número, sem sincronia com outros reinos; `mundo/M-10` §15. **ASSUMINDO:** leis como costume, versões do nome, sal e madeira sem origem.
 
 ## Resultado do R5-1.6 (07/11/2026) — D-147
 
-Novo `reinos/05-azeroth/10-matriz-povos-nativos-cidades-e-forasteiros.md`: **9 nativos** em ID do catálogo (cada um em ao menos 2 lugares), **8 sub-raças** do catálogo (Humano, Pequenino, Luminar, Tartarino e Abissal Costeiro; Nascido da Maré, Nascido do Vento, Sereiano e Estelar não têm sub-raça no catálogo), **linhagens próprias** de Humano, Pequenino e Abissal Costeiro (P-4, sem parentesco com Aeltharyn), lugares × povos (10 de 10 com ≥ 2 nativos, idênticos ao doc 01), **25 forasteiros** (8 com lugar, 17 sem lugar fixo; lidos da matriz por script), os três chegados do Véu em Meiovau (`tiefling`, `lizardino`, `vampirico`), papéis por povo com lacunas abertas (3 sem herói, 4 sem guardião, 2 sem benfeitor) e mestiços só pela regra D-64. NPCs novos: 0. **ASSUMINDO:** onde cada sub-raça aparece, motivos dos forasteiros e a outra sub-raça nos pares compartilhados com Aeltharyn.
+Novo `reinos/05-mythralis/10-matriz-povos-nativos-cidades-e-forasteiros.md`: **9 nativos** em ID do catálogo (cada um em ao menos 2 lugares), **8 sub-raças** do catálogo (Humano, Pequenino, Luminar, Tartarino e Abissal Costeiro; Nascido da Maré, Nascido do Vento, Sereiano e Estelar não têm sub-raça no catálogo), **linhagens próprias** de Humano, Pequenino e Abissal Costeiro (P-4, sem parentesco com Aeltharyn), lugares × povos (10 de 10 com ≥ 2 nativos, idênticos ao doc 01), **25 forasteiros** (8 com lugar, 17 sem lugar fixo; lidos da matriz por script), os três chegados do Véu em Meiovau (`tiefling`, `lizardino`, `vampirico`), papéis por povo com lacunas abertas (3 sem herói, 4 sem guardião, 2 sem benfeitor) e mestiços só pela regra D-64. NPCs novos: 0. **ASSUMINDO:** onde cada sub-raça aparece, motivos dos forasteiros e a outra sub-raça nos pares compartilhados com Aeltharyn.
 
 ## Resultado do R5-1.7 (07/11/2026) — D-148
 
-`reinos/05-azeroth/01-reino-de-azeroth.md`, parte 4: **10 mistérios** (um por lugar, MA-01 a MA-10), cada um com origem em rumor, lenda ou suspeita já escrita, 4 hipóteses abertas, resposta única não escolhida, \"a verdade não pode ser\" e provas possíveis. Novo `06-modelo-operacional-e-aventuras.md`: regras comuns, custo por segmento, **10 relógios** (CA-01 a CA-10, progresso inicial 2/6 ou 3/6, sem avanço automático), **10 conflitos** com causa concreta, **10 oportunidades** e como mistério e relógio mudam. Nenhum mistério ou relógio toca o Mistério C, a Neblina Longa, os Mistérios D e E, o Conflito G, a foz do Argente ou outro reino; 0 NPC, lugar, facção ou rota novo; IDs de relógio sem colisão com os reinos 1 a 4. **ASSUMINDO:** número de relógios (dez), progresso inicial, \"o que trava\", \"quem paga\" e quem decide no segmento 5.
+`reinos/05-mythralis/01-reino-de-mythralis.md`, parte 4: **10 mistérios** (um por lugar, MA-01 a MA-10), cada um com origem em rumor, lenda ou suspeita já escrita, 4 hipóteses abertas, resposta única não escolhida, \"a verdade não pode ser\" e provas possíveis. Novo `06-modelo-operacional-e-aventuras.md`: regras comuns, custo por segmento, **10 relógios** (CA-01 a CA-10, progresso inicial 2/6 ou 3/6, sem avanço automático), **10 conflitos** com causa concreta, **10 oportunidades** e como mistério e relógio mudam. Nenhum mistério ou relógio toca o Mistério C, a Neblina Longa, os Mistérios D e E, o Conflito G, a foz do Argente ou outro reino; 0 NPC, lugar, facção ou rota novo; IDs de relógio sem colisão com os reinos 1 a 4. **ASSUMINDO:** número de relógios (dez), progresso inicial, \"o que trava\", \"quem paga\" e quem decide no segmento 5.
 
 ## Resultado do R5-4.1 (07/11/2026) — D-157
 
-Novos `reinos/05-azeroth/12-fichas.md` e `12-fichas.csv`: **12 de 12** principais com ficha completa (16 colunas, 0 vazio), 12 agendas e 12 pressões distintas, raça, sub-raça, classe e profissão do `ALINHAMENTO_AZEROTH.md`, facções e aliados de `12-facoes.csv`, relógio ligado a cada um (CA-01 a CA-08 e CA-10), 4 acúmulos de cargo marcados (CI-07). 0 NPC, nome, lugar, facção ou fato novo; origem `desconhecida` em todos. **ASSUMINDO:** traços, medos e condições de evolução como leitura editorial; coluna `camadas` criada no R5-6.2.
+Novos `reinos/05-mythralis/12-fichas.md` e `12-fichas.csv`: **12 de 12** principais com ficha completa (16 colunas, 0 vazio), 12 agendas e 12 pressões distintas, raça, sub-raça, classe e profissão do `ALINHAMENTO_MYTHRALIS.md`, facções e aliados de `12-facoes.csv`, relógio ligado a cada um (CA-01 a CA-08 e CA-10), 4 acúmulos de cargo marcados (CI-07). 0 NPC, nome, lugar, facção ou fato novo; origem `desconhecida` em todos. **ASSUMINDO:** traços, medos e condições de evolução como leitura editorial; coluna `camadas` criada no R5-6.2.
 
 ## Resultado do R5-4.4 (07/11/2026) — D-160; fim da Fase 4
 
@@ -129,7 +129,7 @@ Novos `12-voz.md` e `12-voz.csv`: **12 de 12** principais com tom, 3 frases-mode
 
 ## Resultado do R5-8.2 (07/11/2026) — D-174; fim da Fase 8
 
-Novo doc 11, `reinos/05-azeroth/11-fechamento-de-azeroth.md`: resultado das oito fases, 11 de 11 portas, 12 contradições intencionais, decisões em aberto, critérios finais de uso e conferência do conjunto dos cinco reinos (383 IDs, 0 colisão, 0 nome repetido; anel fechado). **Aguarda a aprovação do autor** (D-174); 0 fato novo, reinos 1 a 4 intactos.
+Novo doc 11, `reinos/05-mythralis/11-fechamento-de-mythralis.md`: resultado das oito fases, 11 de 11 portas, 12 contradições intencionais, decisões em aberto, critérios finais de uso e conferência do conjunto dos cinco reinos (383 IDs, 0 colisão, 0 nome repetido; anel fechado). **Aguarda a aprovação do autor** (D-174); 0 fato novo, reinos 1 a 4 intactos.
 
 ## Resultado do R5-8.1 (07/11/2026) — D-173
 
@@ -139,21 +139,21 @@ Novo `plano/RELATORIO_R5_8_1.md`: as 11 portas de `MODELO_DE_REINO.md` §6 (1 a 
 
 Nova seção 13 em `plano/PROTOTIPO_MINIMO.md`: lugar pequeno **Estrelado** (`city.estrelado`), NPC `npc.ixra-noite-aberta` (resumo, sem ficha nem voz) e Vaudouro em uma linha; condições A (sem mundo) e B (com mundo, 1.375 caracteres); regras de classificação, roteiro de 8 turnos, métricas Q1 a Q10 e critério de aceite escritos **antes** da sessão. **Nenhuma sessão executada**; 0 fato, NPC, lugar, facção ou rota novo. ASSUMINDO: escolha de Estrelado e Vaudouro; limite de Q9 em 1.500.
 
-**Testes de fim de F7** (locais, sem rede): 5 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), relatórios idênticos aos salvos; conversor do reino 5 idempotente (`dados/` idêntico após nova execução) e validador 0 erro, 7 avisos, 0 exceções; 18 CSV de Azeroth íntegros; 8 IDs citados no §13 existem; 0 fato `restrito` ou `secreto`, relógio ou ID de Astrel no contexto B (1.375 caracteres); reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; em `plano/` só mudaram `PROTOTIPO_MINIMO.md`, `REFINAMENTO_PACTO_HUMANO.md`, `PLANO_DOS_REINOS.md` e `DECISOES.md`; reino 5 só com o README da pasta. 0 falha, 0 regressão.
+**Testes de fim de F7** (locais, sem rede): 5 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), relatórios idênticos aos salvos; conversor do reino 5 idempotente (`dados/` idêntico após nova execução) e validador 0 erro, 7 avisos, 0 exceções; 18 CSV de Mythralis íntegros; 8 IDs citados no §13 existem; 0 fato `restrito` ou `secreto`, relógio ou ID de Astrel no contexto B (1.375 caracteres); reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; em `plano/` só mudaram `PROTOTIPO_MINIMO.md`, `REFINAMENTO_PACTO_HUMANO.md`, `PLANO_DOS_REINOS.md` e `DECISOES.md`; reino 5 só com o README da pasta. 0 falha, 0 regressão.
 
 ## Resultado do R5-7.2 (07/11/2026) — D-171
 
-Nova seção 9 em `plano/MAPA_CATALOGO_KOTLIN.md`: KA1 a KA9 (0 entidade de Azeroth no `.kt`, 0 colisão de ID entre 69 e 68, 9 nativos fora do `.kt` exceto o Pequenino como linhagem própria, 8 linhagens distintas, V-A1 10 de 10 conferida à mão, lacunas do esquema). Nada instalado, nenhum código alterado, `.kt` não executado. Sem testes (só ao fim da Fase 7).
+Nova seção 9 em `plano/MAPA_CATALOGO_KOTLIN.md`: KA1 a KA9 (0 entidade de Mythralis no `.kt`, 0 colisão de ID entre 69 e 68, 9 nativos fora do `.kt` exceto o Pequenino como linhagem própria, 8 linhagens distintas, V-A1 10 de 10 conferida à mão, lacunas do esquema). Nada instalado, nenhum código alterado, `.kt` não executado. Sem testes (só ao fim da Fase 7).
 
 ## Resultado do R5-7.1 (07/11/2026) — D-170
 
-Novos `plano/ferramentas/converter_reino5.py` (adaptado de `converter_reino4.py`), `reinos/05-azeroth/dados/` (21 `.txt`, 485 registros) e `relatorio-validador.md`/`.txt`: **0 erro, 7 avisos, 0 exceções** (V-06 ×3, V-23, V-26, V-31, V-42). `validar_reino.py` ganhou só dois ajustes mínimos (classe `—` aceita para falecido; texto de V-34 para Azeroth); relatórios dos reinos 2, 3 e 4 idênticos. **ASSUMINDO:** chave `kingdom.azeroth` e `calendario.contagem-das-chaves`. Sem testes além do validador (só ao fim da Fase 7).
+Novos `plano/ferramentas/converter_reino5.py` (adaptado de `converter_reino4.py`), `reinos/05-mythralis/dados/` (21 `.txt`, 485 registros) e `relatorio-validador.md`/`.txt`: **0 erro, 7 avisos, 0 exceções** (V-06 ×3, V-23, V-26, V-31, V-42). `validar_reino.py` ganhou só dois ajustes mínimos (classe `—` aceita para falecido; texto de V-34 para Mythralis); relatórios dos reinos 2, 3 e 4 idênticos. **ASSUMINDO:** chave `kingdom.mythralis` e `calendario.contagem-das-chaves`. Sem testes além do validador (só ao fim da Fase 7).
 
 ## Resultado do R5-6.4 (07/11/2026) — D-169; fim da Fase 6
 
 Novo §9 no doc 06 (`06-modelo-operacional-e-aventuras.md`): verificação em 9 perguntas, 4 classes (fixo, livre, exige registro, proibido), lista de proibições ligada ao contrato de fronteira (§6), casos pedidos (chefe, lugar, guerra, NPC, morte, rota, As Costas e Fugas do Véu) e teste rápido de 4 perguntas. 0 entidade, regra ou fato novo. **ASSUMINDO:** separação em classes.
 
-**Testes de fim de F6** (locais, sem rede): 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), iguais aos salvos; 18 CSV de Azeroth íntegros; 63 IDs, 0 colisão com os reinos 1 a 4; 0 referência inválida nas 7 cenas; reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base. 0 falha, 0 regressão.
+**Testes de fim de F6** (locais, sem rede): 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), iguais aos salvos; 18 CSV de Mythralis íntegros; 63 IDs, 0 colisão com os reinos 1 a 4; 0 referência inválida nas 7 cenas; reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base. 0 falha, 0 regressão.
 
 ## Resultado do R5-6.3 (07/11/2026) — D-168
 
@@ -169,7 +169,7 @@ Novos `14-resumos-de-contexto.md` e `.csv`: **73 entidades** (10 cidades, 15 fac
 
 ## Testes de fim da Fase 5 (07/11/2026)
 
-Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), iguais aos salvos; 15 CSV de Azeroth íntegros; 46 IDs novos únicos (`rep.`, `canal.`, `mist.`, `seed.` e demais), 0 colisão com os reinos 1 a 4; referências de entidade, relógio, evento e rota dos 3 CSV novos todas válidas; reinos 1 a 4, `referencia/`, `referencia-tecnica/` e `mundo/` idênticos à base; `plano/ferramentas/` sem alteração. 0 falha, 0 regressão.
+Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), iguais aos salvos; 15 CSV de Mythralis íntegros; 46 IDs novos únicos (`rep.`, `canal.`, `mist.`, `seed.` e demais), 0 colisão com os reinos 1 a 4; referências de entidade, relógio, evento e rota dos 3 CSV novos todas válidas; reinos 1 a 4, `referencia/`, `referencia-tecnica/` e `mundo/` idênticos à base; `plano/ferramentas/` sem alteração. 0 falha, 0 regressão.
 
 ## Resultado do R5-5.5 (07/11/2026) — D-165; fim da Fase 5
 
@@ -193,59 +193,59 @@ Novos `12-relogios.md` e `12-relogios.csv`: os **10 relógios** CA-01 a CA-10 do
 
 ## Testes de fim da Fase 4 (07/11/2026)
 
-Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos salvos; 9 CSV de Azeroth íntegros; 63 IDs únicos, 0 colisão com os reinos 1 a 4, 0 referência inválida; reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base. 0 falha, 0 regressão.
+Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos salvos; 9 CSV de Mythralis íntegros; 63 IDs únicos, 0 colisão com os reinos 1 a 4, 0 referência inválida; reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base. 0 falha, 0 regressão.
 
 ## Resultado do R5-4.3 (07/11/2026) — D-159
 
-Novos `12-relacoes.md`, `12-relacoes.csv` e `12-conhecimento.csv` em `reinos/05-azeroth/`: **91 relações** (26 alianças, 16 rivalidades, 6 dívidas, 10 tensões, 21 vínculos de cargo, 12 medos, 0 afeto), todas com fonte, e **88 linhas de conhecimento** (38 C, 12 S, 38 D) para as 38 pessoas. 0 relação sem origem, 0 aliança e rivalidade no mesmo par, 0 fato novo. **ASSUMINDO:** medos (fichas) e origem em Concharia e Estrelado (guardião, sem declarar chefe).
+Novos `12-relacoes.md`, `12-relacoes.csv` e `12-conhecimento.csv` em `reinos/05-mythralis/`: **91 relações** (26 alianças, 16 rivalidades, 6 dívidas, 10 tensões, 21 vínculos de cargo, 12 medos, 0 afeto), todas com fonte, e **88 linhas de conhecimento** (38 C, 12 S, 38 D) para as 38 pessoas. 0 relação sem origem, 0 aliança e rivalidade no mesmo par, 0 fato novo. **ASSUMINDO:** medos (fichas) e origem em Concharia e Estrelado (guardião, sem declarar chefe).
 
 ## Resultado do R5-4.2 (07/11/2026) — D-158
 
-Novos `reinos/05-azeroth/12-competencias.md` e `12-competencias.csv`: **38 de 38** pessoas (12 principais, 18 sem ficha, 8 heróis lendários) com raça, sub-raça, classe e profissão de `ALINHAMENTO_AZEROTH.md`, capacidades e **limites** só do que os docs 01, 04 e `12-fichas` já dizem; 0 ID fora do catálogo, 0 campo vazio, 0 capacidade sem limite, 0 habilidade ou número inventado. Sem ficha, modo e meios do ofício ficam `desconhecidos`; heróis lendários seguem falecidos. **ASSUMINDO:** classe e profissão como leitura editorial (D-151). 0 NPC, nome, lugar ou facção novo.
+Novos `reinos/05-mythralis/12-competencias.md` e `12-competencias.csv`: **38 de 38** pessoas (12 principais, 18 sem ficha, 8 heróis lendários) com raça, sub-raça, classe e profissão de `ALINHAMENTO_MYTHRALIS.md`, capacidades e **limites** só do que os docs 01, 04 e `12-fichas` já dizem; 0 ID fora do catálogo, 0 campo vazio, 0 capacidade sem limite, 0 habilidade ou número inventado. Sem ficha, modo e meios do ofício ficam `desconhecidos`; heróis lendários seguem falecidos. **ASSUMINDO:** classe e profissão como leitura editorial (D-151). 0 NPC, nome, lugar ou facção novo.
 
 ## Resultado do R5-3.4 (07/11/2026) — D-156; fim da Fase 3
 
-Doc 01, parte 5, `M-02` §9 e `M-10` §16: 12 luas numeradas, quatro estações (**Pousio, Sementeira, Ceifa, Ventania**, nomes provisórios, nenhuma de coroa), cinco **Dias de Cruzamento**, **Contagem das Chaves** (época `desconhecida`); início do jogo em Pousio, Lua 1, dia 1 do **ano 457**, igual a Silêncio, Lua 1, dia 1 do ano 742 de Aeltharyn (deslocamento de 285, ASSUMINDO, sem fonte, reversível); tabela de conversão de 8 linhas; agenda sazonal só de condição (tudo ASSUMINDO); Mesa de Meiovau, troca de governante, safra, cheia, As Costas e As Fugas ficam `desconhecidos`. Nenhum evento de Azeroth datado em anos de outros reinos.
+Doc 01, parte 5, `M-02` §9 e `M-10` §16: 12 luas numeradas, quatro estações (**Pousio, Sementeira, Ceifa, Ventania**, nomes provisórios, nenhuma de coroa), cinco **Dias de Cruzamento**, **Contagem das Chaves** (época `desconhecida`); início do jogo em Pousio, Lua 1, dia 1 do **ano 457**, igual a Silêncio, Lua 1, dia 1 do ano 742 de Aeltharyn (deslocamento de 285, ASSUMINDO, sem fonte, reversível); tabela de conversão de 8 linhas; agenda sazonal só de condição (tudo ASSUMINDO); Mesa de Meiovau, troca de governante, safra, cheia, As Costas e As Fugas ficam `desconhecidos`. Nenhum evento de Mythralis datado em anos de outros reinos.
 
 ## Testes de fim da Fase 3 (07/11/2026)
 
-Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos salvos; 4 CSV de Azeroth íntegros (63, 15, 10 e 10 linhas; 0 campo vazio em facções, lugares e demografia); 63 IDs únicos, 0 colisão com os reinos 1 a 4; 0 referência inválida entre docs; 10 `city.*` dos docs 08 e 09 no registro; 24 dependências (17 críticas); 0 nome do calendário repetido nos reinos 1 a 4; reinos 1 a 4, `referencia/`, `referencia-tecnica/` e `plano/ferramentas/` idênticos à base; `mundo/` só com M-02 §9 e M-10 §16 acrescentados. 0 falha, 0 regressão.
+Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos salvos; 4 CSV de Mythralis íntegros (63, 15, 10 e 10 linhas; 0 campo vazio em facções, lugares e demografia); 63 IDs únicos, 0 colisão com os reinos 1 a 4; 0 referência inválida entre docs; 10 `city.*` dos docs 08 e 09 no registro; 24 dependências (17 críticas); 0 nome do calendário repetido nos reinos 1 a 4; reinos 1 a 4, `referencia/`, `referencia-tecnica/` e `plano/ferramentas/` idênticos à base; `mundo/` só com M-02 §9 e M-10 §16 acrescentados. 0 falha, 0 regressão.
 
 ## Resultado do R5-3.3 (07/11/2026) — D-155
 
-Novos `reinos/05-azeroth/08-registro-operacional-de-recursos.md` e `09-matriz-material-dos-lugares.md`: "rica em", "pobre em" e "depende de" para os **10 lugares** (só do doc 01 e do doc 05 §2), **24 dependências** (17 críticas, 7 de apoio; todo lugar com ao menos uma crítica, cada uma com fonte) e **4 fluxos** qualitativos do lado de cá (grão e mar, As Costas, As Fugas do Véu, aviso e hora). 0 número, nível, unidade, preço ou tempo; origem do sal, da madeira e do grão comprado `desconhecida`; pergunta do contrato §7 mantida aberta; 0 entidade, rota ou fluxo novos. **ASSUMINDO:** lugar-mãe como apoio (6 dependências não críticas); falta de madeira em Concharia como leitura de "vive da madeira de fora".
+Novos `reinos/05-mythralis/08-registro-operacional-de-recursos.md` e `09-matriz-material-dos-lugares.md`: "rica em", "pobre em" e "depende de" para os **10 lugares** (só do doc 01 e do doc 05 §2), **24 dependências** (17 críticas, 7 de apoio; todo lugar com ao menos uma crítica, cada uma com fonte) e **4 fluxos** qualitativos do lado de cá (grão e mar, As Costas, As Fugas do Véu, aviso e hora). 0 número, nível, unidade, preço ou tempo; origem do sal, da madeira e do grão comprado `desconhecida`; pergunta do contrato §7 mantida aberta; 0 entidade, rota ou fluxo novos. **ASSUMINDO:** lugar-mãe como apoio (6 dependências não críticas); falta de madeira em Concharia como leitura de "vive da madeira de fora".
 
 ## Resultado do R5-3.2 (07/11/2026) — D-154
 
-Novos `reinos/05-azeroth/12-demografia.md` e `.csv`: **10 faixas** de porte relativo já presentes no doc 01 (2 grandes, 4 médias, 4 pequenas; ASSUMINDO, D-63), com evidência e confiança `baixa`; regras DM-01 a DM-05 (faixa, não somar, todos os lugares fixos, flutuantes e chegados fora de faixa, proporção entre povos `desconhecida`). 0 número, 0 censo, 0 diferença com o doc 01. **ASSUMINDO:** faixa como porte relativo dentro do reino.
+Novos `reinos/05-mythralis/12-demografia.md` e `.csv`: **10 faixas** de porte relativo já presentes no doc 01 (2 grandes, 4 médias, 4 pequenas; ASSUMINDO, D-63), com evidência e confiança `baixa`; regras DM-01 a DM-05 (faixa, não somar, todos os lugares fixos, flutuantes e chegados fora de faixa, proporção entre povos `desconhecida`). 0 número, 0 censo, 0 diferença com o doc 01. **ASSUMINDO:** faixa como porte relativo dentro do reino.
 
 ## Resultado do R5-3.1 (07/11/2026) — D-153
 
-Novos `reinos/05-azeroth/07-registro-operacional-de-rotas.md` e `07-mapa-esquematico.md`: **14 ligações** (9 entre lugares, 5 de fluxo, rio ou sinais; 10 documentadas sem duração e 4 sugeridas por dependência), 10 acessos de lugares, 6 linhas de fronteira e mapa em Mermaid. Grafo dos 10 lugares conexo (por Meiovau e as três capitais). **Toda duração é `desconhecida`**: os docs 01, 03 e 05 não trazem "curta" nem "longa" para nenhum percurso, e nada foi inventado. Azeroth ↔ Aeltharyn, Véu, Coroas e Vale seguem sem rota (As Costas e As Fugas do Véu só como ponta de cá). **ASSUMINDO:** o vínculo de lugar-mãe como ligação "sugerida por dependência"; Meiovau ↔ capitais como "documentada" (a Mesa arbitra).
+Novos `reinos/05-mythralis/07-registro-operacional-de-rotas.md` e `07-mapa-esquematico.md`: **14 ligações** (9 entre lugares, 5 de fluxo, rio ou sinais; 10 documentadas sem duração e 4 sugeridas por dependência), 10 acessos de lugares, 6 linhas de fronteira e mapa em Mermaid. Grafo dos 10 lugares conexo (por Meiovau e as três capitais). **Toda duração é `desconhecida`**: os docs 01, 03 e 05 não trazem "curta" nem "longa" para nenhum percurso, e nada foi inventado. Mythralis ↔ Aeltharyn, Véu, Coroas e Vale seguem sem rota (As Costas e As Fugas do Véu só como ponta de cá). **ASSUMINDO:** o vínculo de lugar-mãe como ligação "sugerida por dependência"; Meiovau ↔ capitais como "documentada" (a Mesa arbitra).
 
 ## Resultado do R5-2.4 (07/11/2026) — D-152
 
-Novo `reinos/05-azeroth/13-conferencia-cruzada.md`: aliados e rivais (0 conflito, 0 assimetria, 0 aliada de rival), idades (12 fichas, sem número), **13 acúmulos de cargo** como intencionais (4 já declarados; **9 da tríade que lideram a facção local, achados e declarados no doc 04 §10**), quem sabe o quê nos 10 mistérios, 12 contradições e pontos abertos (CI-01 a CI-12). **ASSUMINDO:** os acúmulos são desenho intencional, como nos reinos 2 a 4.
+Novo `reinos/05-mythralis/13-conferencia-cruzada.md`: aliados e rivais (0 conflito, 0 assimetria, 0 aliada de rival), idades (12 fichas, sem número), **13 acúmulos de cargo** como intencionais (4 já declarados; **9 da tríade que lideram a facção local, achados e declarados no doc 04 §10**), quem sabe o quê nos 10 mistérios, 12 contradições e pontos abertos (CI-01 a CI-12). **ASSUMINDO:** os acúmulos são desenho intencional, como nos reinos 2 a 4.
 
 ## Testes de fim da Fase 2 (07/11/2026)
 
-Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), relatórios idênticos aos salvos; reinos 1 a 4, `mundo/`, `referencia-tecnica/`, `plano/ferramentas/` e `referencia/` (exceto o novo alinhamento) idênticos à base; 3 CSV de Azeroth íntegros (63, 15 e 10 linhas; 12, 11 e 6 colunas em todas; 0 campo vazio em facções e lugares); 63 IDs únicos, 0 colisão com os reinos 1 a 4, 0 ID citado sem registro (a única ocorrência é `npc.syranna-das-mares`, de Aeltharyn, em veto); 0 referência inválida entre docs; 0 ID do alinhamento fora do catálogo. 0 falha, 0 regressão.
+Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), relatórios idênticos aos salvos; reinos 1 a 4, `mundo/`, `referencia-tecnica/`, `plano/ferramentas/` e `referencia/` (exceto o novo alinhamento) idênticos à base; 3 CSV de Mythralis íntegros (63, 15 e 10 linhas; 12, 11 e 6 colunas em todas; 0 campo vazio em facções e lugares); 63 IDs únicos, 0 colisão com os reinos 1 a 4, 0 ID citado sem registro (a única ocorrência é `npc.syranna-das-mares`, de Aeltharyn, em veto); 0 referência inválida entre docs; 0 ID do alinhamento fora do catálogo. 0 falha, 0 regressão.
 
 ## Resultado do R5-2.3 (07/11/2026) — D-151
 
-Novo `referencia/racas-e-povos/ALINHAMENTO_AZEROTH.md`: **9 nativos**, **8 sub-raças** e **25 forasteiros** conferidos contra `personagem-catalogo.json` (0 divergência de ID ou nome); raça, sub-raça, classe e profissão das **38 pessoas** (0 ID fora do catálogo; toda sub-raça no lugar que o doc 10 §2 a coloca). **ASSUMINDO:** classe e profissão como leitura editorial do papel escrito, profissão `—` sem ofício, **heróis lendários sem classe nem profissão** (sem feito escrito).
+Novo `referencia/racas-e-povos/ALINHAMENTO_MYTHRALIS.md`: **9 nativos**, **8 sub-raças** e **25 forasteiros** conferidos contra `personagem-catalogo.json` (0 divergência de ID ou nome); raça, sub-raça, classe e profissão das **38 pessoas** (0 ID fora do catálogo; toda sub-raça no lugar que o doc 10 §2 a coloca). **ASSUMINDO:** classe e profissão como leitura editorial do papel escrito, profissão `—` sem ofício, **heróis lendários sem classe nem profissão** (sem feito escrito).
 
 ## Resultado do R5-2.2 (07/11/2026) — D-150
 
-Novos `reinos/05-azeroth/12-facoes.csv` (15 facções) e `12-assentamentos.csv` (10 lugares), derivados só dos docs 03 e 04. 0 campo vazio, 0 ID inexistente, aliados e rivais simétricos, 0 aliado que seja rival, 1 rival `desconhecido` (F-07, com motivo). **ASSUMINDO:** `recursos` `desconhecido` nas 15, `lideranca_id` `desconhecido` em Concharia e Estrelado, `tensao` da facção igual à do lugar principal.
+Novos `reinos/05-mythralis/12-facoes.csv` (15 facções) e `12-assentamentos.csv` (10 lugares), derivados só dos docs 03 e 04. 0 campo vazio, 0 ID inexistente, aliados e rivais simétricos, 0 aliado que seja rival, 1 rival `desconhecido` (F-07, com motivo). **ASSUMINDO:** `recursos` `desconhecido` nas 15, `lideranca_id` `desconhecido` em Concharia e Estrelado, `tensao` da facção igual à do lugar principal.
 
 ## Resultado do R5-2.1 (07/11/2026) — D-149
 
-Novos `reinos/05-azeroth/12-registro-mestre.csv` (formato de D-21) e `12-registro-mestre.md`: **63 entidades** (10 lugares, 15 facções, 38 pessoas: 12 com ficha, 8 heróis lendários falecidos, 16 só da tríade, 2 líderes novos). As **26 pessoas sem ficha ganharam ID** pelo nome já escrito, sem criar pessoa. Conferido por script: 0 ID duplicado, 0 colisão com os registros mestres dos reinos 1 a 4, 0 `povo_id` fora do catálogo, 0 lugar inexistente, 0 ID citado nos docs 01, 03, 04, 05, 06 e 10 ausente do registro (exceto `npc.syranna-das-mares`, de Aeltharyn, só em veto). **ASSUMINDO:** regra de ID, residência dos líderes novos e ausência de ID para coroas, rios e instituições.
+Novos `reinos/05-mythralis/12-registro-mestre.csv` (formato de D-21) e `12-registro-mestre.md`: **63 entidades** (10 lugares, 15 facções, 38 pessoas: 12 com ficha, 8 heróis lendários falecidos, 16 só da tríade, 2 líderes novos). As **26 pessoas sem ficha ganharam ID** pelo nome já escrito, sem criar pessoa. Conferido por script: 0 ID duplicado, 0 colisão com os registros mestres dos reinos 1 a 4, 0 `povo_id` fora do catálogo, 0 lugar inexistente, 0 ID citado nos docs 01, 03, 04, 05, 06 e 10 ausente do registro (exceto `npc.syranna-das-mares`, de Aeltharyn, só em veto). **ASSUMINDO:** regra de ID, residência dos líderes novos e ausência de ID para coroas, rios e instituições.
 
 ## Testes de fim da Fase 1 (07/11/2026)
 
-Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos relatórios salvos; `reinos/01` a `04`, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; referências entre os docs de Azeroth válidas; 10 lugares, 12 principais, 15 facções e 10 relógios sem ID duplicado nem colisão com os reinos 1 a 4 (a única ocorrência de ID de outro reino é veto no doc 10). 0 falha, 0 regressão. O validador e o conversor de Azeroth só existem na Fase 7 (R5-7.1).
+Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos; 7, 6 e 2 exceções), iguais aos relatórios salvos; `reinos/01` a `04`, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; referências entre os docs de Mythralis válidas; 10 lugares, 12 principais, 15 facções e 10 relógios sem ID duplicado nem colisão com os reinos 1 a 4 (a única ocorrência de ID de outro reino é veto no doc 10). 0 falha, 0 regressão. O validador e o conversor de Mythralis só existem na Fase 7 (R5-7.1).
 
 ## Fase 0 — Pré-requisitos e decisões (P0)
 
@@ -253,7 +253,7 @@ Locais, sem rede: 4 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (
 |---|---|---|---|
 | **R5-0.1 Camada de mundo mínima** | a) M-05 já aprovado (9 nativos, 25 forasteiros); b) M-01 e M-02 já valem; c) calendário do reino (W-02) | M-02 estendido no R5-3.4 | nenhum texto do reino 5 depende de lore de mundo não aprovado |
 | **R5-0.2 Decisões herdadas** | a) D-21, D-22, D-23; b) D-63 e D-64; c) D-99 e D-136 (rival `desconhecido` só com motivo) | `DECISOES.md` | decisões aplicadas ao modelo |
-| **R5-0.3 Escala e identidade** | a) escala: quantos lugares e de que tipo; b) nome: **Azeroth** (decidido, D-139); c) governo; d) convenções de nome por povo (M-10, W-04); e) Estelar como nativo (M-05, pergunta 5) | D-139 (b decidida; a, c e e abertas) | autor aprova a, b, c e e |
+| **R5-0.3 Escala e identidade** | a) escala: quantos lugares e de que tipo; b) nome: **Mythralis** (decidido, D-139); c) governo; d) convenções de nome por povo (M-10, W-04); e) Estelar como nativo (M-05, pergunta 5) | D-139 (b decidida; a, c e e abertas) | autor aprova a, b, c e e |
 | **R5-0.4 Contrato de fronteira** | a) fixos de Aeltharyn, do Véu, das Coroas e do Vale que tocam o reino 5; b) o que o reino 5 **não pode** dizer; c) ganchos permitidos; d) pontos abertos P-1 em diante | `plano/CONTRATO_DE_FRONTEIRA_PACTO_HUMANO.md` | lista conferida contra os docs 01, 05 e 07 dos quatro reinos e M-04 e M-05 |
 
 ## Fase 1 — Escrita editorial (P0)
@@ -351,7 +351,7 @@ Por D-63, esta fase **não escreve números**.
 | R5-0.2 Decisões herdadas | **feito** | D-21 a D-23, D-63, D-64, D-99, D-136 e D-110 aplicadas (tabela no plano); sem decisão nova |
 | R5-0.4 Contrato de fronteira | **feito** | `CONTRATO_DE_FRONTEIRA_PACTO_HUMANO.md`; 6 pontos abertos (P-1 a P-6); D-140 |
 | R5-0.3 Escala e identidade | **feito** | 10 lugares (ASSUMINDO), várias coroas rivais (autor; 3 ASSUMINDO), Estelar nativo (ASSUMINDO); M-10 §11; D-141. **Fase 0 concluída** |
-| R5-1.1 Hierarquia e identidade dos lugares | **feito** | 10 lugares, 3 coroas, Meiovau; `reinos/05-azeroth/01-...md` parte 1; D-142 |
+| R5-1.1 Hierarquia e identidade dos lugares | **feito** | 10 lugares, 3 coroas, Meiovau; `reinos/05-mythralis/01-...md` parte 1; D-142 |
 | R5-1.2 Assentamentos e posição territorial | **feito** | doc 03; D-143 |
 | R5-1.3 NPCs, identidades e conhecimento | **feito** | 12 principais, 8 heróis lendários, tríade dos 10 lugares; parte 2 do doc 01; D-144 |
 | R5-1.4 Relações políticas e sociais | **feito** | doc 04; 15 facções; D-145 |
@@ -360,7 +360,7 @@ Por D-63, esta fase **não escreve números**.
 | R5-1.7 Mistérios, relógios e oportunidades | **feito** | parte 4 do doc 01 (10 mistérios) e doc 06 (10 relógios, 10 conflitos, 10 oportunidades); D-148. **Fase 1 concluída** |
 | R5-2.1 Registro mestre | **feito** | `12-registro-mestre.md` e `.csv`: 10 lugares, 15 facções, 38 pessoas (63 IDs únicos); D-149 |
 | R5-2.2 Facções e lugares como dados | **feito** | `12-facoes.csv` (15) e `12-assentamentos.csv` (10); D-150 |
-| R5-2.3 Povos e catálogo | **feito** | `ALINHAMENTO_AZEROTH.md`; 38 pessoas atribuídas; D-151 |
+| R5-2.3 Povos e catálogo | **feito** | `ALINHAMENTO_MYTHRALIS.md`; 38 pessoas atribuídas; D-151 |
 | R5-2.4 Conferência cruzada | **feito** | `13-conferencia-cruzada.md`; 13 acúmulos, CI-01 a CI-12; D-152. **Fase 2 concluída** |
 | R5-3.1 Geografia e deslocamento | **feito** | `07-registro-operacional-de-rotas.md` e `07-mapa-esquematico.md`; 14 ligações, durações `desconhecidas`; D-153 |
 | R5-3.2 Demografia | **feito** | `12-demografia.md` e `.csv`; 10 faixas, sem número; D-154 |
@@ -380,9 +380,9 @@ Por D-63, esta fase **não escreve números**.
 | R5-6.3 Cenas-teste | **feito** | `15-cenas-de-teste.md` e `.csv`: 7 cenas (maior "entra" 2103 caracteres), 0 segredo, 0 relógio; D-168 |
 | R5-6.4 Contrato anti-invenção | **feito** | §9 do doc 06: 4 classes, proibições, casos pedidos e teste rápido; D-169; **F6 concluída** |
 | R5-7.1 Dados e validador | **feito** | `converter_reino5.py`, `dados/` (21 `.txt`, 485 registros), relatório: 0 erro, 7 avisos; D-170 |
-| R5-7.2 Catálogo técnico | **feito** | seção 9 de `MAPA_CATALOGO_KOTLIN.md`: KA1 a KA9, 0 entidade de Azeroth no `.kt`, 0 colisão; D-171 |
+| R5-7.2 Catálogo técnico | **feito** | seção 9 de `MAPA_CATALOGO_KOTLIN.md`: KA1 a KA9, 0 entidade de Mythralis no `.kt`, 0 colisão; D-171 |
 | R5-7.3 Protótipo mínimo | **feito** | §13 de `PROTOTIPO_MINIMO.md`: Estrelado, Ixra, Vaudouro em 1 linha; contexto B de 1.375 caracteres; Q1 a Q10 e critério de aceite escritos, nada executado; D-172. **Fase 7 concluída** |
 | R5-8.1 Revisão final | **feito** | `RELATORIO_R5_8_1.md`: portas 1 a 10 marcadas, 11 pendente; 12 contradições intencionais; D-173 |
-| R5-8.2 Ata de fechamento 6 | **feito** | `11-fechamento-de-azeroth.md`; 11 de 11 portas, anel dos cinco reinos conferido; D-174 aguarda o autor. **Fase 8 concluída** |
+| R5-8.2 Ata de fechamento 6 | **feito** | `11-fechamento-de-mythralis.md`; 11 de 11 portas, anel dos cinco reinos conferido; D-174 aguarda o autor. **Fase 8 concluída** |
 
 **Progresso:** 37 de 37 módulos (100%); Fases 0 a 8 concluídas. **Próximo: aprovação do autor (D-174).** Plano criado em 07/11/2026 (D-138); nome decidido em D-139.

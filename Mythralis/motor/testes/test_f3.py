@@ -179,7 +179,7 @@ class TestI01Molde(Base):
             shutil.copytree(os.path.join(C.RAIZ, sub), os.path.join(raiz, sub))
         for pasta in os.listdir(os.path.join(C.RAIZ, 'reinos')):
             shutil.copytree(os.path.join(C.RAIZ, 'reinos', pasta, 'dados'), os.path.join(raiz, 'reinos', pasta, 'dados'))
-        alvo = os.path.join(raiz, 'reinos', '05-azeroth', 'dados', 'fato.txt')
+        alvo = os.path.join(raiz, 'reinos', '05-mythralis', 'dados', 'fato.txt')
 
         class Vandalo:
             nome = 'vandalo'; frequencia = 'anual'

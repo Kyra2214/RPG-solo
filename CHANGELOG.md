@@ -595,9 +595,9 @@
 - Originários por reino (11, 12, 11, 12, 9) coincidem com M-05 §3; toda cidade citada existe; aliado e migrantes de Aeltharyn sem cidade (`?`) aguardam o autor.
 - Relatório `docs/relatorios/WD-08-auditoria-povos.md`; molde exportado intocado.
 
-## 14/11/2026 — WD-07: auditoria de escala de Azeroth
+## 14/11/2026 — WD-07: auditoria de escala de Mythralis
 
-- Azeroth (reino 5): 10 cidades, 12 NPCs principais (2 heróis, 2 generais), 15 facções e 9 rotas (meio `?`, D-153) cumprem integralmente a escala; sem pendências.
+- Mythralis (reino 5): 10 cidades, 12 NPCs principais (2 heróis, 2 generais), 15 facções e 9 rotas (meio `?`, D-153) cumprem integralmente a escala; sem pendências.
 - Relatório `docs/relatorios/WD-07-auditoria-05.md`; molde exportado intocado (manifesto e hashes preservados).
 
 ## 14/11/2026 — WD-06: auditoria de escala do Vale Palancar
@@ -745,7 +745,7 @@ Config ganhou a escolha de tema (`AppModel.themeMode`, prefs `theme_mode`); `Rpg
 
 ## 14/11/2026 — CG-5.1: heróis prontos de Mythralis (dados e leitor)
 
-- Novo `mundos/mythralis/herois-prontos.json`: 6 heróis (Aeltharyn, Coroas de Pedra, Véu dos Malditos, Vale Palancar e dois em Azeroth), cada um com título, conceito, reino e `escolhas` no formato de `CharacterChoices` (raça, sub-raça, classe, profissão, idade, sexo e origem nativa). Sem nome próprio (o jogador batiza), para não colidir com o registro de nomes do cânone.
+- Novo `mundos/mythralis/herois-prontos.json`: 6 heróis (Aeltharyn, Coroas de Pedra, Véu dos Malditos, Vale Palancar e dois em Mythralis), cada um com título, conceito, reino e `escolhas` no formato de `CharacterChoices` (raça, sub-raça, classe, profissão, idade, sexo e origem nativa). Sem nome próprio (o jogador batiza), para não colidir com o registro de nomes do cânone.
 - Novo `HeroisProntos.kt` (`HeroiPronto`, `HeroisProntos.mythralis`, `validar`): leitura do recurso com lista vazia em caso de falha. Conferido por script: ids de raça, sub-raça (com raça-mãe), classe e profissão existem; cada raça é nativa do reino e cada cidade existe nele. Não ligado à tela.
 - ASSUMINDO: numeração CG-5.1 (o plano antigo foi removido); `status` `rascunho` (conceitos pedem sua aprovação); idades de adulto jovem do povo (a tela avisa se passar da longevidade). Pendente: Jogo rápido (começar a campanha com um herói pronto) e cartões na tela. Sem testes; **não compilado nem testado**.
 
@@ -825,7 +825,7 @@ Config ganhou a escolha de tema (`AppModel.themeMode`, prefs `theme_mode`); `Rpg
 
 ## 14/11/2026 — CG-4.5: sorteio de nomes por reino
 
-- Novo `CriacaoSorteioNomes.kt` (`SorteioNomes`, Kotlin puro): nome de 1 a 3 sílabas, com epíteto em cerca de metade dos casos, no tom do reino de origem (Aeltharyn, Coroas de Pedra, Véu dos Malditos, Vale Palancar; tom geral nos demais ou sem origem). Nunca devolve primeiro nome reservado do cânone (reinos 1 a 3 e "Azeroth") nem repete o nome atual.
+- Novo `CriacaoSorteioNomes.kt` (`SorteioNomes`, Kotlin puro): nome de 1 a 3 sílabas, com epíteto em cerca de metade dos casos, no tom do reino de origem (Aeltharyn, Coroas de Pedra, Véu dos Malditos, Vale Palancar; tom geral nos demais ou sem origem). Nunca devolve primeiro nome reservado do cânone (reinos 1 a 3 e "Mythralis") nem repete o nome atual.
 - Botão "Sortear nome" na aba Informações. ASSUMINDO: sílabas e epítetos são conteúdo próprio; raça não determina o nome (W-01), por isso o tom vem do reino e não do povo; sem regra por sexo.
 - `docs/CRIACAO_POR_ABAS.md` atualizado. Sem testes novos. **Não compilado nem testado aqui**; o CI decide.
 
@@ -1149,7 +1149,7 @@ Resumo completo em `docs/REGRAS_PROGRESSAO_E_CRIACAO.md`.
 
 - `world` (novo código, pacote `dev.rpgsolo.world`): `TabelaMolde`, `CarregadorMolde`, `MundoMolde`/`CatalogoPersonagem`, `CalendarioReino` (validade), `DinamicaMinima`, `MoldeFonte` (classpath e mapa) e `ValidadorMundo` com W-00 a W-09, portados de `carregador.py`, `validador.py`, `calendario.py` e `validar_mundo.py` (mesmas regras, textos e ordem). O carregador confere o sha256 do molde contra o manifesto. `world/build.gradle.kts` ganhou `kotlinx-serialization-json`.
 - `Mythralis/motor/exportar_molde.py`: grava `derivados/subracas-em-prosa.txt` (sub-raças citadas na prosa dos reinos, que não vai no app) e o lista no manifesto (tipo `derivado`, `arquivos_derivados=1`); `--verificar` confere o arquivo contra a prosa de origem. Hash do molde inalterado (`f11f1c120acc99b1`). `MoldeManifesto` aceita o tipo `derivado`.
-- `Mythralis/plano/DECISOES.md`: D-183 (autor mantém o nome "Azeroth").
+- `Mythralis/plano/DECISOES.md`: D-183 (autor mantém o nome "Mythralis").
 - **Validação:** só o exportador foi executado (Python, conferido). Nenhum Kotlin foi compilado nem testado (sem Gradle neste ambiente; testes só ao fim da Fase 21, MI-08). Faltam compilar, ktlint e comparar o relatório do Kotlin com `saidas/validacao-mundo.txt` (0 erros, 20 avisos).
 - Documentação: MI-02 ✅ em `docs/PLANO_INTEGRACAO_MYTHRALIS.md` (com as mudanças e as suposições), item 7 da seção 9 de `PLANO_RPG_SOLO.md`, `README.md`.
 

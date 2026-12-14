@@ -173,7 +173,7 @@ class Estado {
             listOf(
                 "kingdom.coroas-de-pedra",
                 "kingdom.aeltharyn",
-                "kingdom.azeroth",
+                "kingdom.mythralis",
                 "kingdom.veu-dos-malditos",
                 "kingdom.vale-palancar",
             )

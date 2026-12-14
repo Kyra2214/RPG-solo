@@ -21,7 +21,7 @@ object SorteioNomes {
                 "Karna Maro Maur Miraq Nael Naru Orla Pelma Pimm Pip Sevro Sharra Skit Thaurak Throm Tik Tobiah Torgrim Tuck " +
                 "Varkhan Velka Vireo Ysmira Zeka Zhae " +
                 "Morvan Orsk Cerrane Ilkar Tazk Rusk Vurga Teshi Yeshe Krell Ondra Dhun Nuvik Lorra Ssavi Brisk Garrun Szia Rhek " +
-                "Ardh Kerrak Ethra Piok Noor Sorren Azeroth"
+                "Ardh Kerrak Ethra Piok Noor Sorren Mythralis"
         ).split(" ").map { it.lowercase() }.toSet()
 
     private class Tom(val inicios: List<String>, val meios: List<String>, val fins: List<String>)

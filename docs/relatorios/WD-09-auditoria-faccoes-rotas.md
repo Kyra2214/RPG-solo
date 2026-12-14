@@ -8,7 +8,7 @@ Data: 14/11/2026. Fonte: `rules/src/main/resources/mundos/mythralis/reinos/*/dad
 | 2 Coroas de Pedra | 14 | 12 | 0 | 0 | 13 | 0 | 1 |
 | 3 Véu dos Malditos | 11 | 10 | 0 | 0 | 10 | 0 | 0 |
 | 4 Vale Palancar | 14 | 12 | 0 | 0 | 6 | 0 | 0 |
-| 5 Azeroth | 15 | 16 | 0 | 0 | 9 | 0 | 0 |
+| 5 Mythralis | 15 | 16 | 0 | 0 | 9 | 0 | 0 |
 
 **Resultado:** toda aliança e rivalidade aponta para facção existente; as rivalidades são recíprocas; toda rota liga cidades existentes. Estados das rotas: Aeltharyn 4 documentadas, 12 com ressalva e 1 desconhecida; os demais reinos têm todas `desconhecida` (meio e duração `?`, D-63/D-153).
 

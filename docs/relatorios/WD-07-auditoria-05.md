@@ -1,6 +1,6 @@
-# WD-07 — auditoria de escala: 05-azeroth
+# WD-07 — auditoria de escala: 05-mythralis
 
-Data: 14/11/2026. Fonte: `rules/src/main/resources/mundos/mythralis/reinos/05-azeroth/dados/` (molde exportado; nada foi alterado).
+Data: 14/11/2026. Fonte: `rules/src/main/resources/mundos/mythralis/reinos/05-mythralis/dados/` (molde exportado; nada foi alterado).
 
 | Critério (plano WD) | Mínimo | Encontrado | Situação |
 | --- | --- | --- | --- |

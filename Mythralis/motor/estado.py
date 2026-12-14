@@ -12,8 +12,8 @@ from carregador import toks
 
 MECANICOS = ('campo', 'criacao', 'era')
 ERA_INICIAL = ('era.001', 'Fronteiras Seladas', 'selado')
-# anel de M-04 (G-02), sentido horário; vizinhos = pares consecutivos (ASSUMINDO: Pacto Humano = Azeroth, Marcas das Feras = Vale Palancar)
-ANEL = ('kingdom.coroas-de-pedra', 'kingdom.aeltharyn', 'kingdom.azeroth', 'kingdom.veu-dos-malditos', 'kingdom.vale-palancar')
+# anel de M-04 (G-02), sentido horário; vizinhos = pares consecutivos (ASSUMINDO: Pacto Humano = Mythralis, Marcas das Feras = Vale Palancar)
+ANEL = ('kingdom.coroas-de-pedra', 'kingdom.aeltharyn', 'kingdom.mythralis', 'kingdom.veu-dos-malditos', 'kingdom.vale-palancar')
 
 
 class ErroEstado(Exception):

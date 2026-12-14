@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | sementes | 11 | 6 | 2 | 1 |
 
-Semente 18: anos 73, 82 e 177. Reinos que caíram, em sementes: Azeroth 5, Coroas de Pedra 4, Aeltharyn 2, Vale Palancar 1, Véu dos Malditos 1; nenhum cai em todas. **Decisão D-177:** nada foi recalibrado; 19 de 20 sementes cumprem a meta e o desvio é uma cauda explicada.
+Semente 18: anos 73, 82 e 177. Reinos que caíram, em sementes: Mythralis 5, Coroas de Pedra 4, Aeltharyn 2, Vale Palancar 1, Véu dos Malditos 1; nenhum cai em todas. **Decisão D-177:** nada foi recalibrado; 19 de 20 sementes cumprem a meta e o desvio é uma cauda explicada.
 
 ## Métricas por nível (D-M14)
 

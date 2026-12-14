@@ -1,8 +1,8 @@
-# Conversor R5-7.1: CSVs e docs do reino 5 (Azeroth) -> dados/*.txt (ESQUEMA_DE_DADOS.md, D-21 A). Só reorganiza; não cria fato.
+# Conversor R5-7.1: CSVs e docs do reino 5 (Mythralis) -> dados/*.txt (ESQUEMA_DE_DADOS.md, D-21 A). Só reorganiza; não cria fato.
 import csv,re,os,json
 B=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
-D=os.path.join(B,'reinos','05-azeroth'); O=os.path.join(D,'dados'); os.makedirs(O,exist_ok=True)
-K='kingdom.azeroth'
+D=os.path.join(B,'reinos','05-mythralis'); O=os.path.join(D,'dados'); os.makedirs(O,exist_ok=True)
+K='kingdom.mythralis'
 def rd(f): return list(csv.DictReader(open(os.path.join(D,f),encoding='utf-8')))
 def esc(v): return str(v).replace('\\','\\\\').replace('|','\\|').replace('\r','').replace('\n',' ').strip() or '?'
 def wr(name,cols,rows):
@@ -14,7 +14,7 @@ def lst(s):
     return ';'.join(dict.fromkeys(ids)) if ids else ('?' if not s.strip() or s.strip().startswith('desconhecid') else ';'.join(x.strip() for x in s.split(';') if x.strip()))
 txt=lambda f:open(os.path.join(D,f),encoding='utf-8').read()
 REG=rd('12-registro-mestre.csv'); byid={r['id']:r for r in REG}
-doc1=txt('01-reino-de-azeroth.md'); doc10=txt('10-matriz-povos-nativos-cidades-e-forasteiros.md')
+doc1=txt('01-reino-de-mythralis.md'); doc10=txt('10-matriz-povos-nativos-cidades-e-forasteiros.md')
 cities=[r['id'] for r in REG if r['tipo']=='cidade']
 short={byid[c]['nome'].split(' — ')[0]:c for c in cities}
 povo={}  # nome -> id do catálogo
@@ -28,7 +28,7 @@ for l in doc10.split('\n'):
     m=re.match(r'\|\s*(Campoalvo|Vaudouro|Torrefronte|Alvamar|Enseada-Vigia|Concharia|Torreclara|Estrelado|Pouso-das-Brisas|Meiovau)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$',l)
     if m and short[m.group(1)] not in cp: cp[short[m.group(1)]]=[povo[n] for n in (x.strip().split(' (')[0] for x in m.group(2).split(';')) if n in povo]
 # reino e calendário
-wr('reino.txt',['id','nome','mundo','tema','estado','capital','calendario','fonte'],[dict(id=K,nome='Azeroth',mundo='mundo.mythralis',tema='reino de três coroas rivais (Trigal, Cais e Vento) e uma cidade livre, Meiovau, onde a Mesa das Três Chaves arbitra',estado='em_composicao',capital='—',calendario='calendario.contagem-das-chaves',fonte='D-138, D-139, D-141; sem capital única: três capitais de coroa (Campoalvo, Alvamar, Torreclara) e Meiovau comum (doc 01 parte 1; ASSUMINDO a chave kingdom.azeroth)')])
+wr('reino.txt',['id','nome','mundo','tema','estado','capital','calendario','fonte'],[dict(id=K,nome='Mythralis',mundo='mundo.mythralis',tema='reino de três coroas rivais (Trigal, Cais e Vento) e uma cidade livre, Meiovau, onde a Mesa das Três Chaves arbitra',estado='em_composicao',capital='—',calendario='calendario.contagem-das-chaves',fonte='D-138, D-139, D-141; sem capital única: três capitais de coroa (Campoalvo, Alvamar, Torreclara) e Meiovau comum (doc 01 parte 1; ASSUMINDO a chave kingdom.mythralis)')])
 wr('calendario.txt',['id','meses','dias_por_mes','dias_de_transicao','estacoes','ano_inicial','estacao_inicial','fonte'],[dict(id='calendario.contagem-das-chaves',meses=12,dias_por_mes=30,dias_de_transicao=5,estacoes='Pousio;Sementeira;Ceifa;Ventania',ano_inicial='457 das Chaves (= 742 de Aeltharyn, ASSUMINDO)',estacao_inicial='Pousio',fonte='doc 01 parte 5 (D-156); mundo/M-02 §9')])
 # recursos (doc 08 §3 e §5; qualitativo, D-63)
 doc8=txt('08-registro-operacional-de-recursos.md'); rec=[]; seen=set(); chave={}

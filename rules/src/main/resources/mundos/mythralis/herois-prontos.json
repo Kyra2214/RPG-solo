@@ -32,18 +32,18 @@
       "escolhas": {"raceId": "orcano", "subraceId": "orcano-das-estepes", "classId": "arqueiro", "professionId": "cacador", "age": 25, "sex": "feminino", "originKind": "native", "originKingdomId": "kingdom.vale-palancar", "originCity": "Terreiro-Maior"}
     },
     {
-      "id": "hp.azeroth-menestrel",
+      "id": "hp.mythralis-menestrel",
       "titulo": "Menestrel de Meiovau",
       "conceito": "Humano das cidades que canta e cozinha na cidade livre, onde as três coroas rivais ainda dividem a mesa.",
-      "reinoId": "kingdom.azeroth",
-      "escolhas": {"raceId": "humano", "subraceId": "humano-das-cidades", "classId": "bardo", "professionId": "cozinheiro", "age": 28, "sex": "masculino", "originKind": "native", "originKingdomId": "kingdom.azeroth", "originCity": "Meiovau"}
+      "reinoId": "kingdom.mythralis",
+      "escolhas": {"raceId": "humano", "subraceId": "humano-das-cidades", "classId": "bardo", "professionId": "cozinheiro", "age": 28, "sex": "masculino", "originKind": "native", "originKingdomId": "kingdom.mythralis", "originCity": "Meiovau"}
     },
     {
-      "id": "hp.azeroth-curandeira",
+      "id": "hp.mythralis-curandeira",
       "titulo": "Curandeira de Vaudouro",
       "conceito": "Pequenina que cuida de feridas e febres com ervas das hortas de Vaudouro.",
-      "reinoId": "kingdom.azeroth",
-      "escolhas": {"raceId": "pequenino", "classId": "curandeiro", "professionId": "herbalista", "age": 30, "sex": "feminino", "originKind": "native", "originKingdomId": "kingdom.azeroth", "originCity": "Vaudouro"}
+      "reinoId": "kingdom.mythralis",
+      "escolhas": {"raceId": "pequenino", "classId": "curandeiro", "professionId": "herbalista", "age": 30, "sex": "feminino", "originKind": "native", "originKingdomId": "kingdom.mythralis", "originCity": "Vaudouro"}
     }
   ]
 }

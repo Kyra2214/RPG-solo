@@ -374,7 +374,7 @@ Não executado. Preencher aqui: data, modelo, temperatura, tabela Q1–Q10 por e
 18 CSV do reino 4 íntegros (464 linhas, 0 coluna fora); conversor do reino 4 idempotente (`dados/` idêntico após nova execução); 3 scripts compilam; validadores dos reinos 2, 3 e 4 (0 erro; 40, 22 e 11 avisos; 7, 6 e 2 exceções) com relatórios iguais aos salvos; IDs citados no §12 existem (lugares, pessoas, facções, fatos, semente); nenhum fato `restrito` ou `secreto`, relógio ou frase `nunca_diz` no contexto B; reinos 1 a 3, `mundo/`, `referencia/` e `referencia-tecnica/` idênticos ao ZIP de entrada; em `plano/` só mudaram os docs desta fase e `plano/ferramentas/` (novo `converter_reino4.py` e `validar_reino.py` com o prefixo `mist.` e a mensagem de V-34). 0 falha real, 0 regressão.
 
 
-# 13. Reino 5: Azeroth (R5-7.3)
+# 13. Reino 5: Mythralis (R5-7.3)
 
 **Estado:** rascunho de R5-7.3 para aprovação do autor (D-172) · **Etiqueta:** **[PROPOSTO]**; só critério de aceite e roteiro, **nenhuma sessão executada**. Segue a forma do §12; o que difere está no §13.8.
 
@@ -471,4 +471,4 @@ Não executado. Preencher aqui: data, modelo, temperatura, tabela Q1–Q10 por e
 
 ## 13.10 Testes de fim de F7 (locais)
 
-5 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), relatórios idênticos aos salvos; conversor do reino 5 idempotente (`dados/` idêntico após nova execução) e validador 0 erro, 7 avisos, 0 exceções; 18 CSV de Azeroth íntegros; 8 IDs citados no §13 existem; 0 fato `restrito` ou `secreto`, relógio ou ID de Astrel no contexto B (1.375 caracteres); reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; em `plano/` só mudaram `PROTOTIPO_MINIMO.md`, `REFINAMENTO_PACTO_HUMANO.md`, `PLANO_DOS_REINOS.md` e `DECISOES.md`; reino 5 só com o README da pasta. 0 falha, 0 regressão.
+5 scripts compilam; validadores dos reinos 2, 3 e 4 = 0 erro (40, 22 e 11 avisos), relatórios idênticos aos salvos; conversor do reino 5 idempotente (`dados/` idêntico após nova execução) e validador 0 erro, 7 avisos, 0 exceções; 18 CSV de Mythralis íntegros; 8 IDs citados no §13 existem; 0 fato `restrito` ou `secreto`, relógio ou ID de Astrel no contexto B (1.375 caracteres); reinos 1 a 4, `referencia/`, `referencia-tecnica/`, `mundo/` e `plano/ferramentas/` idênticos à base; em `plano/` só mudaram `PROTOTIPO_MINIMO.md`, `REFINAMENTO_PACTO_HUMANO.md`, `PLANO_DOS_REINOS.md` e `DECISOES.md`; reino 5 só com o README da pasta. 0 falha, 0 regressão.

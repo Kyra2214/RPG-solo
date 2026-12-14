@@ -173,7 +173,7 @@ class TestSucessao(Base):
     def test_vacancia_e_nomeacao_de_simulado(self):
         alvo = 'npc.odile-medida-cheia'
         e0 = ES.Estado.do_molde(MUNDO, DIN)
-        # mata todos os vivos do reino de Azeroth que poderiam herdar: força vacância longa
+        # mata todos os vivos do reino de Mythralis que poderiam herdar: força vacância longa
         reino = e0.ent[alvo]['reino']
         todos = [i for i, v in e0.ent.items() if i.startswith('npc.') and v['reino'] == reino and v['vivo']]
 

@@ -1,9 +1,9 @@
-# Contrato de fronteira: Azeroth (antes Pacto Humano) × Aeltharyn, Coroas de Pedra, Véu dos Malditos e Vale Palancar (R5-0.4)
+# Contrato de fronteira: Mythralis (antes Pacto Humano) × Aeltharyn, Coroas de Pedra, Véu dos Malditos e Vale Palancar (R5-0.4)
 
 **Data:** 2026-11-07 · **Fontes:** docs 01, 02, 07, 10 e `16-biblia-do-reino` do reino 1; docs 01 e 05 do reino 2 (0 ocorrência do reino 5) e o contrato `CONTRATO_DE_FRONTEIRA_AELTHARYN_COROAS.md`; docs 01, 05, 06, 07 e 13 do reino 3 e `CONTRATO_DE_FRONTEIRA_AELTHARYN_VEU.md` (§6); docs 05, 07, 10, 11 e 12 do reino 4 e `CONTRATO_DE_FRONTEIRA_PALANCAR.md`; `mundo/M-04` (G-02, G-06, G-09, G-10, §3, §5); `mundo/M-05` (§3 a §5, §9); `mundo/M-01`.
 **Uso:** o reino 5 não contradiz nada das seções 1 a 4, não afirma nada da seção 6 e só mexe nos pontos da seção 8 com registro no `DECISOES.md` e aprovação do autor. Os reinos 1 a 4 estão fechados: qualquer mudança neles é decisão do autor, nunca efeito colateral do reino 5.
 **Escala (D-63):** o contrato não fixa nem cria número. Onde Aeltharyn já tem duração (doc 07), vale a de lá; no resto vale "longa", "curta" ou `desconhecida`.
-**Nome (D-139):** o reino 5 se chama **Azeroth** (decisão do autor, 07/11/2026). Os reinos 1 a 4, `M-04` e `M-05` ainda dizem "Pacto Humano"; **nos textos deles, leia-se o reino 5**. Nada é reescrito neles por causa do nome. O arquivo deste contrato mantém o nome do plano (`..._PACTO_HUMANO.md`).
+**Nome (D-139):** o reino 5 se chama **Mythralis** (decisão do autor, 07/11/2026). Os reinos 1 a 4, `M-04` e `M-05` ainda dizem "Pacto Humano"; **nos textos deles, leia-se o reino 5**. Nada é reescrito neles por causa do nome. O arquivo deste contrato mantém o nome do plano (`..._PACTO_HUMANO.md`).
 **Escala, governo e Estelar:** decididos no R5-0.3 (D-141): 10 lugares, várias coroas rivais e Estelar nativo. Este contrato não afirma nada além disso sobre eles.
 
 ## 1. Fixos de Aeltharyn que tocam o reino 5
@@ -67,21 +67,21 @@
 
 ## 6. O que o reino 5 não pode afirmar
 
-1. **Explicação ou causa do Mistério C** (o navio sem tripulação), do contrabando de Thalanor, das tripulações desaparecidas ou de qualquer desaparecimento de Aeltharyn; o reino 5 não fornece "o navio veio de Azeroth" nem o contrário.
+1. **Explicação ou causa do Mistério C** (o navio sem tripulação), do contrabando de Thalanor, das tripulações desaparecidas ou de qualquer desaparecimento de Aeltharyn; o reino 5 não fornece "o navio veio de Mythralis" nem o contrário.
 2. Causa, autor ou explicação do **Mistério D, Mistério E, Neblina Longa** ou resolução do **Conflito G**.
 3. **Motivo, número ou começo das Fugas do Véu**; que o pacto antigo "falhou"; qualquer culpa do rei, do Lord ou dos Malditos. Refugiados do Véu **não são ameaça por origem** (V7, W-01).
-4. Que a **Lei de Proteção de Refugiados** de Aeltharyn valha em Azeroth, ou que Azeroth a imite ou a rejeite como fato de Aeltharyn. O tratamento de quem chega ao reino 5 é **lei do reino 5**, sem alterar a de Aeltharyn.
+4. Que a **Lei de Proteção de Refugiados** de Aeltharyn valha em Mythralis, ou que Mythralis a imite ou a rejeite como fato de Aeltharyn. O tratamento de quem chega ao reino 5 é **lei do reino 5**, sem alterar a de Aeltharyn.
 5. **Duração, distância, rota ou passagem nova** para Aeltharyn, o Véu, as Coroas ou o Vale, além de As Costas (por mar) e do contato por costa já em M-04. Nenhuma ligação com o Véu ganha duração (D-79); **o elo com o Vale e com as Coroas é "nenhuma"**.
 5a. Tratados, guerras, crises, bloqueios, alianças ou casamentos entre o reino 5 e outro reino fora de M-05 §5 e de um futuro M-09.
 6. **Mistério ou causa do Véu** (V4): o reino 5 não oferece a "verdade" de nenhum mistério dele nem usa o Lord, a Provação ou a Lei dos Mortos.
 7. **Posição da fronteira** com o Véu e quem governa a foz do Argente: o reino 5 não afirma que Fozbreu, a foz ou a barra sejam dele nem os nega (P-3).
-8. Que humanos, pequeninos ou abissais de Aeltharyn (A2, A4, A9) sejam súditos, emissários ou agentes de Azeroth, nem o contrário; que `npc.syranna-das-mares` ou qualquer NPC de Aeltharyn atue a mando do reino 5, ou ganhe parente NPC do reino 5 **sem aprovação**.
-9. Que o Abissal Costeiro e o Pequenino de Azeroth sejam **parentes** dos de Aeltharyn: linhagem própria declarada por NPC, sem parentesco automático (P-4, mesma regra de D-110).
-10. Que os povos de Azeroth sejam **cidadãos, vilões, leais ou "o governo" por natureza** (W-01). Humano nasce em qualquer reino; ser humano não significa ser de Azeroth (A2) e nenhum mestiço é alocado a lugar, facção ou reino (D-64).
-11. Que NPCs de Aeltharyn, das Coroas, do Véu ou do Vale saibam detalhes de Azeroth; o que sabem é rumor e o que M-04 e M-05 dizem.
-12. Era, evento ou data em anos de Aeltharyn (M-02, W-02); as eras e o calendário de Azeroth ficam **locais** (R5-3.4).
+8. Que humanos, pequeninos ou abissais de Aeltharyn (A2, A4, A9) sejam súditos, emissários ou agentes de Mythralis, nem o contrário; que `npc.syranna-das-mares` ou qualquer NPC de Aeltharyn atue a mando do reino 5, ou ganhe parente NPC do reino 5 **sem aprovação**.
+9. Que o Abissal Costeiro e o Pequenino de Mythralis sejam **parentes** dos de Aeltharyn: linhagem própria declarada por NPC, sem parentesco automático (P-4, mesma regra de D-110).
+10. Que os povos de Mythralis sejam **cidadãos, vilões, leais ou "o governo" por natureza** (W-01). Humano nasce em qualquer reino; ser humano não significa ser de Mythralis (A2) e nenhum mestiço é alocado a lugar, facção ou reino (D-64).
+11. Que NPCs de Aeltharyn, das Coroas, do Véu ou do Vale saibam detalhes de Mythralis; o que sabem é rumor e o que M-04 e M-05 dizem.
+12. Era, evento ou data em anos de Aeltharyn (M-02, W-02); as eras e o calendário de Mythralis ficam **locais** (R5-3.4).
 13. Alterar população, cargo, idade, ID, facção ou lugar de qualquer entidade dos reinos 1 a 4.
-14. Criar **fluxo** de Azeroth para o Véu, as Coroas ou o Vale, ou da Descida, da Rota do Sal ou dos Corredores Largos para Azeroth (fluxos 1 a 3 não chegam).
+14. Criar **fluxo** de Mythralis para o Véu, as Coroas ou o Vale, ou da Descida, da Rota do Sal ou dos Corredores Largos para Mythralis (fluxos 1 a 3 não chegam).
 15. Usar nomes já ocupados nos registros mestres dos reinos 1 a 4, e o termo "Pacto" para sugerir ligação com os pactos de Aeltharyn (A10) ou do Véu.
 
 ## 7. Pontos de contato permitidos (ganchos, sem decidir nada)
@@ -90,22 +90,22 @@
 |---|---|---|
 | As Costas (Thalanor ↔ costa meridional humana) | o lado de cá da viagem por mar: porto de chegada, quem recebe tritões, sereianos, tartarinos e marinheiros humanos, e o que se troca | sem duração, sem número, sem causa; sem nada que complete Thalanor (A3, A5) |
 | As Fugas do Véu (chegada) | quem chega às planícies humanas, onde se instala e como a comunidade reage, em termos qualitativos | sem motivo, sem número, sem lei de Aeltharyn (seção 6, itens 3 e 4); sem rota do Véu |
-| Marinheiros e comerciantes humanos de Thalanor | NPC de Azeroth com motivo pessoal para cruzar para Thalanor, visitante individual | sem representar o reino (A2); sem parentesco com NPC de Aeltharyn |
+| Marinheiros e comerciantes humanos de Thalanor | NPC de Mythralis com motivo pessoal para cruzar para Thalanor, visitante individual | sem representar o reino (A2); sem parentesco com NPC de Aeltharyn |
 | Mar Austral e costa meridional | lugares, correntes e portos do lado humano; relação com o mar | sem decidir a foz nem a fronteira com o Véu (P-3) |
-| Pequeninos e abissais costeiros | linhagens próprias de Azeroth, com nome diferente das de Aeltharyn | sem parentesco automático (seção 6, item 9) |
-| Mercado de sal, grãos e peixe | pergunta aberta: o que Azeroth oferece e compra de Aeltharyn por mar | resposta só com aprovação, registrada nos reinos vizinhos |
+| Pequeninos e abissais costeiros | linhagens próprias de Mythralis, com nome diferente das de Aeltharyn | sem parentesco automático (seção 6, item 9) |
+| Mercado de sal, grãos e peixe | pergunta aberta: o que Mythralis oferece e compra de Aeltharyn por mar | resposta só com aprovação, registrada nos reinos vizinhos |
 | Um futuro M-09 (relações entre reinos) | pontos que precisem de tratado, aliança ou crise | só depois de decisão do autor |
 
 ## 8. Pontos abertos
 
 | # | Ponto | Situação | Opções |
 |---|---|---|---|
-| P-1 | **Estelar** (`ancestral-estelar`) como nativo de Azeroth: a matriz já dá N, mas M-05 §9 (item 5) o deixou como encaixe a confirmar | **DECIDIDO (D-141, ASSUMINDO, 07/11/2026): opção A, nativo** | A) manter como nativo; B) mover para outro papel (a matriz muda, decisão do autor); até lá, vale a matriz |
+| P-1 | **Estelar** (`ancestral-estelar`) como nativo de Mythralis: a matriz já dá N, mas M-05 §9 (item 5) o deixou como encaixe a confirmar | **DECIDIDO (D-141, ASSUMINDO, 07/11/2026): opção A, nativo** | A) manter como nativo; B) mover para outro papel (a matriz muda, decisão do autor); até lá, vale a matriz |
 | P-2 | M-05 §5 diz que as Fugas vão "para as planícies humanas ou para a orla do pântano": **qual pântano** não está escrito (Aeltharyn tem pântano ao sul) | **ABERTO** | A) o reino 5 só trata as planícies humanas e a orla fica de Aeltharyn; B) nota em M-05 §5 dizendo qual (decisão do autor) |
 | P-3 | Onde termina o Véu e começa a costa meridional humana (foz do Argente, Fozbreu, Mar Austral) não está desenhado: o doc 01 do Véu diz "até a foz no Mar Austral" e M-04 G-09 diz que o Mar Austral banha a foz **e** a costa humana | **ABERTO** | A) o reino 5 fica a oeste ou a leste da foz só em termos qualitativos, decidido na F1 com aprovação; B) deixar `desconhecido` e só descrever a costa de cá |
-| P-4 | Pequenino é nativo em dois reinos (Aeltharyn e Azeroth) e Abissal Costeiro é aliado em Aeltharyn e nativo em Azeroth; só Aeltharyn nomeou as suas linhagens | **ACEITO pela continuação (regra de D-110)** | linhagem própria por NPC, atribuída em `ALINHAMENTO_AZEROTH.md` (R5-2.3), sem parentesco com as de Aeltharyn |
+| P-4 | Pequenino é nativo em dois reinos (Aeltharyn e Mythralis) e Abissal Costeiro é aliado em Aeltharyn e nativo em Mythralis; só Aeltharyn nomeou as suas linhagens | **ACEITO pela continuação (regra de D-110)** | linhagem própria por NPC, atribuída em `ALINHAMENTO_MYTHRALIS.md` (R5-2.3), sem parentesco com as de Aeltharyn |
 | P-5 | Lessa Cervo-Manso (Aeltharyn) segue sem ID no registro mestre (P-4 do contrato do Vale) | lacuna herdada | não é do reino 5; fica registrada, sem correção aqui |
-| P-6 | Escala (quantos lugares e de que tipo) e governo de Azeroth | **DECIDIDO (D-141, 07/11/2026)** | 10 lugares (ASSUMINDO) e várias coroas rivais (autor); atende V-30 e V-34 por coroa; este contrato não afirma nada além disso |
+| P-6 | Escala (quantos lugares e de que tipo) e governo de Mythralis | **DECIDIDO (D-141, 07/11/2026)** | 10 lugares (ASSUMINDO) e várias coroas rivais (autor); atende V-30 e V-34 por coroa; este contrato não afirma nada além disso |
 
 ## 9. Alteração de um fixo
 

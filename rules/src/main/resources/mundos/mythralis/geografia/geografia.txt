@@ -1,7 +1,7 @@
 # esquema=1
 # WD-02: geografia mestra em registros (M-04, G-01 a G-10). Só posição relativa e relevo; sem coordenadas nem distâncias.
 # elevacao: nivel_mar < baixa < media < alta. "?" = não fixado pelo cânone (vira aviso, nunca é inventado).
-# Rótulos antigos de M-04: "Marcas das Feras" = kingdom.vale-palancar; "Pacto Humano" = kingdom.azeroth.
+# Rótulos antigos de M-04: "Marcas das Feras" = kingdom.vale-palancar; "Pacto Humano" = kingdom.mythralis.
 id|nome|tipo|reino|elevacao|nasce_em|desemboca_em|vizinhos|fonte
 geo.valdoren|Valdoren|continente|-|-|-|-|-|M-04 G-01
 geo.coroas-de-pedra|Coroas de Pedra|cordilheira|kingdom.coroas-de-pedra|alta|-|-|geo.espinha-de-vidro,geo.dentes-de-brasa,geo.campos-das-marcas|M-04 G-03
@@ -19,4 +19,4 @@ geo.campos-das-marcas|Campos das Marcas|planalto|kingdom.vale-palancar|media|-|-
 geo.o-veu|O Véu|neblina|kingdom.veu-dos-malditos|baixa|-|-|geo.pantano-de-orvass,geo.rio-argente,geo.ermo-de-sal|M-04 G-08
 geo.ermo-de-sal|Ermo de Sal|deserto|kingdom.vale-palancar|baixa|-|-|geo.campos-das-marcas,geo.o-veu|M-04 G-10
 geo.mar-de-ambar|Mar de Âmbar|mar|-|nivel_mar|-|-|geo.costa-de-ambar,geo.ilhas-de-salgueiro,geo.mar-austral|M-04 G-09
-geo.mar-austral|Mar Austral|mar|kingdom.azeroth|nivel_mar|-|-|geo.mar-de-ambar,geo.rio-argente|M-04 G-09
+geo.mar-austral|Mar Austral|mar|kingdom.mythralis|nivel_mar|-|-|geo.mar-de-ambar,geo.rio-argente|M-04 G-09
