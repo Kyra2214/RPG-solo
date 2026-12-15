@@ -226,7 +226,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     init {
         modelManager.syncRegistration()
     }
+    /** Uso só do provedor externo (tokens estimados/reportados); o local tem contador próprio. */
     val usage = UsageTracker()
+    private val localUsage = UsageTracker()
+
+    /** Onda 1: contador de sessão visível (chamadas API, degrau por turno). */
+    val sessionCounter = dev.rpgsolo.ai.SessionCounter()
     lateinit var content: Content
         private set
     private val secureSettings = SecureSettings(application)
@@ -234,10 +239,14 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** 6.1.2: teto diário de requisições externas, persistido; cada tentativa de rede consome 1. */
     private val externalBudget: ExternalRequestBudget =
         secureSettings.loadBudget().let { b ->
-            ExternalRequestBudget(b.limit, b.day, b.used) { limit, day, used ->
-                secureSettings.saveBudget(SecureSettings.BudgetState(limit, day, used))
-                externalTick++
-            }
+            ExternalRequestBudget(
+                b.limit, b.day, b.used,
+                onChange = { limit, day, used ->
+                    secureSettings.saveBudget(SecureSettings.BudgetState(limit, day, used))
+                    externalTick++
+                },
+                onAcquire = { sessionCounter.recordApiAttempt() },
+            )
         }
     private var storedSettings: StoredProviderSettings? = secureSettings.load()
     private val narrationPrefs = application.getSharedPreferences("rpg_narration_prefs", 0)
@@ -2620,6 +2629,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     usage = usage,
                     transport = AiTestHooks.transportOrDefault(),
                     maxRequestsPerMinute = 20,
+                    // Onda 1: teste de conexão também conta no teto diário.
+                    budget = externalBudget,
                 )
             val reply =
                 provider.complete(
@@ -2655,7 +2666,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     ): FreeModelsResult =
         try {
             require(apiKey.isNotBlank()) { "informe a chave de API" }
-            val found = ModelDiscovery.fetch(preset, apiKey, AiTestHooks.transportOrDefault())
+            val found = ModelDiscovery.fetch(preset, apiKey, AiTestHooks.transportOrDefault(), externalBudget)
             if (found.isEmpty()) {
                 FreeModelsResult(false, emptyList(), "nenhum modelo gratuito de texto disponível agora; tente de novo mais tarde")
             } else {
@@ -2704,7 +2715,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         lastAutoRefreshAttemptAt = System.currentTimeMillis()
         return try {
             val transport = AiTestHooks.transportOrDefault()
-            val found = ModelDiscovery.fetch(preset, key, transport)
+            val found = ModelDiscovery.fetch(preset, key, transport, externalBudget)
             if (found.isEmpty()) {
                 FreeModelsResult(false, emptyList(), "nenhum modelo gratuito de texto disponível agora; tente de novo mais tarde")
             } else {
@@ -2716,6 +2727,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                         transport,
                         want = FREE_CHAIN_SIZE,
                         maxProbes = FREE_PROBE_LIMIT,
+                        budget = externalBudget,
                     )
                 if (chain.isEmpty()) {
                     FreeModelsResult(false, emptyList(), "nenhum modelo gratuito respondeu agora; tente de novo em alguns minutos")
@@ -2804,7 +2816,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     /** Instala o narrador local sem mexer na configuração salva (usado na abertura, se a salva não puder ser aplicada). */
     private fun installLocalRoles() {
-        val r = ProviderFactory.buildLocalRoles(usage)
+        val r = ProviderFactory.buildLocalRoles(localUsage)
         roles = r
         controller = buildController(r)
         configError = null
@@ -2926,7 +2938,45 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 NarratorKind.LOCAL -> "Narrador: modelo local"
                 NarratorKind.TEMPLATE -> "Narrador: frases-modelo (sem IA)"
             }
-        return info.fallbackReason?.let { "$label · o preferido não respondeu nesta jogada ($it)" } ?: label
+        val base = info.fallbackReason?.let { "$label · o preferido não respondeu nesta jogada ($it)" } ?: label
+        return base + "\n" + sessionStats().summaryLine()
+    }
+
+    /** Onda 1: contador de sessão para a tela de configuração/jogo. */
+    fun sessionStats(): dev.rpgsolo.ai.SessionStats = sessionCounter.snapshot(externalBudget, usage)
+
+    /** Onda 1: compra local só de oferta real do mercado atual; sem oferta, recusa honesta sem inventar loja. */
+    private fun buyLocalOffer(query: String): dev.rpgsolo.ai.LocalResult {
+        val view = runCatching { inventory.npcShopView() }.getOrNull()
+        val entries = view?.entries.orEmpty()
+        if (entries.isEmpty()) {
+            return dev.rpgsolo.ai.LocalResult.Refused("Não há oferta de mercado aqui para comprar \"$query\".")
+        }
+        val q = dev.rpgsolo.ai.LocalActions.normalize(query)
+        val matches = entries.filter { entry ->
+            val name = dev.rpgsolo.ai.LocalActions.normalize(entry.name)
+            name in q || q in name || dev.rpgsolo.ai.LocalActions.normalize(entry.itemId) in q
+        }
+        return when {
+            matches.isEmpty() -> dev.rpgsolo.ai.LocalResult.Refused(
+                "Não há \"$query\" nas ofertas daqui. Ofertas: ${entries.joinToString { it.name }}.",
+            )
+            matches.size > 1 -> dev.rpgsolo.ai.LocalResult.Refused(
+                "Mais de uma oferta combina: ${matches.joinToString { it.name }}. Diga o nome exato.",
+            )
+            else -> {
+                val entry = matches.single()
+                val refusal = inventory.buyNpcOffer(entry.offerId, 1)
+                if (refusal == null) {
+                    dev.rpgsolo.ai.LocalResult.Done(
+                        "Você compra ${entry.name} de ${entry.npcName}.",
+                        changedState = true,
+                    )
+                } else {
+                    dev.rpgsolo.ai.LocalResult.Refused(refusal)
+                }
+            }
+        }
     }
 
     private fun buildController(r: AiRoles): PlayController {
@@ -2953,27 +3003,31 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         }
         val narratorRunner = TurnRunner(r.narrator, npcCreator = npcCreator, canonGuard = canonGuard)
         val narratorPremiumRunner = if (r.hasPremium) TurnRunner(r.premium, npcCreator = npcCreator, canonGuard = canonGuard) else null
-        // Ordem D5 (roadmap 2.3.2): externo (se o jogador o ativou), local (se instalado) e modelos de frase como rede
-        // de segurança. Papéis locais não têm API; o provedor local registrado entra como narrador LOCAL provisório
-        // (ApiNarrator com kind = LOCAL) até o `LocalNarrator` das Fases 3 e 5.
+        // Ordem D5 (roadmap 2.3.2) + Onda 1: externo (se ativado) -> mini-LLM local (se instalado) -> frases-modelo.
+        // Antes só havia externo OU local, depois template: cota estourada pulava o modelo local. Agora o slot
+        // local existe sempre atrás do externo; sem modelo registrado ele está indisponível e o template é o piso.
+        val localRunner =
+            if (r.external) {
+                TurnRunner(ProviderFactory.buildLocalRoles(localUsage).narrator, npcCreator = npcCreator, canonGuard = canonGuard)
+            } else {
+                narratorRunner
+            }
         val narratorRouter =
             NarratorRouter(
-                listOf(
-                    NarratorSlot(
-                        if (r.external) {
-                            ApiNarrator(narratorRunner, narratorPremiumRunner)
-                        } else {
+                buildList {
+                    if (r.external) add(NarratorSlot(ApiNarrator(narratorRunner, narratorPremiumRunner)))
+                    add(
+                        NarratorSlot(
                             ApiNarrator(
-                                narratorRunner,
-                                narratorPremiumRunner,
+                                localRunner,
                                 name = "local",
                                 available = { LocalProviderRegistry.isAvailable() },
                                 kind = NarratorKind.LOCAL,
-                            )
-                        },
-                    ),
-                    NarratorSlot(TemplateNarrator()),
-                ),
+                            ),
+                        ),
+                    )
+                    add(NarratorSlot(TemplateNarrator()))
+                },
             )
         val loop =
             GameLoop(
@@ -3059,6 +3113,13 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             openingNpcIds = { npcIdsForOpening() },
             perfil = { perfilPersonagem() },
             journal = DiarioCenasRoom(store, session.campaignId),
+            counter = sessionCounter,
+            localTurns =
+                dev.rpgsolo.ai.LocalTurnResolver(
+                    attackExecutor = { targetId -> combatActions.unifiedAttack(targetId) },
+                    fleeExecutor = { combatActions.fleeCombat() },
+                    buyExecutor = { query -> buyLocalOffer(query) },
+                ),
             generationPreferences = {
                 buildString {
                     append(

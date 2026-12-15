@@ -56,7 +56,7 @@ object LocalActions {
         )
 
     /** 3.3.1: também usado pelo classificador por regras (mesma normalização de acentos e pontuação). */
-    internal fun normalize(text: String): String =
+    fun normalize(text: String): String =
         Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "")
             .replace(Regex("[^a-z0-9 ]"), " ")

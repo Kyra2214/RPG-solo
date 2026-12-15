@@ -99,6 +99,10 @@ class PlayController(
     private val openingNpcIds: () -> Set<String> = { sceneNpcIds("") },
     /** PF-01: perfil do personagem (raça, classe, ofício, vantagens). Consumidores: a abertura (PF-03) e o contexto do narrador (PF-04); opções e menu de testes ficam para o PF-05. */
     private val perfil: PerfilFonte = PerfilFonte.VAZIA,
+    /** Onda 1: contador de sessão por degrau; null = não conta (testes antigos). */
+    private val counter: SessionCounter? = null,
+    /** Onda 1: turnos comuns locais (mover/atacar/comprar...) antes do narrador. */
+    private val localTurns: LocalTurnResolver = LocalTurnResolver(),
 ) {
     /** Perfil atual, resolvido na hora da consulta (a ficha e as escolhas podem mudar entre jogadas). */
     fun perfilAtual(): PerfilPersonagem = perfil.perfil()
@@ -171,6 +175,7 @@ class PlayController(
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
+        recordTier(result)
         return result
     }
 
@@ -182,6 +187,16 @@ class PlayController(
      * Sem efeitos e sem a trava de turno, então a interface pode consultá-lo a qualquer momento.
      */
     fun narratorInfo(): NarratorInfo? = loop.lastNarrator ?: loop.activeNarrator()
+
+    private fun recordTier(result: PlayResult) {
+        if (result !is PlayResult.Played) return
+        val tier = when (loop.lastNarrator?.kind) {
+            NarratorKind.API -> TurnTier.EXTERNAL
+            NarratorKind.LOCAL -> TurnTier.MINI_LLM
+            NarratorKind.TEMPLATE, null -> TurnTier.TEMPLATE
+        }
+        counter?.recordTurn(tier)
+    }
 
     /** true enquanto uma jogada ou ação exclusiva está em andamento. */
     val busy: Boolean get() = loop.turnGate.busy
@@ -269,7 +284,11 @@ class PlayController(
         if (loop.pending() != null) return PlayResult.Failed("o mestre pediu uma rolagem: role-a antes de continuar")
         val start = chat.size
         chat += ChatLine(Author.PLAYER, text.trim())
-        LocalActions.match(text)?.let { return submitLocal(it, start) }
+        val localMark = session.mark()
+        LocalActions.match(text)?.let { return submitLocal(it, start, localMark) }
+        localTurns.resolve(text, session, playerId, sceneNpcIds(text))?.let {
+            return submitLocalResult(it, start, localMark)
+        }
         val sheetNow = sheetNow()
         val result =
             loop.play(
@@ -300,6 +319,7 @@ class PlayController(
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
+        recordTier(result)
         return result
     }
 
@@ -346,6 +366,7 @@ class PlayController(
             }
             is PlayResult.Failed -> chat += ChatLine(Author.SYSTEM, result.reason)
         }
+        recordTier(result)
         return result
     }
 
@@ -391,9 +412,17 @@ class PlayController(
     private fun submitLocal(
         action: LocalAction,
         start: Int,
+        mark: Int,
+    ): PlayResult =
+        submitLocalResult(LocalActions.run(action, session, playerId, restResources, restRules), start, mark)
+
+    private fun submitLocalResult(
+        r: LocalResult,
+        start: Int,
+        mark: Int,
     ): PlayResult {
-        val mark = session.mark()
-        return when (val r = LocalActions.run(action, session, playerId, restResources, restRules)) {
+        counter?.recordTurn(TurnTier.LOCAL_ACTION)
+        return when (r) {
             is LocalResult.Done -> {
                 synchronized(chat) { entries.addLast(Entry(start, localMark = if (r.changedState) mark else null, viaLoop = false)) }
                 chat += ChatLine(Author.SYSTEM, r.text)

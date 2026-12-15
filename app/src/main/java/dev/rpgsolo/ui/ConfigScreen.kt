@@ -369,6 +369,11 @@ fun ConfigScreen(model: AppModel) {
         AppCard {
             Text(stringResource(R.string.config_external_budget_title), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.config_external_budget_status, budgetUsed, budgetLimit, budgetLeft))
+            Muted(model.sessionStats().summaryLine())
+            Muted(
+                "Tokens externos estimados nesta sessão: entrada ${model.sessionStats().estimatedInputTokens}, " +
+                    "saída ${model.sessionStats().estimatedOutputTokens}.",
+            )
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(50, 100, 150, 300, 600).forEach { option ->
                     FilterChip(

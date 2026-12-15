@@ -40,7 +40,7 @@
     <string name="config_external_budget_title">Limite diário de requisições externas</string>
     <string name="config_external_budget_status">Hoje: %1$d de %2$d usadas; restam %3$d.</string>
     <string name="config_external_budget_option">%1$d por dia</string>
-    <string name="config_external_budget_help">Cada tentativa de rede conta, inclusive retentativas e modelos reserva; uma jogada pode gastar mais de uma. Ao chegar no limite, o jogo segue no narrador local, sem chamada externa, e a contagem zera no dia seguinte. Buscar modelos e testar a conexão só rodam quando você toca no botão e não entram nesta conta. Nenhuma chamada é feita sozinha.</string>
+    <string name="config_external_budget_help">Cada tentativa de rede conta, inclusive retentativas e modelos reserva; uma jogada pode gastar mais de uma. Ao chegar no limite, o jogo segue no narrador local, sem chamada externa, e a contagem zera no dia seguinte. Buscar/sondar modelos e testar a conexão também contam nesta conta. Nenhuma chamada é feita sozinha.</string>
     <string name="config_external_notice_title">Ligar o narrador externo?</string>
     <string name="config_external_notice_network">Cada jogada narrada pelo externo envia o contexto da cena (texto da campanha) pela internet para %1$s, usando a sua chave. Sem rede, o jogo segue com o narrador local.</string>
     <string name="config_external_notice_quota_free">Provedor gratuito: vale a cota diária e por minuto do próprio provedor. Quando ela acabar, o jogo passa ao narrador local e, se faltar, às frases-modelo.</string>
