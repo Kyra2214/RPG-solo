@@ -1,0 +1,786 @@
+# Bestiário regional de Mythralis — fauna e feras por reino e faixa de nível (Alexandre, 2026-12-15)
+# Não havia catálogo de fauna nos dados (conferido 2026-12-15): espécies 100% originais,
+# nomes em português, sem IP de terceiros. Reaproveita as 19 espécies de
+# caca-refino-aprimoramento.txt (mesmos ids/nomes/reino/perigo), aqui com stats e drops.
+#
+# MATERIAL TEM ENDEREÇO (Alexandre, 2026-12-15): cada drop declara fonte regional
+# (espécie + habitat + reino) e uso (upgrade/refino/consumo/venda). O senhor das missões
+# informa ONDE a fera vive (região/habitat) respeitando o mapa escuro: indica a região e
+# quem vende mapa/guia, nunca revela lugar que o personagem não conhece. Precisa de escama
+# de gull e é humano do interior? A missão do material vira VIAGEM até os arredores onde o
+# gull vive (costa/cais de Mythralis), caçar lá e voltar — ou pagar o preço de quem viajou.
+#
+# STATS derivados das regras reais (não inventados):
+# - Atributos do sistema próprio: poder, resistência, destreza, agilidade, inteligência,
+#   habilidade, sorte (atributos.txt). Orçamento de pontos = 10 + (nível_ref - 1), igual ao
+#   personagem: pontos_iniciais_status|10 e pontos_status_por_nivel|1 (criacao.txt),
+#   distribuído pelo perfil da espécie. nível_ref = meio da faixa (5, 15, ..., 95).
+# - PV = 5 x resistência, mínimo 1 (recursos.txt). PM = 2 x inteligência; PA = 1 + habilidade.
+# - ataque = poder + teto(nível_ref/10) (garra/presa natural, espelhando o bônus de escala
+#   de item); defesa = resistência + teto(nível_ref/10) (couraça natural). Acerto: destreza
+#   contra agilidade; dano = max(0, ataque - 0,65 x defesa rolada) (UnifiedCombat, N-05).
+# - xp_vitoria = battleXp do motor no mesmo nível: 8% do custo do próximo nível
+#   (combate_xp_vitoria_percentual|8, criacao.txt; custo: limiares 10/25/45/70/100 em
+#   progressao.txt e depois 5 x (nível+1), custo_nivel_fator|5). O motor modula pela
+#   diferença de nível (+20%/nível acima, até 200%; 0 a partir de 5 abaixo).
+# - recompensa_caca_ouro = ouro_contrato da faixa em caca-refino-aprimoramento.txt x fator
+#   de perigo (baixo 0,8; médio 1,0; alto 1,3; muito-alto 1,6; lendário 1,9; mítico 2,2).
+# - Drops: ids reais de itens.txt com preço real; parte_nova = material novo marcado
+#   (não existe em itens.txt), preço sugerido. valor_esperado = soma(qtd x preço x chance%).
+#
+# Formato: tipo|campo|...  (# = comentário; texto livre sem | nem quebra)
+# reino|id|nome|biomas
+# parte_nova|id|nome|preco_sugerido|uso_principal|descricao
+# especie|id|nome|reino|habitat|faixa_nivel|nivel_ref|corpo|perfil|perigo|comportamento|descricao
+# stats|especie_id|poder|resistencia|destreza|agilidade|inteligencia|habilidade|sorte|pv|pm|pa|ataque|defesa|xp_vitoria|recompensa_caca_ouro
+# drop|especie_id|item_id|quantidade|chance_pct|uso|valor_unitario|fonte_regional
+# material|item_id|uso_principal|reinos_fonte|faixas|especies_fonte (índice gerado dos drops)
+
+reino|kingdom.aeltharyn|Aeltharyn|floresta, rio e costa
+reino|kingdom.coroas-de-pedra|Coroas de Pedra|montanha e subterrâneo
+reino|kingdom.veu-dos-malditos|Véu dos Malditos|charco e neblina
+reino|kingdom.vale-palancar|Vale Palancar (Marcas das Feras)|planalto e savana
+reino|kingdom.mythralis|Mythralis (Pacto Humano)|planície, rio largo e costa
+
+parte_nova|escama-bruta|Escama bruta|6|upgrade|Escama dura de fera aquática ou alada; matéria de armadura leve e reforço de couro.
+parte_nova|pena-longa|Pena longa|4|upgrade|Pena grande de ave de rapina ou fera alada; matéria de flecha, capa e reforço leve.
+parte_nova|chifre-oco|Chifre oco|10|upgrade|Chifre oco de besta de pasto ou montanha; matéria de arco, cabo e instrumento.
+parte_nova|garra-curva|Garra curva|8|upgrade|Garra de predador; matéria de lâmina curta, espora e talismã.
+parte_nova|dente-serrilhado|Dente serrilhado|7|upgrade|Dente de predador; matéria de ponta de flecha, serra e talismã.
+parte_nova|casco-placa|Placa de casco|12|upgrade|Placa de carapaça ou casco; matéria de escudo e armadura pesada.
+parte_nova|fio-de-seda|Fio de seda|9|upgrade|Seda de aranha ou mariposa grande; matéria de corda fina, tecido e armadura leve.
+
+# --- Aeltharyn (floresta, rio e costa) ---
+especie|javali-da-mata|Javali da mata|kingdom.aeltharyn|mata e horta do entorno|1-10|5|quadrupede|brutamontes|baixo|solitário, territorial|Porco selvagem de cerdas escuras que revolve hortas e trilhas em busca de raízes. Não caça gente, mas cobra caro de quem o encurrala.
+stats|javali-da-mata|4|4|1|1|1|2|1|20|2|3|5|5|2|16
+drop|javali-da-mata|couro-cru|2|90|refino|3|Javali da mata, mata e horta do entorno, Aeltharyn
+drop|javali-da-mata|carne-fresca|2|80|consumo|4|Javali da mata, mata e horta do entorno, Aeltharyn
+especie|raposa-do-rio-lumen|Raposa do Rio Lúmen|kingdom.aeltharyn|margem de rio e junco|1-10|5|quadrupede|veloz|baixo|solitária, noturna, fugidia|Raposa de pelagem avermelhada que pesca com as patas nas águas rasas do Lúmen. Some no junco antes que a flecha a encontre.
+stats|raposa-do-rio-lumen|3|2|3|5|0|0|1|10|0|1|4|3|2|16
+drop|raposa-do-rio-lumen|couro-cru|1|85|refino|3|Raposa do Rio Lúmen, margem de rio e junco, Aeltharyn
+drop|raposa-do-rio-lumen|peixe-fresco|1|50|consumo|3|Raposa do Rio Lúmen, margem de rio e junco, Aeltharyn
+especie|enxame-de-vespas-de-seiva|Vespas de seiva|kingdom.aeltharyn|tronco oco e pomar|1-10|5|inseto|enxame|baixo|enxame, territorial|Vespas gordas de seiva doce que defendem o tronco oco onde moram. A picada arde como brasa e o enxame inteiro responde ao primeiro alarme.
+stats|enxame-de-vespas-de-seiva|3|2|3|4|0|1|1|10|0|2|4|3|2|16
+drop|enxame-de-vespas-de-seiva|mel|1|60|consumo|5|Vespas de seiva, tronco oco e pomar, Aeltharyn
+drop|enxame-de-vespas-de-seiva|glandula-venenosa|1|40|refino|6|Vespas de seiva, tronco oco e pomar, Aeltharyn
+especie|lobo-cinzento|Lobo cinzento|kingdom.aeltharyn|estrada e bosque|11-20|15|quadrupede|predador|medio|bando, noturno|Lobo de dorso prateado que acompanha caravanas à distância, esperando o animal que manca. O bando inteiro uiva antes de fechar o cerco.
+stats|lobo-cinzento|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|lobo-cinzento|couro-cru|2|90|refino|3|Lobo cinzento, estrada e bosque, Aeltharyn
+drop|lobo-cinzento|dente-serrilhado|2|60|upgrade|7|Lobo cinzento, estrada e bosque, Aeltharyn
+especie|cervo-das-copas|Cervo das copas|kingdom.aeltharyn|bosque alto e clareira|11-20|15|quadrupede|veloz|baixo|solitário, fugidio|Cervo esguio cujas galhadas imitam galhos jovens, e por isso some parado entre as árvores. Caçá-lo é prova de paciência, não de força.
+stats|cervo-das-copas|5|3|5|9|0|1|1|15|0|2|7|5|6|42
+drop|cervo-das-copas|carne-fresca|3|90|consumo|4|Cervo das copas, bosque alto e clareira, Aeltharyn
+drop|cervo-das-copas|chifre-oco|1|70|upgrade|10|Cervo das copas, bosque alto e clareira, Aeltharyn
+especie|sapo-de-lanterna|Sapo de lanterna|kingdom.aeltharyn|charco de mata e margem|11-20|15|rastejante|emboscador|medio|emboscada, noturno|Sapo do tamanho de um cão cuja garganta brilha como lanterna baixa para atrair insetos e viajantes distraídos. A língua chicoteia mais rápido que o olho.
+stats|sapo-de-lanterna|6|3|6|5|2|1|1|15|4|2|8|5|6|52
+drop|sapo-de-lanterna|glandula-venenosa|2|80|refino|6|Sapo de lanterna, charco de mata e margem, Aeltharyn
+drop|sapo-de-lanterna|cogumelo-ardente|1|40|refino|4|Sapo de lanterna, charco de mata e margem, Aeltharyn
+especie|fera-da-estrada|Fera da estrada|kingdom.aeltharyn|estrada de acesso e ponte|21-30|25|quadrupede|emboscador|alto|emboscada, territorial|Predador comprido que dorme sob pontes e mata coberta e salta sobre o último da fila. Estradas de Aeltharyn têm sinos nas pontes por causa dela.
+stats|fera-da-estrada|8|5|9|7|2|1|2|25|4|2|11|8|10|108
+drop|fera-da-estrada|glandula-venenosa|2|85|refino|6|Fera da estrada, estrada de acesso e ponte, Aeltharyn
+drop|fera-da-estrada|couro-curtido|2|70|upgrade|8|Fera da estrada, estrada de acesso e ponte, Aeltharyn
+especie|garca-cortadora|Garça cortadora|kingdom.aeltharyn|rio largo e várzea|21-30|25|alado|predador|medio|solitária, territorial|Garça alta de bico em lâmina que pesca em pé nas corredeiras e defende o trecho do rio como um senhor defende a ponte. O golpe do bico abre couro e casco de canoa.
+stats|garca-cortadora|9|5|8|8|1|1|2|25|2|2|12|8|10|83
+drop|garca-cortadora|pena-longa|3|80|upgrade|4|Garça cortadora, rio largo e várzea, Aeltharyn
+drop|garca-cortadora|peixe-fresco|2|60|consumo|3|Garça cortadora, rio largo e várzea, Aeltharyn
+especie|raiz-andante|Raiz andante|kingdom.aeltharyn|mata funda e ruína verde|21-30|25|humanoide|couracado|alto|solitária, lenta, territorial|Massa de raízes e tronco podre que se arrasta entre ruínas tomadas pela mata, esmagando o que pisa no seu jardim. Não tem olhos; sente o peso dos passos.
+stats|raiz-andante|7|14|2|1|2|5|3|70|4|6|10|17|10|108
+drop|raiz-andante|madeira-resistente|3|90|refino|4|Raiz andante, mata funda e ruína verde, Aeltharyn
+drop|raiz-andante|erva-curativa|2|60|refino|3|Raiz andante, mata funda e ruína verde, Aeltharyn
+drop|raiz-andante|fibra-vegetal|2|70|refino|2|Raiz andante, mata funda e ruína verde, Aeltharyn
+especie|coruja-de-memoria|Coruja de memória|kingdom.aeltharyn|jardim e copa antiga|31-40|35|alado|arcano|medio|solitária, noturna, observadora|Coruja velha que repete, com a voz de quem já morreu, frases ouvidas sob a copa onde vive. Os elfos a consultam e jamais a caçam; quem a mata paga em reputação.
+stats|coruja-de-memoria|6|7|6|5|15|3|2|35|30|4|10|11|14|115
+drop|coruja-de-memoria|essencia-arcana|1|80|upgrade|15|Coruja de memória, jardim e copa antiga, Aeltharyn
+drop|coruja-de-memoria|pena-longa|2|70|upgrade|4|Coruja de memória, jardim e copa antiga, Aeltharyn
+especie|onca-de-folha|Onça de folha|kingdom.aeltharyn|mata fechada e galho alto|31-40|35|quadrupede|predador|alto|emboscada, solitária|Felino verde-pardo que caça do alto e cai sem fazer a folha tremer. A pelagem vale uma casa pequena nas cidades da costa.
+stats|onca-de-folha|11|7|10|10|2|2|2|35|4|3|15|11|14|150
+drop|onca-de-folha|couro-curtido|3|90|upgrade|8|Onça de folha, mata fechada e galho alto, Aeltharyn
+drop|onca-de-folha|garra-curva|2|70|upgrade|8|Onça de folha, mata fechada e galho alto, Aeltharyn
+especie|caranguejo-de-ambar|Caranguejo de âmbar|kingdom.aeltharyn|costa de âmbar e poça de maré|31-40|35|inseto|couracado|medio|territorial, couraçado|Caranguejo de carapaça translúcida cor de âmbar, do tamanho de uma mesa, que guarda as poças da maré baixa. A pinça parte remo e tornozelo com o mesmo estalo.
+stats|caranguejo-de-ambar|9|17|3|2|3|6|4|85|6|7|13|21|14|115
+drop|caranguejo-de-ambar|casco-placa|2|85|upgrade|12|Caranguejo de âmbar, costa de âmbar e poça de maré, Aeltharyn
+drop|caranguejo-de-ambar|perola-bruta|1|25|upgrade|25|Caranguejo de âmbar, costa de âmbar e poça de maré, Aeltharyn
+especie|serpente-de-cipó|Serpente de cipó|kingdom.aeltharyn|copa e ponte de corda|41-50|45|rastejante|emboscador|alto|emboscada, constritora|Serpente verde que se pendura imóvel entre cipós e desce em laço sobre quem passa embaixo. O aperto dela já derrubou ponte de corda com gente em cima.
+stats|serpente-de-cipó|13|8|14|11|3|2|3|40|6|3|18|13|18|190
+drop|serpente-de-cipó|glandula-venenosa|3|90|refino|6|Serpente de cipó, copa e ponte de corda, Aeltharyn
+drop|serpente-de-cipó|escama-bruta|3|80|upgrade|6|Serpente de cipó, copa e ponte de corda, Aeltharyn
+especie|urso-de-musgo|Urso de musgo|kingdom.aeltharyn|mata antiga e caverna de raiz|41-50|45|quadrupede|brutamontes|alto|solitário, territorial|Urso enorme coberto de musgo e cogumelos, que dorme estações inteiras e acorda faminto e confuso. Coletores de ervas marcam as cavernas dele com fitas brancas.
+stats|urso-de-musgo|16|16|4|4|2|6|6|80|4|7|21|21|18|190
+drop|urso-de-musgo|couro-curtido|4|90|upgrade|8|Urso de musgo, mata antiga e caverna de raiz, Aeltharyn
+drop|urso-de-musgo|cogumelo-raro|2|60|consumo|25|Urso de musgo, mata antiga e caverna de raiz, Aeltharyn
+drop|urso-de-musgo|carne-fresca|4|80|consumo|4|Urso de musgo, mata antiga e caverna de raiz, Aeltharyn
+especie|espirito-de-foz|Espírito de foz|kingdom.aeltharyn|foz de rio e mangue|41-50|45|aquatico|arcano|muito-alto|solitário, noturno, arcano|Forma de água e névoa que sobe onde o rio encontra o mar e apaga lanternas e vozes. Barqueiros deixam oferenda na foz e não olham para trás.
+stats|espirito-de-foz|8|9|8|6|18|3|2|45|36|4|13|14|18|234
+drop|espirito-de-foz|essencia-arcana|2|85|upgrade|15|Espírito de foz, foz de rio e mangue, Aeltharyn
+drop|espirito-de-foz|pedra-vento|1|40|upgrade|30|Espírito de foz, foz de rio e mangue, Aeltharyn
+especie|tigre-de-chuva|Tigre de chuva|kingdom.aeltharyn|mata de encosta e cachoeira|51-60|55|quadrupede|predador|muito-alto|solitário, emboscada|Felino de listras que só aparecem molhadas; na chuva, é um fantasma listrado entre as árvores. Caça nas trilhas de cachoeira onde a presa não ouve nada.
+stats|tigre-de-chuva|17|10|14|14|3|2|4|50|6|3|23|16|22|285
+drop|tigre-de-chuva|couro-curtido|4|90|upgrade|8|Tigre de chuva, mata de encosta e cachoeira, Aeltharyn
+drop|tigre-de-chuva|dente-serrilhado|3|75|upgrade|7|Tigre de chuva, mata de encosta e cachoeira, Aeltharyn
+especie|arvore-vigia|Árvore vigia|kingdom.aeltharyn|clareira sagrada e ruína|51-60|55|humanoide|couracado|muito-alto|territorial, imóvel, arcana|Árvore colossal com rosto no tronco que vigia clareiras antigas e pune quem corta madeira viva no seu círculo. Os galhos dela alcançam mais longe do que parece.
+stats|arvore-vigia|13|26|4|2|4|9|6|130|8|10|19|32|22|285
+drop|arvore-vigia|madeira-resistente|5|90|refino|4|Árvore vigia, clareira sagrada e ruína, Aeltharyn
+drop|arvore-vigia|essencia-arcana|2|70|upgrade|15|Árvore vigia, clareira sagrada e ruína, Aeltharyn
+drop|arvore-vigia|erva-curativa|3|60|refino|3|Árvore vigia, clareira sagrada e ruína, Aeltharyn
+especie|enguia-de-lumen|Enguia do Lúmen|kingdom.aeltharyn|rio fundo e represa natural|51-60|55|aquatico|emboscador|alto|emboscada, elétrica|Enguia grossa como um tronco que guarda os poços fundos do Lúmen e descarrega o corpo inteiro num clarão. Pescadores juram que ela guarda o que o rio afogou.
+stats|enguia-de-lumen|15|9|17|13|4|2|4|45|8|3|21|15|22|231
+drop|enguia-de-lumen|glandula-venenosa|3|70|refino|6|Enguia do Lúmen, rio fundo e represa natural, Aeltharyn
+drop|enguia-de-lumen|pedra-raio|1|45|upgrade|30|Enguia do Lúmen, rio fundo e represa natural, Aeltharyn
+drop|enguia-de-lumen|peixe-raro|2|60|consumo|12|Enguia do Lúmen, rio fundo e represa natural, Aeltharyn
+especie|cervo-rei-de-galha-viva|Cervo-rei de galha viva|kingdom.aeltharyn|bosque alto e santuário verde|61-70|65|quadrupede|equilibrado|muito-alto|solitário, majestoso, territorial|Cervo maior que um cavalo cujas galhadas florescem na primavera e pingam seiva que cura. A corte élfica proíbe sua caça; a galha caída, porém, vale uma fortuna.
+stats|cervo-rei-de-galha-viva|15|15|12|12|7|7|6|75|14|8|22|22|26|334
+drop|cervo-rei-de-galha-viva|chifre-oco|2|85|upgrade|10|Cervo-rei de galha viva, bosque alto e santuário verde, Aeltharyn
+drop|cervo-rei-de-galha-viva|essencia-arcana|2|70|upgrade|15|Cervo-rei de galha viva, bosque alto e santuário verde, Aeltharyn
+drop|cervo-rei-de-galha-viva|erva-curativa|3|60|refino|3|Cervo-rei de galha viva, bosque alto e santuário verde, Aeltharyn
+especie|aranha-tecedeira-de-copa|Aranha tecedeira de copa|kingdom.aeltharyn|copa fechada e desfiladeiro verde|61-70|65|inseto|emboscador|muito-alto|emboscada, paciente|Aranha do tamanho de uma carroça que tece redes entre copas sobre trilhas e desfiladeiros. O que cai na rede não grita por muito tempo.
+stats|aranha-tecedeira-de-copa|18|10|19|15|5|3|4|50|10|4|25|17|26|334
+drop|aranha-tecedeira-de-copa|fio-de-seda|4|90|upgrade|9|Aranha tecedeira de copa, copa fechada e desfiladeiro verde, Aeltharyn
+drop|aranha-tecedeira-de-copa|glandula-venenosa|3|85|refino|6|Aranha tecedeira de copa, copa fechada e desfiladeiro verde, Aeltharyn
+especie|guardiao-das-ilhas-de-salgueiro|Guardião das Ilhas de Salgueiro|kingdom.aeltharyn|ilha e canal estreito|61-70|65|aquatico|couracado|muito-alto|territorial, couraçado|Tartaruga antiga de casco arborizado que fecha canais entre as ilhas só de boiar no meio deles. Acordá-la é mudar a geografia da viagem.
+stats|guardiao-das-ilhas-de-salgueiro|15|30|5|3|4|10|7|150|8|11|22|37|26|334
+drop|guardiao-das-ilhas-de-salgueiro|casco-placa|4|90|upgrade|12|Guardião das Ilhas de Salgueiro, ilha e canal estreito, Aeltharyn
+drop|guardiao-das-ilhas-de-salgueiro|perola-bruta|2|50|upgrade|25|Guardião das Ilhas de Salgueiro, ilha e canal estreito, Aeltharyn
+especie|lobo-de-seiva-negra|Lobo de seiva negra|kingdom.aeltharyn|mata funda e estrada abandonada|71-80|75|quadrupede|predador|lendario|bando, noturno, arcano|Lobo cuja pelagem escorre seiva escura que endurece como resina sobre as feridas dele e dos seus. O bando caça em silêncio absoluto, guiado pelo cheiro da mata.
+stats|lobo-de-seiva-negra|22|13|19|19|3|3|5|65|6|4|30|21|30|458
+drop|lobo-de-seiva-negra|couro-curtido|5|90|upgrade|8|Lobo de seiva negra, mata funda e estrada abandonada, Aeltharyn
+drop|lobo-de-seiva-negra|essencia-arcana|3|75|upgrade|15|Lobo de seiva negra, mata funda e estrada abandonada, Aeltharyn
+drop|lobo-de-seiva-negra|dente-serrilhado|3|70|upgrade|7|Lobo de seiva negra, mata funda e estrada abandonada, Aeltharyn
+especie|falcao-de-tempestade-verde|Falcão de tempestade verde|kingdom.aeltharyn|costa e penhasco de mata|71-80|75|alado|veloz|lendario|solitário, veloz, territorial|Falcão enorme que caça na frente das tempestades da Costa de Âmbar, mergulhando com o vento nas costas. O mergulho dele parte mastro de barco pequeno.
+stats|falcao-de-tempestade-verde|17|10|17|30|2|3|5|50|4|4|25|18|30|458
+drop|falcao-de-tempestade-verde|pena-longa|5|90|upgrade|4|Falcão de tempestade verde, costa e penhasco de mata, Aeltharyn
+drop|falcao-de-tempestade-verde|pedra-vento|2|60|upgrade|30|Falcão de tempestade verde, costa e penhasco de mata, Aeltharyn
+especie|mae-das-raizes|Mãe das raízes|kingdom.aeltharyn|mata primordial e ruína funda|71-80|75|humanoide|arcano|lendario|territorial, arcana, lenta|Colosso de raízes entrelaçadas que anda devagar demais para ser visto andando, e rápido demais para quem dorme no caminho. Onde ela passa, a mata nasce atrás.
+stats|mae-das-raizes|12|13|12|10|29|5|3|65|58|6|20|21|30|458
+drop|mae-das-raizes|madeira-resistente|6|90|refino|4|Mãe das raízes, mata primordial e ruína funda, Aeltharyn
+drop|mae-das-raizes|essencia-arcana|3|80|upgrade|15|Mãe das raízes, mata primordial e ruína funda, Aeltharyn
+drop|mae-das-raizes|gema-defesa-2|1|40|upgrade|120|Mãe das raízes, mata primordial e ruína funda, Aeltharyn
+especie|serpente-do-rio-das-tres-vozes|Serpente do Rio das Três Vozes|kingdom.aeltharyn|rio largo e corredeira|81-90|85|aquatico|arcano|lendario|solitária, arcana, emboscada|Serpente fluvial que imita três vozes conhecidas de quem a escuta, chamando de margens diferentes. Quem responde à terceira voz já está dentro do laço.
+stats|serpente-do-rio-das-tres-vozes|13|15|13|11|32|6|4|75|64|7|22|24|34|517
+drop|serpente-do-rio-das-tres-vozes|escama-bruta|6|90|upgrade|6|Serpente do Rio das Três Vozes, rio largo e corredeira, Aeltharyn
+drop|serpente-do-rio-das-tres-vozes|essencia-arcana|4|80|upgrade|15|Serpente do Rio das Três Vozes, rio largo e corredeira, Aeltharyn
+drop|serpente-do-rio-das-tres-vozes|glandula-venenosa|4|75|refino|6|Serpente do Rio das Três Vozes, rio largo e corredeira, Aeltharyn
+especie|onca-de-eclipse|Onça de eclipse|kingdom.aeltharyn|mata fechada e noite sem lua|81-90|85|quadrupede|predador|lendario|emboscada, solitária, noturna|Felino negro que só é visto inteiro nos eclipses; nas outras noites, só os olhos. A pelagem absorve luz de tocha e vale mais que o resgate de um nobre menor.
+stats|onca-de-eclipse|24|15|21|21|4|4|5|75|8|5|33|24|34|517
+drop|onca-de-eclipse|couro-curtido|6|90|upgrade|8|Onça de eclipse, mata fechada e noite sem lua, Aeltharyn
+drop|onca-de-eclipse|garra-curva|4|80|upgrade|8|Onça de eclipse, mata fechada e noite sem lua, Aeltharyn
+drop|onca-de-eclipse|pedra-sombra|2|55|upgrade|30|Onça de eclipse, mata fechada e noite sem lua, Aeltharyn
+especie|colosso-de-casca|Colosso de casca|kingdom.aeltharyn|floresta antiga e estrada real|81-90|85|humanoide|colossal|lendario|territorial, colossal|Gigante de casca e pedra coberto de ninhos, que atravessa a floresta em estações e derruba cercas sem perceber. Exércitos já mudaram de rota para não acordá-lo.
+stats|colosso-de-casca|32|36|4|4|6|7|5|180|12|8|41|45|34|517
+drop|colosso-de-casca|madeira-resistente|8|90|refino|4|Colosso de casca, floresta antiga e estrada real, Aeltharyn
+drop|colosso-de-casca|osso-polido|4|75|upgrade|3|Colosso de casca, floresta antiga e estrada real, Aeltharyn
+drop|colosso-de-casca|gema-pv-2|1|45|upgrade|120|Colosso de casca, floresta antiga e estrada real, Aeltharyn
+especie|fera-ancestral|Fera ancestral|kingdom.aeltharyn|mata funda|91-99|95|quadrupede|colossal|mitico|solitária, territorial, antiga|A fera mais velha de Aeltharyn, de espécie que os elfos não nomeiam em voz alta. Dizem que a floresta inteira é o território dela e que ela lembra de cada caçador que entrou.
+stats|fera-ancestral|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|fera-ancestral|osso-polido|6|90|upgrade|3|Fera ancestral, mata funda, Aeltharyn
+drop|fera-ancestral|essencia-arcana|5|85|upgrade|15|Fera ancestral, mata funda, Aeltharyn
+drop|fera-ancestral|gema-ataque-3|1|50|upgrade|360|Fera ancestral, mata funda, Aeltharyn
+especie|dragao-de-seiva|Dragão de seiva|kingdom.aeltharyn|copa primordial e torre verde|91-99|95|alado|arcano|mitico|solitário, arcano, territorial|Dragão verde de asas membranosas como folhas, que dorme enrolado na maior árvore da bacia e acorda com o cheiro de fumaça. A seiva que ele cospe gruda, endurece e arde devagar.
+stats|dragao-de-seiva|15|17|15|12|35|6|4|85|70|7|25|27|38|664
+drop|dragao-de-seiva|escama-bruta|8|90|upgrade|6|Dragão de seiva, copa primordial e torre verde, Aeltharyn
+drop|dragao-de-seiva|essencia-arcana|5|85|upgrade|15|Dragão de seiva, copa primordial e torre verde, Aeltharyn
+drop|dragao-de-seiva|gema-defesa-3|1|50|upgrade|360|Dragão de seiva, copa primordial e torre verde, Aeltharyn
+especie|coracao-da-bacia|Coração da bacia|kingdom.aeltharyn|centro da bacia florestal|91-99|95|humanoide|colossal|mitico|imóvel, arcano, colossal|Massa viva de raízes, pedra e água que pulsa no centro da bacia e regula cheias e secas. Não se caça o Coração; sobrevive-se a ele, e os que voltam trazem o que ele deixou cair.
+stats|coracao-da-bacia|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|coracao-da-bacia|essencia-arcana|6|90|upgrade|15|Coração da bacia, centro da bacia florestal, Aeltharyn
+drop|coracao-da-bacia|gema-pv-3|1|55|upgrade|360|Coração da bacia, centro da bacia florestal, Aeltharyn
+drop|coracao-da-bacia|madeira-resistente|8|85|refino|4|Coração da bacia, centro da bacia florestal, Aeltharyn
+
+# --- Coroas de Pedra (montanha e subterrâneo) ---
+especie|cabra-da-pedra|Cabra da pedra|kingdom.coroas-de-pedra|encosta e passo|1-10|5|quadrupede|veloz|baixo|bando, fugidia, territorial|Cabra de chifres curtos que vive nos passos e derruba pedras nos perseguidores com um coice calculado. Os pastores das montanhas a respeitam mais que ao inverno.
+stats|cabra-da-pedra|3|2|3|5|0|0|1|10|0|1|4|3|2|16
+drop|cabra-da-pedra|couro-cru|2|90|refino|3|Cabra da pedra, encosta e passo, Coroas de Pedra
+drop|cabra-da-pedra|chifre-oco|1|60|upgrade|10|Cabra da pedra, encosta e passo, Coroas de Pedra
+especie|rato-de-mina|Rato de mina|kingdom.coroas-de-pedra|mina e túnel abandonado|1-10|5|quadrupede|enxame|baixo|enxame, noturno|Rato grande de olhos leitosos que infesta minas paradas e roe correias, botas e mapas. Em bando, encara gato e criança sem medo.
+stats|rato-de-mina|3|2|3|4|0|1|1|10|0|2|4|3|2|16
+drop|rato-de-mina|couro-cru|1|80|refino|3|Rato de mina, mina e túnel abandonado, Coroas de Pedra
+drop|rato-de-mina|presa-viva|1|40|consumo|10|Rato de mina, mina e túnel abandonado, Coroas de Pedra
+especie|morcego-de-sino|Morcego de sino|kingdom.coroas-de-pedra|caverna e torre de sino|1-10|5|alado|enxame|baixo|enxame, noturno|Morcego que dorme em torres e cavernas rasas e acorda em nuvem ao primeiro sino. A mordida é pouca; o pânico que ele causa em andaimes é o perigo.
+stats|morcego-de-sino|3|2|3|4|0|1|1|10|0|2|4|3|2|16
+drop|morcego-de-sino|glandula-venenosa|1|35|refino|6|Morcego de sino, caverna e torre de sino, Coroas de Pedra
+drop|morcego-de-sino|fibra-vegetal|1|30|refino|2|Morcego de sino, caverna e torre de sino, Coroas de Pedra
+especie|lince-das-coroas|Lince das coroas|kingdom.coroas-de-pedra|encosta arborizada e desfiladeiro|11-20|15|quadrupede|predador|medio|solitário, emboscada|Felino de orelhas pinceladas que caça cabras jovens e correios solitários nos desfiladeiros. Salta de pedra em pedra sem soltar uma lasca.
+stats|lince-das-coroas|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|lince-das-coroas|couro-cru|2|90|refino|3|Lince das coroas, encosta arborizada e desfiladeiro, Coroas de Pedra
+drop|lince-das-coroas|garra-curva|2|65|upgrade|8|Lince das coroas, encosta arborizada e desfiladeiro, Coroas de Pedra
+especie|toupeira-de-ferro|Toupeira de ferro|kingdom.coroas-de-pedra|galeria de mina e veio|11-20|15|quadrupede|couracado|medio|solitária, territorial, couraçada|Toupeira do tamanho de um porco, de focinho e garras endurecidos por minério, que escava galerias próprias e desaba as dos outros. Mineiros a ouvem antes de vê-la.
+stats|toupeira-de-ferro|5|10|2|1|1|3|2|50|2|4|7|12|6|52
+drop|toupeira-de-ferro|minerio-ferro|3|85|refino|4|Toupeira de ferro, galeria de mina e veio, Coroas de Pedra
+drop|toupeira-de-ferro|garra-curva|2|70|upgrade|8|Toupeira de ferro, galeria de mina e veio, Coroas de Pedra
+especie|aguia-de-passo|Águia de passo|kingdom.coroas-de-pedra|passo de montanha e penhasco|11-20|15|alado|predador|medio|solitária, territorial|Águia que guarda os passos altos e mergulha sobre mulas carregadas, não sobre gente — quase sempre. O ninho dela acumula o que caiu das cargas.
+stats|aguia-de-passo|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|aguia-de-passo|pena-longa|3|85|upgrade|4|Águia de passo, passo de montanha e penhasco, Coroas de Pedra
+drop|aguia-de-passo|reliquia-falsa|1|20|venda|2|Águia de passo, passo de montanha e penhasco, Coroas de Pedra
+especie|urso-da-espinha|Urso da espinha|kingdom.coroas-de-pedra|montanha e mina|21-30|25|quadrupede|brutamontes|alto|solitário, territorial|Urso de dorso cinzento como a Espinha de Vidro, que hiberna em galerias abandonadas e acorda dono delas. Mina com urso dentro é mina fechada até a primavera.
+stats|urso-da-espinha|10|10|3|3|1|4|3|50|2|5|13|13|10|108
+drop|urso-da-espinha|couro-curtido|3|90|upgrade|8|Urso da espinha, montanha e mina, Coroas de Pedra
+drop|urso-da-espinha|carne-fresca|4|80|consumo|4|Urso da espinha, montanha e mina, Coroas de Pedra
+especie|escorpiao-de-galeria|Escorpião de galeria|kingdom.coroas-de-pedra|caverna funda e poço de mina|21-30|25|inseto|emboscador|alto|emboscada, noturno|Escorpião pálido do tamanho de um cão que caça deitado no escuro das galerias, ferrão erguido como guindaste. A picada apaga a perna por um dia inteiro.
+stats|escorpiao-de-galeria|8|5|9|7|2|1|2|25|4|2|11|8|10|108
+drop|escorpiao-de-galeria|glandula-venenosa|3|90|refino|6|Escorpião de galeria, caverna funda e poço de mina, Coroas de Pedra
+drop|escorpiao-de-galeria|casco-placa|2|75|upgrade|12|Escorpião de galeria, caverna funda e poço de mina, Coroas de Pedra
+especie|cabra-rei-menor|Cabra-rei menor|kingdom.coroas-de-pedra|pico baixo e encosta íngreme|21-30|25|quadrupede|brutamontes|medio|territorial, bando|Bode velho de chifres em espiral que comanda o bando e enfrenta lince, lobo e caçador na mesma cabeçada. Derrubá-lo é título entre os pastores.
+stats|cabra-rei-menor|10|10|3|3|1|4|3|50|2|5|13|13|10|83
+drop|cabra-rei-menor|chifre-oco|2|85|upgrade|10|Cabra-rei menor, pico baixo e encosta íngreme, Coroas de Pedra
+drop|cabra-rei-menor|couro-curtido|2|80|upgrade|8|Cabra-rei menor, pico baixo e encosta íngreme, Coroas de Pedra
+especie|verme-de-veio|Verme de veio|kingdom.coroas-de-pedra|veio de cristal e galeria funda|31-40|35|rastejante|couracado|alto|solitário, couraçado, lento|Verme segmentado que come rocha e cristal e deixa atrás um rastro de lascas lapidadas pelo próprio corpo. Seguir o rastro é achar veio; alcançar o verme é o problema.
+stats|verme-de-veio|9|17|3|2|3|6|4|85|6|7|13|21|14|150
+drop|verme-de-veio|cristal-bruto|3|90|upgrade|18|Verme de veio, veio de cristal e galeria funda, Coroas de Pedra
+drop|verme-de-veio|gema-ataque-1|1|45|upgrade|40|Verme de veio, veio de cristal e galeria funda, Coroas de Pedra
+especie|grifo-de-penhasco|Grifo de penhasco|kingdom.coroas-de-pedra|penhasco e ninho alto|31-40|35|alado|predador|alto|solitário, territorial, veloz|Ave de rapina de corpo felino que nidifica nos penhascos das Coroas e caça cabras e mensageiros a cavalo. O grito dela ecoa três vales antes do mergulho.
+stats|grifo-de-penhasco|11|7|10|10|2|2|2|35|4|3|15|11|14|150
+drop|grifo-de-penhasco|pena-longa|4|90|upgrade|4|Grifo de penhasco, penhasco e ninho alto, Coroas de Pedra
+drop|grifo-de-penhasco|garra-curva|3|75|upgrade|8|Grifo de penhasco, penhasco e ninho alto, Coroas de Pedra
+especie|guardiao-de-forja-morta|Guardião de forja morta|kingdom.coroas-de-pedra|forja abandonada e ruína subterrânea|31-40|35|humanoide|arcano|muito-alto|territorial, arcano|Figura de pedra e brasa que ainda ronda forjas abandonadas, reacendendo o fogo para ninguém. Ferreiros deixam uma peça por terminar na porta, por respeito ou medo.
+stats|guardiao-de-forja-morta|6|7|6|5|15|3|2|35|30|4|10|11|14|184
+drop|guardiao-de-forja-morta|pedra-fogo|2|80|upgrade|30|Guardião de forja morta, forja abandonada e ruína subterrânea, Coroas de Pedra
+drop|guardiao-de-forja-morta|barra-de-ferro|2|60|refino|9|Guardião de forja morta, forja abandonada e ruína subterrânea, Coroas de Pedra
+drop|guardiao-de-forja-morta|essencia-arcana|1|50|upgrade|15|Guardião de forja morta, forja abandonada e ruína subterrânea, Coroas de Pedra
+especie|colosso-do-vau|Colosso do vau|kingdom.coroas-de-pedra|vau e passagem|41-50|45|quadrupede|colossal|muito-alto|territorial, colossal, lento|Besta de pedra viva que dorme atravessada nos vaus de montanha e só acorda quando a água sobe ou a caravana faz barulho demais. Passar por ele é negociar com a paisagem.
+stats|colosso-do-vau|19|21|2|2|3|4|3|105|6|5|24|26|18|234
+drop|colosso-do-vau|osso-polido|3|85|upgrade|3|Colosso do vau, vau e passagem, Coroas de Pedra
+drop|colosso-do-vau|casco-placa|3|80|upgrade|12|Colosso do vau, vau e passagem, Coroas de Pedra
+especie|serpente-de-vidro|Serpente de vidro|kingdom.coroas-de-pedra|encosta da Espinha de Vidro|41-50|45|rastejante|emboscador|alto|emboscada, couraçada|Serpente de escamas translúcidas que se confunde com o gelo e o vidro natural da espinha. O corpo dela corta como lâmina quando se enrola na presa.
+stats|serpente-de-vidro|13|8|14|11|3|2|3|40|6|3|18|13|18|190
+drop|serpente-de-vidro|escama-bruta|4|90|upgrade|6|Serpente de vidro, encosta da Espinha de Vidro, Coroas de Pedra
+drop|serpente-de-vidro|cristal-bruto|2|60|upgrade|18|Serpente de vidro, encosta da Espinha de Vidro, Coroas de Pedra
+especie|morcego-rei-de-caverna|Morcego-rei de caverna|kingdom.coroas-de-pedra|caverna grande e salão subterrâneo|41-50|45|alado|arcano|muito-alto|bando, noturno, arcano|Morcego maior que um homem cuja voz desorienta quem ouve no escuro, trocando esquerda por direita. A colônia inteira se move ao redor dele como um manto.
+stats|morcego-rei-de-caverna|8|9|8|6|18|3|2|45|36|4|13|14|18|234
+drop|morcego-rei-de-caverna|essencia-arcana|2|80|upgrade|15|Morcego-rei de caverna, caverna grande e salão subterrâneo, Coroas de Pedra
+drop|morcego-rei-de-caverna|glandula-venenosa|3|70|refino|6|Morcego-rei de caverna, caverna grande e salão subterrâneo, Coroas de Pedra
+especie|golem-de-veio|Golem de veio|kingdom.coroas-de-pedra|mina funda e veio de gema|51-60|55|humanoide|couracado|muito-alto|territorial, couraçado|Massa de rocha e cristal que se forma onde o veio é rico demais e passa a guardar o próprio tesouro. Picareta nele é o mesmo que bater na montanha.
+stats|golem-de-veio|13|26|4|2|4|9|6|130|8|10|19|32|22|285
+drop|golem-de-veio|gema-defesa-2|1|70|upgrade|120|Golem de veio, mina funda e veio de gema, Coroas de Pedra
+drop|golem-de-veio|cristal-bruto|4|90|upgrade|18|Golem de veio, mina funda e veio de gema, Coroas de Pedra
+drop|golem-de-veio|minerio-ferro|4|80|refino|4|Golem de veio, mina funda e veio de gema, Coroas de Pedra
+especie|lobo-de-neve-eterna|Lobo de neve eterna|kingdom.coroas-de-pedra|pico nevado e geleira|51-60|55|quadrupede|predador|muito-alto|bando, noturno|Lobo branco de patas largas que caça sobre a neve sem afundar e some nela parado. Caçadores contam as pegadas e nunca o lobo.
+stats|lobo-de-neve-eterna|17|10|14|14|3|2|4|50|6|3|23|16|22|285
+drop|lobo-de-neve-eterna|couro-curtido|4|90|upgrade|8|Lobo de neve eterna, pico nevado e geleira, Coroas de Pedra
+drop|lobo-de-neve-eterna|dente-serrilhado|3|75|upgrade|7|Lobo de neve eterna, pico nevado e geleira, Coroas de Pedra
+drop|lobo-de-neve-eterna|pedra-gelo|1|50|upgrade|30|Lobo de neve eterna, pico nevado e geleira, Coroas de Pedra
+especie|salamandra-de-brasa|Salamandra de brasa|kingdom.coroas-de-pedra|Dentes de Brasa e veio quente|51-60|55|rastejante|arcano|muito-alto|territorial, arcana|Salamandra de pele incandescente que vive nas fendas vulcânicas e cospe brasa líquida quando encurralada. A pele dela, fria, é forro de forja lendária.
+stats|salamandra-de-brasa|9|10|9|8|22|4|2|50|44|5|15|16|22|285
+drop|salamandra-de-brasa|pedra-fogo|3|90|upgrade|30|Salamandra de brasa, Dentes de Brasa e veio quente, Coroas de Pedra
+drop|salamandra-de-brasa|escama-bruta|4|80|upgrade|6|Salamandra de brasa, Dentes de Brasa e veio quente, Coroas de Pedra
+especie|wyvern-de-cinza|Wyvern de cinza|kingdom.coroas-de-pedra|pico vulcânico e encosta de cinza|61-70|65|alado|predador|muito-alto|solitário, territorial, veloz|Réptil alado de duas patas que nidifica na cinza dos Dentes de Brasa e caça rebanhos inteiros de uma vez. A cauda termina em ferrão de osso negro.
+stats|wyvern-de-cinza|19|12|16|16|3|3|5|60|6|4|26|19|26|334
+drop|wyvern-de-cinza|escama-bruta|5|90|upgrade|6|Wyvern de cinza, pico vulcânico e encosta de cinza, Coroas de Pedra
+drop|wyvern-de-cinza|osso-polido|3|75|upgrade|3|Wyvern de cinza, pico vulcânico e encosta de cinza, Coroas de Pedra
+drop|wyvern-de-cinza|glandula-venenosa|3|65|refino|6|Wyvern de cinza, pico vulcânico e encosta de cinza, Coroas de Pedra
+especie|troll-de-ponte-de-pedra|Troll de ponte de pedra|kingdom.coroas-de-pedra|ponte de montanha e desfiladeiro|61-70|65|humanoide|astuto|muito-alto|territorial, astuto|Gigante de pedra e musgo que cobra pedágio em comida, ferro ou histórias, e guarda a ponte melhor que qualquer guarnição. Negociar costuma sair mais barato que lutar.
+stats|troll-de-ponte-de-pedra|13|12|15|12|15|4|3|60|30|5|20|19|26|334
+drop|troll-de-ponte-de-pedra|osso-polido|4|85|upgrade|3|Troll de ponte de pedra, ponte de montanha e desfiladeiro, Coroas de Pedra
+drop|troll-de-ponte-de-pedra|reliquia-autentica|1|35|venda|45|Troll de ponte de pedra, ponte de montanha e desfiladeiro, Coroas de Pedra
+drop|troll-de-ponte-de-pedra|couro-curtido|4|75|upgrade|8|Troll de ponte de pedra, ponte de montanha e desfiladeiro, Coroas de Pedra
+especie|rainha-das-galerias|Rainha das galerias|kingdom.coroas-de-pedra|cidade subterrânea abandonada|61-70|65|inseto|arcano|lendario|enxame, arcana, territorial|Inseto colossal de abdômen luminoso que comanda enxames inteiros nas galerias mortas sob as montanhas. Onde ela canta, a pedra responde e os túneis mudam de lugar.
+stats|rainha-das-galerias|10|12|10|9|25|5|3|60|50|6|17|19|26|397
+drop|rainha-das-galerias|fio-de-seda|5|90|upgrade|9|Rainha das galerias, cidade subterrânea abandonada, Coroas de Pedra
+drop|rainha-das-galerias|essencia-arcana|3|80|upgrade|15|Rainha das galerias, cidade subterrânea abandonada, Coroas de Pedra
+drop|rainha-das-galerias|gema-velocidade-2|1|45|upgrade|120|Rainha das galerias, cidade subterrânea abandonada, Coroas de Pedra
+especie|gigante-de-geleira|Gigante de geleira|kingdom.coroas-de-pedra|geleira e vale alto|71-80|75|humanoide|colossal|lendario|solitário, colossal|Gigante de gelo e pedra que desce da geleira a cada geração para beber no rio do vale. Vilas inteiras saem do caminho e chamam isso de estação.
+stats|gigante-de-geleira|29|32|3|3|5|7|5|160|10|8|37|40|30|458
+drop|gigante-de-geleira|pedra-gelo|4|90|upgrade|30|Gigante de geleira, geleira e vale alto, Coroas de Pedra
+drop|gigante-de-geleira|osso-polido|5|85|upgrade|3|Gigante de geleira, geleira e vale alto, Coroas de Pedra
+drop|gigante-de-geleira|gema-pv-2|1|50|upgrade|120|Gigante de geleira, geleira e vale alto, Coroas de Pedra
+especie|dragao-menor-de-cristal|Dragão menor de cristal|kingdom.coroas-de-pedra|caverna de cristal e veio fundo|71-80|75|alado|arcano|lendario|solitário, arcano, territorial|Dragão jovem de escamas de cristal que dorme sobre o veio que o alimenta e cresce com ele. Lapidários pagam pela escama caída mais que pela gema bruta.
+stats|dragao-menor-de-cristal|12|13|12|10|29|5|3|65|58|6|20|21|30|458
+drop|dragao-menor-de-cristal|cristal-bruto|6|90|upgrade|18|Dragão menor de cristal, caverna de cristal e veio fundo, Coroas de Pedra
+drop|dragao-menor-de-cristal|gema-ataque-2|2|65|upgrade|120|Dragão menor de cristal, caverna de cristal e veio fundo, Coroas de Pedra
+drop|dragao-menor-de-cristal|escama-bruta|5|80|upgrade|6|Dragão menor de cristal, caverna de cristal e veio fundo, Coroas de Pedra
+especie|fera-de-avalanche|Fera de avalanche|kingdom.coroas-de-pedra|encosta nevada e passo alto|71-80|75|quadrupede|brutamontes|lendario|emboscada, colossal|Besta de pelo branco e chifres de gelo que provoca avalanches para desenterrar o que a neve guardou, incluindo caravanas. O rugido dela é o primeiro sinal da queda.
+stats|fera-de-avalanche|25|25|7|7|3|9|8|125|6|10|33|33|30|458
+drop|fera-de-avalanche|chifre-oco|4|90|upgrade|10|Fera de avalanche, encosta nevada e passo alto, Coroas de Pedra
+drop|fera-de-avalanche|couro-curtido|6|85|upgrade|8|Fera de avalanche, encosta nevada e passo alto, Coroas de Pedra
+drop|fera-de-avalanche|pedra-gelo|3|65|upgrade|30|Fera de avalanche, encosta nevada e passo alto, Coroas de Pedra
+especie|senhor-do-veio-fundo|Senhor do veio fundo|kingdom.coroas-de-pedra|mina primordial e salão de gema|81-90|85|humanoide|couracado|lendario|territorial, couraçado, arcano|Colosso de rocha e gemas incrustadas que os anões das Coroas chamam de dono legítimo da mina mais funda. Quem extrai sem pagar a parte dele não sai com a carga.
+stats|senhor-do-veio-fundo|19|37|6|4|6|13|9|185|12|14|28|46|34|517
+drop|senhor-do-veio-fundo|gema-defesa-3|1|60|upgrade|360|Senhor do veio fundo, mina primordial e salão de gema, Coroas de Pedra
+drop|senhor-do-veio-fundo|gema-ataque-2|3|75|upgrade|120|Senhor do veio fundo, mina primordial e salão de gema, Coroas de Pedra
+drop|senhor-do-veio-fundo|cristal-bruto|6|90|upgrade|18|Senhor do veio fundo, mina primordial e salão de gema, Coroas de Pedra
+especie|serpente-de-magma|Serpente de magma|kingdom.coroas-de-pedra|fenda vulcânica e rio de lava|81-90|85|rastejante|arcano|lendario|solitária, arcana, colossal|Serpente de rocha derretida que nada nos rios de lava dos Dentes de Brasa e sobe à superfície nas erupções pequenas. A escama fria dela forja lâmina que não perde o fio.
+stats|serpente-de-magma|13|15|13|11|32|6|4|75|64|7|22|24|34|517
+drop|serpente-de-magma|pedra-fogo|5|90|upgrade|30|Serpente de magma, fenda vulcânica e rio de lava, Coroas de Pedra
+drop|serpente-de-magma|escama-bruta|6|85|upgrade|6|Serpente de magma, fenda vulcânica e rio de lava, Coroas de Pedra
+drop|serpente-de-magma|gema-ataque-3|1|45|upgrade|360|Serpente de magma, fenda vulcânica e rio de lava, Coroas de Pedra
+especie|aguia-ancestral-das-coroas|Águia ancestral das Coroas|kingdom.coroas-de-pedra|pico mais alto e ninho de pedra|81-90|85|alado|veloz|lendario|solitária, veloz, territorial|Águia maior que um barco, vista uma vez por geração sobre o pico mais alto, carregando cabras e, dizem, um sino de templo. A pena dela é estandarte de clã.
+stats|aguia-ancestral-das-coroas|19|11|19|34|2|4|5|55|4|5|28|20|34|517
+drop|aguia-ancestral-das-coroas|pena-longa|6|90|upgrade|4|Águia ancestral das Coroas, pico mais alto e ninho de pedra, Coroas de Pedra
+drop|aguia-ancestral-das-coroas|pedra-vento|3|70|upgrade|30|Águia ancestral das Coroas, pico mais alto e ninho de pedra, Coroas de Pedra
+drop|aguia-ancestral-das-coroas|garra-curva|4|75|upgrade|8|Águia ancestral das Coroas, pico mais alto e ninho de pedra, Coroas de Pedra
+especie|dragao-dos-picos|Dragão dos picos|kingdom.coroas-de-pedra|pico sem nome|91-99|95|alado|arcano|mitico|solitário, arcano, territorial|O dragão velho das Coroas, dono do pico que os mapas deixam em branco. Reis de pedra já tentaram comprar a paz dele; ele aceitou o ouro e ficou com o pico.
+stats|dragao-dos-picos|15|17|15|12|35|6|4|85|70|7|25|27|38|664
+drop|dragao-dos-picos|gema-ataque-3|1|70|upgrade|360|Dragão dos picos, pico sem nome, Coroas de Pedra
+drop|dragao-dos-picos|escama-bruta|8|90|upgrade|6|Dragão dos picos, pico sem nome, Coroas de Pedra
+drop|dragao-dos-picos|essencia-arcana|5|85|upgrade|15|Dragão dos picos, pico sem nome, Coroas de Pedra
+especie|montanha-que-anda|Montanha que anda|kingdom.coroas-de-pedra|cordilheira e vale deserto|91-99|95|humanoide|colossal|mitico|colossal, lenta, territorial|Massa de pedra do tamanho de uma colina que muda de lugar entre um inverno e outro, levando floresta e ruína nas costas. Não há caça; há desvio de rota e oração.
+stats|montanha-que-anda|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|montanha-que-anda|osso-polido|8|90|upgrade|3|Montanha que anda, cordilheira e vale deserto, Coroas de Pedra
+drop|montanha-que-anda|gema-pv-3|1|55|upgrade|360|Montanha que anda, cordilheira e vale deserto, Coroas de Pedra
+drop|montanha-que-anda|cristal-bruto|8|85|upgrade|18|Montanha que anda, cordilheira e vale deserto, Coroas de Pedra
+especie|coracao-de-brasa|Coração de brasa|kingdom.coroas-de-pedra|câmara vulcânica funda|91-99|95|rastejante|colossal|mitico|imóvel, arcano, colossal|Núcleo vivo de fogo sob os Dentes de Brasa, cercado de salamandras e serpentes de magma como corte. Os que descem até ele voltam com pedra de fogo perfeita ou não voltam.
+stats|coracao-de-brasa|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|coracao-de-brasa|pedra-fogo|8|90|upgrade|30|Coração de brasa, câmara vulcânica funda, Coroas de Pedra
+drop|coracao-de-brasa|gema-ataque-3|1|60|upgrade|360|Coração de brasa, câmara vulcânica funda, Coroas de Pedra
+drop|coracao-de-brasa|essencia-arcana|6|85|upgrade|15|Coração de brasa, câmara vulcânica funda, Coroas de Pedra
+
+# --- Véu dos Malditos (charco e neblina) ---
+especie|rato-de-charco|Rato de charco|kingdom.veu-dos-malditos|charco raso e vala|1-10|5|quadrupede|enxame|baixo|enxame, noturno|Rato de pelo ensebado que infesta valas e celeiros do Véu e nada melhor que pato. A mordida infecciona se não for tratada no mesmo dia.
+stats|rato-de-charco|3|2|3|4|0|1|1|10|0|2|4|3|2|16
+drop|rato-de-charco|couro-cru|1|80|refino|3|Rato de charco, charco raso e vala, Véu dos Malditos
+drop|rato-de-charco|presa-viva|1|40|consumo|10|Rato de charco, charco raso e vala, Véu dos Malditos
+especie|sanguessuga-de-veu|Sanguessuga de véu|kingdom.veu-dos-malditos|água parada e margem|1-10|5|rastejante|emboscador|baixo|emboscada, lenta|Sanguessuga grossa como um dedo que espera em água parada e se fixa sem dor. Coletores a usam em medicina; viajantes a temem no banho de rio.
+stats|sanguessuga-de-veu|3|2|4|3|1|0|1|10|2|1|4|3|2|16
+drop|sanguessuga-de-veu|glandula-venenosa|1|50|refino|6|Sanguessuga de véu, água parada e margem, Véu dos Malditos
+drop|sanguessuga-de-veu|erva-curativa|1|30|refino|3|Sanguessuga de véu, água parada e margem, Véu dos Malditos
+especie|corvo-de-neblina|Corvo de neblina|kingdom.veu-dos-malditos|telhado e cemitério raso|1-10|5|alado|veloz|baixo|bando, observador|Corvo cinzento que segue funerais e caravanas e imita sinos e vozes curtas. No Véu, corvo calado é sinal pior que corvo gritando.
+stats|corvo-de-neblina|3|2|3|5|0|0|1|10|0|1|4|3|2|16
+drop|corvo-de-neblina|pena-longa|2|80|upgrade|4|Corvo de neblina, telhado e cemitério raso, Véu dos Malditos
+drop|corvo-de-neblina|reliquia-falsa|1|15|venda|2|Corvo de neblina, telhado e cemitério raso, Véu dos Malditos
+especie|fera-do-pantano|Fera do pântano|kingdom.veu-dos-malditos|pântano e margem escura|11-20|15|quadrupede|emboscador|alto|emboscada, territorial|Predador baixo e comprido que caça nas margens escuras onde a neblina não levanta. Os desaparecimentos do Véu costumam ter o nome dela antes de ter prova.
+stats|fera-do-pantano|6|3|6|5|2|1|1|15|4|2|8|5|6|68
+drop|fera-do-pantano|glandula-venenosa|2|85|refino|6|Fera do pântano, pântano e margem escura, Véu dos Malditos
+drop|fera-do-pantano|couro-cru|3|80|refino|3|Fera do pântano, pântano e margem escura, Véu dos Malditos
+especie|lobo-de-charco|Lobo de charco|kingdom.veu-dos-malditos|charco e estrada de tábuas|11-20|15|quadrupede|predador|medio|bando, noturno|Lobo de pernas longas e patas largas que corre sobre a lama onde cavalo afunda. O bando cerca a estrada de tábuas e espera a carroça tombar.
+stats|lobo-de-charco|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|lobo-de-charco|couro-cru|2|90|refino|3|Lobo de charco, charco e estrada de tábuas, Véu dos Malditos
+drop|lobo-de-charco|dente-serrilhado|2|60|upgrade|7|Lobo de charco, charco e estrada de tábuas, Véu dos Malditos
+especie|bruxa-de-junco|Bruxa de junco|kingdom.veu-dos-malditos|junco alto e ilha de charco|11-20|15|humanoide|arcano|medio|solitária, arcana, emboscada|Figura alta de junco e pano podre que fica imóvel entre as hastes e só se move quando ninguém olha. Se é fera, espírito ou gente, o Véu não decidiu — e não pergunta.
+stats|bruxa-de-junco|3|4|3|3|8|2|1|20|16|3|5|6|6|52
+drop|bruxa-de-junco|essencia-arcana|1|60|upgrade|15|Bruxa de junco, junco alto e ilha de charco, Véu dos Malditos
+drop|bruxa-de-junco|fibra-vegetal|2|70|refino|2|Bruxa de junco, junco alto e ilha de charco, Véu dos Malditos
+especie|jacare-de-nevoa|Jacaré de névoa|kingdom.veu-dos-malditos|canal e margem de charco|21-30|25|rastejante|couracado|alto|emboscada, couraçado|Jacaré pálido que boia como tronco na névoa e fecha a mandíbula sobre remo, perna e canoa com o mesmo estalo. Barqueiros marcam os trechos dele com varas pintadas.
+stats|jacare-de-nevoa|7|14|2|1|2|5|3|70|4|6|10|17|10|108
+drop|jacare-de-nevoa|escama-bruta|3|90|upgrade|6|Jacaré de névoa, canal e margem de charco, Véu dos Malditos
+drop|jacare-de-nevoa|carne-fresca|3|75|consumo|4|Jacaré de névoa, canal e margem de charco, Véu dos Malditos
+drop|jacare-de-nevoa|dente-serrilhado|2|65|upgrade|7|Jacaré de névoa, canal e margem de charco, Véu dos Malditos
+especie|mariposa-de-luto|Mariposa de luto|kingdom.veu-dos-malditos|cemitério e casa abandonada|21-30|25|alado|enxame|medio|enxame, noturna, arcana|Mariposa grande de asas pretas que entra em casas de luto e pousa sobre espelhos cobertos. O pó das asas apaga vela e, dizem, apaga também o caminho de volta.
+stats|mariposa-de-luto|6|4|8|10|1|3|2|20|2|4|9|7|10|83
+drop|mariposa-de-luto|essencia-arcana|1|55|upgrade|15|Mariposa de luto, cemitério e casa abandonada, Véu dos Malditos
+drop|mariposa-de-luto|fio-de-seda|2|60|upgrade|9|Mariposa de luto, cemitério e casa abandonada, Véu dos Malditos
+especie|cavalo-afogado|Cavalo afogado|kingdom.veu-dos-malditos|vau de charco e estrada alagada|21-30|25|quadrupede|brutamontes|alto|solitário, noturno, territorial|Cavalo inchado de olhos brancos que pasta no vau alagado e tenta montar quem atravessa a pé. Quem aceita a carona não chega à outra margem.
+stats|cavalo-afogado|10|10|3|3|1|4|3|50|2|5|13|13|10|108
+drop|cavalo-afogado|osso-polido|2|70|upgrade|3|Cavalo afogado, vau de charco e estrada alagada, Véu dos Malditos
+drop|cavalo-afogado|couro-curtido|2|65|upgrade|8|Cavalo afogado, vau de charco e estrada alagada, Véu dos Malditos
+especie|matilha-da-nevoa|Matilha da névoa|kingdom.veu-dos-malditos|orla e névoa|31-40|35|quadrupede|predador|alto|bando, noturno, arcano|Matilha de lobos quase translúcidos que só se solidifica ao atacar, saindo da névoa em silêncio. Contam-se as pegadas depois; nunca batem com o número de feridas.
+stats|matilha-da-nevoa|11|7|10|10|2|2|2|35|4|3|15|11|14|150
+drop|matilha-da-nevoa|couro-curtido|3|90|upgrade|8|Matilha da névoa, orla e névoa, Véu dos Malditos
+drop|matilha-da-nevoa|essencia-arcana|1|60|upgrade|15|Matilha da névoa, orla e névoa, Véu dos Malditos
+especie|sapo-rei-de-charco|Sapo-rei de charco|kingdom.veu-dos-malditos|lagoa de charco e ruína alagada|31-40|35|rastejante|couracado|alto|territorial, couraçado, lento|Sapo do tamanho de uma carroça que reina numa lagoa e coaxa ordens que os sapos menores obedecem. A pele dele segrega veneno que os coletores pagam em ouro.
+stats|sapo-rei-de-charco|9|17|3|2|3|6|4|85|6|7|13|21|14|150
+drop|sapo-rei-de-charco|glandula-venenosa|4|90|refino|6|Sapo-rei de charco, lagoa de charco e ruína alagada, Véu dos Malditos
+drop|sapo-rei-de-charco|veneno-de-lamina|2|60|upgrade|12|Sapo-rei de charco, lagoa de charco e ruína alagada, Véu dos Malditos
+especie|noiva-de-veu|Noiva de véu|kingdom.veu-dos-malditos|ponte de charco e capela em ruína|31-40|35|humanoide|arcano|muito-alto|solitária, noturna, arcana|Figura de véu molhado que espera em pontes do charco pedindo que a atravessem no colo. O peso dela dobra a cada passo, e a ponte é sempre mais longa do que parecia.
+stats|noiva-de-veu|6|7|6|5|15|3|2|35|30|4|10|11|14|184
+drop|noiva-de-veu|essencia-arcana|2|80|upgrade|15|Noiva de véu, ponte de charco e capela em ruína, Véu dos Malditos
+drop|noiva-de-veu|reliquia-autentica|1|40|venda|45|Noiva de véu, ponte de charco e capela em ruína, Véu dos Malditos
+especie|serpente-de-lodo|Serpente de lodo|kingdom.veu-dos-malditos|charco fundo e canal morto|41-50|45|rastejante|emboscador|muito-alto|emboscada, constritora|Serpente grossa que vive enterrada no lodo e só levanta a cabeça para respirar e para caçar. O abraço dela afunda barco pequeno inteiro.
+stats|serpente-de-lodo|13|8|14|11|3|2|3|40|6|3|18|13|18|234
+drop|serpente-de-lodo|escama-bruta|4|90|upgrade|6|Serpente de lodo, charco fundo e canal morto, Véu dos Malditos
+drop|serpente-de-lodo|glandula-venenosa|3|80|refino|6|Serpente de lodo, charco fundo e canal morto, Véu dos Malditos
+especie|coruja-de-cemiterio|Coruja de cemitério|kingdom.veu-dos-malditos|cemitério e torre morta|41-50|45|alado|arcano|alto|solitária, noturna, arcana|Coruja branca que nidifica em torres de cemitério e pia o nome de quem vai morrer na aldeia — ou é o que a aldeia acredita, o que dá no mesmo.
+stats|coruja-de-cemiterio|8|9|8|6|18|3|2|45|36|4|13|14|18|190
+drop|coruja-de-cemiterio|pena-longa|4|85|upgrade|4|Coruja de cemitério, cemitério e torre morta, Véu dos Malditos
+drop|coruja-de-cemiterio|essencia-arcana|2|70|upgrade|15|Coruja de cemitério, cemitério e torre morta, Véu dos Malditos
+especie|ogro-de-charco|Ogro de charco|kingdom.veu-dos-malditos|ilha de charco e cabana afundada|41-50|45|humanoide|astuto|muito-alto|solitário, territorial, astuto|Gigante de lama e junco que cobra pedágio em comida e ferramentas nas ilhas do charco. É bruto, mas cumpre o trato — o que no Véu já é virtude rara.
+stats|ogro-de-charco|10|9|11|8|11|3|2|45|22|4|15|14|18|234
+drop|ogro-de-charco|osso-polido|3|85|upgrade|3|Ogro de charco, ilha de charco e cabana afundada, Véu dos Malditos
+drop|ogro-de-charco|couro-curtido|4|80|upgrade|8|Ogro de charco, ilha de charco e cabana afundada, Véu dos Malditos
+drop|ogro-de-charco|reliquia-falsa|1|35|venda|2|Ogro de charco, ilha de charco e cabana afundada, Véu dos Malditos
+especie|besta-do-charco-menor|Besta do charco menor|kingdom.veu-dos-malditos|charco fechado e margem sem mapa|51-60|55|quadrupede|brutamontes|muito-alto|solitária, territorial, antiga|Besta de chifres e couraça de lama endurecida que os guardas do Véu evitam e os desafiantes contam em voz baixa. Cada charco grande jura ter a sua.
+stats|besta-do-charco-menor|19|19|5|5|3|7|6|95|6|8|25|25|22|285
+drop|besta-do-charco-menor|chifre-oco|3|90|upgrade|10|Besta do charco menor, charco fechado e margem sem mapa, Véu dos Malditos
+drop|besta-do-charco-menor|casco-placa|3|85|upgrade|12|Besta do charco menor, charco fechado e margem sem mapa, Véu dos Malditos
+drop|besta-do-charco-menor|osso-polido|3|75|upgrade|3|Besta do charco menor, charco fechado e margem sem mapa, Véu dos Malditos
+especie|aranha-de-agua-morta|Aranha de água morta|kingdom.veu-dos-malditos|lagoa parada e teia sobre o charco|51-60|55|inseto|emboscador|muito-alto|emboscada, paciente|Aranha que tece sobre lagoas paradas e anda na superfície como se fosse chão. O que cai na água dela já está na teia.
+stats|aranha-de-agua-morta|15|9|17|13|4|2|4|45|8|3|21|15|22|285
+drop|aranha-de-agua-morta|fio-de-seda|4|90|upgrade|9|Aranha de água morta, lagoa parada e teia sobre o charco, Véu dos Malditos
+drop|aranha-de-agua-morta|glandula-venenosa|4|85|refino|6|Aranha de água morta, lagoa parada e teia sobre o charco, Véu dos Malditos
+especie|padre-afogado|Padre afogado|kingdom.veu-dos-malditos|capela alagada e cemitério de água|51-60|55|humanoide|arcano|lendario|solitário, arcano, territorial|Figura de batina encharcada que celebra missa vazia em capelas alagadas e chama os fiéis pelo nome. Quem responde entra na água e senta no banco submerso.
+stats|padre-afogado|9|10|9|8|22|4|2|50|44|5|15|16|22|338
+drop|padre-afogado|essencia-arcana|3|85|upgrade|15|Padre afogado, capela alagada e cemitério de água, Véu dos Malditos
+drop|padre-afogado|reliquia-autentica|1|60|venda|45|Padre afogado, capela alagada e cemitério de água, Véu dos Malditos
+drop|padre-afogado|pedra-sombra|1|50|upgrade|30|Padre afogado, capela alagada e cemitério de água, Véu dos Malditos
+especie|hidra-de-charco|Hidra de charco|kingdom.veu-dos-malditos|lagoa funda e canal antigo|61-70|65|rastejante|couracado|lendario|territorial, couraçada, regenerativa|Serpente de várias cabeças que guarda as lagoas fundas do Véu e volta a crescer o que perde, se o corte não for selado com fogo ou sal. Caçadores levam os dois.
+stats|hidra-de-charco|15|30|5|3|4|10|7|150|8|11|22|37|26|397
+drop|hidra-de-charco|escama-bruta|6|90|upgrade|6|Hidra de charco, lagoa funda e canal antigo, Véu dos Malditos
+drop|hidra-de-charco|glandula-venenosa|5|85|refino|6|Hidra de charco, lagoa funda e canal antigo, Véu dos Malditos
+drop|hidra-de-charco|gema-defesa-2|1|50|upgrade|120|Hidra de charco, lagoa funda e canal antigo, Véu dos Malditos
+especie|rei-dos-afogados|Rei dos afogados|kingdom.veu-dos-malditos|cidade afundada e palácio de lodo|61-70|65|humanoide|astuto|lendario|arcano, territorial, astuto|Soberano de coroa de junco que governa os afogados do Véu de um palácio submerso e recebe embaixadores vivos uma vez por ano. O tributo dele é memória, não ouro.
+stats|rei-dos-afogados|13|12|15|12|15|4|3|60|30|5|20|19|26|397
+drop|rei-dos-afogados|reliquia-autentica|2|80|venda|45|Rei dos afogados, cidade afundada e palácio de lodo, Véu dos Malditos
+drop|rei-dos-afogados|essencia-arcana|4|85|upgrade|15|Rei dos afogados, cidade afundada e palácio de lodo, Véu dos Malditos
+drop|rei-dos-afogados|gema-velocidade-2|1|45|upgrade|120|Rei dos afogados, cidade afundada e palácio de lodo, Véu dos Malditos
+especie|corvo-ancestral-do-veu|Corvo ancestral do Véu|kingdom.veu-dos-malditos|torre morta e campo de batalha|61-70|65|alado|veloz|lendario|solitário, veloz, arcano|Corvo maior que um homem que sobrevoa campos de batalha antigos e guarda no ninho o que os mortos deixaram. A corte do Véu o trata como testemunha, não como bicho.
+stats|corvo-ancestral-do-veu|15|9|15|27|1|3|4|45|2|4|22|16|26|397
+drop|corvo-ancestral-do-veu|pena-longa|6|90|upgrade|4|Corvo ancestral do Véu, torre morta e campo de batalha, Véu dos Malditos
+drop|corvo-ancestral-do-veu|reliquia-autentica|1|55|venda|45|Corvo ancestral do Véu, torre morta e campo de batalha, Véu dos Malditos
+drop|corvo-ancestral-do-veu|pedra-sombra|2|60|upgrade|30|Corvo ancestral do Véu, torre morta e campo de batalha, Véu dos Malditos
+especie|colosso-de-lodo|Colosso de lodo|kingdom.veu-dos-malditos|charco sem fundo e estrada morta|71-80|75|humanoide|colossal|lendario|colossal, lento, territorial|Massa de lodo, ossos e troncos que se levanta do charco sem fundo e atravessa estradas mortas devagar demais para fugir dele a pé. Onde ele dorme, nasce lagoa nova.
+stats|colosso-de-lodo|29|32|3|3|5|7|5|160|10|8|37|40|30|458
+drop|colosso-de-lodo|osso-polido|6|90|upgrade|3|Colosso de lodo, charco sem fundo e estrada morta, Véu dos Malditos
+drop|colosso-de-lodo|casco-placa|5|85|upgrade|12|Colosso de lodo, charco sem fundo e estrada morta, Véu dos Malditos
+drop|colosso-de-lodo|gema-pv-2|1|50|upgrade|120|Colosso de lodo, charco sem fundo e estrada morta, Véu dos Malditos
+especie|serpente-de-neblina-viva|Serpente de neblina viva|kingdom.veu-dos-malditos|neblina fechada e vale do Véu|71-80|75|rastejante|arcano|lendario|arcana, emboscada, solitária|Serpente feita de neblina densa que só ganha corpo ao enrolar na presa. Espada atravessa; sal, fogo e sino de bronze, não.
+stats|serpente-de-neblina-viva|12|13|12|10|29|5|3|65|58|6|20|21|30|458
+drop|serpente-de-neblina-viva|essencia-arcana|5|90|upgrade|15|Serpente de neblina viva, neblina fechada e vale do Véu, Véu dos Malditos
+drop|serpente-de-neblina-viva|pedra-vento|3|65|upgrade|30|Serpente de neblina viva, neblina fechada e vale do Véu, Véu dos Malditos
+drop|serpente-de-neblina-viva|escama-bruta|5|70|upgrade|6|Serpente de neblina viva, neblina fechada e vale do Véu, Véu dos Malditos
+especie|matilha-do-rei-morto|Matilha do rei morto|kingdom.veu-dos-malditos|campo de provação e estrada real morta|71-80|75|quadrupede|predador|lendario|bando, noturno, arcano|Matilha de cães de guerra mortos que ainda patrulha a estrada do rei conquistado, esperando ordem que não vem. Quem usa o selo certo passa; quem não usa, corre.
+stats|matilha-do-rei-morto|22|13|19|19|3|3|5|65|6|4|30|21|30|458
+drop|matilha-do-rei-morto|couro-curtido|6|90|upgrade|8|Matilha do rei morto, campo de provação e estrada real morta, Véu dos Malditos
+drop|matilha-do-rei-morto|dente-serrilhado|5|80|upgrade|7|Matilha do rei morto, campo de provação e estrada real morta, Véu dos Malditos
+drop|matilha-do-rei-morto|essencia-arcana|3|70|upgrade|15|Matilha do rei morto, campo de provação e estrada real morta, Véu dos Malditos
+especie|guardiao-de-tumulo|Guardião de túmulo|kingdom.veu-dos-malditos|cemitério e campo de provação|81-90|85|humanoide|couracado|lendario|territorial, couraçado, arcano|Figura de pedra e luto que guarda os túmulos grandes do Véu e só deixa passar quem traz oferenda ou nome certo. Saqueador de túmulo é a única caça que ele faz questão de fazer.
+stats|guardiao-de-tumulo|19|37|6|4|6|13|9|185|12|14|28|46|34|517
+drop|guardiao-de-tumulo|reliquia-autentica|2|85|venda|45|Guardião de túmulo, cemitério e campo de provação, Véu dos Malditos
+drop|guardiao-de-tumulo|osso-polido|6|90|upgrade|3|Guardião de túmulo, cemitério e campo de provação, Véu dos Malditos
+drop|guardiao-de-tumulo|gema-defesa-3|1|50|upgrade|360|Guardião de túmulo, cemitério e campo de provação, Véu dos Malditos
+especie|mae-da-neblina|Mãe da neblina|kingdom.veu-dos-malditos|centro do Véu e lagoa sem margem|81-90|85|aquatico|arcano|lendario|arcana, colossal, territorial|Presença vasta sob a neblina permanente do centro do Véu, que respira e faz a névoa subir e descer como maré. Mapas do Véu têm um buraco no meio por causa dela.
+stats|mae-da-neblina|13|15|13|11|32|6|4|75|64|7|22|24|34|517
+drop|mae-da-neblina|essencia-arcana|6|90|upgrade|15|Mãe da neblina, centro do Véu e lagoa sem margem, Véu dos Malditos
+drop|mae-da-neblina|pedra-sombra|4|75|upgrade|30|Mãe da neblina, centro do Véu e lagoa sem margem, Véu dos Malditos
+drop|mae-da-neblina|gema-velocidade-3|1|50|upgrade|360|Mãe da neblina, centro do Véu e lagoa sem margem, Véu dos Malditos
+especie|dragao-de-charco|Dragão de charco|kingdom.veu-dos-malditos|lagoa primordial e ruína afundada|81-90|85|alado|arcano|lendario|solitário, arcano, territorial|Dragão de asas rasgadas e hálito de gás de pântano que dorme sob a lagoa mais velha do Véu. Quando ele acorda, o charco inteiro ferve de bolhas e o céu escurece ao meio-dia.
+stats|dragao-de-charco|13|15|13|11|32|6|4|75|64|7|22|24|34|517
+drop|dragao-de-charco|escama-bruta|7|90|upgrade|6|Dragão de charco, lagoa primordial e ruína afundada, Véu dos Malditos
+drop|dragao-de-charco|glandula-venenosa|6|85|refino|6|Dragão de charco, lagoa primordial e ruína afundada, Véu dos Malditos
+drop|dragao-de-charco|gema-ataque-3|1|50|upgrade|360|Dragão de charco, lagoa primordial e ruína afundada, Véu dos Malditos
+especie|besta-antiga-do-charco|Besta antiga do charco|kingdom.veu-dos-malditos|charco primordial sem nome|91-99|95|quadrupede|colossal|mitico|solitária, territorial, mítica|A besta que a Guarda do Rei evita e sobre a qual só há contrato sem selo. Ninguém que a viu de perto voltou para descrever; os que voltaram de longe discordam de tudo, menos do tamanho.
+stats|besta-antiga-do-charco|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|besta-antiga-do-charco|chifre-oco|6|90|upgrade|10|Besta antiga do charco, charco primordial sem nome, Véu dos Malditos
+drop|besta-antiga-do-charco|osso-polido|8|90|upgrade|3|Besta antiga do charco, charco primordial sem nome, Véu dos Malditos
+drop|besta-antiga-do-charco|gema-ataque-3|1|60|upgrade|360|Besta antiga do charco, charco primordial sem nome, Véu dos Malditos
+especie|veu-que-anda|Véu que anda|kingdom.veu-dos-malditos|neblina permanente e estrada perdida|91-99|95|humanoide|colossal|mitico|arcano, colossal, errante|Figura do tamanho de uma torre feita da própria neblina do reino, que caminha devagar e apaga estradas, marcos e nomes por onde passa. Depois dele, o mapa precisa ser refeito.
+stats|veu-que-anda|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|veu-que-anda|essencia-arcana|8|90|upgrade|15|Véu que anda, neblina permanente e estrada perdida, Véu dos Malditos
+drop|veu-que-anda|pedra-sombra|6|85|upgrade|30|Véu que anda, neblina permanente e estrada perdida, Véu dos Malditos
+drop|veu-que-anda|gema-velocidade-3|1|60|upgrade|360|Véu que anda, neblina permanente e estrada perdida, Véu dos Malditos
+especie|coracao-afogado|Coração afogado|kingdom.veu-dos-malditos|fundo da lagoa primordial|91-99|95|aquatico|colossal|mitico|imóvel, arcano, colossal|Núcleo frio e pulsante no fundo da lagoa mais funda do Véu, cercado de afogados imóveis como corte. O que ele deixa subir à superfície paga uma vida inteira de caçador.
+stats|coracao-afogado|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|coracao-afogado|essencia-arcana|8|90|upgrade|15|Coração afogado, fundo da lagoa primordial, Véu dos Malditos
+drop|coracao-afogado|gema-pv-3|1|60|upgrade|360|Coração afogado, fundo da lagoa primordial, Véu dos Malditos
+drop|coracao-afogado|reliquia-autentica|3|80|venda|45|Coração afogado, fundo da lagoa primordial, Véu dos Malditos
+
+# --- Vale Palancar (Marcas das Feras) (planalto e savana) ---
+especie|javali-do-gramal|Javali do gramal|kingdom.vale-palancar|pasto e cerca|1-10|5|quadrupede|brutamontes|medio|solitário, territorial|Javali de gramal aberto, mais rápido e mais bravo que o da mata, que rompe cerca e encara cavalo. Clã que perde cerca para ele perde também a piada no terreiro.
+stats|javali-do-gramal|4|4|1|1|1|2|1|20|2|3|5|5|2|20
+drop|javali-do-gramal|couro-cru|2|90|refino|3|Javali do gramal, pasto e cerca, Vale Palancar (Marcas das Feras)
+drop|javali-do-gramal|carne-fresca|3|80|consumo|4|Javali do gramal, pasto e cerca, Vale Palancar (Marcas das Feras)
+especie|lebre-de-marca|Lebre de marca|kingdom.vale-palancar|planalto e capim alto|1-10|5|quadrupede|veloz|baixo|solitária, fugidia, veloz|Lebre grande de orelhas marcadas que os clãs caçam para treinar cachorro e arco. Corre em zigue-zague e some em toca que ninguém viu cavar.
+stats|lebre-de-marca|3|2|3|5|0|0|1|10|0|1|4|3|2|16
+drop|lebre-de-marca|carne-fresca|2|90|consumo|4|Lebre de marca, planalto e capim alto, Vale Palancar (Marcas das Feras)
+drop|lebre-de-marca|couro-cru|1|75|refino|3|Lebre de marca, planalto e capim alto, Vale Palancar (Marcas das Feras)
+especie|abutre-de-estrada|Abutre de estrada|kingdom.vale-palancar|estrada de caravana e marco|1-10|5|alado|veloz|baixo|bando, observador|Abutre que acompanha caravanas de longe e desce sobre o que a estrada deixa para trás. Capitão de marcha lê o voo dele como quem lê placa.
+stats|abutre-de-estrada|3|2|3|5|0|0|1|10|0|1|4|3|2|16
+drop|abutre-de-estrada|pena-longa|2|80|upgrade|4|Abutre de estrada, estrada de caravana e marco, Vale Palancar (Marcas das Feras)
+drop|abutre-de-estrada|osso-polido|1|40|upgrade|3|Abutre de estrada, estrada de caravana e marco, Vale Palancar (Marcas das Feras)
+especie|lobo-das-marcas|Lobo das marcas|kingdom.vale-palancar|planalto e pasto alto|11-20|15|quadrupede|predador|medio|bando, noturno|Lobo de pernas compridas feito para o planalto aberto, que caça em bando espaçado e cerca a presa correndo. Rebanho sem pastor à noite é convite.
+stats|lobo-das-marcas|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|lobo-das-marcas|couro-cru|3|90|refino|3|Lobo das marcas, planalto e pasto alto, Vale Palancar (Marcas das Feras)
+drop|lobo-das-marcas|dente-serrilhado|2|60|upgrade|7|Lobo das marcas, planalto e pasto alto, Vale Palancar (Marcas das Feras)
+especie|touro-bravo-de-cla|Touro bravo de clã|kingdom.vale-palancar|pasto de clã e cerca de pedra|11-20|15|quadrupede|brutamontes|medio|territorial, solitário|Touro de marca de clã que escapou do manejo e virou dono do pasto, cobrando pedágio de quem atravessa. Domá-lo de volta é prova de honra; matá-lo, de vergonha.
+stats|touro-bravo-de-cla|7|7|2|2|1|3|2|35|2|4|9|9|6|52
+drop|touro-bravo-de-cla|chifre-oco|2|85|upgrade|10|Touro bravo de clã, pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras)
+drop|touro-bravo-de-cla|couro-curtido|2|80|upgrade|8|Touro bravo de clã, pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras)
+drop|touro-bravo-de-cla|carne-fresca|4|75|consumo|4|Touro bravo de clã, pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras)
+especie|serpente-de-capim|Serpente de capim|kingdom.vale-palancar|capim alto e toca|11-20|15|rastejante|emboscador|medio|emboscada, venenosa|Serpente fina cor de capim seco que caça roedores e morde tornozelo de quem pisa sem olhar. A picada não mata adulto, mas derruba cavalo.
+stats|serpente-de-capim|6|3|6|5|2|1|1|15|4|2|8|5|6|52
+drop|serpente-de-capim|glandula-venenosa|2|85|refino|6|Serpente de capim, capim alto e toca, Vale Palancar (Marcas das Feras)
+drop|serpente-de-capim|escama-bruta|2|70|upgrade|6|Serpente de capim, capim alto e toca, Vale Palancar (Marcas das Feras)
+especie|hiena-de-planalto|Hiena de planalto|kingdom.vale-palancar|savana e carcaça|21-30|25|quadrupede|astuto|alto|bando, noturna, astuta|Hiena de risada curta que segue rebanhos e exércitos esperando sobra, e rouba caça de predador maior na base da insistência. Em bando grande, enfrenta o que for.
+stats|hiena-de-planalto|6|6|7|5|7|2|1|30|14|3|9|9|10|108
+drop|hiena-de-planalto|couro-curtido|3|85|upgrade|8|Hiena de planalto, savana e carcaça, Vale Palancar (Marcas das Feras)
+drop|hiena-de-planalto|osso-polido|2|65|upgrade|3|Hiena de planalto, savana e carcaça, Vale Palancar (Marcas das Feras)
+especie|cavalo-selvagem-de-argente|Cavalo selvagem do Argente|kingdom.vale-palancar|margem do Rio Argente e gramal|21-30|25|quadrupede|veloz|medio|bando, fugidio, veloz|Cavalo selvagem das margens do Argente, cobiçado por todos os clãs e domado por quase nenhum. A crina dele é trançada com o que ele arranca das cercas.
+stats|cavalo-selvagem-de-argente|7|4|7|12|1|1|2|20|2|2|10|7|10|83
+drop|cavalo-selvagem-de-argente|couro-curtido|3|80|upgrade|8|Cavalo selvagem do Argente, margem do Rio Argente e gramal, Vale Palancar (Marcas das Feras)
+drop|cavalo-selvagem-de-argente|fibra-vegetal|2|50|refino|2|Cavalo selvagem do Argente, margem do Rio Argente e gramal, Vale Palancar (Marcas das Feras)
+especie|aranha-de-toca|Aranha de toca|kingdom.vale-palancar|toca em barranco e estrada|21-30|25|inseto|emboscador|alto|emboscada, paciente|Aranha grande que mora em toca forrada de seda na beira das estradas e salta sobre o que passa por cima. A mordida apaga a perna e o resto ela arrasta para dentro.
+stats|aranha-de-toca|8|5|9|7|2|1|2|25|4|2|11|8|10|108
+drop|aranha-de-toca|fio-de-seda|3|85|upgrade|9|Aranha de toca, toca em barranco e estrada, Vale Palancar (Marcas das Feras)
+drop|aranha-de-toca|glandula-venenosa|2|80|refino|6|Aranha de toca, toca em barranco e estrada, Vale Palancar (Marcas das Feras)
+especie|fera-do-rebanho|Fera do rebanho|kingdom.vale-palancar|pasto alto|31-40|35|quadrupede|predador|alto|emboscada, noturna, territorial|Predador que aprendeu a andar no meio do rebanho à noite, cheirando a ovelha e escolhendo a mais lenta. Pastor que conta o rebanho duas vezes é pastor que já a viu.
+stats|fera-do-rebanho|11|7|10|10|2|2|2|35|4|3|15|11|14|150
+drop|fera-do-rebanho|carne-fresca|4|85|consumo|4|Fera do rebanho, pasto alto, Vale Palancar (Marcas das Feras)
+drop|fera-do-rebanho|couro-curtido|3|85|upgrade|8|Fera do rebanho, pasto alto, Vale Palancar (Marcas das Feras)
+drop|fera-do-rebanho|garra-curva|2|65|upgrade|8|Fera do rebanho, pasto alto, Vale Palancar (Marcas das Feras)
+especie|rinoceronte-de-sal|Rinoceronte de sal|kingdom.vale-palancar|ermo de sal e lagoa salgada|31-40|35|quadrupede|couracado|alto|territorial, couraçado|Besta couraçada de chifre único que vive nas bordas do Ermo de Sal e carrega crosta branca no lombo. A carga dela quebra carroça e muralha baixa.
+stats|rinoceronte-de-sal|9|17|3|2|3|6|4|85|6|7|13|21|14|150
+drop|rinoceronte-de-sal|chifre-oco|3|90|upgrade|10|Rinoceronte de sal, ermo de sal e lagoa salgada, Vale Palancar (Marcas das Feras)
+drop|rinoceronte-de-sal|casco-placa|3|85|upgrade|12|Rinoceronte de sal, ermo de sal e lagoa salgada, Vale Palancar (Marcas das Feras)
+especie|falcao-de-cla|Falcão de clã|kingdom.vale-palancar|penhasco de planalto e torre de marco|31-40|35|alado|veloz|medio|solitário, veloz, territorial|Falcão grande que os clãs criam como mensageiro e símbolo, e que selvagem caça lebre e cabrito do alto. Pena dele em chapéu é declaração de clã.
+stats|falcao-de-cla|9|5|9|16|1|2|2|25|2|3|13|9|14|115
+drop|falcao-de-cla|pena-longa|4|90|upgrade|4|Falcão de clã, penhasco de planalto e torre de marco, Vale Palancar (Marcas das Feras)
+drop|falcao-de-cla|garra-curva|2|65|upgrade|8|Falcão de clã, penhasco de planalto e torre de marco, Vale Palancar (Marcas das Feras)
+especie|leao-de-gramal|Leão de gramal|kingdom.vale-palancar|savana aberta e sombra rara|41-50|45|quadrupede|predador|muito-alto|bando, territorial|Leão de juba clara que reina nos gramais abertos e caça cavalo selvagem e gado de clã com a mesma paciência. O rugido dele marca a fronteira melhor que marco de pedra.
+stats|leao-de-gramal|14|9|12|12|2|2|3|45|4|3|19|14|18|234
+drop|leao-de-gramal|couro-curtido|5|90|upgrade|8|Leão de gramal, savana aberta e sombra rara, Vale Palancar (Marcas das Feras)
+drop|leao-de-gramal|dente-serrilhado|4|80|upgrade|7|Leão de gramal, savana aberta e sombra rara, Vale Palancar (Marcas das Feras)
+drop|leao-de-gramal|garra-curva|3|75|upgrade|8|Leão de gramal, savana aberta e sombra rara, Vale Palancar (Marcas das Feras)
+especie|bufalo-de-rio|Búfalo de rio|kingdom.vale-palancar|várzea do Argente e lamaçal|41-50|45|quadrupede|couracado|alto|bando, territorial, couraçado|Búfalo enorme que pasta nas várzeas e atravessa o rio em fila, esmagando o que estiver no caminho sem raiva e sem pressa. Caçar um é enfrentar o bando inteiro.
+stats|bufalo-de-rio|11|22|3|2|3|8|5|110|6|9|16|27|18|190
+drop|bufalo-de-rio|chifre-oco|3|90|upgrade|10|Búfalo de rio, várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras)
+drop|bufalo-de-rio|couro-curtido|5|85|upgrade|8|Búfalo de rio, várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras)
+drop|bufalo-de-rio|carne-fresca|6|80|consumo|4|Búfalo de rio, várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras)
+especie|escorpiao-de-ermo|Escorpião de ermo|kingdom.vale-palancar|ermo de sal e pedra quente|41-50|45|inseto|emboscador|muito-alto|emboscada, noturno|Escorpião do tamanho de um cão grande, branco de sal, que caça à noite nas bordas do ermo. O ferrão dele perfura bota, couro e, dizem, cota de malha.
+stats|escorpiao-de-ermo|13|8|14|11|3|2|3|40|6|3|18|13|18|234
+drop|escorpiao-de-ermo|glandula-venenosa|4|90|refino|6|Escorpião de ermo, ermo de sal e pedra quente, Vale Palancar (Marcas das Feras)
+drop|escorpiao-de-ermo|casco-placa|3|80|upgrade|12|Escorpião de ermo, ermo de sal e pedra quente, Vale Palancar (Marcas das Feras)
+especie|elefante-de-marca|Elefante de marca|kingdom.vale-palancar|savana e mata de galeria|51-60|55|quadrupede|colossal|muito-alto|bando, territorial, colossal|Elefante de presas marcadas pelos clãs ao longo de gerações, que migra entre savana e mata de galeria e lembra de cada caçador. A manada inteira responde ao trombeteio da matriarca.
+stats|elefante-de-marca|22|24|3|2|4|5|4|120|8|6|28|30|22|285
+drop|elefante-de-marca|osso-polido|5|90|upgrade|3|Elefante de marca, savana e mata de galeria, Vale Palancar (Marcas das Feras)
+drop|elefante-de-marca|couro-curtido|6|85|upgrade|8|Elefante de marca, savana e mata de galeria, Vale Palancar (Marcas das Feras)
+especie|guepardo-de-vento|Guepardo de vento|kingdom.vale-palancar|planalto aberto e estrada reta|51-60|55|quadrupede|veloz|alto|solitário, veloz|Felino esguio que caça em disparada curta e some no capim antes que a poeira baixe. Ninguém o pega correndo; pega-se onde ele bebe.
+stats|guepardo-de-vento|13|8|13|23|1|2|4|40|2|3|19|14|22|231
+drop|guepardo-de-vento|couro-curtido|4|90|upgrade|8|Guepardo de vento, planalto aberto e estrada reta, Vale Palancar (Marcas das Feras)
+drop|guepardo-de-vento|garra-curva|3|70|upgrade|8|Guepardo de vento, planalto aberto e estrada reta, Vale Palancar (Marcas das Feras)
+drop|guepardo-de-vento|gema-velocidade-2|1|35|upgrade|120|Guepardo de vento, planalto aberto e estrada reta, Vale Palancar (Marcas das Feras)
+especie|serpente-rei-de-capim|Serpente-rei de capim|kingdom.vale-palancar|capim alto e ruína de marco|51-60|55|rastejante|arcano|muito-alto|emboscada, constritora, arcana|Serpente grossa de crista escura que os clãs chamam de dona dos marcos antigos e não matam sem assembleia. O veneno dela é remédio e arma na mesma dose.
+stats|serpente-rei-de-capim|9|10|9|8|22|4|2|50|44|5|15|16|22|285
+drop|serpente-rei-de-capim|escama-bruta|5|90|upgrade|6|Serpente-rei de capim, capim alto e ruína de marco, Vale Palancar (Marcas das Feras)
+drop|serpente-rei-de-capim|veneno-de-lamina|3|70|upgrade|12|Serpente-rei de capim, capim alto e ruína de marco, Vale Palancar (Marcas das Feras)
+drop|serpente-rei-de-capim|essencia-arcana|2|55|upgrade|15|Serpente-rei de capim, capim alto e ruína de marco, Vale Palancar (Marcas das Feras)
+especie|touro-ancestral-de-cla|Touro ancestral de clã|kingdom.vale-palancar|pasto sagrado e terreiro antigo|61-70|65|quadrupede|astuto|lendario|territorial, colossal, astuto|Touro maior que uma casa, descendente do primeiro rebanho dos clãs, que só aparece em ano de assembleia grande. Quem o enfrenta e vive ganha nome; quem o mata, ganha guerra.
+stats|touro-ancestral-de-cla|13|12|15|12|15|4|3|60|30|5|20|19|26|397
+drop|touro-ancestral-de-cla|chifre-oco|5|90|upgrade|10|Touro ancestral de clã, pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras)
+drop|touro-ancestral-de-cla|osso-polido|5|85|upgrade|3|Touro ancestral de clã, pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras)
+drop|touro-ancestral-de-cla|gema-pv-2|1|45|upgrade|120|Touro ancestral de clã, pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras)
+especie|abutre-rei|Abutre-rei|kingdom.vale-palancar|penhasco de savana e campo de batalha|61-70|65|alado|veloz|muito-alto|solitário, veloz, territorial|Abutre de envergadura de barco que sobrevoa batalhas e migrações e desce primeiro sobre os mortos importantes. A pena dele é luto e honra ao mesmo tempo.
+stats|abutre-rei|15|9|15|27|1|3|4|45|2|4|22|16|26|334
+drop|abutre-rei|pena-longa|6|90|upgrade|4|Abutre-rei, penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras)
+drop|abutre-rei|osso-polido|4|75|upgrade|3|Abutre-rei, penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras)
+drop|abutre-rei|reliquia-autentica|1|40|venda|45|Abutre-rei, penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras)
+especie|hiena-rainha|Hiena rainha|kingdom.vale-palancar|savana e toca de clã morto|61-70|65|quadrupede|astuto|lendario|bando, astuta, noturna|Hiena enorme que comanda o maior bando do planalto e negocia, do jeito dela, com pastores: um animal por estação, e o rebanho em paz. Quebrar o trato sai caro para os dois lados.
+stats|hiena-rainha|13|12|15|12|15|4|3|60|30|5|20|19|26|397
+drop|hiena-rainha|couro-curtido|6|90|upgrade|8|Hiena rainha, savana e toca de clã morto, Vale Palancar (Marcas das Feras)
+drop|hiena-rainha|dente-serrilhado|5|80|upgrade|7|Hiena rainha, savana e toca de clã morto, Vale Palancar (Marcas das Feras)
+drop|hiena-rainha|essencia-arcana|2|60|upgrade|15|Hiena rainha, savana e toca de clã morto, Vale Palancar (Marcas das Feras)
+especie|leao-de-eclipse-de-gramal|Leão de eclipse de gramal|kingdom.vale-palancar|savana funda e sombra de acácia antiga|71-80|75|quadrupede|predador|lendario|bando, noturno, arcano|Leão de juba negra que caça só em noites sem lua e cuja presença cala a savana inteira. Os clãs apagam o fogo e esperam; quem acende, é visto.
+stats|leao-de-eclipse-de-gramal|22|13|19|19|3|3|5|65|6|4|30|21|30|458
+drop|leao-de-eclipse-de-gramal|couro-curtido|7|90|upgrade|8|Leão de eclipse de gramal, savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras)
+drop|leao-de-eclipse-de-gramal|pedra-sombra|3|70|upgrade|30|Leão de eclipse de gramal, savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras)
+drop|leao-de-eclipse-de-gramal|dente-serrilhado|5|80|upgrade|7|Leão de eclipse de gramal, savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras)
+especie|rinoceronte-de-pedra-viva|Rinoceronte de pedra viva|kingdom.vale-palancar|planalto rochoso e desfiladeiro|71-80|75|quadrupede|couracado|lendario|territorial, couraçado, colossal|Besta de couro petrificado e chifre de cristal que abre caminho em desfiladeiro na base da cabeçada. A carga dela já derrubou torre de marco.
+stats|rinoceronte-de-pedra-viva|17|34|5|3|5|12|8|170|10|13|25|42|30|458
+drop|rinoceronte-de-pedra-viva|chifre-oco|6|90|upgrade|10|Rinoceronte de pedra viva, planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras)
+drop|rinoceronte-de-pedra-viva|casco-placa|6|90|upgrade|12|Rinoceronte de pedra viva, planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras)
+drop|rinoceronte-de-pedra-viva|gema-defesa-2|2|60|upgrade|120|Rinoceronte de pedra viva, planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras)
+especie|serpente-de-rio-argente|Serpente do Rio Argente|kingdom.vale-palancar|rio largo e vau de caravana|71-80|75|aquatico|arcano|lendario|emboscada, arcana, territorial|Serpente fluvial prateada que guarda os vaus do Argente e cobra, em peixe e prata, a travessia das caravanas — ou é o que os barqueiros contam para justificar o preço.
+stats|serpente-de-rio-argente|12|13|12|10|29|5|3|65|58|6|20|21|30|458
+drop|serpente-de-rio-argente|escama-bruta|7|90|upgrade|6|Serpente do Rio Argente, rio largo e vau de caravana, Vale Palancar (Marcas das Feras)
+drop|serpente-de-rio-argente|perola-bruta|2|50|upgrade|25|Serpente do Rio Argente, rio largo e vau de caravana, Vale Palancar (Marcas das Feras)
+drop|serpente-de-rio-argente|essencia-arcana|3|70|upgrade|15|Serpente do Rio Argente, rio largo e vau de caravana, Vale Palancar (Marcas das Feras)
+especie|elefante-rei-de-marca|Elefante-rei de marca|kingdom.vale-palancar|savana primordial e cemitério de elefantes|81-90|85|quadrupede|astuto|lendario|bando, colossal, astuto|Elefante mais velho que os clãs, de presas gravadas com marcas de dez gerações, que guia a manada ao cemitério dos seus. Caçá-lo é declarar guerra a todos os clãs de uma vez.
+stats|elefante-rei-de-marca|17|15|19|15|19|5|4|75|38|6|26|24|34|517
+drop|elefante-rei-de-marca|osso-polido|8|90|upgrade|3|Elefante-rei de marca, savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras)
+drop|elefante-rei-de-marca|gema-pv-3|1|50|upgrade|360|Elefante-rei de marca, savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras)
+drop|elefante-rei-de-marca|couro-curtido|8|85|upgrade|8|Elefante-rei de marca, savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras)
+especie|falcao-de-tempestade-seca|Falcão de tempestade seca|kingdom.vale-palancar|céu de planalto e frente de seca|81-90|85|alado|veloz|lendario|solitário, veloz, arcano|Falcão que voa na frente das tempestades secas do planalto e mergulha com o vento quente nas asas, incendiando capim com o atrito, dizem os pastores. A pena dele cheira a ozônio.
+stats|falcao-de-tempestade-seca|19|11|19|34|2|4|5|55|4|5|28|20|34|517
+drop|falcao-de-tempestade-seca|pena-longa|7|90|upgrade|4|Falcão de tempestade seca, céu de planalto e frente de seca, Vale Palancar (Marcas das Feras)
+drop|falcao-de-tempestade-seca|pedra-vento|4|75|upgrade|30|Falcão de tempestade seca, céu de planalto e frente de seca, Vale Palancar (Marcas das Feras)
+drop|falcao-de-tempestade-seca|gema-velocidade-3|1|50|upgrade|360|Falcão de tempestade seca, céu de planalto e frente de seca, Vale Palancar (Marcas das Feras)
+especie|colosso-de-sal|Colosso de sal|kingdom.vale-palancar|ermo de sal e lagoa morta|81-90|85|humanoide|colossal|lendario|colossal, lento, territorial|Gigante de sal cristalizado que se levanta do ermo nas secas grandes e caminha até a lagoa morta para beber o que resta. Onde ele pisa, nada nasce por uma estação.
+stats|colosso-de-sal|32|36|4|4|6|7|5|180|12|8|41|45|34|517
+drop|colosso-de-sal|casco-placa|7|90|upgrade|12|Colosso de sal, ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras)
+drop|colosso-de-sal|osso-polido|6|85|upgrade|3|Colosso de sal, ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras)
+drop|colosso-de-sal|gema-defesa-3|1|50|upgrade|360|Colosso de sal, ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras)
+especie|colosso-dos-pastos|Colosso dos pastos|kingdom.vale-palancar|pasto e vau|91-99|95|quadrupede|colossal|mitico|territorial, colossal, antigo|A maior besta dos pastos de Palancar, maior que celeiro, que migra devagar e muda o caminho das caravanas só de estar deitada. Os clãs medem a estação pela posição dela.
+stats|colosso-dos-pastos|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|colosso-dos-pastos|osso-polido|8|90|upgrade|3|Colosso dos pastos, pasto e vau, Vale Palancar (Marcas das Feras)
+drop|colosso-dos-pastos|chifre-oco|6|85|upgrade|10|Colosso dos pastos, pasto e vau, Vale Palancar (Marcas das Feras)
+drop|colosso-dos-pastos|gema-pv-3|1|60|upgrade|360|Colosso dos pastos, pasto e vau, Vale Palancar (Marcas das Feras)
+especie|mae-das-marcas|Mãe das marcas|kingdom.vale-palancar|planalto primordial e terreiro-maior antigo|91-99|95|quadrupede|arcano|mitico|arcana, colossal, territorial|Fera-mãe de todas as marcas, de pelagem gravada com os sinais de cada clã, que aparece quando a assembleia falha. Nenhum clã a caça; todos lhe devem o nome.
+stats|mae-das-marcas|15|17|15|12|35|6|4|85|70|7|25|27|38|664
+drop|mae-das-marcas|essencia-arcana|8|90|upgrade|15|Mãe das marcas, planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras)
+drop|mae-das-marcas|couro-curtido|8|90|upgrade|8|Mãe das marcas, planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras)
+drop|mae-das-marcas|gema-ataque-3|1|60|upgrade|360|Mãe das marcas, planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras)
+especie|vento-que-caca|Vento que caça|kingdom.vale-palancar|planalto aberto e noite de seca|91-99|95|alado|veloz|mitico|veloz, arcano, errante|Presença alada que só se vê pela poeira que levanta em espiral e pelo silêncio dos rebanhos. Quem é caçado por ele corre até cair; quem o enfrenta, enfrenta o próprio planalto.
+stats|vento-que-caca|21|13|21|37|2|4|6|65|4|5|31|23|38|664
+drop|vento-que-caca|pena-longa|8|90|upgrade|4|Vento que caça, planalto aberto e noite de seca, Vale Palancar (Marcas das Feras)
+drop|vento-que-caca|pedra-vento|6|85|upgrade|30|Vento que caça, planalto aberto e noite de seca, Vale Palancar (Marcas das Feras)
+drop|vento-que-caca|gema-velocidade-3|1|60|upgrade|360|Vento que caça, planalto aberto e noite de seca, Vale Palancar (Marcas das Feras)
+
+# --- Mythralis (Pacto Humano) (planície, rio largo e costa) ---
+especie|fera-do-cais|Fera do cais|kingdom.mythralis|cais e armazém|1-10|5|quadrupede|predador|baixo|noturna, oportunista|Animal de cais, meio gato meio lontra, que rouba peixe, roe corda e encara marinheiro bêbado sem medo. Todo porto tem a sua, e todo porto jura que a sua é a pior.
+stats|fera-do-cais|4|2|3|3|1|0|1|10|2|1|5|3|2|16
+drop|fera-do-cais|peixe-fresco|2|80|consumo|3|Fera do cais, cais e armazém, Mythralis (Pacto Humano)
+drop|fera-do-cais|couro-cru|1|70|refino|3|Fera do cais, cais e armazém, Mythralis (Pacto Humano)
+especie|rato-de-celeiro|Rato de celeiro|kingdom.mythralis|celeiro e moinho|1-10|5|quadrupede|enxame|baixo|enxame, noturno|Rato grande dos celeiros do Trigal que come grão, roe saco e enfrenta gato de fazenda em bando. Ano de rato é ano de fome anunciada.
+stats|rato-de-celeiro|3|2|3|4|0|1|1|10|0|2|4|3|2|16
+drop|rato-de-celeiro|couro-cru|1|80|refino|3|Rato de celeiro, celeiro e moinho, Mythralis (Pacto Humano)
+drop|rato-de-celeiro|graos|2|50|consumo|2|Rato de celeiro, celeiro e moinho, Mythralis (Pacto Humano)
+especie|caranguejo-de-molhe|Caranguejo de molhe|kingdom.mythralis|molhe e poça de porto|1-10|5|inseto|couracado|baixo|territorial, couraçado|Caranguejo de pinça desproporcional que guarda os molhes e corta linha de pesca e dedo distraído. Cozido, é festa; vivo, é pedágio do molhe.
+stats|caranguejo-de-molhe|3|6|1|0|1|2|1|30|2|3|4|7|2|16
+drop|caranguejo-de-molhe|casco-placa|1|75|upgrade|12|Caranguejo de molhe, molhe e poça de porto, Mythralis (Pacto Humano)
+drop|caranguejo-de-molhe|peixe-fresco|1|50|consumo|3|Caranguejo de molhe, molhe e poça de porto, Mythralis (Pacto Humano)
+especie|gull-de-escamas-de-sal|Gull de escamas de sal|kingdom.mythralis|costa, cais e telhado de porto|11-20|15|alado|veloz|medio|bando, oportunista, veloz|Ave costeira de corpo coberto de escamas claras de sal, que só vive nos arredores dos portos de Mythralis e rouba peixe da mão do pescador. A escama dela é matéria de armadura leve, e quem a quer precisa vir ao litoral buscá-la.
+stats|gull-de-escamas-de-sal|5|3|5|9|0|1|1|15|0|2|7|5|6|52
+drop|gull-de-escamas-de-sal|escama-bruta|3|90|upgrade|6|Gull de escamas de sal, costa, cais e telhado de porto, Mythralis (Pacto Humano)
+drop|gull-de-escamas-de-sal|pena-longa|2|70|upgrade|4|Gull de escamas de sal, costa, cais e telhado de porto, Mythralis (Pacto Humano)
+especie|lobo-de-planicie|Lobo de planície|kingdom.mythralis|planície de trigo e estrada|11-20|15|quadrupede|predador|medio|bando, noturno|Lobo de planície aberta que caça entre trigais e acompanha carroças de grão à distância. A Mesa das Três Chaves paga recompensa por bando que fecha estrada.
+stats|lobo-de-planicie|6|4|5|5|1|1|2|20|2|2|8|6|6|52
+drop|lobo-de-planicie|couro-cru|3|90|refino|3|Lobo de planície, planície de trigo e estrada, Mythralis (Pacto Humano)
+drop|lobo-de-planicie|dente-serrilhado|2|60|upgrade|7|Lobo de planície, planície de trigo e estrada, Mythralis (Pacto Humano)
+especie|bagre-de-rio-largo|Bagre de rio largo|kingdom.mythralis|rio largo e comporta|11-20|15|aquatico|couracado|medio|emboscada, lento, couraçado|Bagre enorme de boca larga que vive sob comportas e pontes e engole o que cai, incluindo ferramenta e, uma vez, um sino. Pescá-lo é trabalho de guincho.
+stats|bagre-de-rio-largo|5|10|2|1|1|3|2|50|2|4|7|12|6|52
+drop|bagre-de-rio-largo|peixe-fresco|4|90|consumo|3|Bagre de rio largo, rio largo e comporta, Mythralis (Pacto Humano)
+drop|bagre-de-rio-largo|escama-bruta|2|65|upgrade|6|Bagre de rio largo, rio largo e comporta, Mythralis (Pacto Humano)
+especie|javali-de-trigal|Javali de trigal|kingdom.mythralis|trigal e vala de irrigação|21-30|25|quadrupede|brutamontes|alto|solitário, territorial|Javali que aprendeu o calendário da colheita e entra no trigal maduro como dono, derrubando cerca e espantalho. Fazenda que o expulsa sem matar só muda o problema de dono.
+stats|javali-de-trigal|10|10|3|3|1|4|3|50|2|5|13|13|10|108
+drop|javali-de-trigal|couro-curtido|3|90|upgrade|8|Javali de trigal, trigal e vala de irrigação, Mythralis (Pacto Humano)
+drop|javali-de-trigal|carne-fresca|4|80|consumo|4|Javali de trigal, trigal e vala de irrigação, Mythralis (Pacto Humano)
+drop|javali-de-trigal|dente-serrilhado|2|65|upgrade|7|Javali de trigal, trigal e vala de irrigação, Mythralis (Pacto Humano)
+especie|garca-de-canal|Garça de canal|kingdom.mythralis|canal e comporta|21-30|25|alado|predador|medio|solitária, territorial|Garça alta dos canais de Meiovau que pesca em pé nas comportas e defende o trecho como funcionário da Mesa. O bico dela já furou casco de barco leve.
+stats|garca-de-canal|9|5|8|8|1|1|2|25|2|2|12|8|10|83
+drop|garca-de-canal|pena-longa|3|85|upgrade|4|Garça de canal, canal e comporta, Mythralis (Pacto Humano)
+drop|garca-de-canal|peixe-fresco|2|60|consumo|3|Garça de canal, canal e comporta, Mythralis (Pacto Humano)
+especie|serpente-de-vala|Serpente de vala|kingdom.mythralis|vala de irrigação e margem|21-30|25|rastejante|emboscador|alto|emboscada, venenosa|Serpente de vala que caça rato e sapo entre os canais e morde quem limpa a margem descalço. O veneno dela é colhido pelos boticários das três coroas.
+stats|serpente-de-vala|8|5|9|7|2|1|2|25|4|2|11|8|10|108
+drop|serpente-de-vala|glandula-venenosa|3|90|refino|6|Serpente de vala, vala de irrigação e margem, Mythralis (Pacto Humano)
+drop|serpente-de-vala|escama-bruta|2|75|upgrade|6|Serpente de vala, vala de irrigação e margem, Mythralis (Pacto Humano)
+especie|serpente-da-enseada|Serpente da enseada|kingdom.mythralis|enseada e recife|31-40|35|aquatico|emboscador|alto|emboscada, territorial|Serpente marinha que guarda enseadas e recifes e enrola no casco de barco que ancora sem pagar o farol. Mergulhadores de pérola conhecem os trechos dela de cor.
+stats|serpente-da-enseada|10|6|11|9|3|2|3|30|6|3|14|10|14|150
+drop|serpente-da-enseada|perola-bruta|2|70|upgrade|25|Serpente da enseada, enseada e recife, Mythralis (Pacto Humano)
+drop|serpente-da-enseada|escama-bruta|4|85|upgrade|6|Serpente da enseada, enseada e recife, Mythralis (Pacto Humano)
+especie|touro-de-campoalvo|Touro de Campoalvo|kingdom.mythralis|pasto real e feira de gado|31-40|35|quadrupede|brutamontes|alto|territorial, solitário|Touro de feira que escapou três vezes e virou lenda do Trigal, dono de um pasto que ninguém disputa. A coroa do Trigal oferece prêmio a quem o trouxer vivo.
+stats|touro-de-campoalvo|13|13|4|4|2|4|4|65|4|5|17|17|14|150
+drop|touro-de-campoalvo|chifre-oco|3|90|upgrade|10|Touro de Campoalvo, pasto real e feira de gado, Mythralis (Pacto Humano)
+drop|touro-de-campoalvo|couro-curtido|4|85|upgrade|8|Touro de Campoalvo, pasto real e feira de gado, Mythralis (Pacto Humano)
+especie|coruja-de-torreclara|Coruja de Torreclara|kingdom.mythralis|torre e telhado de cidade|31-40|35|alado|arcano|medio|solitária, noturna, observadora|Coruja grande que nidifica nas torres da coroa do Vento e caça rato e pombo mensageiro alheio. Espiões a temem mais que guarda, porque ela olha de volta.
+stats|coruja-de-torreclara|6|7|6|5|15|3|2|35|30|4|10|11|14|115
+drop|coruja-de-torreclara|pena-longa|4|85|upgrade|4|Coruja de Torreclara, torre e telhado de cidade, Mythralis (Pacto Humano)
+drop|coruja-de-torreclara|essencia-arcana|1|55|upgrade|15|Coruja de Torreclara, torre e telhado de cidade, Mythralis (Pacto Humano)
+especie|tubarao-de-barra|Tubarão de barra|kingdom.mythralis|barra de porto e canal de navios|41-50|45|aquatico|predador|muito-alto|solitário, predador, territorial|Tubarão que patrulha a barra dos portos grandes e aprendeu o horário dos barcos de pesca. Capitão que o vê no canal atrasa a saída e ninguém discute.
+stats|tubarao-de-barra|14|9|12|12|2|2|3|45|4|3|19|14|18|234
+drop|tubarao-de-barra|dente-serrilhado|5|90|upgrade|7|Tubarão de barra, barra de porto e canal de navios, Mythralis (Pacto Humano)
+drop|tubarao-de-barra|escama-bruta|4|80|upgrade|6|Tubarão de barra, barra de porto e canal de navios, Mythralis (Pacto Humano)
+drop|tubarao-de-barra|peixe-raro|2|55|consumo|12|Tubarão de barra, barra de porto e canal de navios, Mythralis (Pacto Humano)
+especie|cavalo-de-vento|Cavalo de vento|kingdom.mythralis|planície alta e estrada do Vento|41-50|45|quadrupede|veloz|alto|bando, veloz, fugidio|Cavalo selvagem da coroa do Vento, rápido demais para laço comum e cobiçado por mensageiros reais. Dizem que ele corre com a tempestade e chega antes dela.
+stats|cavalo-de-vento|11|7|11|19|1|2|3|35|2|3|16|12|18|190
+drop|cavalo-de-vento|couro-curtido|4|85|upgrade|8|Cavalo de vento, planície alta e estrada do Vento, Mythralis (Pacto Humano)
+drop|cavalo-de-vento|gema-velocidade-2|1|35|upgrade|120|Cavalo de vento, planície alta e estrada do Vento, Mythralis (Pacto Humano)
+especie|aranha-de-armazem|Aranha de armazém|kingdom.mythralis|armazém de porto e porão de navio|41-50|45|inseto|emboscador|muito-alto|emboscada, paciente|Aranha grande que tece entre caixas e mastros guardados e caça rato, gato e, se der, estivador distraído. Armazém com teia velha é armazém que ninguém abre à noite.
+stats|aranha-de-armazem|13|8|14|11|3|2|3|40|6|3|18|13|18|234
+drop|aranha-de-armazem|fio-de-seda|4|90|upgrade|9|Aranha de armazém, armazém de porto e porão de navio, Mythralis (Pacto Humano)
+drop|aranha-de-armazem|glandula-venenosa|3|80|refino|6|Aranha de armazém, armazém de porto e porão de navio, Mythralis (Pacto Humano)
+especie|baleia-de-enseada|Baleia de enseada|kingdom.mythralis|enseada funda e rota de navios|51-60|55|aquatico|colossal|muito-alto|solitária, colossal, pacífica|Baleia enorme que entra nas enseadas fundas a cada estação e encalha o tráfego só de boiar no canal. Não caça gente, mas o rabo dela já afundou barco de guerra.
+stats|baleia-de-enseada|22|24|3|2|4|5|4|120|8|6|28|30|22|285
+drop|baleia-de-enseada|osso-polido|5|90|upgrade|3|Baleia de enseada, enseada funda e rota de navios, Mythralis (Pacto Humano)
+drop|baleia-de-enseada|perola-bruta|2|45|upgrade|25|Baleia de enseada, enseada funda e rota de navios, Mythralis (Pacto Humano)
+drop|baleia-de-enseada|alga-marinha|4|60|consumo|2|Baleia de enseada, enseada funda e rota de navios, Mythralis (Pacto Humano)
+especie|grifo-de-torre|Grifo de torre|kingdom.mythralis|torre real e penhasco de costa|51-60|55|alado|predador|muito-alto|solitário, territorial, veloz|Grifo que nidifica nas torres costeiras e caça gado, cavalo e, na falta, mensageiro. As três coroas disputam o brasão dele e nenhuma disputa o ninho.
+stats|grifo-de-torre|17|10|14|14|3|2|4|50|6|3|23|16|22|285
+drop|grifo-de-torre|pena-longa|5|90|upgrade|4|Grifo de torre, torre real e penhasco de costa, Mythralis (Pacto Humano)
+drop|grifo-de-torre|garra-curva|4|80|upgrade|8|Grifo de torre, torre real e penhasco de costa, Mythralis (Pacto Humano)
+especie|ogro-de-ponte-de-meiovau|Ogro de ponte de Meiovau|kingdom.mythralis|ponte de cidade livre e margem|51-60|55|humanoide|astuto|muito-alto|territorial, astuto|Gigante que mora sob uma ponte de Meiovau e cobra pedágio em comida e notícia, com tabela própria e recibo desenhado. A Mesa finge que não sabe; a cidade inteira sabe.
+stats|ogro-de-ponte-de-meiovau|11|10|13|10|13|4|3|50|26|5|17|16|22|285
+drop|ogro-de-ponte-de-meiovau|osso-polido|4|85|upgrade|3|Ogro de ponte de Meiovau, ponte de cidade livre e margem, Mythralis (Pacto Humano)
+drop|ogro-de-ponte-de-meiovau|reliquia-falsa|2|45|venda|2|Ogro de ponte de Meiovau, ponte de cidade livre e margem, Mythralis (Pacto Humano)
+drop|ogro-de-ponte-de-meiovau|couro-curtido|4|75|upgrade|8|Ogro de ponte de Meiovau, ponte de cidade livre e margem, Mythralis (Pacto Humano)
+especie|serpente-de-rio-real|Serpente de rio real|kingdom.mythralis|rio largo e comporta maior|61-70|65|aquatico|arcano|lendario|arcana, territorial, emboscada|Serpente fluvial que guarda a comporta maior e sobe o rio nas cheias, levando cerca, barco e ponte baixa. Engenheiros das coroas projetam em volta dela.
+stats|serpente-de-rio-real|10|12|10|9|25|5|3|60|50|6|17|19|26|397
+drop|serpente-de-rio-real|escama-bruta|6|90|upgrade|6|Serpente de rio real, rio largo e comporta maior, Mythralis (Pacto Humano)
+drop|serpente-de-rio-real|essencia-arcana|3|70|upgrade|15|Serpente de rio real, rio largo e comporta maior, Mythralis (Pacto Humano)
+drop|serpente-de-rio-real|perola-bruta|3|60|upgrade|25|Serpente de rio real, rio largo e comporta maior, Mythralis (Pacto Humano)
+especie|touro-de-tres-coroas|Touro das três coroas|kingdom.mythralis|pasto disputado e fronteira interna|61-70|65|quadrupede|astuto|lendario|territorial, colossal, astuto|Touro colossal que pasta exatamente na fronteira das três coroas e muda de lado conforme a estação, para desespero dos fiscais. Matá-lo seria ato de guerra; ninguém sabe de quem.
+stats|touro-de-tres-coroas|13|12|15|12|15|4|3|60|30|5|20|19|26|397
+drop|touro-de-tres-coroas|chifre-oco|5|90|upgrade|10|Touro das três coroas, pasto disputado e fronteira interna, Mythralis (Pacto Humano)
+drop|touro-de-tres-coroas|osso-polido|5|85|upgrade|3|Touro das três coroas, pasto disputado e fronteira interna, Mythralis (Pacto Humano)
+drop|touro-de-tres-coroas|gema-pv-2|1|50|upgrade|120|Touro das três coroas, pasto disputado e fronteira interna, Mythralis (Pacto Humano)
+especie|falcao-real-de-vento|Falcão real do Vento|kingdom.mythralis|torre alta e céu de costa|61-70|65|alado|veloz|lendario|solitário, veloz, territorial|Falcão maior que um homem que a coroa do Vento chama de seu e que caça pombo, garça e drone de guerra alheio sobre a costa. A pena dele só se pega caída ou com guerra.
+stats|falcao-real-de-vento|15|9|15|27|1|3|4|45|2|4|22|16|26|397
+drop|falcao-real-de-vento|pena-longa|6|90|upgrade|4|Falcão real do Vento, torre alta e céu de costa, Mythralis (Pacto Humano)
+drop|falcao-real-de-vento|pedra-vento|3|70|upgrade|30|Falcão real do Vento, torre alta e céu de costa, Mythralis (Pacto Humano)
+drop|falcao-real-de-vento|gema-velocidade-2|2|55|upgrade|120|Falcão real do Vento, torre alta e céu de costa, Mythralis (Pacto Humano)
+especie|kraken-de-recife|Kraken de recife|kingdom.mythralis|recife fundo e rota de navios|71-80|75|aquatico|colossal|lendario|emboscada, colossal, territorial|Polvo colossal dos recifes fundos que abraça casco de navio como quem abraça barril. Rotas de navegação de Mythralis têm um desvio caro por causa dele.
+stats|kraken-de-recife|29|32|3|3|5|7|5|160|10|8|37|40|30|458
+drop|kraken-de-recife|perola-bruta|4|85|upgrade|25|Kraken de recife, recife fundo e rota de navios, Mythralis (Pacto Humano)
+drop|kraken-de-recife|glandula-venenosa|5|75|refino|6|Kraken de recife, recife fundo e rota de navios, Mythralis (Pacto Humano)
+drop|kraken-de-recife|reliquia-autentica|1|50|venda|45|Kraken de recife, recife fundo e rota de navios, Mythralis (Pacto Humano)
+especie|leao-de-planicie-real|Leão de planície real|kingdom.mythralis|planície e reserva de caça real|71-80|75|quadrupede|predador|lendario|bando, territorial|Leão de juba escura da reserva real que aprendeu a caçar fora dela, entre fazendas e estradas. As três coroas pagam recompensa e negam o problema na mesma frase.
+stats|leao-de-planicie-real|22|13|19|19|3|3|5|65|6|4|30|21|30|458
+drop|leao-de-planicie-real|couro-curtido|7|90|upgrade|8|Leão de planície real, planície e reserva de caça real, Mythralis (Pacto Humano)
+drop|leao-de-planicie-real|dente-serrilhado|5|85|upgrade|7|Leão de planície real, planície e reserva de caça real, Mythralis (Pacto Humano)
+drop|leao-de-planicie-real|garra-curva|4|80|upgrade|8|Leão de planície real, planície e reserva de caça real, Mythralis (Pacto Humano)
+especie|dragao-menor-de-costa|Dragão menor de costa|kingdom.mythralis|penhasco e farol abandonado|71-80|75|alado|arcano|lendario|solitário, arcano, territorial|Dragão jovem de escamas claras que tomou um farol abandonado e cobra, em peixe e ouro, o direito de passar pela costa dele. Navegantes pagam e chamam de imposto.
+stats|dragao-menor-de-costa|12|13|12|10|29|5|3|65|58|6|20|21|30|458
+drop|dragao-menor-de-costa|escama-bruta|7|90|upgrade|6|Dragão menor de costa, penhasco e farol abandonado, Mythralis (Pacto Humano)
+drop|dragao-menor-de-costa|essencia-arcana|4|80|upgrade|15|Dragão menor de costa, penhasco e farol abandonado, Mythralis (Pacto Humano)
+drop|dragao-menor-de-costa|gema-ataque-2|2|60|upgrade|120|Dragão menor de costa, penhasco e farol abandonado, Mythralis (Pacto Humano)
+especie|guardiao-da-barra-menor|Guardião da barra menor|kingdom.mythralis|barra secundária e farol|81-90|85|aquatico|couracado|lendario|territorial, couraçado, arcano|Besta couraçada que dorme atravessada na barra secundária e só acorda com sino de farol ou casco batendo. Porto que a expulsa ganha canal e perde a defesa natural.
+stats|guardiao-da-barra-menor|19|37|6|4|6|13|9|185|12|14|28|46|34|517
+drop|guardiao-da-barra-menor|casco-placa|7|90|upgrade|12|Guardião da barra menor, barra secundária e farol, Mythralis (Pacto Humano)
+drop|guardiao-da-barra-menor|perola-bruta|4|75|upgrade|25|Guardião da barra menor, barra secundária e farol, Mythralis (Pacto Humano)
+drop|guardiao-da-barra-menor|gema-defesa-3|1|50|upgrade|360|Guardião da barra menor, barra secundária e farol, Mythralis (Pacto Humano)
+especie|cavalo-de-tempestade|Cavalo de tempestade|kingdom.mythralis|planície alta e frente de tempestade|81-90|85|quadrupede|veloz|lendario|veloz, arcano, errante|Cavalo de crina elétrica que corre na frente das tempestades da planície e relincha trovão. Quem o monta uma vez nunca mais aceita cavalo comum.
+stats|cavalo-de-tempestade|19|11|19|34|2|4|5|55|4|5|28|20|34|517
+drop|cavalo-de-tempestade|pedra-raio|4|85|upgrade|30|Cavalo de tempestade, planície alta e frente de tempestade, Mythralis (Pacto Humano)
+drop|cavalo-de-tempestade|couro-curtido|6|85|upgrade|8|Cavalo de tempestade, planície alta e frente de tempestade, Mythralis (Pacto Humano)
+drop|cavalo-de-tempestade|gema-velocidade-3|1|55|upgrade|360|Cavalo de tempestade, planície alta e frente de tempestade, Mythralis (Pacto Humano)
+especie|rainha-dos-celeiros|Rainha dos celeiros|kingdom.mythralis|celeiro maior e rede de esgotos|81-90|85|quadrupede|astuto|lendario|enxame, astuta, noturna|Rata colossal que comanda os enxames dos celeiros e esgotos das cidades do Trigal como um reino paralelo. Envenenar o celeiro inteiro já foi tentado; ela continua.
+stats|rainha-dos-celeiros|17|15|19|15|19|5|4|75|38|6|26|24|34|517
+drop|rainha-dos-celeiros|couro-curtido|6|90|upgrade|8|Rainha dos celeiros, celeiro maior e rede de esgotos, Mythralis (Pacto Humano)
+drop|rainha-dos-celeiros|dente-serrilhado|5|80|upgrade|7|Rainha dos celeiros, celeiro maior e rede de esgotos, Mythralis (Pacto Humano)
+drop|rainha-dos-celeiros|essencia-arcana|3|65|upgrade|15|Rainha dos celeiros, celeiro maior e rede de esgotos, Mythralis (Pacto Humano)
+especie|guardiao-da-barra|Guardião da barra|kingdom.mythralis|barra e farol|91-99|95|aquatico|colossal|lendario|territorial, colossal, arcano|A besta antiga da barra principal, maior que o maior navio, que dorme sob o farol e acorda nas invasões e nas tempestades grandes. Mythralis não a caça; Mythralis agradece.
+stats|guardiao-da-barra|36|40|4|4|6|8|6|200|12|9|46|50|38|574
+drop|guardiao-da-barra|perola-bruta|6|90|upgrade|25|Guardião da barra, barra e farol, Mythralis (Pacto Humano)
+drop|guardiao-da-barra|casco-placa|8|90|upgrade|12|Guardião da barra, barra e farol, Mythralis (Pacto Humano)
+drop|guardiao-da-barra|gema-defesa-3|1|60|upgrade|360|Guardião da barra, barra e farol, Mythralis (Pacto Humano)
+especie|dragao-de-alvamar|Dragão de Alvamar|kingdom.mythralis|costa funda e torre de mar|91-99|95|alado|arcano|mitico|solitário, arcano, territorial|Dragão marinho de asas largas que guarda a costa funda de Alvamar e cobra tributo de frota em ouro e silêncio. A coroa do Cais mantém uma conta só para ele.
+stats|dragao-de-alvamar|15|17|15|12|35|6|4|85|70|7|25|27|38|664
+drop|dragao-de-alvamar|escama-bruta|8|90|upgrade|6|Dragão de Alvamar, costa funda e torre de mar, Mythralis (Pacto Humano)
+drop|dragao-de-alvamar|essencia-arcana|6|85|upgrade|15|Dragão de Alvamar, costa funda e torre de mar, Mythralis (Pacto Humano)
+drop|dragao-de-alvamar|gema-ataque-3|1|60|upgrade|360|Dragão de Alvamar, costa funda e torre de mar, Mythralis (Pacto Humano)
+especie|coracao-do-rio-largo|Coração do rio largo|kingdom.mythralis|fundo do rio largo e comporta primordial|91-99|95|aquatico|colossal|mitico|imóvel, arcano, colossal|Núcleo vivo sob a comporta primordial que regula cheia, vazante e peixe do rio largo inteiro. As três coroas brigam por tudo, menos por não mexer com ele.
+stats|coracao-do-rio-largo|36|40|4|4|6|8|6|200|12|9|46|50|38|664
+drop|coracao-do-rio-largo|essencia-arcana|8|90|upgrade|15|Coração do rio largo, fundo do rio largo e comporta primordial, Mythralis (Pacto Humano)
+drop|coracao-do-rio-largo|gema-pv-3|1|60|upgrade|360|Coração do rio largo, fundo do rio largo e comporta primordial, Mythralis (Pacto Humano)
+drop|coracao-do-rio-largo|perola-bruta|5|80|upgrade|25|Coração do rio largo, fundo do rio largo e comporta primordial, Mythralis (Pacto Humano)
+
+# --- Índice de materiais: onde vive quem dropa (para o senhor das missões) ---
+material|alga-marinha|consumo|Mythralis (Pacto Humano)|51-60|Baleia de enseada (enseada funda e rota de navios, Mythralis (Pacto Humano), 51-60)
+material|barra-de-ferro|refino|Coroas de Pedra|31-40|Guardião de forja morta (forja abandonada e ruína subterrânea, Coroas de Pedra, 31-40)
+material|carne-fresca|consumo|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20,21-30,31-40,41-50|Javali da mata (mata e horta do entorno, Aeltharyn, 1-10); Cervo das copas (bosque alto e clareira, Aeltharyn, 11-20); Urso de musgo (mata antiga e caverna de raiz, Aeltharyn, 41-50); Urso da espinha (montanha e mina, Coroas de Pedra, 21-30); Jacaré de névoa (canal e margem de charco, Véu dos Malditos, 21-30); Javali do gramal (pasto e cerca, Vale Palancar (Marcas das Feras), 1-10); Lebre de marca (planalto e capim alto, Vale Palancar (Marcas das Feras), 1-10); Touro bravo de clã (pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras), 11-20); Fera do rebanho (pasto alto, Vale Palancar (Marcas das Feras), 31-40); Búfalo de rio (várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras), 41-50); Javali de trigal (trigal e vala de irrigação, Mythralis (Pacto Humano), 21-30)
+material|casco-placa|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,21-30,31-40,41-50,51-60,61-70,71-80,81-90,91-99|Caranguejo de âmbar (costa de âmbar e poça de maré, Aeltharyn, 31-40); Guardião das Ilhas de Salgueiro (ilha e canal estreito, Aeltharyn, 61-70); Escorpião de galeria (caverna funda e poço de mina, Coroas de Pedra, 21-30); Colosso do vau (vau e passagem, Coroas de Pedra, 41-50); Besta do charco menor (charco fechado e margem sem mapa, Véu dos Malditos, 51-60); Colosso de lodo (charco sem fundo e estrada morta, Véu dos Malditos, 71-80); Rinoceronte de sal (ermo de sal e lagoa salgada, Vale Palancar (Marcas das Feras), 31-40); Escorpião de ermo (ermo de sal e pedra quente, Vale Palancar (Marcas das Feras), 41-50); Rinoceronte de pedra viva (planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras), 71-80); Colosso de sal (ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras), 81-90); Caranguejo de molhe (molhe e poça de porto, Mythralis (Pacto Humano), 1-10); Guardião da barra menor (barra secundária e farol, Mythralis (Pacto Humano), 81-90); Guardião da barra (barra e farol, Mythralis (Pacto Humano), 91-99)
+material|chifre-oco|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20,21-30,31-40,41-50,51-60,61-70,71-80,91-99|Cervo das copas (bosque alto e clareira, Aeltharyn, 11-20); Cervo-rei de galha viva (bosque alto e santuário verde, Aeltharyn, 61-70); Cabra da pedra (encosta e passo, Coroas de Pedra, 1-10); Cabra-rei menor (pico baixo e encosta íngreme, Coroas de Pedra, 21-30); Fera de avalanche (encosta nevada e passo alto, Coroas de Pedra, 71-80); Besta do charco menor (charco fechado e margem sem mapa, Véu dos Malditos, 51-60); Besta antiga do charco (charco primordial sem nome, Véu dos Malditos, 91-99); Touro bravo de clã (pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras), 11-20); Rinoceronte de sal (ermo de sal e lagoa salgada, Vale Palancar (Marcas das Feras), 31-40); Búfalo de rio (várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras), 41-50); Touro ancestral de clã (pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras), 61-70); Rinoceronte de pedra viva (planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras), 71-80); Colosso dos pastos (pasto e vau, Vale Palancar (Marcas das Feras), 91-99); Touro de Campoalvo (pasto real e feira de gado, Mythralis (Pacto Humano), 31-40); Touro das três coroas (pasto disputado e fronteira interna, Mythralis (Pacto Humano), 61-70)
+material|cogumelo-ardente|refino|Aeltharyn|11-20|Sapo de lanterna (charco de mata e margem, Aeltharyn, 11-20)
+material|cogumelo-raro|consumo|Aeltharyn|41-50|Urso de musgo (mata antiga e caverna de raiz, Aeltharyn, 41-50)
+material|couro-cru|refino|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20|Javali da mata (mata e horta do entorno, Aeltharyn, 1-10); Raposa do Rio Lúmen (margem de rio e junco, Aeltharyn, 1-10); Lobo cinzento (estrada e bosque, Aeltharyn, 11-20); Cabra da pedra (encosta e passo, Coroas de Pedra, 1-10); Rato de mina (mina e túnel abandonado, Coroas de Pedra, 1-10); Lince das coroas (encosta arborizada e desfiladeiro, Coroas de Pedra, 11-20); Rato de charco (charco raso e vala, Véu dos Malditos, 1-10); Fera do pântano (pântano e margem escura, Véu dos Malditos, 11-20); Lobo de charco (charco e estrada de tábuas, Véu dos Malditos, 11-20); Javali do gramal (pasto e cerca, Vale Palancar (Marcas das Feras), 1-10); Lebre de marca (planalto e capim alto, Vale Palancar (Marcas das Feras), 1-10); Lobo das marcas (planalto e pasto alto, Vale Palancar (Marcas das Feras), 11-20); Fera do cais (cais e armazém, Mythralis (Pacto Humano), 1-10); Rato de celeiro (celeiro e moinho, Mythralis (Pacto Humano), 1-10); Lobo de planície (planície de trigo e estrada, Mythralis (Pacto Humano), 11-20)
+material|couro-curtido|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|11-20,21-30,31-40,41-50,51-60,61-70,71-80,81-90,91-99|Fera da estrada (estrada de acesso e ponte, Aeltharyn, 21-30); Onça de folha (mata fechada e galho alto, Aeltharyn, 31-40); Urso de musgo (mata antiga e caverna de raiz, Aeltharyn, 41-50); Tigre de chuva (mata de encosta e cachoeira, Aeltharyn, 51-60); Lobo de seiva negra (mata funda e estrada abandonada, Aeltharyn, 71-80); Onça de eclipse (mata fechada e noite sem lua, Aeltharyn, 81-90); Urso da espinha (montanha e mina, Coroas de Pedra, 21-30); Cabra-rei menor (pico baixo e encosta íngreme, Coroas de Pedra, 21-30); Lobo de neve eterna (pico nevado e geleira, Coroas de Pedra, 51-60); Troll de ponte de pedra (ponte de montanha e desfiladeiro, Coroas de Pedra, 61-70); Fera de avalanche (encosta nevada e passo alto, Coroas de Pedra, 71-80); Cavalo afogado (vau de charco e estrada alagada, Véu dos Malditos, 21-30); Matilha da névoa (orla e névoa, Véu dos Malditos, 31-40); Ogro de charco (ilha de charco e cabana afundada, Véu dos Malditos, 41-50); Matilha do rei morto (campo de provação e estrada real morta, Véu dos Malditos, 71-80); Touro bravo de clã (pasto de clã e cerca de pedra, Vale Palancar (Marcas das Feras), 11-20); Hiena de planalto (savana e carcaça, Vale Palancar (Marcas das Feras), 21-30); Cavalo selvagem do Argente (margem do Rio Argente e gramal, Vale Palancar (Marcas das Feras), 21-30); Fera do rebanho (pasto alto, Vale Palancar (Marcas das Feras), 31-40); Leão de gramal (savana aberta e sombra rara, Vale Palancar (Marcas das Feras), 41-50); Búfalo de rio (várzea do Argente e lamaçal, Vale Palancar (Marcas das Feras), 41-50); Elefante de marca (savana e mata de galeria, Vale Palancar (Marcas das Feras), 51-60); Guepardo de vento (planalto aberto e estrada reta, Vale Palancar (Marcas das Feras), 51-60); Hiena rainha (savana e toca de clã morto, Vale Palancar (Marcas das Feras), 61-70); Leão de eclipse de gramal (savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras), 71-80); Elefante-rei de marca (savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras), 81-90); Mãe das marcas (planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras), 91-99); Javali de trigal (trigal e vala de irrigação, Mythralis (Pacto Humano), 21-30); Touro de Campoalvo (pasto real e feira de gado, Mythralis (Pacto Humano), 31-40); Cavalo de vento (planície alta e estrada do Vento, Mythralis (Pacto Humano), 41-50); Ogro de ponte de Meiovau (ponte de cidade livre e margem, Mythralis (Pacto Humano), 51-60); Leão de planície real (planície e reserva de caça real, Mythralis (Pacto Humano), 71-80); Cavalo de tempestade (planície alta e frente de tempestade, Mythralis (Pacto Humano), 81-90); Rainha dos celeiros (celeiro maior e rede de esgotos, Mythralis (Pacto Humano), 81-90)
+material|cristal-bruto|upgrade|Coroas de Pedra|31-40,41-50,51-60,71-80,81-90,91-99|Verme de veio (veio de cristal e galeria funda, Coroas de Pedra, 31-40); Serpente de vidro (encosta da Espinha de Vidro, Coroas de Pedra, 41-50); Golem de veio (mina funda e veio de gema, Coroas de Pedra, 51-60); Dragão menor de cristal (caverna de cristal e veio fundo, Coroas de Pedra, 71-80); Senhor do veio fundo (mina primordial e salão de gema, Coroas de Pedra, 81-90); Montanha que anda (cordilheira e vale deserto, Coroas de Pedra, 91-99)
+material|dente-serrilhado|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|11-20,21-30,41-50,51-60,61-70,71-80,81-90|Lobo cinzento (estrada e bosque, Aeltharyn, 11-20); Tigre de chuva (mata de encosta e cachoeira, Aeltharyn, 51-60); Lobo de seiva negra (mata funda e estrada abandonada, Aeltharyn, 71-80); Lobo de neve eterna (pico nevado e geleira, Coroas de Pedra, 51-60); Lobo de charco (charco e estrada de tábuas, Véu dos Malditos, 11-20); Jacaré de névoa (canal e margem de charco, Véu dos Malditos, 21-30); Matilha do rei morto (campo de provação e estrada real morta, Véu dos Malditos, 71-80); Lobo das marcas (planalto e pasto alto, Vale Palancar (Marcas das Feras), 11-20); Leão de gramal (savana aberta e sombra rara, Vale Palancar (Marcas das Feras), 41-50); Hiena rainha (savana e toca de clã morto, Vale Palancar (Marcas das Feras), 61-70); Leão de eclipse de gramal (savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras), 71-80); Lobo de planície (planície de trigo e estrada, Mythralis (Pacto Humano), 11-20); Javali de trigal (trigal e vala de irrigação, Mythralis (Pacto Humano), 21-30); Tubarão de barra (barra de porto e canal de navios, Mythralis (Pacto Humano), 41-50); Leão de planície real (planície e reserva de caça real, Mythralis (Pacto Humano), 71-80); Rainha dos celeiros (celeiro maior e rede de esgotos, Mythralis (Pacto Humano), 81-90)
+material|erva-curativa|refino|Aeltharyn; Véu dos Malditos|1-10,21-30,51-60,61-70|Raiz andante (mata funda e ruína verde, Aeltharyn, 21-30); Árvore vigia (clareira sagrada e ruína, Aeltharyn, 51-60); Cervo-rei de galha viva (bosque alto e santuário verde, Aeltharyn, 61-70); Sanguessuga de véu (água parada e margem, Véu dos Malditos, 1-10)
+material|escama-bruta|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|11-20,21-30,31-40,41-50,51-60,61-70,71-80,81-90,91-99|Serpente de cipó (copa e ponte de corda, Aeltharyn, 41-50); Serpente do Rio das Três Vozes (rio largo e corredeira, Aeltharyn, 81-90); Dragão de seiva (copa primordial e torre verde, Aeltharyn, 91-99); Serpente de vidro (encosta da Espinha de Vidro, Coroas de Pedra, 41-50); Salamandra de brasa (Dentes de Brasa e veio quente, Coroas de Pedra, 51-60); Wyvern de cinza (pico vulcânico e encosta de cinza, Coroas de Pedra, 61-70); Dragão menor de cristal (caverna de cristal e veio fundo, Coroas de Pedra, 71-80); Serpente de magma (fenda vulcânica e rio de lava, Coroas de Pedra, 81-90); Dragão dos picos (pico sem nome, Coroas de Pedra, 91-99); Jacaré de névoa (canal e margem de charco, Véu dos Malditos, 21-30); Serpente de lodo (charco fundo e canal morto, Véu dos Malditos, 41-50); Hidra de charco (lagoa funda e canal antigo, Véu dos Malditos, 61-70); Serpente de neblina viva (neblina fechada e vale do Véu, Véu dos Malditos, 71-80); Dragão de charco (lagoa primordial e ruína afundada, Véu dos Malditos, 81-90); Serpente de capim (capim alto e toca, Vale Palancar (Marcas das Feras), 11-20); Serpente-rei de capim (capim alto e ruína de marco, Vale Palancar (Marcas das Feras), 51-60); Serpente do Rio Argente (rio largo e vau de caravana, Vale Palancar (Marcas das Feras), 71-80); Gull de escamas de sal (costa, cais e telhado de porto, Mythralis (Pacto Humano), 11-20); Bagre de rio largo (rio largo e comporta, Mythralis (Pacto Humano), 11-20); Serpente de vala (vala de irrigação e margem, Mythralis (Pacto Humano), 21-30); Serpente da enseada (enseada e recife, Mythralis (Pacto Humano), 31-40); Tubarão de barra (barra de porto e canal de navios, Mythralis (Pacto Humano), 41-50); Serpente de rio real (rio largo e comporta maior, Mythralis (Pacto Humano), 61-70); Dragão menor de costa (penhasco e farol abandonado, Mythralis (Pacto Humano), 71-80); Dragão de Alvamar (costa funda e torre de mar, Mythralis (Pacto Humano), 91-99)
+material|essencia-arcana|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|11-20,21-30,31-40,41-50,51-60,61-70,71-80,81-90,91-99|Coruja de memória (jardim e copa antiga, Aeltharyn, 31-40); Espírito de foz (foz de rio e mangue, Aeltharyn, 41-50); Árvore vigia (clareira sagrada e ruína, Aeltharyn, 51-60); Cervo-rei de galha viva (bosque alto e santuário verde, Aeltharyn, 61-70); Lobo de seiva negra (mata funda e estrada abandonada, Aeltharyn, 71-80); Mãe das raízes (mata primordial e ruína funda, Aeltharyn, 71-80); Serpente do Rio das Três Vozes (rio largo e corredeira, Aeltharyn, 81-90); Fera ancestral (mata funda, Aeltharyn, 91-99); Dragão de seiva (copa primordial e torre verde, Aeltharyn, 91-99); Coração da bacia (centro da bacia florestal, Aeltharyn, 91-99); Guardião de forja morta (forja abandonada e ruína subterrânea, Coroas de Pedra, 31-40); Morcego-rei de caverna (caverna grande e salão subterrâneo, Coroas de Pedra, 41-50); Rainha das galerias (cidade subterrânea abandonada, Coroas de Pedra, 61-70); Dragão dos picos (pico sem nome, Coroas de Pedra, 91-99); Coração de brasa (câmara vulcânica funda, Coroas de Pedra, 91-99); Bruxa de junco (junco alto e ilha de charco, Véu dos Malditos, 11-20); Mariposa de luto (cemitério e casa abandonada, Véu dos Malditos, 21-30); Matilha da névoa (orla e névoa, Véu dos Malditos, 31-40); Noiva de véu (ponte de charco e capela em ruína, Véu dos Malditos, 31-40); Coruja de cemitério (cemitério e torre morta, Véu dos Malditos, 41-50); Padre afogado (capela alagada e cemitério de água, Véu dos Malditos, 51-60); Rei dos afogados (cidade afundada e palácio de lodo, Véu dos Malditos, 61-70); Serpente de neblina viva (neblina fechada e vale do Véu, Véu dos Malditos, 71-80); Matilha do rei morto (campo de provação e estrada real morta, Véu dos Malditos, 71-80); Mãe da neblina (centro do Véu e lagoa sem margem, Véu dos Malditos, 81-90); Véu que anda (neblina permanente e estrada perdida, Véu dos Malditos, 91-99); Coração afogado (fundo da lagoa primordial, Véu dos Malditos, 91-99); Serpente-rei de capim (capim alto e ruína de marco, Vale Palancar (Marcas das Feras), 51-60); Hiena rainha (savana e toca de clã morto, Vale Palancar (Marcas das Feras), 61-70); Serpente do Rio Argente (rio largo e vau de caravana, Vale Palancar (Marcas das Feras), 71-80); Mãe das marcas (planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras), 91-99); Coruja de Torreclara (torre e telhado de cidade, Mythralis (Pacto Humano), 31-40); Serpente de rio real (rio largo e comporta maior, Mythralis (Pacto Humano), 61-70); Dragão menor de costa (penhasco e farol abandonado, Mythralis (Pacto Humano), 71-80); Rainha dos celeiros (celeiro maior e rede de esgotos, Mythralis (Pacto Humano), 81-90); Dragão de Alvamar (costa funda e torre de mar, Mythralis (Pacto Humano), 91-99); Coração do rio largo (fundo do rio largo e comporta primordial, Mythralis (Pacto Humano), 91-99)
+material|fibra-vegetal|refino|Aeltharyn; Coroas de Pedra; Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20,21-30|Raiz andante (mata funda e ruína verde, Aeltharyn, 21-30); Morcego de sino (caverna e torre de sino, Coroas de Pedra, 1-10); Bruxa de junco (junco alto e ilha de charco, Véu dos Malditos, 11-20); Cavalo selvagem do Argente (margem do Rio Argente e gramal, Vale Palancar (Marcas das Feras), 21-30)
+material|fio-de-seda|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|21-30,41-50,51-60,61-70|Aranha tecedeira de copa (copa fechada e desfiladeiro verde, Aeltharyn, 61-70); Rainha das galerias (cidade subterrânea abandonada, Coroas de Pedra, 61-70); Mariposa de luto (cemitério e casa abandonada, Véu dos Malditos, 21-30); Aranha de água morta (lagoa parada e teia sobre o charco, Véu dos Malditos, 51-60); Aranha de toca (toca em barranco e estrada, Vale Palancar (Marcas das Feras), 21-30); Aranha de armazém (armazém de porto e porão de navio, Mythralis (Pacto Humano), 41-50)
+material|garra-curva|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras)|11-20,31-40,41-50,51-60,71-80,81-90|Onça de folha (mata fechada e galho alto, Aeltharyn, 31-40); Onça de eclipse (mata fechada e noite sem lua, Aeltharyn, 81-90); Lince das coroas (encosta arborizada e desfiladeiro, Coroas de Pedra, 11-20); Toupeira de ferro (galeria de mina e veio, Coroas de Pedra, 11-20); Grifo de penhasco (penhasco e ninho alto, Coroas de Pedra, 31-40); Águia ancestral das Coroas (pico mais alto e ninho de pedra, Coroas de Pedra, 81-90); Fera do rebanho (pasto alto, Vale Palancar (Marcas das Feras), 31-40); Falcão de clã (penhasco de planalto e torre de marco, Vale Palancar (Marcas das Feras), 31-40); Leão de gramal (savana aberta e sombra rara, Vale Palancar (Marcas das Feras), 41-50); Guepardo de vento (planalto aberto e estrada reta, Vale Palancar (Marcas das Feras), 51-60); Grifo de torre (torre real e penhasco de costa, Mythralis (Pacto Humano), 51-60); Leão de planície real (planície e reserva de caça real, Mythralis (Pacto Humano), 71-80)
+material|gema-ataque-1|upgrade|Coroas de Pedra|31-40|Verme de veio (veio de cristal e galeria funda, Coroas de Pedra, 31-40)
+material|gema-ataque-2|upgrade|Coroas de Pedra; Mythralis (Pacto Humano)|71-80,81-90|Dragão menor de cristal (caverna de cristal e veio fundo, Coroas de Pedra, 71-80); Senhor do veio fundo (mina primordial e salão de gema, Coroas de Pedra, 81-90); Dragão menor de costa (penhasco e farol abandonado, Mythralis (Pacto Humano), 71-80)
+material|gema-ataque-3|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|81-90,91-99|Fera ancestral (mata funda, Aeltharyn, 91-99); Serpente de magma (fenda vulcânica e rio de lava, Coroas de Pedra, 81-90); Dragão dos picos (pico sem nome, Coroas de Pedra, 91-99); Coração de brasa (câmara vulcânica funda, Coroas de Pedra, 91-99); Dragão de charco (lagoa primordial e ruína afundada, Véu dos Malditos, 81-90); Besta antiga do charco (charco primordial sem nome, Véu dos Malditos, 91-99); Mãe das marcas (planalto primordial e terreiro-maior antigo, Vale Palancar (Marcas das Feras), 91-99); Dragão de Alvamar (costa funda e torre de mar, Mythralis (Pacto Humano), 91-99)
+material|gema-defesa-2|upgrade|Aeltharyn; Coroas de Pedra; Vale Palancar (Marcas das Feras); Véu dos Malditos|51-60,61-70,71-80|Mãe das raízes (mata primordial e ruína funda, Aeltharyn, 71-80); Golem de veio (mina funda e veio de gema, Coroas de Pedra, 51-60); Hidra de charco (lagoa funda e canal antigo, Véu dos Malditos, 61-70); Rinoceronte de pedra viva (planalto rochoso e desfiladeiro, Vale Palancar (Marcas das Feras), 71-80)
+material|gema-defesa-3|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|81-90,91-99|Dragão de seiva (copa primordial e torre verde, Aeltharyn, 91-99); Senhor do veio fundo (mina primordial e salão de gema, Coroas de Pedra, 81-90); Guardião de túmulo (cemitério e campo de provação, Véu dos Malditos, 81-90); Colosso de sal (ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras), 81-90); Guardião da barra menor (barra secundária e farol, Mythralis (Pacto Humano), 81-90); Guardião da barra (barra e farol, Mythralis (Pacto Humano), 91-99)
+material|gema-pv-2|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|61-70,71-80,81-90|Colosso de casca (floresta antiga e estrada real, Aeltharyn, 81-90); Gigante de geleira (geleira e vale alto, Coroas de Pedra, 71-80); Colosso de lodo (charco sem fundo e estrada morta, Véu dos Malditos, 71-80); Touro ancestral de clã (pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras), 61-70); Touro das três coroas (pasto disputado e fronteira interna, Mythralis (Pacto Humano), 61-70)
+material|gema-pv-3|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|81-90,91-99|Coração da bacia (centro da bacia florestal, Aeltharyn, 91-99); Montanha que anda (cordilheira e vale deserto, Coroas de Pedra, 91-99); Coração afogado (fundo da lagoa primordial, Véu dos Malditos, 91-99); Elefante-rei de marca (savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras), 81-90); Colosso dos pastos (pasto e vau, Vale Palancar (Marcas das Feras), 91-99); Coração do rio largo (fundo do rio largo e comporta primordial, Mythralis (Pacto Humano), 91-99)
+material|gema-velocidade-2|upgrade|Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|41-50,51-60,61-70|Rainha das galerias (cidade subterrânea abandonada, Coroas de Pedra, 61-70); Rei dos afogados (cidade afundada e palácio de lodo, Véu dos Malditos, 61-70); Guepardo de vento (planalto aberto e estrada reta, Vale Palancar (Marcas das Feras), 51-60); Cavalo de vento (planície alta e estrada do Vento, Mythralis (Pacto Humano), 41-50); Falcão real do Vento (torre alta e céu de costa, Mythralis (Pacto Humano), 61-70)
+material|gema-velocidade-3|upgrade|Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|81-90,91-99|Mãe da neblina (centro do Véu e lagoa sem margem, Véu dos Malditos, 81-90); Véu que anda (neblina permanente e estrada perdida, Véu dos Malditos, 91-99); Falcão de tempestade seca (céu de planalto e frente de seca, Vale Palancar (Marcas das Feras), 81-90); Vento que caça (planalto aberto e noite de seca, Vale Palancar (Marcas das Feras), 91-99); Cavalo de tempestade (planície alta e frente de tempestade, Mythralis (Pacto Humano), 81-90)
+material|glandula-venenosa|refino|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20,21-30,31-40,41-50,51-60,61-70,71-80,81-90|Vespas de seiva (tronco oco e pomar, Aeltharyn, 1-10); Sapo de lanterna (charco de mata e margem, Aeltharyn, 11-20); Fera da estrada (estrada de acesso e ponte, Aeltharyn, 21-30); Serpente de cipó (copa e ponte de corda, Aeltharyn, 41-50); Enguia do Lúmen (rio fundo e represa natural, Aeltharyn, 51-60); Aranha tecedeira de copa (copa fechada e desfiladeiro verde, Aeltharyn, 61-70); Serpente do Rio das Três Vozes (rio largo e corredeira, Aeltharyn, 81-90); Morcego de sino (caverna e torre de sino, Coroas de Pedra, 1-10); Escorpião de galeria (caverna funda e poço de mina, Coroas de Pedra, 21-30); Morcego-rei de caverna (caverna grande e salão subterrâneo, Coroas de Pedra, 41-50); Wyvern de cinza (pico vulcânico e encosta de cinza, Coroas de Pedra, 61-70); Sanguessuga de véu (água parada e margem, Véu dos Malditos, 1-10); Fera do pântano (pântano e margem escura, Véu dos Malditos, 11-20); Sapo-rei de charco (lagoa de charco e ruína alagada, Véu dos Malditos, 31-40); Serpente de lodo (charco fundo e canal morto, Véu dos Malditos, 41-50); Aranha de água morta (lagoa parada e teia sobre o charco, Véu dos Malditos, 51-60); Hidra de charco (lagoa funda e canal antigo, Véu dos Malditos, 61-70); Dragão de charco (lagoa primordial e ruína afundada, Véu dos Malditos, 81-90); Serpente de capim (capim alto e toca, Vale Palancar (Marcas das Feras), 11-20); Aranha de toca (toca em barranco e estrada, Vale Palancar (Marcas das Feras), 21-30); Escorpião de ermo (ermo de sal e pedra quente, Vale Palancar (Marcas das Feras), 41-50); Serpente de vala (vala de irrigação e margem, Mythralis (Pacto Humano), 21-30); Aranha de armazém (armazém de porto e porão de navio, Mythralis (Pacto Humano), 41-50); Kraken de recife (recife fundo e rota de navios, Mythralis (Pacto Humano), 71-80)
+material|graos|consumo|Mythralis (Pacto Humano)|1-10|Rato de celeiro (celeiro e moinho, Mythralis (Pacto Humano), 1-10)
+material|madeira-resistente|refino|Aeltharyn|21-30,51-60,71-80,81-90,91-99|Raiz andante (mata funda e ruína verde, Aeltharyn, 21-30); Árvore vigia (clareira sagrada e ruína, Aeltharyn, 51-60); Mãe das raízes (mata primordial e ruína funda, Aeltharyn, 71-80); Colosso de casca (floresta antiga e estrada real, Aeltharyn, 81-90); Coração da bacia (centro da bacia florestal, Aeltharyn, 91-99)
+material|mel|consumo|Aeltharyn|1-10|Vespas de seiva (tronco oco e pomar, Aeltharyn, 1-10)
+material|minerio-ferro|refino|Coroas de Pedra|11-20,51-60|Toupeira de ferro (galeria de mina e veio, Coroas de Pedra, 11-20); Golem de veio (mina funda e veio de gema, Coroas de Pedra, 51-60)
+material|osso-polido|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,21-30,41-50,51-60,61-70,71-80,81-90,91-99|Colosso de casca (floresta antiga e estrada real, Aeltharyn, 81-90); Fera ancestral (mata funda, Aeltharyn, 91-99); Colosso do vau (vau e passagem, Coroas de Pedra, 41-50); Wyvern de cinza (pico vulcânico e encosta de cinza, Coroas de Pedra, 61-70); Troll de ponte de pedra (ponte de montanha e desfiladeiro, Coroas de Pedra, 61-70); Gigante de geleira (geleira e vale alto, Coroas de Pedra, 71-80); Montanha que anda (cordilheira e vale deserto, Coroas de Pedra, 91-99); Cavalo afogado (vau de charco e estrada alagada, Véu dos Malditos, 21-30); Ogro de charco (ilha de charco e cabana afundada, Véu dos Malditos, 41-50); Besta do charco menor (charco fechado e margem sem mapa, Véu dos Malditos, 51-60); Colosso de lodo (charco sem fundo e estrada morta, Véu dos Malditos, 71-80); Guardião de túmulo (cemitério e campo de provação, Véu dos Malditos, 81-90); Besta antiga do charco (charco primordial sem nome, Véu dos Malditos, 91-99); Abutre de estrada (estrada de caravana e marco, Vale Palancar (Marcas das Feras), 1-10); Hiena de planalto (savana e carcaça, Vale Palancar (Marcas das Feras), 21-30); Elefante de marca (savana e mata de galeria, Vale Palancar (Marcas das Feras), 51-60); Touro ancestral de clã (pasto sagrado e terreiro antigo, Vale Palancar (Marcas das Feras), 61-70); Abutre-rei (penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras), 61-70); Elefante-rei de marca (savana primordial e cemitério de elefantes, Vale Palancar (Marcas das Feras), 81-90); Colosso de sal (ermo de sal e lagoa morta, Vale Palancar (Marcas das Feras), 81-90); Colosso dos pastos (pasto e vau, Vale Palancar (Marcas das Feras), 91-99); Baleia de enseada (enseada funda e rota de navios, Mythralis (Pacto Humano), 51-60); Ogro de ponte de Meiovau (ponte de cidade livre e margem, Mythralis (Pacto Humano), 51-60); Touro das três coroas (pasto disputado e fronteira interna, Mythralis (Pacto Humano), 61-70)
+material|pedra-fogo|upgrade|Coroas de Pedra|31-40,51-60,81-90,91-99|Guardião de forja morta (forja abandonada e ruína subterrânea, Coroas de Pedra, 31-40); Salamandra de brasa (Dentes de Brasa e veio quente, Coroas de Pedra, 51-60); Serpente de magma (fenda vulcânica e rio de lava, Coroas de Pedra, 81-90); Coração de brasa (câmara vulcânica funda, Coroas de Pedra, 91-99)
+material|pedra-gelo|upgrade|Coroas de Pedra|51-60,71-80|Lobo de neve eterna (pico nevado e geleira, Coroas de Pedra, 51-60); Gigante de geleira (geleira e vale alto, Coroas de Pedra, 71-80); Fera de avalanche (encosta nevada e passo alto, Coroas de Pedra, 71-80)
+material|pedra-raio|upgrade|Aeltharyn; Mythralis (Pacto Humano)|51-60,81-90|Enguia do Lúmen (rio fundo e represa natural, Aeltharyn, 51-60); Cavalo de tempestade (planície alta e frente de tempestade, Mythralis (Pacto Humano), 81-90)
+material|pedra-sombra|upgrade|Aeltharyn; Vale Palancar (Marcas das Feras); Véu dos Malditos|51-60,61-70,71-80,81-90,91-99|Onça de eclipse (mata fechada e noite sem lua, Aeltharyn, 81-90); Padre afogado (capela alagada e cemitério de água, Véu dos Malditos, 51-60); Corvo ancestral do Véu (torre morta e campo de batalha, Véu dos Malditos, 61-70); Mãe da neblina (centro do Véu e lagoa sem margem, Véu dos Malditos, 81-90); Véu que anda (neblina permanente e estrada perdida, Véu dos Malditos, 91-99); Leão de eclipse de gramal (savana funda e sombra de acácia antiga, Vale Palancar (Marcas das Feras), 71-80)
+material|pedra-vento|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|41-50,61-70,71-80,81-90,91-99|Espírito de foz (foz de rio e mangue, Aeltharyn, 41-50); Falcão de tempestade verde (costa e penhasco de mata, Aeltharyn, 71-80); Águia ancestral das Coroas (pico mais alto e ninho de pedra, Coroas de Pedra, 81-90); Serpente de neblina viva (neblina fechada e vale do Véu, Véu dos Malditos, 71-80); Falcão de tempestade seca (céu de planalto e frente de seca, Vale Palancar (Marcas das Feras), 81-90); Vento que caça (planalto aberto e noite de seca, Vale Palancar (Marcas das Feras), 91-99); Falcão real do Vento (torre alta e céu de costa, Mythralis (Pacto Humano), 61-70)
+material|peixe-fresco|consumo|Aeltharyn; Mythralis (Pacto Humano)|1-10,11-20,21-30|Raposa do Rio Lúmen (margem de rio e junco, Aeltharyn, 1-10); Garça cortadora (rio largo e várzea, Aeltharyn, 21-30); Fera do cais (cais e armazém, Mythralis (Pacto Humano), 1-10); Caranguejo de molhe (molhe e poça de porto, Mythralis (Pacto Humano), 1-10); Bagre de rio largo (rio largo e comporta, Mythralis (Pacto Humano), 11-20); Garça de canal (canal e comporta, Mythralis (Pacto Humano), 21-30)
+material|peixe-raro|consumo|Aeltharyn; Mythralis (Pacto Humano)|41-50,51-60|Enguia do Lúmen (rio fundo e represa natural, Aeltharyn, 51-60); Tubarão de barra (barra de porto e canal de navios, Mythralis (Pacto Humano), 41-50)
+material|pena-longa|upgrade|Aeltharyn; Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|1-10,11-20,21-30,31-40,41-50,51-60,61-70,71-80,81-90,91-99|Garça cortadora (rio largo e várzea, Aeltharyn, 21-30); Coruja de memória (jardim e copa antiga, Aeltharyn, 31-40); Falcão de tempestade verde (costa e penhasco de mata, Aeltharyn, 71-80); Águia de passo (passo de montanha e penhasco, Coroas de Pedra, 11-20); Grifo de penhasco (penhasco e ninho alto, Coroas de Pedra, 31-40); Águia ancestral das Coroas (pico mais alto e ninho de pedra, Coroas de Pedra, 81-90); Corvo de neblina (telhado e cemitério raso, Véu dos Malditos, 1-10); Coruja de cemitério (cemitério e torre morta, Véu dos Malditos, 41-50); Corvo ancestral do Véu (torre morta e campo de batalha, Véu dos Malditos, 61-70); Abutre de estrada (estrada de caravana e marco, Vale Palancar (Marcas das Feras), 1-10); Falcão de clã (penhasco de planalto e torre de marco, Vale Palancar (Marcas das Feras), 31-40); Abutre-rei (penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras), 61-70); Falcão de tempestade seca (céu de planalto e frente de seca, Vale Palancar (Marcas das Feras), 81-90); Vento que caça (planalto aberto e noite de seca, Vale Palancar (Marcas das Feras), 91-99); Gull de escamas de sal (costa, cais e telhado de porto, Mythralis (Pacto Humano), 11-20); Garça de canal (canal e comporta, Mythralis (Pacto Humano), 21-30); Coruja de Torreclara (torre e telhado de cidade, Mythralis (Pacto Humano), 31-40); Grifo de torre (torre real e penhasco de costa, Mythralis (Pacto Humano), 51-60); Falcão real do Vento (torre alta e céu de costa, Mythralis (Pacto Humano), 61-70)
+material|perola-bruta|upgrade|Aeltharyn; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras)|31-40,51-60,61-70,71-80,81-90,91-99|Caranguejo de âmbar (costa de âmbar e poça de maré, Aeltharyn, 31-40); Guardião das Ilhas de Salgueiro (ilha e canal estreito, Aeltharyn, 61-70); Serpente do Rio Argente (rio largo e vau de caravana, Vale Palancar (Marcas das Feras), 71-80); Serpente da enseada (enseada e recife, Mythralis (Pacto Humano), 31-40); Baleia de enseada (enseada funda e rota de navios, Mythralis (Pacto Humano), 51-60); Serpente de rio real (rio largo e comporta maior, Mythralis (Pacto Humano), 61-70); Kraken de recife (recife fundo e rota de navios, Mythralis (Pacto Humano), 71-80); Guardião da barra menor (barra secundária e farol, Mythralis (Pacto Humano), 81-90); Guardião da barra (barra e farol, Mythralis (Pacto Humano), 91-99); Coração do rio largo (fundo do rio largo e comporta primordial, Mythralis (Pacto Humano), 91-99)
+material|presa-viva|consumo|Coroas de Pedra; Véu dos Malditos|1-10|Rato de mina (mina e túnel abandonado, Coroas de Pedra, 1-10); Rato de charco (charco raso e vala, Véu dos Malditos, 1-10)
+material|reliquia-autentica|venda|Coroas de Pedra; Mythralis (Pacto Humano); Vale Palancar (Marcas das Feras); Véu dos Malditos|31-40,51-60,61-70,71-80,81-90,91-99|Troll de ponte de pedra (ponte de montanha e desfiladeiro, Coroas de Pedra, 61-70); Noiva de véu (ponte de charco e capela em ruína, Véu dos Malditos, 31-40); Padre afogado (capela alagada e cemitério de água, Véu dos Malditos, 51-60); Rei dos afogados (cidade afundada e palácio de lodo, Véu dos Malditos, 61-70); Corvo ancestral do Véu (torre morta e campo de batalha, Véu dos Malditos, 61-70); Guardião de túmulo (cemitério e campo de provação, Véu dos Malditos, 81-90); Coração afogado (fundo da lagoa primordial, Véu dos Malditos, 91-99); Abutre-rei (penhasco de savana e campo de batalha, Vale Palancar (Marcas das Feras), 61-70); Kraken de recife (recife fundo e rota de navios, Mythralis (Pacto Humano), 71-80)
+material|reliquia-falsa|venda|Coroas de Pedra; Mythralis (Pacto Humano); Véu dos Malditos|1-10,11-20,41-50,51-60|Águia de passo (passo de montanha e penhasco, Coroas de Pedra, 11-20); Corvo de neblina (telhado e cemitério raso, Véu dos Malditos, 1-10); Ogro de charco (ilha de charco e cabana afundada, Véu dos Malditos, 41-50); Ogro de ponte de Meiovau (ponte de cidade livre e margem, Mythralis (Pacto Humano), 51-60)
+material|veneno-de-lamina|upgrade|Vale Palancar (Marcas das Feras); Véu dos Malditos|31-40,51-60|Sapo-rei de charco (lagoa de charco e ruína alagada, Véu dos Malditos, 31-40); Serpente-rei de capim (capim alto e ruína de marco, Vale Palancar (Marcas das Feras), 51-60)

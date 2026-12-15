@@ -1,0 +1,139 @@
+# Caca, refino e aprimoramento - SISTEMA PADRAO de Mythralis (Alexandre, 2026-12-15)
+# Igual em TODAS as cidades: mesma mecanica/curva, muda so o recheio local
+# (especie da regiao, material do reino, quem contrata). NAO e autorado cidade a cidade.
+# Separacao: as 99 missoes de nivel de cada cidade sao UNICAS (secundarias-<cidade>.txt);
+# caca/refino/aprimoramento sao PADRAO parametrizado (este arquivo), gerados pelo motor.
+#
+# SENHOR DAS MISSOES (arquetipo padrao, nome/rosto local por cidade, funcao igual):
+# o jogador chega com receita de upgrade ("quero dar upgrade no meu set, preciso de
+# 50 gemas + 30 aco forte"), pergunta onde acha cada material, o senhor das missoes
+# sabe a fonte (mina/caca/coleta/mercado/outra regiao) e monta a missao do material
+# que falta, na escala do nivel. Progresso parcial fica registrado (faltam 12 de 30).
+# Conhecimento de mapa: area escura continua escura - ele indica a regiao e quem vende
+# o mapa/guia, nunca revela lugar que o personagem nao conhece.
+# Mini-LLM improvisa a conversa; o MOTOR guarda receita, fonte, progresso e recompensa.
+# Estado necessario (motor): receita_ativa, material_id, necessario, coletado,
+# fonte_conhecida (bool), mapa_conhecido (place_id ou null), missao_material_ativa,
+# contratos_caca_concluidos (especie -> vezes, dia), escassez (especie/regiao -> nivel).
+#
+# Formato das linhas: tipo|campo|...  (# = comentario; texto livre sem | nem quebra)
+
+# --- Parametros gerais ---
+parametro|xp_caca_fracao_custo_nivel|0.35
+parametro|xp_missao_material_fracao_custo_nivel|0.50
+parametro|ouro_caca_por_xp|1.8
+parametro|retorno_decrescente|recompensa numerica divide por conclusoes anteriores + 1 (mesma regra das repetiveis)
+parametro|cooldown_caca_dias_padrao|7
+parametro|escassez_apos_conclusoes|3 na mesma especie/regiao em 30 dias -> flag escassez:<especie>
+parametro|escassez_efeito|contrato some por 30 dias ou paga metade e atrai predador maior (evento-vivo local)
+parametro|preco_parte_escassa|parte vendavel vale o dobro enquanto escassez ativa (encarece, nao some do mundo)
+
+# --- Tabela de caca por faixa (contrato gerado: especie da regiao + lugar + condicao) ---
+# faixa_caca|nivel_min|nivel_max|xp_contrato|ouro_contrato|partes|dificuldade|cooldown_dias
+faixa_caca|1|10|11|20|1 parte comum|facil|3
+faixa_caca|11|20|29|52|1-2 partes comuns|facil-media|5
+faixa_caca|21|30|46|83|2 partes, 1 rara as vezes|media|7
+faixa_caca|31|40|64|115|2 partes, 1 rara|media|7
+faixa_caca|41|50|81|146|2-3 partes raras|media-dificil|10
+faixa_caca|51|60|99|178|3 partes raras|dificil|10
+faixa_caca|61|70|116|209|3 partes, 1 excepcional|dificil|14
+faixa_caca|71|80|134|241|3-4 partes excepcionais|muito dificil|14
+faixa_caca|81|90|151|272|4 partes excepcionais|lendaria|21
+faixa_caca|91|99|168|302|4-5 partes, 1 unica|mitica|30
+
+# --- Especies por reino/regiao (PARAMETRO de integracao com bestiario.txt) ---
+# Inventario 2026-12-15: nao ha catalogo de fauna nos dados; so Aeltharyn tem fauna
+# canonica em docs/mundos/aeltharyn/01-reino-das-florestas.md:64-72 (javali de casco
+# negro, cervo de galhada larga, lobo-de-musgo, coruja de memoria, cervo-lanterna
+# protegido, raposa de espelho, grandes felinos de copa). Alexandre autorizou bestiario
+# regional em frente propria (bestiario.txt, >=3 especies/reino/faixa): as linhas abaixo
+# sao PARAMETROS por reino/faixa/habitat/parte; a integracao reconcilia especie_id com
+# o bestiario quando ele existir. Parte = item real do catalogo (itens.txt).
+# especie|id|nome|reino|habitat|faixa_nivel|parte_item|perigo|origem
+especie|javali-da-mata|Javali da mata|kingdom.aeltharyn|mata e horta do entorno|1-20|couro-cru|baixo|nova
+especie|lobo-cinzento|Lobo cinzento|kingdom.aeltharyn|estrada e bosque|11-30|couro-cru|medio|nova
+especie|cervo-das-copas|Cervo das copas|kingdom.aeltharyn|bosque alto|11-30|carne-fresca|baixo|nova
+especie|fera-da-estrada|Fera da estrada|kingdom.aeltharyn|estrada de acesso|21-40|glandula-venenosa|alto|nova
+especie|coruja-de-memoria|Coruja de memoria|kingdom.aeltharyn|jardim e copa antiga|31-50|essencia-arcana|medio|nova (rumor real de Elarion)
+especie|fera-ancestral|Fera ancestral|kingdom.aeltharyn|mata funda|51-99|osso-polido|mitico|nova
+especie|cabra-da-pedra|Cabra da pedra|kingdom.coroas-de-pedra|encosta e passo|1-20|couro-cru|baixo|nova
+especie|urso-da-espinha|Urso da espinha|kingdom.coroas-de-pedra|montanha e mina|21-50|couro-curtido|alto|nova
+especie|colosso-do-vau|Colosso do vau|kingdom.coroas-de-pedra|vau e passagem|41-70|osso-polido|muito alto|nova
+especie|dragao-dos-picos|Dragao dos picos|kingdom.coroas-de-pedra|pico sem nome|71-99|gema-ataque-3|mitico|nova
+especie|fera-do-pantano|Fera do pantano|kingdom.veu-dos-malditos|pantano e margem escura|11-40|glandula-venenosa|alto|nova
+especie|matilha-da-nevoa|Matilha da nevoa|kingdom.veu-dos-malditos|orla e nevoa|31-60|couro-curtido|alto|nova
+especie|guardiao-de-tumulo|Guardiao de tumulo|kingdom.veu-dos-malditos|cemiterio e campo de provacao|51-90|reliquia-autentica|lendario|nova
+especie|javali-do-gramal|Javali do gramal|kingdom.vale-palancar|pasto e cerca|1-30|couro-cru|medio|nova
+especie|fera-do-rebanho|Fera do rebanho|kingdom.vale-palancar|pasto alto|31-60|carne-fresca|alto|nova
+especie|colosso-dos-pastos|Colosso dos pastos|kingdom.vale-palancar|pasto e vau|61-99|osso-polido|mitico|nova
+especie|fera-do-cais|Fera do cais|kingdom.mythralis|cais e armazem|1-20|peixe-fresco|baixo|nova
+especie|serpente-da-enseada|Serpente da enseada|kingdom.mythralis|enseada e recife|31-70|perola-bruta|alto|nova
+especie|guardiao-da-barra|Guardiao da barra|kingdom.mythralis|barra e farol|71-99|perola-bruta|lendario|nova
+
+# --- Materiais: fonte, regiao, faixa (o senhor das missoes sabe isto) ---
+# material|id|nome|reino|fonte_tipo|fonte_detalhe|faixa_nivel|missao_tipo|mapa
+material|minerio-ferro|Minerio de ferro|kingdom.coroas-de-pedra|mina|minas e veio do reino das montanhas|1-30|minerar|mapa da mina (guia local vende)
+material|barra-de-ferro|Barra de ferro|todos|refino|forja da cidade a partir de minerio|1-40|comprar-ou-refinar|sem mapa
+material|aco-forte|Aco forte|todos|refino|forja maior: 3 barras de ferro + carvao bom|21-99|refinar|sem mapa (material novo)
+material|gema-ataque-1|Gema bruta|kingdom.coroas-de-pedra|mina|veio de cristal e gema|11-40|minerar|mapa do veio
+material|gema-ataque-2|Gema lapidada|todos|refino|lapidario a partir de gema bruta|31-70|refinar|sem mapa
+material|gema-ataque-3|Gema perfeita|todos|refino-ou-caca|lapidario mestre ou fera lendaria|61-99|refinar-ou-cacar|mapa da regiao da fera
+material|couro-cru|Couro cru|todos|caca|fauna da regiao (ver especies)|1-40|cacar|sem mapa (entorno)
+material|couro-curtido|Couro curtido|todos|refino|curtume da cidade|11-60|refinar|sem mapa
+material|madeira-resistente|Madeira resistente|kingdom.aeltharyn|coleta|mata manejada, sem ferir arvore colossal|1-40|coletar|sem mapa (entorno)
+material|essencia-arcana|Essencia arcana|todos|caca-ou-coleta|fera rara ou lugar de poder|31-99|cacar-ou-coletar|mapa do lugar
+material|cristal-bruto|Cristal bruto|kingdom.coroas-de-pedra|mina|caverna e veio fundo|21-70|minerar|mapa da caverna
+material|perola-bruta|Perola bruta|kingdom.mythralis|caca|enseada e recife|31-99|cacar|mapa da enseada
+material|erva-curativa|Erva curativa|kingdom.aeltharyn|coleta|margem e mata do entorno|1-30|coletar|sem mapa (entorno)
+material|pedra-fogo|Pedra de fogo|kingdom.coroas-de-pedra|mina|forja vulcanica e veio quente|31-80|minerar|mapa do veio
+material|osso-polido|Osso polido|todos|caca|fera grande ou ancestral|41-99|cacar|mapa da regiao da fera
+
+# --- Tipos de missao de material (motor monta na escala do nivel) ---
+# missao_material|tipo|como_monta|xp_fracao_custo|progresso
+missao_material|buscar|ir a fonte indicada e trazer a quantidade que falta|0.50|coletado/necessario registrado
+missao_material|minerar|mina/veio da regiao, com mapa ou guia, extrair a quantidade|0.50|parcial conta (faltam N)
+missao_material|cacar|especie que dropa a parte, contrato da faixa de caca|0.35|parte entra no progresso da receita
+missao_material|coletar|coleta no entorno imediato da cidade|0.35|parcial conta
+missao_material|comprar|mercado/guilda vende, preco sobe com escassez|0.10|ouro vira material sem farm de XP
+missao_material|escoltar|caravana do material entre cidades, estrada progride|0.50|chegada entrega a quantidade
+missao_material|refinar|levar entrada a forja/guilda e esperar o servico|0.25|saida entra no progresso
+
+# --- Refino padrao (entrada -> saida, custo, onde) ---
+# receita_refino|id|entrada|saida|custo_ouro|onde|faixa_nivel
+receita_refino|refino-barra|2x minerio-ferro|1x barra-de-ferro|5|forja|1-40
+receita_refino|refino-aco-forte|3x barra-de-ferro + carvao bom|1x aco-forte|40|forja maior/guilda|21-99
+receita_refino|refino-couro|2x couro-cru|1x couro-curtido|8|curtume|11-60
+receita_refino|refino-gema-lapidada|2x gema-ataque-1|1x gema-ataque-2|60|lapidario|31-70
+receita_refino|refino-gema-perfeita|2x gema-ataque-2 + essencia-arcana|1x gema-ataque-3|200|lapidario mestre|61-99
+receita_refino|refino-essencia|3x erva-curativa + cristal-bruto|1x essencia-arcana|80|oficina arcana|31-99
+
+# --- Aprimoramento de item por faixa (bonus teto, custo, risco) ---
+# Teto amarrado ao nivel do personagem/item: nem obsoleto, nem quebrado acima da faixa.
+# Qualidade existente nos dados: normal 100, otima 125, rara 150, epica 200 (nivel 10+),
+# lendaria 250 (nivel 10+) - aprimoramento anda dentro dessa escala, nao acima dela.
+# receita_upgrade|id|faixa_nivel|materiais|bonus_teto|custo_ouro|risco|onde
+receita_upgrade|upgrade-1-10|1-10|5x couro-cru + 2x barra-de-ferro|+1 no escopo do item|20|sem risco|forja
+receita_upgrade|upgrade-11-20|11-20|10x couro-curtido + 5x barra-de-ferro|+2 no escopo do item|60|sem risco|forja
+receita_upgrade|upgrade-21-30|21-30|10x aco-forte + 5x gema-ataque-1|+3 no escopo do item|150|falha consome metade do material|forja maior
+receita_upgrade|upgrade-31-40|31-40|15x aco-forte + 10x gema-ataque-1|+4 no escopo do item|300|falha consome metade|forja maior
+receita_upgrade|upgrade-41-50|41-50|20x aco-forte + 10x gema-ataque-2|+5 no escopo do item|500|falha consome metade|guilda
+receita_upgrade|upgrade-51-60|51-60|25x aco-forte + 15x gema-ataque-2|+6 no escopo do item|800|falha consome metade, item nao quebra|guilda
+receita_upgrade|upgrade-61-70|61-70|30x aco-forte + 50x gema-ataque-2 (exemplo de Alexandre: set completo)|+7 no escopo do item|1200|falha consome metade, item nao quebra|guilda maior
+receita_upgrade|upgrade-71-80|71-80|30x aco-forte + 20x gema-ataque-3 + essencia-arcana|+8 no escopo do item|1800|falha consome metade|guilda maior
+receita_upgrade|upgrade-81-90|81-90|40x aco-forte + 30x gema-ataque-3 + 3x essencia-arcana|+9 no escopo do item|2600|falha consome metade|forja lendaria local
+receita_upgrade|upgrade-91-99|91-99|50x aco-forte + 50x gema-ataque-3 + 5x essencia-arcana|+10 no escopo do item (teto)|4000|falha consome metade, item nao quebra|forja lendaria local
+
+# --- Apresentadores por arquetipo (cena-gatilho, nome/rosto local) ---
+apresentador|senhor-das-missoes|sabe fonte de material, monta missao do que falta, guarda progresso|guilda/taverna/praca da cidade
+apresentador|guarda|contrato de caca que ameaca estrada, portao ou bairro|portao/muralha
+apresentador|fazendeiro|fera na horta, rebanho ou celeiro do entorno|fazenda/mercado
+apresentador|guilda|contrato formal, refino e aprimoramento|guilda/forja
+apresentador|taverneiro|rumor de fera, cacador ferido, contrato informal|taverna
+apresentador|ferreiro|receita de upgrade, fonte de metal, servico de forja|forja
+
+# --- Ecologia simples (motor aplica) ---
+ecologia|escassez|3 contratos da mesma especie/regiao em 30 dias ligam flag escassez:<especie> por 30 dias
+ecologia|encarece|parte da especie escassa vale o dobro no mercado; contrato paga metade ou some
+ecologia|coisa-pior|escassez prolongada atrai predador maior: evento-vivo local abre contrato da faixa seguinte
+ecologia|recuperacao|sem cacar a especie por 30 dias, escassez desliga e preco volta ao normal
+ecologia|anti-farm|cooldown por especie + retorno decrescente (divide por conclusoes+1) + janela de nivel do contrato
