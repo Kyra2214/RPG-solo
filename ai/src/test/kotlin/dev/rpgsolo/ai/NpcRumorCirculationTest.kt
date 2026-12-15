@@ -34,7 +34,6 @@ class NpcRumorCirculationTest {
                 CreateEntity(Entity("smith", "Ferreiro", EntityKind.NPC)),
                 AddPlace(Place("forge", "Ferraria")),
                 DiscoverPlace("forge"),
-                MoveToPlace("forge"),
                 RecordFact(factKey, "Uma carga de ferro chegou à ferraria."),
                 SetNpcDossier(
                     NpcDossier(

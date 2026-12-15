@@ -70,7 +70,7 @@ class HybridIntentClassifierTest {
     @Test
     fun `modelo desligado ou ausente deixa o ambiguo sem teste`() {
         val p = CountingProvider("""{"check":"sorte"}""")
-        val off = HybridIntentClassifier(options, IntentClassifier(p)) { false }
+        val off = HybridIntentClassifier(options, IntentClassifier(p), llmEnabled = { false })
         assertEquals(Intent.NoCheck, off.classify("A lua reflete no lago"))
         val none = HybridIntentClassifier(options, null)
         assertEquals(Intent.NoCheck, none.classify("A lua reflete no lago"))

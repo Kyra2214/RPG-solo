@@ -128,7 +128,7 @@ class LiteInvalidProposalsTest {
     }
 
     @Test
-    fun `mais de seis intencoes: so as seis primeiras entram`() {
+    fun `mais de seis intencoes so as seis primeiras entram`() {
         val s = session()
         val many = (1..8).map { """{"tipo":"record_fact","key":"f$it","value":"v$it"}""" }.toTypedArray()
         val r = loop(ScriptedProvider(listOf(lite(*many)))).play(s, input)

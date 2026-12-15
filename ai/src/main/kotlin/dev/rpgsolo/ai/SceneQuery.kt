@@ -87,7 +87,7 @@ object SceneQuery {
                 Section("facts", 3) { n ->
                     state.facts.entries.filter { (k, _) -> INTERNAL_FACT_PREFIXES.none { k.startsWith(it) } }
                         .toList().takeLast(n).takeIf { it.isNotEmpty() }
-                        ?.let { fs -> "Fatos:\n" + fs.joinToString("\n") { "- ${it.second.take(NOTE_MAX)}" } }
+                        ?.let { fs -> "Fatos:\n" + fs.joinToString("\n") { "- ${it.value.take(NOTE_MAX)}" } }
                 },
                 Section("lastScene", 1) {
                     lastScene?.trim()?.takeIf { it.isNotBlank() }?.let { "Última cena: ${it.take(LAST_SCENE_MAX)}" }

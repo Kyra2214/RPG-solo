@@ -81,7 +81,6 @@ class NpcRelationEffectsTest {
                 CreateEntity(Entity("smith", "Ferreiro", EntityKind.NPC)),
                 AddPlace(Place("forge", "Ferraria")),
                 DiscoverPlace("forge"),
-                MoveToPlace("forge"),
                 RecordFact(key, "O herói trabalha como ferreiro."),
                 SetNpcDossier(
                     NpcDossier(
@@ -95,7 +94,7 @@ class NpcRelationEffectsTest {
         )
         val plan = NpcRelationEffects.plan(session.state, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-once")!!
         assertTrue(session.executeAll(plan.commands) is dev.rpgsolo.engine.ExecResult.Accepted)
-        assertEquals(2, session.state.relations["smith\\u0000hero"])
+        assertEquals(2, session.state.relations["smith\u0000hero"])
         assertEquals(1, session.state.npcSocialInteractions.size)
         assertNull(NpcRelationEffects.plan(session.state, "hero", "smith", profile, NpcSocialInteraction.PROFESSIONAL_GREETING, "greet-once"))
     }

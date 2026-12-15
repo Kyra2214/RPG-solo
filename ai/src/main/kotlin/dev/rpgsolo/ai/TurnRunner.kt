@@ -90,8 +90,12 @@ class TurnRunner(
                             runCatching { onNarrativeChunk(narrative) }
                         }
                     }
+                } catch (e: java.util.concurrent.CancellationException) {
+                    throw e
                 } catch (e: AiError) {
                     return TurnOutcome.Failed(e.message ?: "erro de IA", e)
+                } catch (e: Exception) {
+                    return TurnOutcome.Failed(e.message ?: "erro inesperado do provedor", null)
                 }
             when (val a = attempt(session, response.text, menu, canRequest, playerEntityId, sceneNpcIds, powers, attacks, quests)) {
                 is Attempt.Done -> return a.outcome
