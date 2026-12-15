@@ -1,0 +1,60 @@
+# MOLDE DE ELENCO POR CIDADE (ramificacao das outras 45 cidades) - Alexandre, 2026-12-15
+# Cada cidade tem elenco proprio nomeado: estabelecimento com gente, nao figurante generico.
+# Arquivo por cidade: elenco-<cidade>.txt, mesmo formato do elenco-elarion.txt.
+# SALAO DE MISSOES e estabelecimento central em TODA cidade: lugar social e de cena-gatilho,
+# NUNCA quadro/lista para clicar. Missao surge por cena e conversa; o salao e um dos palcos
+# principais (senhor das missoes do sistema padrao, cacadores esperando contrato, mensageiros,
+# veteranos contando historia, novatos procurando grupo, aventureiros parceiros/rivais).
+# OUTROS AVENTUREIROS em toda cidade: nomeados, classe/raça/nivel/reputacao proprios, progridem,
+# fazem secundaria junto dividindo recompensa, disputam o mesmo contrato/caca, resgatam e sao
+# resgatados, formam grupo temporario, traem ou sao leais conforme a relacao construida, e
+# podem virar lenda/NPC importante com o tempo, igual personagem antigo.
+# Anti-repeticao entre cidades: nome completo, apelido e personalidade NAO repetem entre
+# cidades (validador StoryCastAudit.auditDuplicates confere nome normalizado e personalidade
+# entre elencos; mesma funcao com gente diferente passa, mesma pessoa com nome trocado reprova).
+# Canonico primeiro: NPC que ja existe nos dados da cidade entra como canonico, sem contradizer;
+# novo marcado como novo. Recorrente envelhece e ganha arco ao longo das faixas 1-99.
+# Formato: papel_molde|papel|estabelecimento|pequena|media|grande|capital|variacao_por_reino|notas
+# Quantidades = minimo de NPCs nomeados naquele papel/estabelecimento por tamanho de cidade.
+
+papel_molde|senhor-das-missoes|salao-de-missoes|1|1|1|1|nome/rosto local, funcao igual em Mythralis inteiro|porta do sistema padrao caca/refino/aprimoramento e material com endereco
+papel_molde|escrivao-do-salao|salao-de-missoes|0|1|1|1|livro de contratos com sotaque local|registra contrato, conclusao e calote; testemunha de disputa
+papel_molde|cacador-veterano|salao-de-missoes|1|1|2|2|especie da regiao muda o repertorio|esperando contrato, parceiro de caca
+papel_molde|cacador-rival|salao-de-missoes|0|1|1|2|rivalidade com o veterano local|disputa o mesmo contrato/caca; resgate muda a relacao
+papel_molde|novato-procurando-grupo|salao-de-missoes|1|2|2|3|classe/raça variam por reino|grupo temporario, cresce se sobreviver
+papel_molde|veterano-contador-de-historia|salao-de-missoes|1|1|1|2|lenda local e o repertorio|pista de lore de heroi e relíquia, versao exagerada
+papel_molde|mensageiro-do-salao|salao-de-missoes|1|1|2|2|rota e montaria por reino|recado disputado, escolta
+papel_molde|porteiro-do-salao|salao-de-missoes|0|1|1|1|—|testemunha de quem entrou e do que se combinou
+papel_molde|aventureiro-parceiro|salao-de-missoes|2|4|6|8|classes do reino, nivel espalhado pelas faixas|parceria, rivalidade, resgate mutuo, traicao ou lealdade, lenda futura
+papel_molde|dono-de-taverna|taverna|1|1|1|2|bebida e comida do reino|rumor, fiado, mesa do fundo
+papel_molde|garcom-e-garconete|taverna|1|2|2|3|—|ouvem segredo de mesa
+papel_molde|cozinheiro|taverna|0|1|1|2|ingrediente regional|banquete, ingrediente raro
+papel_molde|bardo|taverna|0|1|1|2|cancao e instrumento do reino|lore cantada, reputacao que se espalha
+papel_molde|frequentador|taverna|1|2|3|4|—|filosofo, bebado lucido, passado escondido
+papel_molde|bibliotecario-ou-arquivista|biblioteca-arquivo|1|1|2|3|arquivo, templo ou escola conforme o reino|registro, mapa, lore escrita
+papel_molde|copista-e-estudante|biblioteca-arquivo|0|2|3|4|—|copia divergente, pergunta proibida
+papel_molde|mestre-ferreiro|forja|1|1|1|2|metal e material do reino|upgrade, arma da guarda, aco forte
+papel_molde|aprendiz-de-ferreiro|forja|0|1|1|2|—|cresce e assina a propria lamina
+papel_molde|joalheiro-ou-lapidador|forja|0|1|2|2|gema/material regional|peca perfeita, peca falsa
+papel_molde|curandeiro|templo-ou-casa-de-cura|1|1|2|3|fe e erva do reino|cura, erva regional, doenca estranha
+papel_molde|ajudante-e-acolito|templo-ou-casa-de-cura|0|1|2|3|—|testemunha de juramento, vigilia
+papel_molde|capitao-da-guarda|guarda|1|1|1|2|ordem militar do reino|treino, sucessao, duelo justo
+papel_molde|recruta|guarda|1|2|2|3|—|primeira ronda, medo, crescimento
+papel_molde|veterano-da-guarda|guarda|1|1|2|2|—|forma recruta, ultima missao
+papel_molde|vigia|guarda|0|1|2|3|torre, copa, muralha ou porto conforme o reino|batedor estranho, prova de ceu/vigia
+papel_molde|mercador|mercado|2|3|4|6|mercadoria do reino|preco, escassez, peca falsa
+papel_molde|feirante|mercado|1|2|3|4|produto do entorno|noticia da feira antes do sino
+papel_molde|tesoureiro-ou-banqueiro|mercado|0|1|2|2|—|credito, divida de aventureiro, cofre
+papel_molde|carregador|mercado|1|2|2|3|crianca ou adulto conforme a cidade|cresce com a cidade, recado
+papel_molde|governante-ou-intendente|administracao|1|1|1|2|cargo canonico da cidade|audiencia, tesouro, erro que persegue
+papel_molde|escrivao-do-conselho|administracao|0|1|1|2|—|ata, convocacao, registro divergente
+papel_molde|nobre-local|administracao|0|1|2|3|casa nobre do reino|moradia, isencao, influencia
+papel_molde|embaixador-ou-diplomata|administracao|0|0|1|2|—|tratado, paz antes da guerra
+papel_molde|fazendeiro-do-entorno|arredores|1|2|3|3|cultura e bicho da regiao|colheita, cerca, horta
+papel_molde|guia-do-entorno|arredores|1|1|2|2|terreno do reino|ruina, atalho, exploracao em parceria
+papel_molde|carroceiro-ou-barqueiro|arredores|1|1|2|3|estrada, rio ou porto|escolta curta, rota
+papel_molde|crianca|ruas-e-praca|2|3|4|5|—|perdida, testemunha, mensageiro mirim, cresce
+papel_molde|senhora-da-cidade|ruas-e-praca|1|2|3|4|—|fofoca que acerta no fato, bairro organizado
+papel_molde|senhor-da-cidade|ruas-e-praca|1|2|3|4|—|memoria viva, banco da praca, lore oral
+papel_molde|mendigo|ruas-e-praca|0|1|1|2|—|testemunha invisivel da madrugada
+papel_molde|anciao-ou-lenda-viva|ruas-e-praca|0|1|2|3|lenda do reino|faixas altas, pacto, memoria, testamento
