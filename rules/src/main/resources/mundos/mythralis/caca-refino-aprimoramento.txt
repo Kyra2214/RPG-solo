@@ -16,6 +16,15 @@
 # fonte_conhecida (bool), mapa_conhecido (place_id ou null), missao_material_ativa,
 # contratos_caca_concluidos (especie -> vezes, dia), escassez (especie/regiao -> nivel).
 #
+# SALAO DE MISSOES (Alexandre, 2026-12-15): o senhor das missoes fica no salao de missoes
+# da cidade (elenco-<cidade>.txt), lugar social e de cena-gatilho - NAO quadro/lista para
+# clicar. Contrato de caca, receita de upgrade e material com endereco surgem por conversa
+# no salao (e na cidade), com cacadores esperando contrato, mensageiros, veteranos e
+# novatos procurando grupo. OUTROS AVENTUREIROS nomeados do elenco disputam o mesmo
+# contrato/caca, fazem secundaria junto dividindo recompensa, formam grupo temporario,
+# resgatam e sao resgatados, traem ou sao leais conforme a relacao construida; progridem
+# e podem virar lenda/NPC importante. Em Elarion: Bento Mesa-Larga e o senhor das missoes.
+#
 # Formato das linhas: tipo|campo|...  (# = comentario; texto livre sem | nem quebra)
 
 # --- Parametros gerais ---
