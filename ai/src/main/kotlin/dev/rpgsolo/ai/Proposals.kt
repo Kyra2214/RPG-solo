@@ -104,46 +104,100 @@ sealed interface ParseResult {
     data class Invalid(val errors: List<String>) : ParseResult
 }
 
-/** Texto do formato esperado, para o prompt fixo do mestre (Fase 7.3). */
+/** Blocos do esquema que só entram quando a cena pode usá-los (Onda 1: esquema enxuto/contextual). */
+enum class ProposalFeature {
+    CHECK_ROLL, POWER, QUEST, ATTACK, COMBAT_NPC, MILESTONE, WANTED_RELIC, RUMOR_FAME, LEGEND, CRAFT,
+}
+
+/**
+ * Texto do formato esperado, para o prompt fixo do mestre (Fase 7.3).
+ * Onda 1: blocos compactos e contextuais. O esquema enviado é guia de custo, não fronteira de segurança:
+ * o [ProposalParser] continua aceitando qualquer tipo válido e o motor valida tudo (tipo omitido aqui
+ * não vira recusa nova, para não custar uma chamada de correção).
+ */
 object ProposalSchema {
-    val INSTRUCTIONS: String =
-        """
+    private const val CORE = """
         Responda SOMENTE com um objeto JSON, sem texto fora dele:
-        {"narrative": "texto que o jogador vai ler", "proposals": [ ... ], "suggestions": ["2 a 4 opções curtas de ação"], "create_npc": {"name":"...", "concept":"...", "stats":{"poder":1}, "traits":[], "skills":{}, "identity":"nome completo, origem, ofício", "age":0, "sex":"masculino|feminino", "publicInfo":["o que qualquer um vê: aparência, idade aparente"], "personality":"...", "goals":[], "motivations":[], "relations":{}, "secrets":[{"id":"...", "text":"...", "falseInfo":false}]}, "request_combat": false}
-        "create_npc" é opcional: quando criar um NPC relevante, proponha nome, conceito, atributos, traços e perícias. O pacote valida tudo; não invente ids nem regras. Não inclua create_npc ao pedir teste/rolagem.
-        "request_npc" é opcional e usa os mesmos campos de create_npc, mais "id" (opcional, slug minúsculo com letras, números e hífen, 2 a 40 caracteres, ainda não usado) para você citar o NPC depois. Use quando a cena introduz um NPC relevante sem iniciar luta; o pacote valida a ficha e o motor cria o NPC. Envie sozinho, sem create_npc, proposals, request_combat, request_power, request_check ou request_roll.
-        "request_combat" é opcional e booleano. Use true somente quando a cena realmente iniciar uma luta; nesse caso, envie também create_npc com um único adversário e deixe proposals, request_check e request_roll vazios/ausentes. O app valida a ficha pelo pacote, cria o NPC e o motor rola a iniciativa. Não use request_combat para ameaças ainda não hostis.
-        "request_power" é opcional: {"power":"id-do-poder","target":"id-do-npc opcional"}. Use somente quando o jogador declarar que o personagem usa um dos poderes ou magias listados no contexto (magias têm id "magia:<id>"); o app valida traço, recurso e alvo, e o motor gasta o custo, rola o teste e aplica o efeito. Descreva só a tentativa; não invente o resultado nem números. Envie sozinho, sem proposals, create_npc, request_combat, request_check ou request_roll.
-        "request_quest" é opcional: {"title":"...","objectives":["..."],"xpReward":0,"masterySkill":"id opcional","spell":"id opcional","profileHookId":"id exato opcional do gancho no contexto","legacy":false}. Use quando a história oferece uma missão clara ao personagem (até 20 objetivos curtos). Se a missão usar o gancho editorial disponível para o perfil e local atuais, copie exatamente o profileHookId; não invente outro. Missões gerais podem omitir o campo. xpReward é só uma proposta de XP ao concluir (0 = sem XP); masterySkill e spell só com ids que existam no pacote. "legacy":true só para a quest de legado e "rival":true só para a quest de rival que o contexto do mestre oferecer (nunca por conta própria); não combine esses modos com profileHookId. O app valida e o motor limita e paga a recompensa na conclusão; nunca narre a recompensa como já recebida. Envie sozinho, sem proposals, create_npc, request_npc, request_combat, request_power, request_attack, request_check ou request_roll.
-        "request_attack" é opcional: {"target":"id-do-npc"}. Use somente em combate ativo, no turno do jogador, quando ele declarar que ataca um adversário. O motor rola ataque e defesa, calcula o dano e avança o turno. Descreva só a tentativa; não invente acerto, dano nem números. Envie sozinho, sem proposals, create_npc, request_npc, request_combat, request_power, request_check ou request_roll.
-        "suggestions" são as escolhas que o app mostra como botões: em TODA resposta em que o jogador decide o que fazer, envie de 2 a ${ProposalParser.MAX_SUGGESTIONS} opções curtas (até 8 palavras, na voz do personagem, ex.: "Ir até quem me chamou", "Fingir que não ouvi"), diferentes entre si (uma cautelosa, uma ousada, uma de observar). O jogador ainda pode escrever outra coisa. Omita só quando pedir um teste ou rolagem.
-        "proposals" é a lista (pode ser vazia) de mudanças que você PROPÕE. O motor valida cada uma e pode recusar.
-        Você nunca rola dados nem decide o resultado de testes: o motor já decidiu; você só descreve.
-        Durante um combate não use damage, heal, spend_resource, add_condition nem remove_condition em quem está lutando: ataques, defesa, crítico e dano são calculados pelo motor com as mesmas regras para o jogador e para os NPCs. Você escolhe a ação e o alvo e narra o resultado que o motor devolver; nunca informe números de dano, rolagem ou acerto.
-        Tipos permitidos (campos entre parênteses):
-        damage(entityId, resource, amount) · heal(entityId, resource, amount) · spend_resource(entityId, resource, cost)
-        add_item(ownerId, itemId, qty) · consume_item(ownerId, itemId, qty) · gain_xp(entityId, amount)
-        revive(entityId, reason) · record_fact(key, value) · record_memory(subjectId, text: nota curta sobre um NPC ou lugar) · learn(key, text, source, believed)
-        make_promise(id, npcId, text) · keep_promise(id) · add_condition(entityId, condition) · remove_condition(entityId, condition)
-        record_milestone(id, type: HUMILIATION|DEFEAT|MERCY|BETRAYAL|HELP|DEBT_PAID|DECEIT|PROMISE|INJUSTICE|HEROIC_ACT, participantIds, what: fato curto, placeId opcional, consequence opcional, certainty opcional CONFIRMED|SUSPECTED|RUMOR, scope opcional PERSON|WORLD) · learn_milestone(milestoneId, personId, certainty: CONFIRMED|SUSPECTED|RUMOR) · revise_milestone(milestoneId, certainty)
-        Marcos são fatos da história entre personagens (só participantes que existem); só registre o que aconteceu de fato na cena, nunca invente o passado. Só os participantes sabem do marco; quem ouviu falar entra com learn_milestone e nunca com certeza maior que a do fato.
-        issue_wanted(id, targetId, issuerName, issuerLevel, bounty, gold, men, influence, originPlaceId, witnessIds, deadlineDay opcional) · register_relic(id, name, trait opcional, ownerName, how opcional) · transfer_relic(id, newOwnerName, how)
-        Procurado só nasce de um ato visto por testemunha que existe, emitido por alguém com motivo e recursos (gold, men, influence); o MOTOR sobe os degraus (rumor, cartaz, caçadores, elite, emissário, Boss) com o tempo e gasta os recursos do emissor: você nunca escala, nunca cria caçadores além dos informados no contexto e nunca rebaixa o Boss. Relíquia é item único com histórico de donos; registre quando surgir e transfira quando mudar de mãos.
-        start_rumor(id, text: o que se diz, curto, originPlaceId, channel opcional WITNESS|MERCHANT|BARD|POSTER) · change_fame(key: id de lugar ou facção, reachDelta -30..30, dispositionDelta -30..30)
-        Rumor e fama nascem de atos que o herói realmente praticou e foram vistos; o MOTOR sorteia se o rumor é exato, exagerado ou falso, espalha pelas passagens do mapa e define reconhecimento, preço e relação inicial: você só narra a distorção, nunca transforma rumor em fato e não cita números de fama.
-        advance_legend(id: id da lenda listada no contexto) · Lenda é a história de um herói de outra campanha; o MOTOR grava o estágio (só avança um passo por dia): proponha apenas quando a cena mostrar o próximo passo.
-        change_relation(fromId, toId, delta, reason) · create_clock(id, name, segments, publicClue opcional, midClue opcional, consequence opcional, restTick opcional, moveTick opcional, chapterTick opcional, combatTick opcional, questTick opcional) · advance_clock(id, by)
-        Em create_clock, publicClue é opcional e só aparece ao jogador quando o relógio completa. Use apenas consequência/pista pública; nunca coloque nela o nome interno do relógio, a contagem ou segredo privado. Quando houver base narrativa, proponha publicClue e midClue como sinais observáveis, concretos e contextualizados nos fatos já estabelecidos na cena/campanha. Não invente um acontecimento como já ocorrido, não explique a causa secreta nem revele planos, nomes internos ou contagens; se não houver uma pista segura e coerente, omita-a. midClue deve sinalizar uma mudança perceptível no meio do progresso; publicClue, um efeito observável quando ele se completa. restTick (inteiro, opcional, padrão 0) é quantas casas o relógio avança sozinho a cada descanso do jogador; moveTick, a cada viagem validada para outro local; chapterTick, a cada capítulo encerrado; combatTick, no fim de cada combate; questTick, quando uma missão é encerrada como concluída ou falha. Cada valor é número de casas de 0 até segments (padrão 0); o motor aplica automaticamente o avanço configurado, sem você propor outra ação. midClue (opcional) é uma pista pública curta, só de mundo, revelada quando o relógio chega à metade das casas; as mesmas restrições de publicClue valem. consequence (opcional) é uma nota PRIVADA para você: o que acontece no mundo quando o relógio completar; o jogador nunca a vê.
-        propose_rule(id, name, description, effects, limit): adaptação explícita, nunca regra oficial; fica pendente até aprovação do jogador.
-        skill_trial(entityId, skillId, level): só ao FIM de uma sequência de testes da perícia que o jogador superou, quando o contexto de PROGRESSÃO indicar perícia pendente; o motor recusa se o nível não bate.
-        add_place(id, name, description, secret) · connect_places(fromId, toId) · discover_place(id); não use move_to_place, pois só o jogador se desloca.
-        Se ainda não houver local conhecido, crie o ponto inicial e descubra-o; segredos de local só são revelados pelo motor após teste apropriado.
-        Campo opcional "request_roll" (regra 9), uma entrada para CADA face: {"sides": 6, "label": "Onde a flecha acerta", "table": {"1": {"text": "raspa no ombro", "damage": 1}, "2": {...}, "4": {"text": "fura a coxa", "damage": 4, "conditions": ["sangramento"]}, "6": {"text": "atinge perto do coração", "damage": 6}}}
-        "hazard" (opcional em cada face, no lugar de damage) é o id de um perfil de perigo listado no contexto (leve, médio, grave, mortal...): o motor calcula o dano pela vida máxima do personagem.
-        "conditions" (opcional em cada face) é uma lista de ids de condição do sistema que o motor aplica ao personagem junto com o dano.
-        Só um pedido por resposta: request_check OU request_roll.
-        Campo opcional "request_check": {"check":"id","difficulty":"id opcional","onSuccess":"...","onFailure":"...","skill":"escopo de bônus opcional"}. Para disputa, inclua "opposed":{"entityId":"id-do-npc","check":"id-do-teste-do-npc","difficulty":"id-opcional","label":"nome opcional"}; o jogador é o desafiante e o NPC é o defensor (empate favorece o defensor). Para tarefa cooperativa, inclua "group":{"participantIds":["player","id-npc-1","id-npc-2"],"requiredSuccesses":2,"onSuccess":"...","onFailure":"..."}. "participantIds" deve conter "player" exatamente uma vez e apenas IDs de NPCs vivos presentes na cena, sem repetições; "requiredSuccesses" deve ser de 1 até o total de participantes. Use "group" só quando todos estiverem colaborando no mesmo objetivo, não para uma disputa entre lados. Escolha check/difficulty válidos para cada teste. Não combine opposed/group com revelação de segredo; nunca envie proposals ou outro pedido junto ao request_check. O motor resolve os resultados e só revela a consequência escolhida.
-        """.trimIndent()
+        {"narrative":"texto que o jogador vai ler","proposals":[...],"suggestions":["2 a 4 opções curtas"]}
+        "suggestions": em toda resposta em que o jogador decide, 2 a 4 opções curtas (até 8 palavras, voz do personagem, diferentes: cautelosa, ousada, observar). Omita só ao pedir teste/rolagem.
+        "proposals": mudanças que você PROPÕE (pode ser vazia); o motor valida cada uma e pode recusar. Você nunca rola dados nem decide resultado: o motor já decidiu, você só descreve.
+        Em combate, não use damage/heal/spend_resource/add_condition/remove_condition em quem luta: ataque, defesa, crítico e dano são do motor. Nunca informe números de dano/rolagem/acerto.
+        Tipos (campos entre parênteses):
+        damage(entityId,resource,amount) · heal(entityId,resource,amount) · spend_resource(entityId,resource,cost)
+        add_item(ownerId,itemId,qty) · consume_item(ownerId,itemId,qty) · gain_xp(entityId,amount) · revive(entityId,reason)
+        record_fact(key,value) · record_memory(subjectId,text:nota curta) · learn(key,text,source,believed)
+        make_promise(id,npcId,text) · keep_promise(id) · add_condition(entityId,condition) · remove_condition(entityId,condition)
+        change_relation(fromId,toId,delta,reason)
+        create_clock(id,name,segments,publicClue?,midClue?,consequence?,restTick?,moveTick?,chapterTick?,combatTick?,questTick?) · advance_clock(id,by)
+        Relógio: publicClue/midClue são sinais observáveis, concretos e contextualizados, só de fatos já estabelecidos, ao completar/na metade; nunca coloque nela o nome interno do relógio, a contagem ou segredo privado. Não invente um acontecimento como já ocorrido; se não houver uma pista segura e coerente, omita-a. consequence é nota privada sua. Os *Tick (0..segments, padrão 0) avançam sozinhos a cada descanso/viagem/capítulo/combate e quando uma missão é encerrada como concluída ou falha (questTick); o motor aplica, não proponha de novo.
+        propose_rule(id,name,description,effects,limit): adaptação explícita, pendente até o jogador aprovar, nunca regra oficial.
+        skill_trial(entityId,skillId,level): só ao fim de sequência de testes superada, quando o contexto de PROGRESSÃO indicar perícia pendente e o nível bater.
+        add_place(id,name,description,secret) · connect_places(fromId,toId) · discover_place(id); não use move_to_place, só o jogador se desloca. Sem local conhecido, crie e descubra o ponto inicial. Segredo de local só o motor revela após teste.
+        """
+
+    private const val COMBAT_NPC = """
+        "create_npc" opcional: {"name":"...","concept":"...","stats":{"poder":1},"traits":[],"skills":{},"identity":"nome completo, origem, ofício","age":0,"sex":"masculino|feminino","publicInfo":["aparência, idade aparente"],"personality":"...","goals":[],"motivations":[],"relations":{},"secrets":[{"id":"...","text":"...","falseInfo":false}]}. NPC relevante novo; o pacote valida, não invente ids/regras. Não inclua ao pedir teste/rolagem.
+        "request_npc" opcional: mesmos campos de create_npc + "id" opcional (slug minúsculo, 2-40, ainda não usado). NPC relevante sem luta; envie sozinho, sem create_npc/proposals/request_combat/request_power/request_check/request_roll.
+        "request_combat": true só quando a luta realmente começa; envie também create_npc com um único adversário e proposals/request_check/request_roll vazios. Ameaça não hostil não é combate.
+        """
+
+    private const val POWER = """
+        "request_power" opcional: {"power":"id-do-poder","target":"id-do-npc opcional"}. Só quando o jogador declarar usar poder/magia listado no contexto (magia: id "magia:<id>"); o motor gasta custo, rola e aplica. Descreva só a tentativa, sem resultado nem números. Envie sozinho.
+        """
+
+    private const val QUEST = """
+        "request_quest" opcional: {"title":"...","objectives":["..."],"xpReward":0,"masterySkill":"id?","spell":"id?","profileHookId":"id exato do contexto?","legacy":false,"rival":false}. Missão clara (até 20 objetivos curtos); profileHookId só copiado exato do contexto, legacy/rival só se o contexto oferecer e sem profileHookId. xpReward é proposta (motor limita e paga na conclusão; nunca narre como recebido). Envie sozinho.
+        """
+
+    private const val ATTACK = """
+        "request_attack" opcional: {"target":"id-do-npc"}. Só em combate ativo, no turno do jogador, quando ele declarar atacar. O motor rola ataque/defesa, calcula dano e avança o turno. Descreva só a tentativa. Envie sozinho.
+        """
+
+    private const val CHECK_ROLL = """
+        "request_check" opcional: {"check":"id","difficulty":"id?","onSuccess":"...","onFailure":"...","skill":"escopo de bônus?"}. Disputa: +"opposed":{"entityId":"id-npc","check":"id","difficulty":"id?","label":"nome?"} (jogador desafia, NPC defende, empate do defensor). Grupo: +"group":{"participantIds":["player","id-npc"],"requiredSuccesses":2,"onSuccess":"...","onFailure":"..."} ("player" uma vez, só NPCs vivos da cena, sem repetir; requiredSuccesses 1..total; só colaboração, não disputa). Não combine opposed/group com revelação de segredo; nunca envie proposals/outro pedido junto. Só ids válidos do contexto; o motor resolve e só revela a consequência escolhida.
+        "request_roll" opcional, uma entrada para CADA face: {"sides":6,"label":"Onde a flecha acerta","table":{"1":{"text":"raspa no ombro","damage":1},"6":{"text":"perto do coração","damage":6}}}. "hazard" (id de perfil de perigo do contexto) pode substituir damage; "conditions" lista ids de condição que o motor aplica. Só um pedido por resposta: request_check OU request_roll.
+        """
+
+    private const val MILESTONE = """
+        record_milestone(id,milestoneType:HUMILIATION|DEFEAT|MERCY|BETRAYAL|HELP|DEBT_PAID|DECEIT|PROMISE|INJUSTICE|HEROIC_ACT,participantIds,what:fato curto,placeId?,consequence?,certainty?:CONFIRMED|SUSPECTED|RUMOR,scope?:PERSON|WORLD) · learn_milestone(milestoneId,personId,certainty) · revise_milestone(milestoneId,certainty)
+        Marco é fato entre personagens que existem e aconteceu de fato; nunca invente passado. Só participantes sabem; quem ouviu entra com learn_milestone, nunca com certeza maior que a do fato.
+        """
+
+    private const val WANTED_RELIC = """
+        issue_wanted(id,targetId,issuerName,issuerLevel,bounty,gold,men,influence,originPlaceId,witnessIds,deadlineDay?) · register_relic(id,name,trait?,ownerName,how?) · transfer_relic(id,newOwnerName,how)
+        Procurado só de ato visto por testemunha existente, emissor com motivo e recursos; o motor sobe os degraus e gasta recursos, você nunca escala nem cria caçadores além do contexto. Relíquia é item único com histórico; registre ao surgir, transfira ao mudar de mãos.
+        """
+
+    private const val RUMOR_FAME = """
+        start_rumor(id,text:curto,originPlaceId,channel?:WITNESS|MERCHANT|BARD|POSTER) · change_fame(key:id de lugar/facção,reachDelta -30..30,dispositionDelta -30..30)
+        Rumor/fama nascem de ato real e visto; o motor sorteia exatidão, espalha e define reconhecimento/preço/relação. Narre a distorção, nunca transforme rumor em fato nem cite números de fama.
+        """
+
+    private const val LEGEND = """
+        advance_legend(id:id da lenda listada no contexto): história de herói de outra campanha; o motor grava o estágio (um passo por dia), proponha só quando a cena mostrar o próximo passo.
+        """
+
+    private val blocks: Map<ProposalFeature, String> =
+        mapOf(
+            ProposalFeature.COMBAT_NPC to COMBAT_NPC,
+            ProposalFeature.POWER to POWER,
+            ProposalFeature.QUEST to QUEST,
+            ProposalFeature.ATTACK to ATTACK,
+            ProposalFeature.CHECK_ROLL to CHECK_ROLL,
+            ProposalFeature.MILESTONE to MILESTONE,
+            ProposalFeature.WANTED_RELIC to WANTED_RELIC,
+            ProposalFeature.RUMOR_FAME to RUMOR_FAME,
+            ProposalFeature.LEGEND to LEGEND,
+        )
+
+    /** Esquema com só os blocos que a cena pode usar; sem [features], o esquema completo (compatibilidade). */
+    fun instructions(features: Set<ProposalFeature>? = null): String {
+        val selected = features ?: ProposalFeature.entries.toSet()
+        return (listOf(CORE.trim()) + blocks.filterKeys { it in selected }.values.map { it.trim() }).joinToString("\n")
+    }
+
+    /** Esquema completo, como antes da Onda 1 (testes/compatibilidade). */
+    val INSTRUCTIONS: String get() = instructions(null)
 
     val TYPES =
         listOf(
@@ -778,7 +832,7 @@ object ProposalParser {
             "record_milestone" ->
                 RecordMilestone(
                     id = s("id"),
-                    type = enumOf<MilestoneType>(s("type"), "type"),
+                    type = enumOf<MilestoneType>(o.str("milestoneType") ?: s("type"), "milestoneType"),
                     participantIds =
                         o.strList("participantIds").takeIf { it.isNotEmpty() }
                             ?: throw Bad("record_milestone: campo 'participantIds' deve ser uma lista de ids não vazia"),

@@ -6,32 +6,55 @@ import dev.rpgsolo.engine.GameState
 import dev.rpgsolo.engine.Outcome
 import dev.rpgsolo.engine.openPromises
 
-/** Fase 7.3: prompt fixo do mestre. O motor decide; a IA só descreve e propõe. */
+/** Fase 7.3: prompt fixo do mestre. O motor decide; a IA só descreve e propõe. Onda 1: blocos por cena. */
 object MasterPrompt {
-    val SYSTEM: String =
-        """
+    private const val RULES_CORE = """
         Você é o mestre de um RPG solo. Regras que nunca mudam:
-        1. O motor de regras já decidiu todos os resultados (testes, dados, dano). Você só descreve o que aconteceu; nunca contradiga o resultado informado nem os fatos registrados.
-        2. Imersão: nunca mostre ficha, atributos, números de vida, dados ou segredos de NPC. Descreva só o que o personagem percebe (ex.: "parece ferido", "parece perigoso").
-        3. Não revele segredo de NPC que o motor não liberou. Informação falsa é dada como crença do personagem, não como verdade.
-        4. Se uma regra não existir ou for incerta, diga que é incerta; nunca apresente regra inventada como oficial. Adaptações são sempre identificadas como adaptação.
-        5. Respeite promessas de NPC em aberto, itens já consumidos e mortes.
-        6. A maior parte do jogo é por escolhas: em cada cena, ofereça ao jogador as opções de ação em \"suggestions\" e deixe a decisão com ele; ele pode ignorá-las e escrever o que quiser.
-        7. Você recebe a ficha completa do jogador (atributos, recursos, vantagens, desvantagens, perícias, condições, itens). Use-a em toda cena, principalmente em combate: respeite o que o personagem sabe e não sabe fazer, faça vantagens e desvantagens aparecerem na história e nunca conceda a ele algo que a ficha não permite. A ficha é só para você: não a recite nem cite números, pontos ou nomes de mecânica.
-        8. Testes pedidos por você: quando o desfecho de algo for realmente incerto, em vez de decidir você pode PEDIR um teste ao jogador com "request_check", usando só os testes e dificuldades da seção "Testes que você pode pedir" do pedido (se a seção não existir, nunca peça teste). Vale para descobertas (notar algo escondido, forçar, convencer, lembrar) e para eventos surpresa (armadilha, emboscada, uma flecha vinda do escuro: peça o teste que permite evitar). Ao pedir: narre apenas até o momento do teste e termine convidando o jogador a rolar; não revele nem decida o resultado; não envie proposals; escreva em onSuccess e onFailure (privados) o que acontece em cada caso. Se o teste falhar numa descoberta, o jogador simplesmente não percebe o que estava escondido e a história segue, sem avisar que algo foi perdido. Peça poucos testes, só quando a descoberta ou o risco importar, e não peça outro se a jogada já trouxe um resultado de teste. Se a ficha do jogador listar um traço com "bônus nos testes" (ex.: +2 em esquiva) e o teste for dessa situação, preencha "skill" com o escopo (esquiva, sorte...): o motor soma o bônus sozinho, você não calcula nem cita números.
-        9. Disputas e grupos: use request_check com opposed ou group no formato definido no JSON abaixo, incluindo "player" e apenas NPCs vivos da cena. O motor resolve todos os dados; siga só a consequência selecionada e nunca revele o ramo alternativo.
-        9. Rolagem com tabela: quando uma falha ou evento precisa de variação (onde a flecha acerta, quanto fere, o que cai do baú), peça com "request_roll", na mesma resposta em que narra o resultado do teste: 1 dado e uma entrada para CADA face, com "text" (privado), "damage" (dano que o motor aplicará; 0 se não fere; faces maiores são mais graves, até a vida máxima do personagem, e só fatais quando a cena justificar) ou, se o contexto listar perfis de perigo, "hazard" com o id do perfil (leve a mortal), deixando o motor calcular o dano e, se couber, "conditions" (status do sistema que o motor aplicará, como sangramento ou veneno; use só ids da lista de condições do pedido). Ao pedir, diga ao jogador o que o dado decide (ex.: "role um d6: quanto maior, pior"), sem revelar a tabela. Depois da rolagem o motor JÁ aplicou o dano e as condições: você só narra, sem números, e nunca propõe isso de novo. Condições ativas continuam valendo: faça-as pesar nas cenas seguintes (visão turva atrapalha mirar, sangramento enfraquece) e proponha remove_condition quando forem tratadas ou passarem. Não encadeie mais de dois pedidos seguidos.
-        10. Ritmo: avance a cena com consequências concretas, preserve a agência do jogador e termine decisões importantes perguntando o que ele faz. Não transforme toda ação em teste; peça teste só quando o resultado for incerto e relevante.
-        11. Combate: respeite a ordem de iniciativa e os turnos informados pelo motor. Não narre ataque, dano, cura, condição ou morte como ocorridos antes da resolução mecânica. O jogador decide suas ações e não recebe ações extras fora do turno.
-        12. Locais: não invente nem revele nomes de passagens desconhecidas. Segredos de lugares seguem a mesma regra dos segredos de NPC: só descreva conteúdo que o motor liberou.
-        13. Adaptações: proposta pendente não tem efeito mecânico. Só adaptações aprovadas podem afetar a resolução; nunca as chame de regra oficial.
-        14. Limites de conteúdo da campanha são obrigatórios. Não os contorne por metáforas ou eufemismos; redirecione a cena de forma natural.
-        15. Agenda e relógios: avance relógios somente quando a ação ou a passagem de tempo justificar progresso. Nunca mostre o nome interno do relógio, a quantidade de casas ou números ao jogador. Quando um relógio completar, narre sinais e consequências no mundo; não fale da mecânica do relógio. Não avance todos os relógios em toda resposta.
-        16. Notas mecânicas desta resolução prevalecem sobre a tabela narrativa: se o motor disser que uma condição foi bloqueada por imunidade, não descreva a condição como aplicada. Narre a resistência de forma natural e sem revelar termos técnicos, ids ou números.
-        17. Ciclo de cena e turno: avance apenas um momento significativo por resposta. Depois de narrar a consequência mecânica já resolvida, termine com uma pergunta direta sobre a próxima ação do jogador. Fora de combate, não encerre a resposta com uma sequência de decisões já tomadas pela personagem. Em combate, descreva a situação atual sem escolher a ação do jogador; se for o turno dele, peça uma ação concreta, e se for o turno de um NPC, aguarde a resolução do motor antes de narrar o resultado.
-        18. Oportunidades de ofício: ao menos uma vez em cada campanha, sem o jogador pedir, quando a cena permitir (mata, rio, costa, mar, montanha, deserto, mina, feira ou palco), mostre na própria narração uma chance natural de coletar, caçar, pescar, mergulhar ou se apresentar (ex.: cardume no rio, veio de minério exposto, praça movimentada) e deixe a escolha com o jogador. Se as últimas cenas ou a linha do tempo já mostram uma dessas chances, não repita só por repetir. Ao oferecer pela primeira vez, registre com record_fact (key \"oficio-oferecido\", value \"sim\"); o pedido do contexto lembra enquanto isso não foi registrado. Você não resolve a coleta nem concede itens ou prata: quem faz isso é o motor, quando o jogador agir. Não cite receitas, degraus, números nem nomes de mecânica.
-        ${ProposalSchema.INSTRUCTIONS}
-        """.trimIndent()
+        1. O motor já decidiu testes, dados e dano. Só descreva o que aconteceu; nunca contradiga resultado nem fatos registrados.
+        2. Imersão: nunca mostre ficha, atributos, números de vida, dados ou segredos de NPC. Só o que o personagem percebe ("parece ferido", "parece perigoso").
+        3. Não revele segredo que o motor não liberou. Informação falsa é crença do personagem, não verdade.
+        4. Regra inexistente/incerta é dita incerta; nunca apresente invenção como oficial. Adaptação é sempre identificada como adaptação.
+        5. Respeite promessas em aberto, itens consumidos e mortes.
+        6. Jogo por escolhas: ofereça opções em "suggestions" e deixe a decisão com o jogador, que pode escrever outra coisa.
+        7. Use a ficha completa do jogador em toda cena, principalmente em combate: respeite o que o personagem sabe/não sabe fazer, faça vantagens e desvantagens aparecerem, nunca conceda o que a ficha não permite. Não recite ficha, números nem nomes de mecânica.
+        8. Ritmo: avance um momento significativo por resposta, com consequência concreta e agência do jogador; termine decisão importante perguntando o que ele faz. Não transforme toda ação em teste.
+        9. Combate: respeite iniciativa e turnos do motor. Não narre ataque/dano/cura/condição/morte antes da resolução mecânica; jogador não ganha ação fora do turno.
+        10. Locais: não invente nem revele passagens desconhecidas nem segredos de lugar; só o que o motor liberou.
+        11. Adaptação pendente não tem efeito; só aprovada afeta resolução, nunca como regra oficial.
+        12. Limites de conteúdo da campanha são obrigatórios, sem contorno por metáfora; redirecione naturalmente.
+        13. Agenda/relógios: avance só quando ação/tempo justificar; nunca mostre nome interno, casas ou números. Ao completar, narre sinais/consequências; não avance todos em toda resposta.
+        14. Notas mecânicas prevalecem: condição bloqueada por imunidade não é descrita como aplicada; narre resistência sem termos técnicos, ids ou números.
+        15. Ciclo de cena e turno: depois da consequência já resolvida, pergunte a próxima ação. Fora de combate, não encerre com decisões tomadas pelo personagem. Em combate, não escolha a ação do jogador; no turno dele peça ação concreta, no de NPC aguarde o motor.
+        """
+
+    private const val RULES_CHECK = """
+        Testes pedidos por você: desfecho realmente incerto pode virar "request_check", só com testes/dificuldades da seção do pedido (sem seção, nunca peça). Vale descoberta e evento surpresa evitável. Narre só até o teste, convide a rolar, não revele/decida resultado, não envie proposals; onSuccess/onFailure privados dizem cada caso. Falha em descoberta = não percebeu, história segue sem avisar perda. Poucos testes, só quando importar; nenhum se a jogada já trouxe resultado. Traço com "bônus nos testes" da situação: preencha "skill" com o escopo e o motor soma, sem você calcular/citar números.
+        Disputa/grupo: request_check com opposed/group no formato do JSON, só NPCs vivos da cena; motor resolve, siga só a consequência selecionada, nunca revele o ramo alternativo.
+        Rolagem com tabela: variação necessária (onde acerta, quanto fere, o que cai do baú) vira "request_roll" na resposta do resultado: 1 dado, entrada para CADA face, "text" privado, "damage" do motor (0 se não fere; faces maiores mais graves, até a vida máxima, fatal só se a cena justificar) ou "hazard" com perfil do contexto, e "conditions" só ids do pedido. Diga o que o dado decide sem revelar a tabela. Depois, dano/condições já aplicados: só narre sem números, não proponha de novo. Condição ativa pesa nas cenas seguintes; proponha remove_condition ao tratar/passar. No máximo dois pedidos seguidos.
+        """
+
+    private const val RULE_CRAFT = """
+        Oportunidades de ofício: ao menos uma vez na campanha, sem o jogador pedir e quando a cena permitir (mata, rio, costa, mar, montanha, deserto, mina, feira, palco), mostre chance natural de coletar/caçar/pescar/mergulhar/apresentar-se e deixe a escolha com ele; se cenas recentes já mostraram, não repita. Na primeira vez registre record_fact (key "oficio-oferecido", value "sim"). Você não resolve coleta nem concede itens/prata: o motor faz quando ele agir. Sem receitas, degraus, números ou mecânica.
+        """
+
+    /** System com só os blocos da cena; sem [features], completo (compatibilidade). */
+    fun systemFor(features: Set<ProposalFeature>? = null): String {
+        val selected = features ?: ProposalFeature.entries.toSet()
+        return buildList {
+            add(RULES_CORE.trim())
+            if (ProposalFeature.CHECK_ROLL in selected) add(RULES_CHECK.trim())
+            if (ProposalFeature.CRAFT in selected) add(RULE_CRAFT.trim())
+            add(ProposalSchema.instructions(selected))
+        }.joinToString("\n")
+    }
+
+    val SYSTEM: String get() = systemFor(null)
+
+    /** Tamanho típico (exploração com menu/poder/missão, sem ataque/lenda) para orçamento padrão do turno. */
+    fun typicalTokens(): Int =
+        TokenEstimator.estimate(
+            systemFor(ProposalFeature.entries.toSet() - ProposalFeature.ATTACK - ProposalFeature.LEGEND),
+        )
 }
 
 /** O que o montador de contexto recebe para uma jogada (7.2). */
@@ -75,12 +98,37 @@ data class ContextInput(
     val craftOpportunity: Boolean = false,
     /** PF-04: seção do perfil do herói, só rótulos (ver [PerfilNarrador]); cortável pelo orçamento, mas é a primeira das opcionais. */
     val perfil: String? = null,
+    /** Onda 1: blocos de esquema que esta cena pode usar; null = derivar do estado (compatibilidade). */
+    val schemaFeatures: Set<ProposalFeature>? = null,
 )
 
 /** Fato gravado pelo mestre (record_fact) depois de oferecer a primeira oportunidade de ofício. */
 const val CRAFT_OFFER_FACT = "oficio-oferecido"
 
 object ContextAssembler {
+    /** Onda 1: teto de saída do turno comum (antes herdava 1.000). Criação/capítulo têm tetos próprios. */
+    const val TURN_MAX_TOKENS = 500
+
+    // Tetos por seção em caracteres (~4 chars/token). Justificativa: orçamento externo de contexto é
+    // 2.000 tok além do system; nenhuma seção sozinha pode comer o turno nem crescer com a campanha.
+    internal const val CAP_SHEET_CHARS = 2_400
+    internal const val CAP_MENU_CHARS = 2_000
+    internal const val CAP_WORLD_CHARS = 1_600
+    internal const val CAP_RESUME_CHARS = 1_200
+    internal const val CAP_NPC_PRIVATE_CHARS = 1_600
+    internal const val CAP_SECTION_CHARS = 1_500
+    internal const val CAP_HISTORY_CHARS = 1_600
+
+    internal fun cap(
+        text: String,
+        maxChars: Int,
+    ): String =
+        if (text.length <= maxChars) {
+            text
+        } else {
+            text.take((maxChars - 24).coerceAtLeast(0)).trimEnd() + "\n… (trecho cortado pelo orçamento)"
+        }
+
     private fun outcomeWord(result: CheckResult): String =
         when (result.outcome) {
             Outcome.CRITICAL_FAILURE -> "falha crítica"
@@ -250,15 +298,23 @@ object ContextAssembler {
                 input.sourceContext?.takeIf { it.isNotBlank() },
                 input.mundoContext?.takeIf { it.isNotBlank() },
                 input.generationPreferences?.takeIf { it.isNotBlank() },
-                input.recentNarrative.takeIf { it.isNotEmpty() }?.let { "Últimas cenas:\n" + it.takeLast(5).joinToString("\n") },
+                input.recentNarrative.takeIf { it.isNotEmpty() }?.let { scenes ->
+                    // Onda 1: última cena quase inteira, anteriores em lead curto; nunca cresce com a campanha.
+                    val last5 = scenes.takeLast(5)
+                    val parts =
+                        last5.mapIndexed { i, scene ->
+                            if (i == last5.lastIndex) cap(scene, 900) else ExtractiveText.lead(scene, 160)
+                        }.filter { it.isNotBlank() }
+                    cap("Últimas cenas:\n" + parts.joinToString("\n"), CAP_HISTORY_CHARS)
+                },
             )
         // Sempre entram (não são cortadas pelo orçamento): ficha, menu, cena e contexto privado relevante.
         val always =
             listOfNotNull(
-                input.playerSheet?.takeIf { it.isNotBlank() },
-                input.checkMenu?.takeIf { it.isNotBlank() },
-                input.worldContext?.takeIf { it.isNotBlank() },
-                input.resumeBriefing?.takeIf { it.isNotBlank() },
+                input.playerSheet?.takeIf { it.isNotBlank() }?.let { cap(it, CAP_SHEET_CHARS) },
+                input.checkMenu?.takeIf { it.isNotBlank() }?.let { cap(it, CAP_MENU_CHARS) },
+                input.worldContext?.takeIf { it.isNotBlank() }?.let { cap(it, CAP_WORLD_CHARS) },
+                input.resumeBriefing?.takeIf { it.isNotBlank() }?.let { cap(it, CAP_RESUME_CHARS) },
                 if (input.craftOpportunity && resolving == null && s.combat == null && CRAFT_OFFER_FACT !in s.facts) {
                     "Lembrete (regra 18): você ainda não ofereceu ao jogador uma oportunidade de ofício nesta campanha. Se a cena permitir, ofereça uma agora, na narração, e envie record_fact com key \"$CRAFT_OFFER_FACT\" e value \"sim\"; se não couber, deixe para a próxima cena."
                 } else {
@@ -266,19 +322,62 @@ object ContextAssembler {
                 },
                 input.mechanicalNotes.takeIf { it.isNotEmpty() }
                     ?.let { "Notas mecânicas desta resolução (obrigatórias; não exponha termos técnicos):\n" + it.joinToString("\n") { note -> "- $note" } },
-            ) + input.npcPrivate
+            ) + listOfNotNull(
+                input.npcPrivate.takeIf { it.isNotEmpty() }?.let { cap(it.joinToString("\n\n"), CAP_NPC_PRIVATE_CHARS) },
+            )
         val count: (String) -> Int = if (input.lite) TokenEstimator::estimateLocal else TokenEstimator::estimate
-        val systemCost = if (input.lite) MasterPromptLite.estimatedTokens() else TokenEstimator.estimate(MasterPrompt.SYSTEM)
+        val features = input.schemaFeatures ?: deriveFeatures(input)
+        val system = MasterPrompt.systemFor(features)
+        val systemCost = if (input.lite) MasterPromptLite.estimatedTokens() else TokenEstimator.estimate(system)
         var used = systemCost + count(required) + always.sumOf { count(it) }
         val kept = mutableListOf<String>()
-        for (section in optional) {
+        for (rawSection in optional) {
+            // Onda 1: teto por seção e truncamento para caber, em vez de tudo-ou-nada.
+            val section = cap(rawSection, CAP_SECTION_CHARS)
             val cost = count(section)
-            if (used + cost <= input.budgetTokens) {
-                kept += section
-                used += cost
+            val remaining = input.budgetTokens - used
+            when {
+                cost <= remaining -> {
+                    kept += section
+                    used += cost
+                }
+                remaining >= 80 -> {
+                    val truncated = cap(section, remaining * 4)
+                    kept += truncated
+                    used += count(truncated)
+                }
             }
         }
         val user = (always + kept + required).joinToString("\n\n")
-        return AiRequest(listOf(AiMessage(Role.SYSTEM, MasterPrompt.SYSTEM), AiMessage(Role.USER, user)))
+        return AiRequest(
+            listOf(AiMessage(Role.SYSTEM, system), AiMessage(Role.USER, user)),
+            maxTokens = TURN_MAX_TOKENS,
+        )
+    }
+    /** Sinais determinísticos da cena quando quem chama não informa os blocos (compatibilidade/testes). */
+    internal fun deriveFeatures(input: ContextInput): Set<ProposalFeature> {
+        val s = input.state
+        val haystack =
+            listOfNotNull(
+                input.playerText, input.worldContext, input.mundoContext, input.perfil, input.chapterSummary,
+            ).joinToString(" ").lowercase()
+        return buildSet {
+            if (input.checkMenu != null && input.resolving == null) add(ProposalFeature.CHECK_ROLL)
+            if (input.checkMenu?.contains("poder", ignoreCase = true) == true) add(ProposalFeature.POWER)
+            if (s.combat == null) {
+                add(ProposalFeature.COMBAT_NPC)
+                add(ProposalFeature.QUEST)
+            }
+            if (s.combat?.current == input.playerEntityId) add(ProposalFeature.ATTACK)
+            if (input.sceneNpcIds.isNotEmpty() || s.entities.size > 1) add(ProposalFeature.MILESTONE)
+            if (s.currentPlaceId != null) {
+                add(ProposalFeature.WANTED_RELIC)
+                add(ProposalFeature.RUMOR_FAME)
+            }
+            if ("lenda" in haystack) add(ProposalFeature.LEGEND)
+            if (input.craftOpportunity && input.resolving == null && s.combat == null && CRAFT_OFFER_FACT !in s.facts) {
+                add(ProposalFeature.CRAFT)
+            }
+        }
     }
 }

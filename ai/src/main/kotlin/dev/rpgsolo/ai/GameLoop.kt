@@ -132,7 +132,7 @@ class GameLoop(
         if (lite) {
             MasterPromptLite.estimatedTokens() + MasterPromptLite.CONTEXT_TOKENS
         } else {
-            TokenEstimator.estimate(MasterPrompt.SYSTEM) + EXTERNAL_CONTEXT_TOKENS
+            MasterPrompt.typicalTokens() + EXTERNAL_CONTEXT_TOKENS
         }
 
     @Volatile
@@ -805,6 +805,35 @@ class GameLoop(
                         ),
                     budgetTokens = input.budgetTokens ?: defaultBudget(lite),
                     lite = lite,
+                    schemaFeatures =
+                        buildSet {
+                            if (menu != null && depth < 2) add(ProposalFeature.CHECK_ROLL)
+                            if (powerMenu != null) add(ProposalFeature.POWER)
+                            if (session.state.combat == null) {
+                                add(ProposalFeature.COMBAT_NPC)
+                                if (questExecutor != null) add(ProposalFeature.QUEST)
+                            }
+                            if (attackExecutor != null && session.state.combat?.current == input.playerEntityId) {
+                                add(ProposalFeature.ATTACK)
+                            }
+                            if (input.sceneNpcIds.isNotEmpty() || session.state.entities.size > 1) {
+                                add(ProposalFeature.MILESTONE)
+                            }
+                            if (session.state.currentPlaceId != null) {
+                                add(ProposalFeature.WANTED_RELIC)
+                                add(ProposalFeature.RUMOR_FAME)
+                            }
+                            val haystack =
+                                listOfNotNull(input.text, input.worldContext, input.mundoContext, input.chapterSummary)
+                                    .joinToString(" ").lowercase()
+                            if ("lenda" in haystack) add(ProposalFeature.LEGEND)
+                            if (
+                                input.craftOpportunity && input.resolving == null && session.state.combat == null &&
+                                CRAFT_OFFER_FACT !in session.state.facts
+                            ) {
+                                add(ProposalFeature.CRAFT)
+                            }
+                        },
                 ),
             )
         val narratorTurn =

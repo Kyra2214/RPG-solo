@@ -53,7 +53,7 @@ class GameLoopTest {
             )
         val user = req.messages.last().content
         assertTrue("olho ao redor" in user)
-        assertFalse("taverna taverna" in user)
+        assertFalse("taverna ".repeat(200) in user) // truncado pelo orçamento, não inteiro
     }
 
     @Test fun jogadaAplicaEGuardaRegistro() {

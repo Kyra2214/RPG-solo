@@ -97,13 +97,15 @@ class ResumeLocalTest {
 
     @Test
     fun fallbackUsaExtrativoQuandoAIaFalhaEIaQuandoFunciona() {
+        // Onda 1: padrão extrativo/local mesmo com provedor; IA só chamando closeWithSummary.
         val (s, b) = setup()
         val r = ChapterSummarizer(ScriptedProvider(listOf(AiError.NoInternet()))).closeWithFallback(s, b, listOf("A chuva cai."))
         assertTrue((r as ChapterSummarizer.Result.Closed).extractive)
         val (s2, b2) = setup()
-        val r2 = ChapterSummarizer(ScriptedProvider(listOf("Resumo da IA."))).closeWithFallback(s2, b2, listOf("A chuva cai."))
-        assertFalse((r2 as ChapterSummarizer.Result.Closed).extractive)
-        assertEquals("Resumo da IA.", r2.chapter.summary)
+        val ai = ScriptedProvider(listOf("Resumo da IA."))
+        val r2 = ChapterSummarizer(ai).closeWithFallback(s2, b2, listOf("A chuva cai."))
+        assertTrue((r2 as ChapterSummarizer.Result.Closed).extractive)
+        assertEquals(0, ai.requests.size)
     }
 
     @Test
