@@ -2416,3 +2416,85 @@ object StoryUpgradeHarness {
         )
     }
 }
+
+/**
+ * Auditor do elenco nomeado de cidade (expansão pedida por Alexandre, 2026-12-15).
+ * Confere: estabelecimento de cada NPC existe, relações e parcerias apontam para NPC do
+ * elenco, salão de missões presente como palco social (não quadro), e — entre cidades —
+ * nome completo e personalidade não repetem (mesma função com gente diferente passa;
+ * mesma pessoa com nome trocado reprova). Também liga as cenas: o campo `arquetipo` da
+ * secundária da cidade guarda o id do NPC do elenco que apresenta a cena.
+ */
+object StoryCastAudit {
+
+    private fun normalize(text: String): String =
+        text.lowercase()
+            .replace(Regex("[áàâãä]"), "a").replace(Regex("[éèêë]"), "e")
+            .replace(Regex("[íìîï]"), "i").replace(Regex("[óòôõö]"), "o")
+            .replace(Regex("[úùûü]"), "u").replace("ç", "c")
+            .replace(Regex("[^a-z0-9 ]"), " ").replace(Regex("\\s+"), " ").trim()
+
+    fun auditCast(cast: CityCast, quests: List<WorldSideQuest> = emptyList()): List<String> {
+        val problems = mutableListOf<String>()
+        val establishmentIds = cast.establishments.map { it.id }.toSet()
+        val npcIds = cast.npcs.map { it.id }.toSet()
+        if (cast.establishments.none { it.id == "salao-de-missoes" }) {
+            problems += "[elenco] cidade sem salao-de-missoes (palco social central, nao quadro)"
+        }
+        for (npc in cast.npcs) {
+            if (npc.establishmentId !in establishmentIds) {
+                problems += "[elenco] npc '${npc.id}' em estabelecimento desconhecido '${npc.establishmentId}'"
+            }
+            if (npc.personality.isBlank() || npc.routine.isBlank() || npc.hook.isBlank()) {
+                problems += "[elenco] npc '${npc.id}' sem personalidade/rotina/gancho"
+            }
+            for ((kind, target) in npc.relations) {
+                if (target !in npcIds) {
+                    problems += "[elenco] npc '${npc.id}' relacao '$kind' aponta para '$target', fora do elenco"
+                }
+                if (target == npc.id) {
+                    problems += "[elenco] npc '${npc.id}' tem relacao consigo mesmo"
+                }
+            }
+        }
+        for (partnership in cast.partnerships) {
+            for (side in listOf(partnership.npcA, partnership.npcB)) {
+                if (side !in npcIds) {
+                    problems += "[elenco] parceria '${partnership.kind}' cita '$side', fora do elenco"
+                }
+            }
+        }
+        // Cena da cidade apresenta gente nomeada: arquetipo = id do NPC do elenco.
+        for (quest in quests) {
+            if (quest.archetype !in npcIds) {
+                problems += "[elenco] secundaria '${quest.id}' apresentada por '${quest.archetype}', " +
+                    "que nao e NPC nomeado do elenco"
+            }
+        }
+        return problems.distinct()
+    }
+
+    /** Duplicidade de NPC entre cidades: nome normalizado e personalidade não repetem. */
+    fun auditDuplicates(castsByCity: Map<String, CityCast>): List<String> {
+        val problems = mutableListOf<String>()
+        val names = mutableMapOf<String, String>()
+        val personalities = mutableMapOf<String, String>()
+        for ((city, cast) in castsByCity) {
+            for (npc in cast.npcs) {
+                val name = normalize(npc.name)
+                val previousName = names.put(name, "$city/${npc.id}")
+                if (previousName != null) {
+                    problems += "[elenco] nome repetido entre cidades: '${npc.name}' em $city/${npc.id} " +
+                        "e $previousName"
+                }
+                val personality = normalize(npc.personality)
+                val previousPersonality = personalities.put(personality, "$city/${npc.id}")
+                if (previousPersonality != null) {
+                    problems += "[elenco] personalidade repetida entre cidades: $city/${npc.id} " +
+                        "e $previousPersonality (mesma pessoa com nome trocado nao e NPC novo)"
+                }
+            }
+        }
+        return problems.distinct()
+    }
+}

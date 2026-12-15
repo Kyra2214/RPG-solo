@@ -424,3 +424,118 @@ object WorldSideQuestParser {
         return quests
     }
 }
+
+/**
+ * Elenco nomeado de uma cidade (`mundos/mythralis/elenco-<cidade>.txt`) — decisão de
+ * Alexandre (2026-12-15): 13 NPCs nomeados é pouco; cidade tem salão de missões, taverna,
+ * biblioteca, ferreiro, curandeiro, guardas, crianças, senhoras, senhores e muito mais gente.
+ * O SALÃO DE MISSOES é lugar social e de cena-gatilho, nunca quadro/lista para clicar.
+ * Outros aventureiros são NPCs do elenco com classe/nível/reputação próprios: parceria,
+ * rivalidade, resgate mútuo, grupo temporário, traição ou lealdade conforme a relação.
+ */
+data class CityEstablishment(
+    val id: String,
+    val name: String,
+    val triggerPlace: String,
+    val description: String,
+    val origin: String,
+)
+
+data class CityNpc(
+    val id: String,
+    val name: String,
+    val role: String,
+    val establishmentId: String,
+    val triggerPlace: String,
+    val people: String,
+    val age: String,
+    val alive: Boolean,
+    val clazz: String,
+    val level: Int,
+    val reputation: String,
+    val personality: String,
+    val routine: String,
+    /** Relações declaradas: tipo -> id de outro NPC do elenco. */
+    val relations: List<Pair<String, String>>,
+    val arc: String,
+    val hook: String,
+    val origin: String,
+)
+
+data class CityPartnership(
+    val npcA: String,
+    val npcB: String,
+    val kind: String,
+    val description: String,
+    val relationCondition: String,
+)
+
+data class CityCast(
+    val establishments: List<CityEstablishment>,
+    val npcs: List<CityNpc>,
+    val partnerships: List<CityPartnership>,
+)
+
+object CityCastParser {
+    private val origins = setOf("canonico", "canonico-vinculado", "novo-existente", "novo")
+    private val partnershipKinds = setOf("parceria", "rivalidade", "grupo-temporario")
+
+    fun parse(text: String): CityCast {
+        val establishments = mutableListOf<CityEstablishment>()
+        val npcs = mutableListOf<CityNpc>()
+        val partnerships = mutableListOf<CityPartnership>()
+        val establishmentIds = mutableMapOf<String, Int>()
+        val npcIds = mutableMapOf<String, Int>()
+        text.lines().forEachIndexed { index, rawLine ->
+            val lineNo = index + 1
+            val raw = rawLine.trim()
+            if (raw.isEmpty() || raw.startsWith("#")) return@forEachIndexed
+            when (val type = raw.substringBefore('|').trim()) {
+                "estabelecimento" -> {
+                    val f = fieldsOf(raw, lineNo, type, 6)
+                    val id = requireId(f[1], lineNo, "id do estabelecimento")
+                    registerId(establishmentIds, id, lineNo, "estabelecimento")
+                    if (f[5] !in origins) lineError(lineNo, "origem desconhecida: '${f[5]}'")
+                    establishments += CityEstablishment(id, f[2], f[3], f[4], f[5])
+                }
+                "npc" -> {
+                    val f = fieldsOf(raw, lineNo, type, 18)
+                    val id = requireId(f[1], lineNo, "id do npc")
+                    registerId(npcIds, id, lineNo, "npc do elenco")
+                    if (f[8] !in setOf("sim", "nao")) {
+                        lineError(lineNo, "vivo inválido: '${f[8]}' (válidos: sim, nao)")
+                    }
+                    val level = f[10].toIntOrNull()
+                        ?: lineError(lineNo, "nivel do npc não é inteiro: '${f[10]}'")
+                    if (level !in 1..99) lineError(lineNo, "nivel do npc fora de 1..99: $level")
+                    if (f[17] !in origins) lineError(lineNo, "origem desconhecida: '${f[17]}'")
+                    val relations = f[14].split(';').map { it.trim() }.filter { it.isNotEmpty() }
+                        .map { rel ->
+                            val parts = rel.split(':', limit = 2)
+                            if (parts.size != 2 || parts.any { it.isBlank() }) {
+                                lineError(lineNo, "relacao mal formada: '$rel' (esperado tipo:id)")
+                            }
+                            parts[0].trim() to parts[1].trim()
+                        }
+                    npcs += CityNpc(
+                        id = id, name = f[2], role = f[3], establishmentId = f[4],
+                        triggerPlace = f[5], people = f[6], age = f[7], alive = f[8] == "sim",
+                        clazz = f[9], level = level, reputation = f[11], personality = f[12],
+                        routine = f[13], relations = relations, arc = f[15], hook = f[16],
+                        origin = f[17],
+                    )
+                }
+                "parceria" -> {
+                    val f = fieldsOf(raw, lineNo, type, 6)
+                    if (f[3] !in partnershipKinds) {
+                        lineError(lineNo, "tipo de parceria desconhecido: '${f[3]}' " +
+                            "(válidos: ${partnershipKinds.joinToString(", ")})")
+                    }
+                    partnerships += CityPartnership(f[1], f[2], f[3], f[4], f[5])
+                }
+                else -> lineError(lineNo, "elenco só aceita estabelecimento/npc/parceria, veio '$type'")
+            }
+        }
+        return CityCast(establishments, npcs, partnerships)
+    }
+}
