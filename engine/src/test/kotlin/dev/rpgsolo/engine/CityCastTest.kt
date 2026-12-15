@@ -79,6 +79,16 @@ class CityCastTest {
     }
 
     @Test
+    fun canonicoQueCompareceEmOutraCidadeNaoEDuplicidade() {
+        val residente = CityCastParser.parse(fixture.replace("|novo", "|canonico"))
+        val visitante = CityCastParser.parse(fixture.replace("|novo", "|canonico-vinculado"))
+        val problems = StoryCastAudit.auditDuplicates(
+            mapOf("vazante" to residente, "terreiro" to visitante),
+        )
+        assertTrue(problems.isEmpty())
+    }
+
+    @Test
     fun parserReprovaNivelForaDaFaixaEOrigemDesconhecida() {
         try {
             CityCastParser.parse(fixture.replace("|38|respeitada|", "|138|respeitada|"))

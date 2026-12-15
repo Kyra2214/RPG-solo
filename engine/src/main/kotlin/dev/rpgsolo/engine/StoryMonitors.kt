@@ -2474,24 +2474,32 @@ object StoryCastAudit {
         return problems.distinct()
     }
 
-    /** Duplicidade de NPC entre cidades: nome normalizado e personalidade não repetem. */
+    /**
+     * Duplicidade de NPC entre cidades: nome normalizado e personalidade não repetem.
+     * Exceção: mesmo id com origem canônica dos dois lados é a MESMA pessoa do cânone
+     * comparecendo em outra cidade (ex.: Kharos reside na Vazante e comparece no
+     * Terreiro-Maior como canonico-vinculado) — não é NPC novo repetido.
+     */
     fun auditDuplicates(castsByCity: Map<String, CityCast>): List<String> {
         val problems = mutableListOf<String>()
-        val names = mutableMapOf<String, String>()
-        val personalities = mutableMapOf<String, String>()
+        val names = mutableMapOf<String, Pair<String, CityNpc>>()
+        val personalities = mutableMapOf<String, Pair<String, CityNpc>>()
+        fun sameCanonicalPerson(a: CityNpc, b: CityNpc): Boolean =
+            a.id == b.id && a.origin.startsWith("canonico") && b.origin.startsWith("canonico")
         for ((city, cast) in castsByCity) {
             for (npc in cast.npcs) {
                 val name = normalize(npc.name)
-                val previousName = names.put(name, "$city/${npc.id}")
-                if (previousName != null) {
+                val previousName = names.put(name, city to npc)
+                if (previousName != null && !sameCanonicalPerson(previousName.second, npc)) {
                     problems += "[elenco] nome repetido entre cidades: '${npc.name}' em $city/${npc.id} " +
-                        "e $previousName"
+                        "e ${previousName.first}/${previousName.second.id}"
                 }
                 val personality = normalize(npc.personality)
-                val previousPersonality = personalities.put(personality, "$city/${npc.id}")
-                if (previousPersonality != null) {
+                val previousPersonality = personalities.put(personality, city to npc)
+                if (previousPersonality != null && !sameCanonicalPerson(previousPersonality.second, npc)) {
                     problems += "[elenco] personalidade repetida entre cidades: $city/${npc.id} " +
-                        "e $previousPersonality (mesma pessoa com nome trocado nao e NPC novo)"
+                        "e ${previousPersonality.first}/${previousPersonality.second.id} " +
+                        "(mesma pessoa com nome trocado nao e NPC novo)"
                 }
             }
         }
