@@ -62,6 +62,8 @@ internal fun extractChoiceText(
 class OpenAiCompatibleProvider(
     private val config: ProviderConfig,
     private val transport: HttpTransport,
+    /** Onda 1: chamado antes da 2ª chamada HTTP do fallback stream->complete, para ela contar no teto diário. */
+    private val onExtraNetworkCall: () -> Unit = {},
 ) : AiProvider {
     override val name = "openai-compatible"
 
@@ -139,6 +141,7 @@ class OpenAiCompatibleProvider(
                 }
             }
         if (reply.status == 400 || reply.status == 422) {
+            onExtraNetworkCall()
             return complete(request).also { onChunk(it.text) }
         }
         checkHttp(reply)
@@ -188,6 +191,8 @@ class AnthropicProvider(
     private val config: ProviderConfig,
     private val transport: HttpTransport,
     private val apiVersion: String = "2023-06-01",
+    /** Onda 1: chamado antes da 2ª chamada HTTP do fallback stream->complete, para ela contar no teto diário. */
+    private val onExtraNetworkCall: () -> Unit = {},
 ) : AiProvider {
     override val name = "anthropic"
 
@@ -326,6 +331,7 @@ class AnthropicProvider(
                 }
             }
         if (reply.status == 400 || reply.status == 422) {
+            onExtraNetworkCall()
             return complete(request).also { onChunk(it.text) }
         }
         checkHttp(reply)

@@ -113,6 +113,8 @@ class LiteProposalProvider(
     private val canonGuard: CanonGuard? = null,
     private val policy: LitePolicy = LitePolicy(),
     private val litePrompt: Boolean = false,
+    /** Onda 1: no registro local, só o turno do mestre vira Lite; criação/lore passam como montados. */
+    private val onlyMasterTurns: Boolean = false,
 ) : AiProvider {
     override val name: String get() = delegate.name
 
@@ -122,6 +124,9 @@ class LiteProposalProvider(
         private set
 
     override fun complete(request: AiRequest): AiResponse {
+        // Onda 1: registrado para todos os papéis locais, mas só o turno do mestre vira Lite.
+        // Criação/lore/resumo explícito passam como foram montados, sem esquema de intenções.
+        if (litePrompt && onlyMasterTurns && !isMasterTurn(request)) return delegate.complete(request)
         val response = delegate.complete(if (litePrompt) adapt(request) else request)
         val verdict = LiteGuard.review(response.text, context(), canonGuard, policy)
         lastVerdict = verdict
@@ -132,12 +137,33 @@ class LiteProposalProvider(
         }
     }
 
-    /** Troca a primeira mensagem de sistema pelo prompt Lite; sem ela, o prompt Lite entra no início. */
+    /**
+     * Troca a primeira mensagem de sistema pelo prompt Lite; sem ela, o prompt Lite entra no início.
+     * Onda 1: quando o pedido foi montado para o externo e o roteador cai no local (cota estourada), o contexto
+     * também é cortado ao teto Lite, preservando o fim da mensagem do jogador (ação e resultado vêm por último).
+     */
     internal fun adapt(request: AiRequest): AiRequest {
         val i = request.messages.indexOfFirst { it.role == Role.SYSTEM }
         val lite = AiMessage(Role.SYSTEM, MasterPromptLite.SYSTEM)
-        val messages =
+        val base =
             if (i < 0) listOf(lite) + request.messages else request.messages.toMutableList().also { it[i] = lite }
+        val maxUserChars = MasterPromptLite.CONTEXT_TOKENS * 4
+        var remaining = maxUserChars
+        val messages =
+            base.map { message ->
+                if (message.role == Role.SYSTEM) {
+                    message
+                } else if (message.content.length <= remaining) {
+                    remaining -= message.content.length
+                    message
+                } else if (remaining <= 0) {
+                    message.copy(content = "")
+                } else {
+                    val kept = message.content.takeLast(remaining)
+                    remaining = 0
+                    message.copy(content = "…(contexto cortado para o modelo local)\n" + kept)
+                }
+            }
         return request.copy(
             messages = messages,
             maxTokens = minOf(request.maxTokens, LITE_MAX_OUTPUT_TOKENS),
@@ -145,6 +171,11 @@ class LiteProposalProvider(
             // 5.4.1: o modelo local só consegue escrever JSON do esquema Lite; provedores de API ignoram o campo.
             grammar = LiteGrammar.GBNF,
         )
+    }
+
+    private fun isMasterTurn(request: AiRequest): Boolean {
+        val system = request.messages.firstOrNull { it.role == Role.SYSTEM }?.content.orEmpty()
+        return system.startsWith("Você é o mestre de um RPG solo") || system == MasterPromptLite.SYSTEM
     }
 
     companion object {

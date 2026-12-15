@@ -19,10 +19,11 @@ object ProviderFactory {
         limiter: RateLimiter? = null,
         budget: ExternalRequestBudget? = null,
     ): AiProvider {
+        val extraCall: () -> Unit = { budget?.reserveOrThrow() }
         val net: AiProvider =
             when (kind) {
-                ProviderKind.OPENAI_COMPATIBLE -> OpenAiCompatibleProvider(config, transport)
-                ProviderKind.ANTHROPIC -> AnthropicProvider(config, transport)
+                ProviderKind.OPENAI_COMPATIBLE -> OpenAiCompatibleProvider(config, transport, extraCall)
+                ProviderKind.ANTHROPIC -> AnthropicProvider(config, transport, onExtraNetworkCall = extraCall)
                 ProviderKind.LOCAL -> LocalProviderSlot()
             }
         // 6.1.2: o teto conta cada tentativa de rede (retentativas incluídas); o local não passa por ele.
@@ -52,7 +53,7 @@ object ProviderFactory {
             models.map { model ->
                 model to
                     RateLimitedProvider(
-                        OpenAiCompatibleProvider(config.copy(model = model), transport).let {
+                        OpenAiCompatibleProvider(config.copy(model = model), transport) { budget?.reserveOrThrow() }.let {
                             if (budget != null) ExternalBudgetProvider(it, budget) else it
                         },
                         requestLimiter,
@@ -102,6 +103,6 @@ object ProviderFactory {
     fun buildLocalRoles(usage: UsageTracker? = null): AiRoles {
         val base: AiProvider = LocalProviderSlot()
         val provider = if (usage != null) UsageTrackingProvider(base, usage) else base
-        return AiRoles(provider, provider, provider)
+        return AiRoles(provider, provider, provider, external = false)
     }
 }

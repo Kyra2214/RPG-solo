@@ -1,6 +1,8 @@
 package dev.rpgsolo.llm
 
 import dev.rpgsolo.ai.AiProvider
+import dev.rpgsolo.ai.LiteContext
+import dev.rpgsolo.ai.LiteProposalProvider
 import dev.rpgsolo.ai.LocalProviderRegistry
 import dev.rpgsolo.ai.TokenCounter
 import dev.rpgsolo.ai.TokenEstimator
@@ -35,7 +37,15 @@ object LocalLlm {
                 },
                 idleUnloadMs = idleUnloadMs,
             )
-        val p = LocalLlmProvider(engine)
+        // Onda 1: o modelo local recebe o caminho Lite (system ≈260 tok, saída ≤260, gramática),
+        // nunca o prompt completo de API. Sem isto a fiação existia mas não estava ligada.
+        // playerId do app é "hero" (não o padrão "player" do LiteContext de teste).
+        val p = LiteProposalProvider(
+            LocalLlmProvider(engine),
+            context = { LiteContext(playerId = "hero") },
+            litePrompt = true,
+            onlyMasterTurns = true,
+        )
         onDemand = engine
         provider = p
         LocalProviderRegistry.factory = { p }

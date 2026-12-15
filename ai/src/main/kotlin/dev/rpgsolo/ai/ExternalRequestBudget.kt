@@ -18,6 +18,8 @@ class ExternalRequestBudget(
     used: Int = 0,
     private val clock: () -> Long = System::currentTimeMillis,
     private val zoneOffset: (Long) -> Int = { TimeZone.getDefault().getOffset(it) },
+    /** Onda 1: chamado só quando uma tentativa externa é reservada (contador de sessão). */
+    private val onAcquire: () -> Unit = {},
     private val onChange: (limit: Int, day: Long, used: Int) -> Unit = { _, _, _ -> },
 ) {
     private var currentDay = day
@@ -60,7 +62,13 @@ class ExternalRequestBudget(
         if (count >= limit) return false
         count++
         onChange(limit, currentDay, count)
+        onAcquire()
         return true
+    }
+
+    /** Reserva ou lança [AiError.QuotaReached] sem abrir rede. Usado também por sonda/teste/fallback interno. */
+    fun reserveOrThrow() {
+        if (!tryAcquire()) throw AiError.QuotaReached(limit)
     }
 
     /** Muda o teto (limitado a [MIN_DAILY_LIMIT]..[MAX_DAILY_LIMIT]); a contagem de hoje é mantida. */
@@ -99,7 +107,5 @@ class ExternalBudgetProvider(
         return inner.stream(request, onChunk)
     }
 
-    private fun reserve() {
-        if (!budget.tryAcquire()) throw AiError.QuotaReached(budget.limit)
-    }
+    private fun reserve() = budget.reserveOrThrow()
 }

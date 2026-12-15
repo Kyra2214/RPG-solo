@@ -60,7 +60,9 @@ object ModelDiscovery {
         preset: ProviderPreset,
         apiKey: String,
         transport: HttpTransport,
+        budget: ExternalRequestBudget? = null,
     ): List<DiscoveredModel> {
+        budget?.reserveOrThrow()
         val reply =
             transport.get(
                 preset.modelsEndpoint,
@@ -240,12 +242,14 @@ object ModelProbe {
         transport: HttpTransport,
         want: Int = 6,
         maxProbes: Int = 16,
+        budget: ExternalRequestBudget? = null,
     ): List<String> {
         val ok = ArrayList<String>()
         var probes = 0
         for (id in candidates) {
             if (ok.size >= want || probes >= maxProbes) break
             probes++
+            budget?.reserveOrThrow()
             val provider = OpenAiCompatibleProvider(ProviderConfig(chatEndpoint, id, apiKey.trim(), cacheSystemPrompt = false), transport)
             try {
                 val reply =
@@ -257,6 +261,8 @@ object ModelProbe {
                         ),
                     )
                 if (reply.text.isNotBlank()) ok += id
+            } catch (e: AiError.QuotaReached) {
+                throw e
             } catch (e: AiError.InvalidKey) {
                 throw e
             } catch (e: AiError.NoInternet) {
