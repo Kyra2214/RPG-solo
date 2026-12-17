@@ -169,3 +169,4 @@ gema-velocidade-3|Gema de Velocidade (perfeita)|narrativo|-|Gema de engaste perf
 gema-pv-1|Gema de Vida (bruta)|narrativo|-|Gema de engaste bruta: +10 em PV máximo quando engastada em uma peça equipada.|-|40
 gema-pv-2|Gema de Vida (lapidada)|narrativo|-|Gema de engaste lapidada: +20 em PV máximo quando engastada em uma peça equipada.|-|120
 gema-pv-3|Gema de Vida (perfeita)|narrativo|-|Gema de engaste perfeita: +30 em PV máximo quando engastada em uma peça equipada.|-|360
+pedra-espiritual|Pedra espiritual|narrativo|-|Moeda e recurso de cultivo de Samcheon: paga manual, pílula, artefato e favor; absorver a energia dela acelera o cultivo, gastar é gastar progresso.|-|100
