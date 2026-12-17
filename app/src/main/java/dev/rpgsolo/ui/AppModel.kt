@@ -2986,7 +2986,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 attackExecutor = { targetId -> combatActions.unifiedAttack(targetId) },
                 questExecutor = {
                         q ->
-                    if (q.profileHookId != null && (q.legacy || q.rival)) {
+                    if (q.samcheonQuestId != null) {
+                        addSamcheonQuest(q)
+                    } else if (q.profileHookId != null && (q.legacy || q.rival)) {
                         "profileHookId não pode ser combinado com missão de legado ou rival"
                     } else if (q.legacy) {
                         addLegacyQuest(q)
@@ -3048,7 +3050,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             craftOpportunity = { activePackage?.recipes()?.isNotEmpty() == true },
             sourceContext = { text -> sourceContextForScene(text) },
             mundoContext = {
-                listOfNotNull(gameMode().instrucao, legacyContextForMaster(), bodyLootContextForMaster(), reencounterContextForMaster(), legendsContextForMaster(), fameContextForMaster(), wantedContextForMaster(), progressionContextForMaster(), mundoContextForScene(), dev.rpgsolo.ai.PerfilQuestOffers.context(perfilPersonagem(), session.state.currentPlaceId?.let { session.state.places[it]?.name })).joinToString(
+                listOfNotNull(gameMode().instrucao, legacyContextForMaster(), samcheonContextForMaster(), bodyLootContextForMaster(), reencounterContextForMaster(), legendsContextForMaster(), fameContextForMaster(), wantedContextForMaster(), progressionContextForMaster(), mundoContextForScene(), dev.rpgsolo.ai.PerfilQuestOffers.context(perfilPersonagem(), session.state.currentPlaceId?.let { session.state.places[it]?.name })).joinToString(
                     "\n\n",
                 ).ifBlank {
                     null
@@ -3582,6 +3584,68 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             q.spellRewardId,
             idOverride = dev.rpgsolo.engine.RivalQuests.questId(offer),
         )
+    }
+
+
+    @Volatile private var samcheonCatalogCache: dev.rpgsolo.engine.SamcheonCatalog? = null
+
+    private fun samcheonCatalog(): dev.rpgsolo.engine.SamcheonCatalog? {
+        if (session.state.facts["mundo.id"] != dev.rpgsolo.engine.SamcheonQuests.WORLD_ID) return null
+        samcheonCatalogCache?.let { return it }
+        return runCatching { dev.rpgsolo.rules.SamcheonCatalogLoader.catalog }
+            .getOrNull()
+            ?.also { samcheonCatalogCache = it }
+    }
+
+    private fun samcheonOffer(): dev.rpgsolo.engine.SamcheonOffer? {
+        val catalog = samcheonCatalog() ?: return null
+        return runCatching {
+            dev.rpgsolo.engine.SamcheonQuests.offer(catalog, session.state, playerId, quests.all(), session.engine.seed)
+        }.getOrNull()
+    }
+
+    /** Samcheon: oferta do motor no contexto do mestre; IA só narra a cena-gatilho. */
+    private fun samcheonContextForMaster(): String? =
+        samcheonOffer()?.let { dev.rpgsolo.engine.SamcheonQuests.masterInstruction(it) }
+
+    /** Samcheon: registra só a missão oferecida pelo motor, com título/objetivo/recompensa do catálogo. */
+    private fun addSamcheonQuest(q: dev.rpgsolo.ai.QuestRequest): String? {
+        val offer = samcheonOffer() ?: return "não há missão Samcheon oferecida agora; não use \"samcheonQuestId\""
+        if (q.samcheonQuestId != offer.quest.id) {
+            return "samcheonQuestId não é a missão oferecida pelo motor (${offer.quest.id}); copie o id exato do contexto"
+        }
+        val player = session.state.entities[playerId]
+        val cap = dev.rpgsolo.engine.SamcheonQuests.xpCap(offer, session.engine.config.maxQuestXp(player?.level ?: 1))
+        return addQuest(
+            offer.quest.title,
+            listOf(offer.quest.objective.take(300)),
+            cap,
+            null,
+            null,
+            idOverride = offer.questId,
+        )
+    }
+
+    /** Samcheon: efeitos não-XP na conclusão e fato de falha; uma vez só por missão do QuestLog. */
+    private fun applySamcheonClosure(
+        questId: String,
+        status: dev.rpgsolo.engine.QuestStatus,
+    ): String? {
+        val catalogId = dev.rpgsolo.engine.SamcheonQuests.catalogIdOf(questId) ?: return null
+        val catalog = samcheonCatalog() ?: return null
+        val quest = catalog.byId(catalogId) ?: return "missão Samcheon fora do catálogo: $catalogId"
+        val guardKey = "samcheon.encerrada.$questId"
+        if (session.state.facts[guardKey] != null) return null
+        val commands =
+            when (status) {
+                dev.rpgsolo.engine.QuestStatus.DONE ->
+                    dev.rpgsolo.engine.SamcheonQuests.completionCommands(quest, session.state, playerId)
+                dev.rpgsolo.engine.QuestStatus.FAILED ->
+                    dev.rpgsolo.engine.SamcheonQuests.failureCommands(quest, session.state)
+                dev.rpgsolo.engine.QuestStatus.ACTIVE -> return null
+            } + dev.rpgsolo.engine.RecordFact(guardKey, status.name)
+        val result = session.executeAll(commands)
+        return if (result is dev.rpgsolo.engine.ExecResult.Rejected) result.reason else null
     }
 
     /** LG-03: oferta de quest de legado para hoje (gatilho do motor; a IA só propõe o que foi oferecido). */
@@ -4235,6 +4299,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 if (award is dev.rpgsolo.engine.ExecResult.Rejected) warning = award.reason
             }
             if (status == dev.rpgsolo.engine.QuestStatus.DONE) warning = awardQuestItems(questId) ?: warning
+            warning = applySamcheonClosure(questId, status) ?: warning
             val clockAdvance = session.advanceClocksAfterQuestClosure()
             if (clockAdvance is dev.rpgsolo.engine.ExecResult.Rejected && warning == null) warning = clockAdvance.reason
             saveMetadata()
@@ -4275,6 +4340,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     if (award is dev.rpgsolo.engine.ExecResult.Rejected) warning = award.reason
                 }
                 warning = awardQuestItems(questId) ?: warning
+                warning = applySamcheonClosure(questId, dev.rpgsolo.engine.QuestStatus.DONE) ?: warning
                 val clockAdvance = session.advanceClocksAfterQuestClosure()
                 if (clockAdvance is dev.rpgsolo.engine.ExecResult.Rejected && warning == null) warning = clockAdvance.reason
             }

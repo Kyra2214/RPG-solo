@@ -19,7 +19,7 @@ enum class LiteIntent(
     RECORD_FACT("record_fact", listOf("key", "value"), "record_fact"),
     NEW_PLACE("new_place", listOf("id", "name", "description"), "add_place"),
     NEW_NPC("new_npc", listOf("id", "name", "concept"), "request_npc"),
-    OFFER_QUEST("offer_quest", listOf("title", "objectives"), "request_quest"),
+    OFFER_QUEST("offer_quest", listOf("title", "objectives", "samcheonQuestId"), "request_quest"),
     RELATION_HINT("relation_hint", listOf("npcId", "delta", "reason"), "change_relation"),
     MAKE_PROMISE("make_promise", listOf("id", "npcId", "text"), "make_promise"),
     KEEP_PROMISE("keep_promise", listOf("id"), "keep_promise"),
