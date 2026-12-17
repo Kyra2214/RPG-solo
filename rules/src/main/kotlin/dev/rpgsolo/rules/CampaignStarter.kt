@@ -13,6 +13,7 @@ import dev.rpgsolo.engine.ExecResult
 import dev.rpgsolo.engine.Ficha
 import dev.rpgsolo.engine.InheritChronicle
 import dev.rpgsolo.engine.RecordFact
+import dev.rpgsolo.engine.SamcheonQuests
 import dev.rpgsolo.engine.WorldChronicle
 import dev.rpgsolo.world.WorldTemplate
 import dev.rpgsolo.world.WorldTemplates
@@ -67,7 +68,7 @@ object CampaignStarter {
         val problems = mutableListOf<String>()
         if (name.isBlank()) problems += "dê um nome à campanha"
         if (store.campaign(campaignId) != null) problems += "já existe uma campanha com o id $campaignId"
-        if (worldId != null && worldId != AeltharynWorld.ID && worldId != WorldTemplates.MYTHRALIS && worldId != WorldOptions.PREVIOUS) {
+        if (worldId != null && worldId != AeltharynWorld.ID && worldId != WorldTemplates.MYTHRALIS && worldId != SamcheonQuests.WORLD_ID && worldId != WorldOptions.PREVIOUS) {
             problems += "mundo não suportado: $worldId"
         }
         if (worldId == WorldOptions.PREVIOUS && chronicle == null) problems += "o mundo anterior precisa do instantâneo da campanha de origem"
@@ -83,6 +84,14 @@ object CampaignStarter {
         if (worldId == AeltharynWorld.ID) {
             problems += AeltharynWorld.validate().map { "catálogo de mundo inválido: $it" }
         }
+        val samcheonCatalog =
+            if (worldId == SamcheonQuests.WORLD_ID) {
+                runCatching { SamcheonCatalogLoader.catalog }
+                    .onFailure { problems += "catálogo Samcheon indisponível: ${it.message}" }
+                    .getOrNull()
+            } else {
+                null
+            }
         if (ficha.system.editionId != edition.id) {
             problems += "a ficha é de ${ficha.system.editionId}, mas a campanha usa ${edition.id}; fichas de sistemas diferentes não se misturam"
         }
@@ -96,6 +105,8 @@ object CampaignStarter {
         val settingName =
             if (worldId == AeltharynWorld.ID) {
                 AeltharynWorld.NAME
+            } else if (worldId == SamcheonQuests.WORLD_ID) {
+                SamcheonQuests.WORLD_NAME
             } else if (template != null) {
                 template.nome
             } else {
@@ -144,6 +155,16 @@ object CampaignStarter {
             }
         }
 
+        if (worldId == SamcheonQuests.WORLD_ID && samcheonCatalog != null) {
+            when (val installed = SamcheonQuests.install(session, samcheonCatalog)) {
+                is ExecResult.Accepted -> {}
+                is ExecResult.Rejected -> {
+                    store.truncate(campaignId, 0)
+                    return StartResult.Refused(listOf("não foi possível instalar Samcheon: ${installed.reason}"))
+                }
+            }
+        }
+
         // MP-07: a campanha herda o mapa, o dia, a fama e os rumores da anterior e começa num lugar vizinho.
         if (worldId == WorldOptions.PREVIOUS && chronicle != null) {
             val inherited = session.execute(InheritChronicle(chronicle, jumpDays))
@@ -180,6 +201,13 @@ object CampaignStarter {
         }
         if (worldId == WorldOptions.PREVIOUS) {
             notes += "Mundo anterior herdado: mapa, fama e rumores continuam; a campanha começa num lugar vizinho, $jumpDays dia(s) depois."
+        }
+        if (worldId == SamcheonQuests.WORLD_ID && samcheonCatalog != null) {
+            notes +=
+                "Samcheon instalado (mundo leve): 3 continentes, ${samcheonCatalog.places.size} lugares, " +
+                "${samcheonCatalog.clocks.size} relógios, ${samcheonCatalog.secondaries.size} secundárias, " +
+                "99 principais + 20 extras e ${samcheonCatalog.generated.size} geradas por estado. " +
+                "Começa em Seonggeom; simulação viva completa, elenco e cultivo são ondas seguintes."
         }
         template?.let { t ->
             notes +=
