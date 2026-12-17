@@ -41,13 +41,14 @@ data class TradeService(
 )
 
 /** Validação local do formato; referências ao mundo e ao pacote são resolvidas nas respectivas camadas. */
-fun TradeService.referenceProblems(): List<String> = buildList {
-    val hasRecipe = !recipeId.isNullOrBlank()
-    val hasActionItem = !actionItemId.isNullOrBlank()
-    val hasAction = !actionId.isNullOrBlank()
-    if (hasRecipe == (hasActionItem || hasAction)) add("serviço deve apontar para uma receita ou para uma ação de item, não ambos")
-    if (hasActionItem != hasAction) add("ação de serviço exige ID de item e ID de ação")
-    if (listOfNotNull(recipeId, actionItemId, actionId).any { it.isBlank() || it.length > 100 || it != it.trim() }) {
-        add("referência de serviço deve ter até 100 caracteres e não pode ser vazia nem conter espaços externos")
+fun TradeService.referenceProblems(): List<String> =
+    buildList {
+        val hasRecipe = !recipeId.isNullOrBlank()
+        val hasActionItem = !actionItemId.isNullOrBlank()
+        val hasAction = !actionId.isNullOrBlank()
+        if (hasRecipe == (hasActionItem || hasAction)) add("serviço deve apontar para uma receita ou para uma ação de item, não ambos")
+        if (hasActionItem != hasAction) add("ação de serviço exige ID de item e ID de ação")
+        if (listOfNotNull(recipeId, actionItemId, actionId).any { it.isBlank() || it.length > 100 || it != it.trim() }) {
+            add("referência de serviço deve ter até 100 caracteres e não pode ser vazia nem conter espaços externos")
+        }
     }
-}

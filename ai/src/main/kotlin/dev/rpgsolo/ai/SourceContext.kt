@@ -61,7 +61,14 @@ object SourceContext {
                     }
                 "- ${f.text} [$st; " + (if (f.protagonistKnows) "o protagonista já sabe" else "o protagonista ainda não sabe; não revele") + "]"
             }
-        return (listOf(HEADER) + listOfNotNull(modeInstruction(mode)) + body + if (factLines.isEmpty()) emptyList() else listOf("Fatos canônicos desses trechos:") + factLines)
+        return (
+            listOf(
+                HEADER,
+            ) +
+                listOfNotNull(
+                    modeInstruction(mode),
+                ) + body + if (factLines.isEmpty()) emptyList() else listOf("Fatos canônicos desses trechos:") + factLines
+        )
             .joinToString("\n")
     }
 }

@@ -23,23 +23,33 @@ class NpcInitialReactionTest {
         knowsProfession: Boolean = true,
         alive: Boolean = true,
     ): GameState {
-        val knowledge = if (knowsProfession) listOf(NpcKnowledgeReference(factKey, NpcKnowledgeVisibility.PRIVATE, "forge")) else emptyList()
+        val knowledge =
+            if (knowsProfession) {
+                listOf(
+                    NpcKnowledgeReference(factKey, NpcKnowledgeVisibility.PRIVATE, "forge"),
+                )
+            } else {
+                emptyList()
+            }
         return GameState(
-            entities = mapOf(
-                "hero" to Entity("hero", "Herói", EntityKind.PLAYER),
-                "smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive),
-            ),
+            entities =
+                mapOf(
+                    "hero" to Entity("hero", "Herói", EntityKind.PLAYER),
+                    "smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive),
+                ),
             places = mapOf("forge" to Place("forge", "Ferraria")),
             currentPlaceId = "forge",
             facts = mapOf(factKey to "O herói trabalha como ferreiro."),
-            npcDossiers = mapOf(
-                "smith" to NpcDossier(
-                    "smith",
-                    structuredIdentity = NpcStructuredIdentity(professionId = "ferreiro"),
-                    knowledge = knowledge,
-                    presentPlaceId = presentPlaceId,
+            npcDossiers =
+                mapOf(
+                    "smith" to
+                        NpcDossier(
+                            "smith",
+                            structuredIdentity = NpcStructuredIdentity(professionId = "ferreiro"),
+                            knowledge = knowledge,
+                            presentPlaceId = presentPlaceId,
+                        ),
                 ),
-            ),
             relations = mapOf("smith\u0000hero" to relation),
         )
     }
@@ -82,31 +92,45 @@ class NpcInitialReactionTest {
         val origin = "hero-origin:hero:anao"
         val role = "hero-role:hero:artesao"
         val base = state()
-        val customState = base.copy(
-            facts = base.facts + (origin to "Origem conhecida") + (role to "Papel conhecido"),
-            npcDossiers = base.npcDossiers + ("smith" to base.npcDossiers.getValue("smith").copy(
-                structuredIdentity = NpcStructuredIdentity(originId = "anao", roleId = "artesao", professionId = "ferreiro"),
-                knowledge = base.npcDossiers.getValue("smith").knowledge + listOf(
-                    NpcKnowledgeReference(origin, NpcKnowledgeVisibility.PRIVATE, "forge"),
-                    NpcKnowledgeReference(role, NpcKnowledgeVisibility.PUBLIC, "forge"),
-                ),
-            )),
-        )
-        val customProfile = PerfilPersonagem.montar(
-            origens = listOf(PerfilItem("anao", "Anão")),
-            papeis = listOf(PerfilItem("artesao", "Artesão")),
-            oficios = listOf(PerfilItem("ferreiro", "Ferreiro")),
-        )
-        val rule = NpcInitialReactionRule(
-            id = "origem-papel-oficio",
-            heroOriginId = "anao",
-            heroRoleId = "artesao",
-            heroProfessionId = "ferreiro",
-            npcOriginId = "anao",
-            npcRoleId = "artesao",
-            npcProfessionId = "ferreiro",
-            guidance = "Reconhece a origem, o papel e o ofício compartilhados.",
-        )
+        val customState =
+            base.copy(
+                facts = base.facts + (origin to "Origem conhecida") + (role to "Papel conhecido"),
+                npcDossiers =
+                    base.npcDossiers + (
+                        "smith" to
+                            base.npcDossiers.getValue("smith").copy(
+                                structuredIdentity =
+                                    NpcStructuredIdentity(
+                                        originId = "anao",
+                                        roleId = "artesao",
+                                        professionId = "ferreiro",
+                                    ),
+                                knowledge =
+                                    base.npcDossiers.getValue("smith").knowledge +
+                                        listOf(
+                                            NpcKnowledgeReference(origin, NpcKnowledgeVisibility.PRIVATE, "forge"),
+                                            NpcKnowledgeReference(role, NpcKnowledgeVisibility.PUBLIC, "forge"),
+                                        ),
+                            )
+                    ),
+            )
+        val customProfile =
+            PerfilPersonagem.montar(
+                origens = listOf(PerfilItem("anao", "Anão")),
+                papeis = listOf(PerfilItem("artesao", "Artesão")),
+                oficios = listOf(PerfilItem("ferreiro", "Ferreiro")),
+            )
+        val rule =
+            NpcInitialReactionRule(
+                id = "origem-papel-oficio",
+                heroOriginId = "anao",
+                heroRoleId = "artesao",
+                heroProfessionId = "ferreiro",
+                npcOriginId = "anao",
+                npcRoleId = "artesao",
+                npcProfessionId = "ferreiro",
+                guidance = "Reconhece a origem, o papel e o ofício compartilhados.",
+            )
         assertEquals(rule.id, NpcInitialReaction.resolve(customState, "hero", "smith", customProfile, listOf(rule))?.ruleId)
     }
 }

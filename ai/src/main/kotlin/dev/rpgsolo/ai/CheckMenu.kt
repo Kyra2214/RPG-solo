@@ -492,10 +492,16 @@ class CheckMenu(
                 append("Rolagem com tabela (request_roll): 1 dado de 2 a 20 faces; você define o que cada face significa (text)")
                 if (healthResource() != null) append(" e o dano (damage, de 0 até a vida máxima do personagem; o motor aplica)")
                 if (healthResource() != null && pkg.data.hazards.isNotEmpty()) {
-                    append(" Em vez de damage você pode usar hazard (id do perfil de perigo): o motor calcula o dano pela vida máxima, sem você escolher números.")
+                    append(
+                        " Em vez de damage você pode usar hazard (id do perfil de perigo): o motor calcula o dano pela vida máxima, sem você escolher números.",
+                    )
                 }
                 append(". Faces maiores = mais graves.")
-                if (pkg.data.conditions.isNotEmpty()) append(" Cada face também pode aplicar status ao personagem (campo conditions, lista de ids; o motor aplica).")
+                if (pkg.data.conditions.isNotEmpty()) {
+                    append(
+                        " Cada face também pode aplicar status ao personagem (campo conditions, lista de ids; o motor aplica).",
+                    )
+                }
             }
         if (healthResource() != null && pkg.data.hazards.isNotEmpty()) {
             parts += "Perfis de perigo (campo hazard em cada face; não combine com damage maior que 0): " +
@@ -510,7 +516,9 @@ class CheckMenu(
                             buildList {
                                 condition.durationRounds?.let { add("duração: " + it + " rodadas") }
                                 if (condition.damagePercent > 0) {
-                                    add("dano por rodada: " + condition.damagePercent + "% do máximo de " + condition.damageResource + " (mín. 1)")
+                                    add(
+                                        "dano por rodada: " + condition.damagePercent + "% do máximo de " + condition.damageResource + " (mín. 1)",
+                                    )
                                 } else if (condition.damagePerRound > 0) {
                                     add("dano por rodada: " + condition.damagePerRound + " " + condition.damageResource)
                                 }

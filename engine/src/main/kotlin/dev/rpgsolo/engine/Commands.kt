@@ -607,8 +607,15 @@ fun decide(
             if (cmd.placeId != null && !state.places.containsKey(cmd.placeId)) return no("lugar inexistente: ${cmd.placeId}")
             val m =
                 Milestone(
-                    cmd.id.trim(), cmd.type, cmd.participantIds.distinct(), cmd.what.trim(), cmd.placeId, state.day,
-                    cmd.consequence.trim(), cmd.certainty, cmd.scope,
+                    cmd.id.trim(),
+                    cmd.type,
+                    cmd.participantIds.distinct(),
+                    cmd.what.trim(),
+                    cmd.placeId,
+                    state.day,
+                    cmd.consequence.trim(),
+                    cmd.certainty,
+                    cmd.scope,
                     cmd.participantIds.distinct().associateWith { Certainty.CONFIRMED },
                 )
             return Decision.Ok(listOf(MilestoneRecorded(m)))
@@ -637,8 +644,18 @@ fun decide(
                 listOf(
                     WantedIssued(
                         WantedRecord(
-                            cmd.id.trim(), cmd.targetId, cmd.issuerName.trim(), cmd.issuerLevel, cmd.bounty, r, cmd.originPlaceId,
-                            cmd.witnessIds.distinct(), ReachRung.RUMOR, state.day, state.day, cmd.deadlineDay,
+                            cmd.id.trim(),
+                            cmd.targetId,
+                            cmd.issuerName.trim(),
+                            cmd.issuerLevel,
+                            cmd.bounty,
+                            r,
+                            cmd.originPlaceId,
+                            cmd.witnessIds.distinct(),
+                            ReachRung.RUMOR,
+                            state.day,
+                            state.day,
+                            cmd.deadlineDay,
                         ),
                     ),
                 ),
@@ -1060,7 +1077,10 @@ fun decide(
                 }
                 events += LevelGained(ent.id, newLevel, pointsGranted.toInt(), statGranted.toInt(), abilityGranted.toInt())
                 for ((resource, perLevel) in config.levelResourceRewards) {
-                    val current = ent.resources[resource] ?: return no("recompensa por nível referencia recurso ausente na ficha: $resource")
+                    val current =
+                        ent.resources[resource] ?: return no(
+                            "recompensa por nível referencia recurso ausente na ficha: $resource",
+                        )
                     val reward = perLevel.toLong() * gainedLevels.toLong()
                     val newValue = minOf(current.max.toLong(), current.current.toLong() + reward).toInt()
                     if (newValue != current.current) {
@@ -1290,7 +1310,13 @@ fun decide(
             if (combat.current != actor.id) return no("não é o turno de quem usa a habilidade")
             if (actor.id !in combat.order || target.id !in combat.order) return no("usuário e alvo precisam participar do combate")
             if (cmd.effects.isEmpty()) return no("habilidade sem efeitos para o alvo")
-            if (cmd.effects.any { it.remainingRounds <= 0 || it.target.isBlank() || it.value == 0 || !it.sourceId.startsWith("habilidade:") }) {
+            if (cmd.effects.any {
+                    it.remainingRounds <= 0 || it.target.isBlank() || it.value == 0 ||
+                        !it.sourceId.startsWith(
+                            "habilidade:",
+                        )
+                }
+            ) {
                 return no("efeito de alvo inválido")
             }
             return Decision.Ok(listOf(TargetSkillEffectsApplied(actor.id, target.id, cmd.skillId, cmd.effects)))
@@ -1305,7 +1331,13 @@ fun decide(
             val combat = state.combat ?: return no("inspirar aliados exige combate")
             if (combat.current != actor.id) return no("não é o turno de quem usa a habilidade")
             if (cmd.effects.isEmpty()) return no("habilidade sem efeitos para os aliados")
-            if (cmd.effects.any { it.remainingRounds <= 0 || it.target.isBlank() || it.value <= 0 || !it.sourceId.startsWith("habilidade:") }) {
+            if (cmd.effects.any {
+                    it.remainingRounds <= 0 || it.target.isBlank() || it.value <= 0 ||
+                        !it.sourceId.startsWith(
+                            "habilidade:",
+                        )
+                }
+            ) {
                 return no("efeito de aliado inválido: só bônus positivos e temporários")
             }
             val allies = state.allyIdsInCombat(actor.id)
@@ -1366,7 +1398,17 @@ fun decide(
             if (cmd.classOrder.size > 4) return no("personagem híbrido pode combinar no máximo quatro classes")
             if (cmd.classOrder.distinct().size != cmd.classOrder.size) return no("ordem de classes repetida")
             if (cmd.classOrder.any { it !in cmd.treeIds }) return no("a ordem de classes não corresponde às árvores escolhidas")
-            if (cmd.elementalAffinity.isNotBlank() && cmd.elementalAffinity !in setOf("WATER", "FIRE", "WIND", "EARTH", "METAL", "YIN", "YANG")) {
+            if (cmd.elementalAffinity.isNotBlank() && cmd.elementalAffinity !in
+                setOf(
+                    "WATER",
+                    "FIRE",
+                    "WIND",
+                    "EARTH",
+                    "METAL",
+                    "YIN",
+                    "YANG",
+                )
+            ) {
                 return no(
                     "afinidade elemental inválida",
                 )
@@ -1513,7 +1555,19 @@ fun decide(
             if (state.clocks.containsKey(cmd.id)) return no("relógio já existe: ${cmd.id}")
             return Decision.Ok(
                 listOf(
-                    ClockCreated(cmd.id, cmd.name.trim(), cmd.segments, cmd.publicClue.trim(), cmd.restTick, cmd.moveTick, cmd.chapterTick, cmd.midClue.trim(), cmd.consequence.trim(), cmd.combatTick, cmd.questTick),
+                    ClockCreated(
+                        cmd.id,
+                        cmd.name.trim(),
+                        cmd.segments,
+                        cmd.publicClue.trim(),
+                        cmd.restTick,
+                        cmd.moveTick,
+                        cmd.chapterTick,
+                        cmd.midClue.trim(),
+                        cmd.consequence.trim(),
+                        cmd.combatTick,
+                        cmd.questTick,
+                    ),
                 ),
             )
         }
@@ -1668,9 +1722,21 @@ fun decide(
             if (record.interactionId.isBlank() || record.interactionId.length > 180 || record.interactionId != record.interactionId.trim()) {
                 return no("id da interação inválido")
             }
-            if (record.kind.isBlank() || record.kind.length > 60 || record.kind != record.kind.trim()) return no("tipo de interação inválido")
-            if (record.placeId != state.currentPlaceId || record.placeId !in state.places) return no("local da interação não é o local atual")
-            if (state.npcDossiers[record.npcId]?.presentPlaceId != record.placeId) return no("NPC não está marcado como presente neste local")
+            if (record.kind.isBlank() || record.kind.length > 60 || record.kind != record.kind.trim()) {
+                return no(
+                    "tipo de interação inválido",
+                )
+            }
+            if (record.placeId != state.currentPlaceId || record.placeId !in state.places) {
+                return no(
+                    "local da interação não é o local atual",
+                )
+            }
+            if (state.npcDossiers[record.npcId]?.presentPlaceId != record.placeId) {
+                return no(
+                    "NPC não está marcado como presente neste local",
+                )
+            }
             return Decision.Ok(listOf(NpcSocialInteractionRecorded(record)))
         }
 
@@ -1724,7 +1790,11 @@ fun decide(
         is RegisterTradeMarket -> {
             val market = cmd.market
             if (market.id.isBlank() || market.id.length > 80 || market.id != market.id.trim()) return no("mercado exige ID válido")
-            if (market.placeId.isBlank() || market.placeId.length > 80 || market.placeId != market.placeId.trim()) return no("mercado exige ID de local válido")
+            if (market.placeId.isBlank() || market.placeId.length > 80 || market.placeId != market.placeId.trim()) {
+                return no(
+                    "mercado exige ID de local válido",
+                )
+            }
             if (market.id in state.tradeMarkets) return no("mercado já existe: ${market.id}")
             if (market.placeId !in state.places) return no("local do mercado não existe: ${market.placeId}")
             return Decision.Ok(listOf(TradeMarketRegistered(market)))
@@ -1745,7 +1815,11 @@ fun decide(
             if (offer.id.isBlank() || offer.id.length > 80 || offer.id != offer.id.trim()) return no("oferta exige ID válido")
             if (offer.id in state.tradeOffers) return no("oferta já existe: ${offer.id}")
             if (offer.vendorId !in state.npcVendors) return no("vendedor da oferta não existe: ${offer.vendorId}")
-            if (offer.itemId.isBlank() || offer.itemId.length > 100 || offer.itemId != offer.itemId.trim()) return no("oferta exige ID de item válido")
+            if (offer.itemId.isBlank() || offer.itemId.length > 100 || offer.itemId != offer.itemId.trim()) {
+                return no(
+                    "oferta exige ID de item válido",
+                )
+            }
             if (offer.itemId !in config.tradeItemIds) return no("item da oferta não existe no pacote ativo: ${offer.itemId}")
             if (offer.initialStock != null && offer.initialStock < 0) return no("estoque inicial não pode ser negativo")
             return Decision.Ok(listOf(TradeOfferRegistered(offer)))

@@ -43,7 +43,10 @@ object PerfilEditorial {
     }
 
     /** [tipo] é "classes" ou "profissoes" (chave do catálogo e da taxonomia). */
-    fun entrada(tipo: String, id: String): EntradaEditorial? {
+    fun entrada(
+        tipo: String,
+        id: String,
+    ): EntradaEditorial? {
         val secao = raiz?.optJSONObject(tipo) ?: return null
         secao.optJSONObject("excecoes")?.optJSONObject(id)?.let { return ler(it) }
         val grupo = CriacaoTaxonomia.grupo(tipo, id) ?: return null
@@ -59,7 +62,10 @@ object PerfilEditorial {
 
     /** Palavras (sem acento, palavra inteira) que identificam o cenário pelo nome de um lugar existente. */
     fun palavrasDeLugar(cenario: String): List<String> =
-        raiz?.optJSONObject("lugaresPorCenario")?.optJSONArray(cenario)?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }.orEmpty()
+        raiz?.optJSONObject("lugaresPorCenario")?.optJSONArray(cenario)?.let {
+                a ->
+            (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() }
+        }.orEmpty()
 
     /** Ids de vantagem/desvantagem ligados ao grupo (classe ou profissão), derivados das seções de `tracos.txt`. */
     fun tracosDoGrupo(id: String): List<String> =
@@ -68,7 +74,12 @@ object PerfilEditorial {
     /** Ids de grupo com vantagens ligadas e nomes de seção que não são entrada do catálogo (nunca adivinhados). */
     fun gruposComTracos(): Set<String> = raiz?.optJSONObject("vantagensPorGrupo")?.keys()?.asSequence()?.toSet().orEmpty()
 
-    fun gruposSemEntrada(): List<String> = raiz?.optJSONArray("gruposSemEntrada")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+    fun gruposSemEntrada(): List<String> =
+        raiz?.optJSONArray("gruposSemEntrada")?.let { a ->
+            (0 until a.length()).map {
+                a.optString(it)
+            }
+        }.orEmpty()
 
     /**
      * Validador de cobertura (estilo `:world:validarAutoria`): vazio = tabela coerente com a taxonomia e o catálogo.
@@ -79,13 +90,31 @@ object PerfilEditorial {
         val r = raiz ?: return listOf("perfil-editorial.json não encontrado ou ilegível")
         val out = mutableListOf<String>()
         if (r.optString("status").isBlank()) out += "status ausente"
-        val taxo = runCatching { CriacaoTaxonomia::class.java.classLoader?.getResourceAsStream("packages/sistema-proprio/taxonomia-criacao.json")?.bufferedReader(Charsets.UTF_8)?.use { JSONObject(it.readText()) } }.getOrNull()
-            ?: return out + "taxonomia-criacao.json não encontrada"
-        fun conferir(rotulo: String, e: EntradaEditorial?, marcador: String?) {
-            if (e == null) { out += "$rotulo: sem entrada"; return }
+        val taxo =
+            runCatching {
+                CriacaoTaxonomia::class.java.classLoader?.getResourceAsStream(
+                    "packages/sistema-proprio/taxonomia-criacao.json",
+                )?.bufferedReader(Charsets.UTF_8)?.use {
+                    JSONObject(it.readText())
+                }
+            }.getOrNull()
+                ?: return out + "taxonomia-criacao.json não encontrada"
+
+        fun conferir(
+            rotulo: String,
+            e: EntradaEditorial?,
+            marcador: String?,
+        ) {
+            if (e == null) {
+                out += "$rotulo: sem entrada"
+                return
+            }
             if (e.tags.isEmpty()) out += "$rotulo: sem tags"
             if (e.semGancho) return
-            if (e.cenario.isBlank() || e.gancho.isBlank() || e.botao.isBlank()) { out += "$rotulo: faltam cenário, gancho ou botão (ou marque semGancho)"; return }
+            if (e.cenario.isBlank() || e.gancho.isBlank() || e.botao.isBlank()) {
+                out += "$rotulo: faltam cenário, gancho ou botão (ou marque semGancho)"
+                return
+            }
             val usados = (MARCADORES.findAll(e.gancho) + MARCADORES.findAll(e.botao)).map { it.groupValues[1] }.toSet()
             if (marcador != null && (usados - marcador).isNotEmpty()) out += "$rotulo: marcador desconhecido ${usados - marcador}"
             if (marcador == null && usados.isNotEmpty()) out += "$rotulo: marcador não permitido $usados"
@@ -106,7 +135,11 @@ object PerfilEditorial {
         val racas = taxo.optJSONObject("racas")
         racas?.keys()?.asSequence()?.map { racas.getJSONObject(it).optString("subgrupo") }?.toSet().orEmpty().forEach {
             val e = ler(r.optJSONObject("racas")?.optJSONObject("subgrupos")?.optJSONObject(it))
-            if (e == null) out += "racas/subgrupo/$it: sem entrada" else if (e.tags.isEmpty()) out += "racas/subgrupo/$it: sem tags"
+            if (e == null) {
+                out += "racas/subgrupo/$it: sem entrada"
+            } else if (e.tags.isEmpty()) {
+                out += "racas/subgrupo/$it: sem tags"
+            }
         }
         val usados = mutableSetOf<String>()
         for (tipo in listOf("profissoes", "classes")) {
@@ -117,13 +150,23 @@ object PerfilEditorial {
                     val e = ler(g.optJSONObject(k)) ?: return@forEach
                     if (!e.semGancho && e.cenario.isNotBlank()) {
                         usados += e.cenario
-                        if (e.botao.split(Regex("\\s+")).size > PerfilGancho.MAX_PALAVRAS_BOTAO) out += "$tipo/$grupo/$k: botão com mais de ${PerfilGancho.MAX_PALAVRAS_BOTAO} palavras"
+                        if (e.botao.split(
+                                Regex("\\s+"),
+                            ).size > PerfilGancho.MAX_PALAVRAS_BOTAO
+                        ) {
+                            out += "$tipo/$grupo/$k: botão com mais de ${PerfilGancho.MAX_PALAVRAS_BOTAO} palavras"
+                        }
                     }
                 }
             }
         }
         usados.filter { palavrasDeLugar(it).isEmpty() }.forEach { out += "lugaresPorCenario/$it: sem palavras de lugar" }
-        val validos = (taxo.optJSONObject("classes")?.keys()?.asSequence()?.toSet().orEmpty()) + (taxo.optJSONObject("profissoes")?.keys()?.asSequence()?.toSet().orEmpty())
+        val validos =
+            (
+                taxo.optJSONObject(
+                    "classes",
+                )?.keys()?.asSequence()?.toSet().orEmpty()
+            ) + (taxo.optJSONObject("profissoes")?.keys()?.asSequence()?.toSet().orEmpty())
         gruposComTracos().filter { it !in validos }.forEach { out += "vantagensPorGrupo/$it: id fora do catálogo" }
         return out
     }

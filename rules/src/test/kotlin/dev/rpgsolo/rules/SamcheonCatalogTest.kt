@@ -22,7 +22,10 @@ class SamcheonCatalogTest {
         catalog.places.forEach { place ->
             assertEquals(place.id, 99, catalog.secondaries.count { it.placeId == place.id })
             assertTrue(place.id, catalog.principals.any { it.placeId == place.id })
-            assertTrue(place.id, catalog.generated.any { it.placeId == place.id } || catalog.principals.count { it.placeId == place.id } >= 2)
+            assertTrue(
+                place.id,
+                catalog.generated.any { it.placeId == place.id } || catalog.principals.count { it.placeId == place.id } >= 2,
+            )
         }
         catalog.clocks.forEach { clock ->
             assertEquals(clock.id, 3, catalog.generated.count { it.liveEvent == clock.id })
@@ -32,7 +35,10 @@ class SamcheonCatalogTest {
     @Test
     fun semTextoGenericoDoMoldeAnterior() {
         val banned = listOf("responsavel-", "Aceita o encargo", "força de referência", "sequência local", "Prova de técnica em")
-        val allText = catalog.all.joinToString("\n") { listOf(it.title, it.text, it.objective, it.openingLine, it.offerStory, it.archetype).joinToString("|") }
+        val allText =
+            catalog.all.joinToString("\n") {
+                listOf(it.title, it.text, it.objective, it.openingLine, it.offerStory, it.archetype).joinToString("|")
+            }
         banned.forEach { assertFalse(it, allText.contains(it)) }
         assertTrue(catalog.all.all { it.archetype.isNotBlank() && it.openingLine.isNotBlank() && it.offerStory.isNotBlank() })
         assertTrue(catalog.all.any { it.archetype.contains("namgung") })
@@ -42,11 +48,13 @@ class SamcheonCatalogTest {
     @Test
     fun efeitosECondicoesParseaveisPeloMotor() {
         val effects = catalog.all.flatMap { it.effects.split(';') }.map { it.trim() }.filter { it.isNotEmpty() }
-        assertTrue(effects.all { effect ->
-            effect.startsWith("xp=") || effect.startsWith("pedra_espiritual=") || effect.startsWith("ouro=") ||
-                effect.startsWith("item=") || effect.startsWith("flag:") || effect.startsWith("mapa=") ||
-                effect.startsWith("conhecimento=") || effect.startsWith("reputacao:")
-        })
+        assertTrue(
+            effects.all { effect ->
+                effect.startsWith("xp=") || effect.startsWith("pedra_espiritual=") || effect.startsWith("ouro=") ||
+                    effect.startsWith("item=") || effect.startsWith("flag:") || effect.startsWith("mapa=") ||
+                    effect.startsWith("conhecimento=") || effect.startsWith("reputacao:")
+            },
+        )
         assertTrue(catalog.all.all { it.condition.contains("nivel>=") })
         assertEquals(SamcheonQuests.WORLD_ID, "world.samcheon")
     }

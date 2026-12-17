@@ -17,9 +17,21 @@ class SamcheonQuestsTest {
         liveEvent: String = "-",
         hook: String = "principal",
     ) = WorldSideQuest(
-        id, "habilidade", placeId, "O balde e a circulação", condition,
-        "Subir a montanha circulando qi", "Subir sem derramar", effects, repeatable, liveEvent,
-        "patriarca-de-seita", "pateo-de-treino", "Volta ao balde.", "Ryu Cheong-un oferece a prova.", hook,
+        id,
+        "habilidade",
+        placeId,
+        "O balde e a circulação",
+        condition,
+        "Subir a montanha circulando qi",
+        "Subir sem derramar",
+        effects,
+        repeatable,
+        liveEvent,
+        "patriarca-de-seita",
+        "pateo-de-treino",
+        "Volta ao balde.",
+        "Ryu Cheong-un oferece a prova.",
+        hook,
     )
 
     private fun catalog(
@@ -61,12 +73,13 @@ class SamcheonQuestsTest {
 
     @Test
     fun geradaSoComRelogioAtivo() {
-        val generated = quest(
-            id = "mission.gerada-divida-de-sangue-1",
-            condition = "nivel>=1;nivel<=30;evento:clock.divida-de-sangue",
-            liveEvent = "clock.divida-de-sangue",
-            hook = "evento-vivo",
-        )
+        val generated =
+            quest(
+                id = "mission.gerada-divida-de-sangue-1",
+                condition = "nivel>=1;nivel<=30;evento:clock.divida-de-sangue",
+                liveEvent = "clock.divida-de-sangue",
+                hook = "evento-vivo",
+            )
         val cat = catalog(principals = emptyList(), generated = listOf(generated))
         assertNull(SamcheonQuests.offer(cat, state(), "pj1", emptyList(), 7L))
         val active = state(clocks = mapOf("clock.divida-de-sangue" to Clock("clock.divida-de-sangue", "Dívida", 6, filled = 1)))
@@ -98,5 +111,4 @@ class SamcheonQuestsTest {
         assertTrue(commands.any { it == RecordFact("samcheon.reputacao.forca.culto-demonico", "2") })
         assertTrue(commands.any { it == RecordFact("samcheon.reputacao.forca.justos", "-2") })
     }
-
 }

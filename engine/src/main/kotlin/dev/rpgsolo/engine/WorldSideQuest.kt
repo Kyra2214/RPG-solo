@@ -28,8 +28,10 @@ data class WorldSideQuest(
 /** Erro de formato com número da linha (1-based), para a autoria achar o problema no arquivo. */
 class StoryFormatException(message: String) : IllegalArgumentException(message)
 
-private fun lineError(lineNo: Int, detail: String): Nothing =
-    throw StoryFormatException("linha $lineNo: $detail")
+private fun lineError(
+    lineNo: Int,
+    detail: String,
+): Nothing = throw StoryFormatException("linha $lineNo: $detail")
 
 private fun fieldsOf(
     raw: String,
@@ -65,7 +67,7 @@ private fun registerId(
 }
 
 /**
- * Parser do catálogo de secundárias do mundo (`mundos/<mundo>/missoes/*.txt`), formato oficial
+ * Parser do catálogo de secundárias do mundo (`mundos/<mundo>/missoes/` + arquivos `.txt`), formato oficial
  * com cena de apresentação (16 campos):
  * `secundaria|id|categoria|local_id|titulo|condicao|texto|objetivo|efeitos|repetivel|evento_vivo|arquetipo|lugar_gatilho|fala_abertura|historia_oferta|gancho`.
  * Arquivo no formato antigo (11 campos, sem apresentação) é ERRO claro, não tolerado: secundária
@@ -107,23 +109,24 @@ object WorldSideQuestParser {
             if (f[15] !in hooks) {
                 lineError(lineNo, "gancho desconhecido: '${f[15]}' (válidos: ${hooks.joinToString(", ")})")
             }
-            quests += WorldSideQuest(
-                id = id,
-                category = f[2],
-                placeId = f[3],
-                title = f[4],
-                condition = f[5],
-                text = f[6],
-                objective = f[7],
-                effects = f[8],
-                repeatable = repeatable,
-                liveEvent = f[10],
-                archetype = f[11],
-                triggerPlace = f[12],
-                openingLine = f[13],
-                offerStory = f[14],
-                hook = f[15],
-            )
+            quests +=
+                WorldSideQuest(
+                    id = id,
+                    category = f[2],
+                    placeId = f[3],
+                    title = f[4],
+                    condition = f[5],
+                    text = f[6],
+                    objective = f[7],
+                    effects = f[8],
+                    repeatable = repeatable,
+                    liveEvent = f[10],
+                    archetype = f[11],
+                    triggerPlace = f[12],
+                    openingLine = f[13],
+                    offerStory = f[14],
+                    hook = f[15],
+                )
         }
         return quests
     }

@@ -63,8 +63,19 @@ class NewCampaignFlow(
         val review = step as? Step.Review ?: return step
         val result =
             CampaignStarter.start(
-                store, registry, catalog, review.ready.resolved, review.ready.config, ficha,
-                newId(), name, seed, review.ready.draft.customSetting, worldId, chronicle, jumpDays,
+                store,
+                registry,
+                catalog,
+                review.ready.resolved,
+                review.ready.config,
+                ficha,
+                newId(),
+                name,
+                seed,
+                review.ready.draft.customSetting,
+                worldId,
+                chronicle,
+                jumpDays,
             )
         step =
             when (result) {

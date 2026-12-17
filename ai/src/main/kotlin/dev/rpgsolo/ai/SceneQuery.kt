@@ -67,7 +67,12 @@ object SceneQuery {
                         shown += list.map { it.id }
                         "Presentes:\n" +
                             list.joinToString("\n") { e ->
-                                val rel = state.relations["${e.id}\u0000$playerId"]?.let { ", ${ContextAssembler.relationWord(it)}" }.orEmpty()
+                                val rel =
+                                    state.relations["${e.id}\u0000$playerId"]?.let {
+                                        ", ${ContextAssembler.relationWord(
+                                            it,
+                                        )}"
+                                    }.orEmpty()
                                 val concept = e.concept.trim().take(CONCEPT_MAX).let { if (it.isBlank()) "" else " — $it" }
                                 "- ${e.name} (${e.id}): ${ContextAssembler.healthWord(e, healthResource)}$rel$concept"
                             }

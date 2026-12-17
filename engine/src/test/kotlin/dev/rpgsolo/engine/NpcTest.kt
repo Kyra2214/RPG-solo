@@ -120,7 +120,8 @@ class NpcTest {
         s.execute(SetNpcDossier(NpcDossier("guarda", presentPlaceId = "aldeia")))
         s.execute(DiscoverPlace("aldeia"))
         s.execute(MoveToPlace("aldeia"))
-        val record = NpcSocialInteractionRecord("npc-social:5:guarda:4:hero:ola-1", "guarda", "hero", "ola-1", "PROFESSIONAL_GREETING", "aldeia")
+        val record =
+            NpcSocialInteractionRecord("npc-social:5:guarda:4:hero:ola-1", "guarda", "hero", "ola-1", "PROFESSIONAL_GREETING", "aldeia")
         assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Accepted)
         assertTrue(s.execute(RecordNpcSocialInteraction(record)) is ExecResult.Rejected)
         assertEquals(record, s.state.npcSocialInteractions[record.key])
@@ -130,7 +131,8 @@ class NpcTest {
 
     @Test
     fun interacaoSocialPersistidaFazRoundTrip() {
-        val record = NpcSocialInteractionRecord("npc-social:5:guarda:4:hero:ola", "guarda", "hero", "ola", "PROFESSIONAL_GREETING", "aldeia")
+        val record =
+            NpcSocialInteractionRecord("npc-social:5:guarda:4:hero:ola", "guarda", "hero", "ola", "PROFESSIONAL_GREETING", "aldeia")
         val event = NpcSocialInteractionRecorded(record)
         assertEquals(event, Codec.decodeEvent(Codec.encode(event)))
         val state = GameState(npcSocialInteractions = mapOf(record.key to record))

@@ -35,9 +35,20 @@ enum class LiteIntent(
         /** Intenções decididas só pelo motor; se o modelo as emitir, o adaptador as recusa (3.2.2). */
         val ENGINE_ONLY: Set<String> =
             setOf(
-                "damage", "heal", "spend_resource", "add_item", "consume_item", "gain_xp", "revive",
-                "add_condition", "remove_condition", "issue_wanted", "transfer_relic", "advance_legend",
-                "change_fame", "create_clock",
+                "damage",
+                "heal",
+                "spend_resource",
+                "add_item",
+                "consume_item",
+                "gain_xp",
+                "revive",
+                "add_condition",
+                "remove_condition",
+                "issue_wanted",
+                "transfer_relic",
+                "advance_legend",
+                "change_fame",
+                "create_clock",
             )
 
         /** Procura pelo nome emitido pelo modelo (sem diferenciar maiúsculas/espaços); `null` se fora da lista. */

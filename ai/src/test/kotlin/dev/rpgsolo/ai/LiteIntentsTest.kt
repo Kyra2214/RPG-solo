@@ -12,8 +12,14 @@ class LiteIntentsTest {
     fun `lista fechada tem exatamente as oito intencoes do roadmap`() {
         assertEquals(
             listOf(
-                "note_memory", "record_fact", "new_place", "new_npc",
-                "offer_quest", "relation_hint", "make_promise", "keep_promise",
+                "note_memory",
+                "record_fact",
+                "new_place",
+                "new_npc",
+                "offer_quest",
+                "relation_hint",
+                "make_promise",
+                "keep_promise",
             ),
             LiteIntent.ALLOWED.map { it.wire },
         )

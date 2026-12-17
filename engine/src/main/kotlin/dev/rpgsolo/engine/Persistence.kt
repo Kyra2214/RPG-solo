@@ -215,7 +215,21 @@ class CampaignSession private constructor(
     ): UnifiedAttackResult =
         atomically {
             engine.unifiedAttackBetween(
-                attackerId, targetId, providers, attackStat, defenseStat, guaranteedCrit, canCrit, ignoreDefense, damageResource, hitStat, dodgeStat, luckStat, damageReduction, luckItemBonus, elementPercent,
+                attackerId,
+                targetId,
+                providers,
+                attackStat,
+                defenseStat,
+                guaranteedCrit,
+                canCrit,
+                ignoreDefense,
+                damageResource,
+                hitStat,
+                dodgeStat,
+                luckStat,
+                damageReduction,
+                luckItemBonus,
+                elementPercent,
             ).also {
                 save()
             }

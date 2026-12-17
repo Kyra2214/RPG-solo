@@ -186,7 +186,9 @@ object ValidadorMundo {
             if (capital != "—" && capital != "?" && capital !in ids) achar("W-07", "E", reinoId, "capital inexistente: $capital")
             val governa =
                 w.t.getValue("npc").any {
-                    it.getValue("reino") == reinoId && it.getValue("vivo") == "sim" && "governante" in TabelaMolde.toks(it.getValue("papeis"))
+                    it.getValue(
+                        "reino",
+                    ) == reinoId && it.getValue("vivo") == "sim" && "governante" in TabelaMolde.toks(it.getValue("papeis"))
                 }
             if (!governa) achar("W-07", "E", reinoId, "reino sem NPC governante vivo")
         }

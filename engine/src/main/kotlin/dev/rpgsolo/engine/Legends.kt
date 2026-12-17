@@ -73,7 +73,10 @@ object Legends {
         val current = stage(state, id) ?: return emptyList<Event>() to "lenda inexistente: $id"
         if (current >= STAGE_MAX) return emptyList<Event>() to "a lenda já chegou ao último estágio: $id"
         if (state.facts[DAY_PREFIX + id]?.toIntOrNull() == state.day) return emptyList<Event>() to "a lenda já avançou hoje: $id"
-        return listOf<Event>(FactRecorded(stageKey(id), (current + 1).toString()), FactRecorded(DAY_PREFIX + id, state.day.toString())) to null
+        return listOf<Event>(
+            FactRecorded(stageKey(id), (current + 1).toString()),
+            FactRecorded(DAY_PREFIX + id, state.day.toString()),
+        ) to null
     }
 
     /** Contexto do mestre sobre as lendas da campanha; nulo se não há nenhuma. */

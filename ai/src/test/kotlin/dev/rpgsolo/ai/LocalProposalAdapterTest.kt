@@ -1,11 +1,11 @@
 package dev.rpgsolo.ai
 
+import dev.rpgsolo.engine.AddPlace
 import dev.rpgsolo.engine.ChangeRelation
 import dev.rpgsolo.engine.KeepPromise
 import dev.rpgsolo.engine.MakePromise
 import dev.rpgsolo.engine.NoteMemory
 import dev.rpgsolo.engine.RecordFact
-import dev.rpgsolo.engine.AddPlace
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -17,9 +17,15 @@ import org.junit.Test
 class LocalProposalAdapterTest {
     private val ctx = LiteContext(playerId = "player", npcBaseStats = mapOf("poder" to 1, "agilidade" to 1))
 
-    private fun ok(raw: String, c: LiteContext = ctx): LiteResult.Ok = adapt(raw, c) as LiteResult.Ok
+    private fun ok(
+        raw: String,
+        c: LiteContext = ctx,
+    ): LiteResult.Ok = adapt(raw, c) as LiteResult.Ok
 
-    private fun adapt(raw: String, c: LiteContext = ctx): LiteResult = LocalProposalAdapter.adapt(raw, c)
+    private fun adapt(
+        raw: String,
+        c: LiteContext = ctx,
+    ): LiteResult = LocalProposalAdapter.adapt(raw, c)
 
     @Test
     fun `so narracao vira turno sem propostas`() {
@@ -58,13 +64,15 @@ class LocalProposalAdapterTest {
 
     @Test
     fun `relation_hint aponta para o jogador e limita o delta`() {
-        val c = ok("""{"narracao":"x","intencoes":[{"tipo":"relation_hint","npcId":"Mara","delta":50,"reason":"ajuda"}]}""")
-            .output.proposals.single() as ChangeRelation
+        val c =
+            ok("""{"narracao":"x","intencoes":[{"tipo":"relation_hint","npcId":"Mara","delta":50,"reason":"ajuda"}]}""")
+                .output.proposals.single() as ChangeRelation
         assertEquals("mara", c.fromId)
         assertEquals("player", c.toId)
         assertEquals(LocalProposalAdapter.DELTA_LIMIT, c.delta)
-        val neg = ok("""{"narracao":"x","intencoes":[{"tipo":"relation_hint","npcId":"mara","delta":-9,"reason":"ofensa"}]}""")
-            .output.proposals.single() as ChangeRelation
+        val neg =
+            ok("""{"narracao":"x","intencoes":[{"tipo":"relation_hint","npcId":"mara","delta":-9,"reason":"ofensa"}]}""")
+                .output.proposals.single() as ChangeRelation
         assertEquals(-LocalProposalAdapter.DELTA_LIMIT, neg.delta)
     }
 
@@ -98,7 +106,10 @@ class LocalProposalAdapterTest {
 
     @Test
     fun `offer_quest vira pedido sem xp, legado nem rival`() {
-        val r = ok("""{"narracao":"Há um pedido.","intencoes":[{"tipo":"offer_quest","title":"Achar o anel","objectives":["falar com o ferreiro","  "]}]}""")
+        val r =
+            ok(
+                """{"narracao":"Há um pedido.","intencoes":[{"tipo":"offer_quest","title":"Achar o anel","objectives":["falar com o ferreiro","  "]}]}""",
+            )
         val q = r.output.questRequest
         assertNotNull(q)
         assertEquals("Achar o anel", q!!.title)
@@ -111,7 +122,10 @@ class LocalProposalAdapterTest {
 
     @Test
     fun `offer_quest ignora xp e legado enviados pelo modelo`() {
-        val r = ok("""{"narracao":"x","intencoes":[{"tipo":"offer_quest","title":"T","objectives":[],"xpReward":999,"legacy":true,"rival":true}]}""")
+        val r =
+            ok(
+                """{"narracao":"x","intencoes":[{"tipo":"offer_quest","title":"T","objectives":[],"xpReward":999,"legacy":true,"rival":true}]}""",
+            )
         val q = r.output.questRequest!!
         assertEquals(0, q.xpReward)
         assertFalse(q.legacy || q.rival)
@@ -119,7 +133,10 @@ class LocalProposalAdapterTest {
 
     @Test
     fun `new_npc usa atributos-base do pacote e id normalizado`() {
-        val r = ok("""{"narracao":"Entra um ferreiro.","intencoes":[{"tipo":"new_npc","id":"Ferreiro Dão","name":"Dão","concept":"ferreiro"}]}""")
+        val r =
+            ok(
+                """{"narracao":"Entra um ferreiro.","intencoes":[{"tipo":"new_npc","id":"Ferreiro Dão","name":"Dão","concept":"ferreiro"}]}""",
+            )
         val npc = r.output.npcProposal
         assertNotNull(npc)
         assertTrue(r.output.requestNpc)

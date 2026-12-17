@@ -54,7 +54,10 @@ object SourceImporter {
         val raw =
             when (format) {
                 SourceFormat.DOCX -> DocxText.extract(bytes) ?: return SourceImportResult.Failed("DOCX inválido ou sem document.xml.")
-                SourceFormat.PDF -> PdfText.extract(bytes) ?: return SourceImportResult.Failed("PDF sem texto extraível (escaneado, protegido ou com fonte codificada).")
+                SourceFormat.PDF ->
+                    PdfText.extract(
+                        bytes,
+                    ) ?: return SourceImportResult.Failed("PDF sem texto extraível (escaneado, protegido ou com fonte codificada).")
                 else -> {
                     if (bytes.any { it == 0.toByte() }) return SourceImportResult.Failed("Arquivo não parece ser texto.")
                     decode(bytes)

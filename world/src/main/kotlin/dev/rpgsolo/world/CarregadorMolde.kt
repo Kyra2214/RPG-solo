@@ -6,17 +6,46 @@ import java.security.MessageDigest
 object CarregadorMolde {
     val TIPOS =
         listOf(
-            "reino", "calendario", "cidade", "assentamento", "npc", "faccao", "rota", "relogio", "evento", "semente",
-            "misterio", "fato", "reputacao", "canal", "cena", "resumo", "recurso", "relacao", "povo_no_reino",
-            "excecoes", "ids_aposentados",
+            "reino",
+            "calendario",
+            "cidade",
+            "assentamento",
+            "npc",
+            "faccao",
+            "rota",
+            "relogio",
+            "evento",
+            "semente",
+            "misterio",
+            "fato",
+            "reputacao",
+            "canal",
+            "cena",
+            "resumo",
+            "recurso",
+            "relacao",
+            "povo_no_reino",
+            "excecoes",
+            "ids_aposentados",
         )
 
     /** Tipos com ID e o prefixo que o ID deve ter, na ordem de `PREFIXO` do Python (a ordem decide o índice de IDs). */
     val PREFIXO =
         linkedMapOf(
-            "reino" to "kingdom.", "calendario" to "calendario.", "cidade" to "city.", "assentamento" to "settlement.",
-            "npc" to "npc.", "faccao" to "faction.", "rota" to "route.", "relogio" to "clock.", "evento" to "event.",
-            "semente" to "seed.", "misterio" to "mist.", "fato" to "fact.", "reputacao" to "rep.", "canal" to "canal.",
+            "reino" to "kingdom.",
+            "calendario" to "calendario.",
+            "cidade" to "city.",
+            "assentamento" to "settlement.",
+            "npc" to "npc.",
+            "faccao" to "faction.",
+            "rota" to "route.",
+            "relogio" to "clock.",
+            "evento" to "event.",
+            "semente" to "seed.",
+            "misterio" to "mist.",
+            "fato" to "fact.",
+            "reputacao" to "rep.",
+            "canal" to "canal.",
             "cena" to "cena.",
         )
 

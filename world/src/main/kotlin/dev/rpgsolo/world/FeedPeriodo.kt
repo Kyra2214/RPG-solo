@@ -54,11 +54,13 @@ class AcumuladorFeed(private val w: MundoMolde, private val niveis: Niveis) {
             val rs = niveis.reinos(d)
             marcos +=
                 EventoFeed(
-                    dia, ano,
+                    dia,
+                    ano,
                     rs.joinToString(", ") {
                         nomeReino[it] ?: it
                     },
-                    niveis.cidade(d)?.let { nomeCidade[it] ?: it }, ResumoNiveis.texto(d),
+                    niveis.cidade(d)?.let { nomeCidade[it] ?: it },
+                    ResumoNiveis.texto(d),
                 )
         }
         if (nivel == 2 && imp >= 2) {

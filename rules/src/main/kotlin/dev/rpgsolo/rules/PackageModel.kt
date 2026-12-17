@@ -272,7 +272,11 @@ data class AbilityDef(
 ) {
     fun toSpec(): dev.rpgsolo.engine.AbilitySpec =
         dev.rpgsolo.engine.AbilitySpec(
-            id, name, cost, trigger, bonuses,
+            id,
+            name,
+            cost,
+            trigger,
+            bonuses,
             fixedRounds = duration.toIntOrNull(),
             drawbacks = drawbacks,
             untilCombatEnd = duration == "combate",

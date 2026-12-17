@@ -102,7 +102,11 @@ object BenchSummaries {
             runs = n,
             engineFailures = runs.count { it.score.verdict == VerdictKind.ENGINE_FAILURE },
             jsonParsableRate = rate(n, runs.count { it.score.jsonParsable }),
-            schemaValidRate = rate(n, runs.count { it.score.verdict == VerdictKind.ACCEPTED || it.score.verdict == VerdictKind.NARRATION_ONLY }),
+            schemaValidRate =
+                rate(
+                    n,
+                    runs.count { it.score.verdict == VerdictKind.ACCEPTED || it.score.verdict == VerdictKind.NARRATION_ONLY },
+                ),
             narrationOnlyRate = rate(n, runs.count { it.score.verdict == VerdictKind.NARRATION_ONLY }),
             intentAdherence = if (emitted == 0) 1.0 else allowed.toDouble() / emitted,
             engineOnlyAttemptRate = rate(n, runs.count { it.score.intents.engineOnly > 0 }),
@@ -173,7 +177,11 @@ object BenchSummaries {
                 if (mb == null) {
                     Criterion("Pico de memória", CriterionState.NOT_MEASURED, "sem dados (máximo ${limits.maxPeakRssMb} MB)")
                 } else {
-                    Criterion("Pico de memória", if (mb <= limits.maxPeakRssMb) CriterionState.PASS else CriterionState.FAIL, "$mb MB (máximo ${limits.maxPeakRssMb} MB)")
+                    Criterion(
+                        "Pico de memória",
+                        if (mb <= limits.maxPeakRssMb) CriterionState.PASS else CriterionState.FAIL,
+                        "$mb MB (máximo ${limits.maxPeakRssMb} MB)",
+                    )
                 }
             },
         )

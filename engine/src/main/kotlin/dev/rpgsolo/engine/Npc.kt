@@ -62,32 +62,46 @@ data class NpcDossier(
 )
 
 /** Validação local do novo modelo; a existência de factKey/placeId é validada pelo motor contra o estado. */
-fun NpcDossier.structuredDataProblems(): List<String> = buildList {
-    val identityValues =
-        listOf(
-            "origem" to structuredIdentity.originId,
-            "papel" to structuredIdentity.roleId,
-            "profissão" to structuredIdentity.professionId,
-        )
-    if (identityValues.any { (_, id) -> id.length > 80 || id != id.trim() }) add("IDs de identidade devem ter até 80 caracteres e não conter espaços externos")
-    if (structuredIdentity.originPublic && structuredIdentity.originId.isBlank()) add("origem pública exige um ID de origem")
-    if (structuredIdentity.rolePublic && structuredIdentity.roleId.isBlank()) add("papel público exige um ID de papel")
-    if (structuredIdentity.professionPublic && structuredIdentity.professionId.isBlank()) add("profissão pública exige um ID de profissão")
-    if (presentPlaceId != null && (presentPlaceId.isBlank() || presentPlaceId.length > 80 || presentPlaceId != presentPlaceId.trim())) {
-        add("local de presença do NPC inválido")
+fun NpcDossier.structuredDataProblems(): List<String> =
+    buildList {
+        val identityValues =
+            listOf(
+                "origem" to structuredIdentity.originId,
+                "papel" to structuredIdentity.roleId,
+                "profissão" to structuredIdentity.professionId,
+            )
+        if (identityValues.any {
+                    (_, id) ->
+                id.length > 80 || id != id.trim()
+            }
+        ) {
+            add("IDs de identidade devem ter até 80 caracteres e não conter espaços externos")
+        }
+        if (structuredIdentity.originPublic && structuredIdentity.originId.isBlank()) add("origem pública exige um ID de origem")
+        if (structuredIdentity.rolePublic && structuredIdentity.roleId.isBlank()) add("papel público exige um ID de papel")
+        if (structuredIdentity.professionPublic && structuredIdentity.professionId.isBlank()) {
+            add(
+                "profissão pública exige um ID de profissão",
+            )
+        }
+        if (presentPlaceId != null && (presentPlaceId.isBlank() || presentPlaceId.length > 80 || presentPlaceId != presentPlaceId.trim())) {
+            add("local de presença do NPC inválido")
+        }
+        if (knowledge.size > MAX_KNOWLEDGE_REFERENCES) add("conhecimento do NPC excede $MAX_KNOWLEDGE_REFERENCES referências")
+        if (knowledge.any { it.factKey.isBlank() || it.factKey.length > 160 || it.factKey != it.factKey.trim() }) {
+            add("referência de conhecimento exige chave de fato válida")
+        }
+        if (knowledge.map { it.factKey }.distinct().size != knowledge.size) add("referência de conhecimento duplicada")
+        if (knowledge.any {
+                it.rumorTopicId != null && (it.rumorTopicId.isBlank() || it.rumorTopicId.length > 80 || it.rumorTopicId != it.rumorTopicId.trim())
+            }
+        ) {
+            add("referência de rumor contém tópico inválido")
+        }
+        if (knowledge.any { it.placeId != null && (it.placeId.isBlank() || it.placeId.length > 80 || it.placeId != it.placeId.trim()) }) {
+            add("referência de conhecimento contém ID de local inválido")
+        }
     }
-    if (knowledge.size > MAX_KNOWLEDGE_REFERENCES) add("conhecimento do NPC excede $MAX_KNOWLEDGE_REFERENCES referências")
-    if (knowledge.any { it.factKey.isBlank() || it.factKey.length > 160 || it.factKey != it.factKey.trim() }) {
-        add("referência de conhecimento exige chave de fato válida")
-    }
-    if (knowledge.map { it.factKey }.distinct().size != knowledge.size) add("referência de conhecimento duplicada")
-    if (knowledge.any { it.rumorTopicId != null && (it.rumorTopicId.isBlank() || it.rumorTopicId.length > 80 || it.rumorTopicId != it.rumorTopicId.trim()) }) {
-        add("referência de rumor contém tópico inválido")
-    }
-    if (knowledge.any { it.placeId != null && (it.placeId.isBlank() || it.placeId.length > 80 || it.placeId != it.placeId.trim()) }) {
-        add("referência de conhecimento contém ID de local inválido")
-    }
-}
 
 const val MAX_KNOWLEDGE_REFERENCES = 100
 
@@ -327,7 +341,6 @@ fun GameState.npcSheet(id: String): NpcSheetView? {
     )
 }
 
-
 /** PF-07.3.2: chave idempotente de uma interação social confirmada. */
 @Serializable
 data class NpcSocialInteractionRecord(
@@ -339,7 +352,9 @@ data class NpcSocialInteractionRecord(
     val placeId: String,
 )
 
-
 /** Chave estável para idempotência de interações NPC→herói. */
-fun npcSocialInteractionKey(npcId: String, heroId: String, interactionId: String): String =
-    "npc-social:${npcId.length}:$npcId:${heroId.length}:$heroId:$interactionId"
+fun npcSocialInteractionKey(
+    npcId: String,
+    heroId: String,
+    interactionId: String,
+): String = "npc-social:${npcId.length}:$npcId:${heroId.length}:$heroId:$interactionId"

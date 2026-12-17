@@ -64,7 +64,10 @@ object ResumeBriefing {
 
         fun placeName(id: String?) = id?.let { state.places[it]?.name ?: it }
         val activeText = questsText(quests)
-        val chaptersText = chapterSummaries.takeLast(3).takeIf { it.isNotEmpty() }?.let { "Capítulos anteriores:\n" + it.joinToString("\n") }
+        val chaptersText =
+            chapterSummaries.takeLast(
+                3,
+            ).takeIf { it.isNotEmpty() }?.let { "Capítulos anteriores:\n" + it.joinToString("\n") }
         val recent = scenes.takeLast(maxScenes.coerceAtLeast(0))
         val scenesText =
             recent.takeIf { it.isNotEmpty() }?.let { list ->

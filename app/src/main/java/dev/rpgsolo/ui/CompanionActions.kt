@@ -174,12 +174,29 @@ class CompanionActions(
                     e != null && e.alive && id != c.entityId && id != owner && id !in state.allyIdsInCombat(c.entityId)
                 }.map { it to (state.entities[it]?.name ?: it) }
             CompanionView(
-                c.entityId, animal.name, pkg.companions.bodies.firstOrNull { it.id == c.bodyType }?.name ?: c.bodyType, c.bodyType,
-                animal.level, animal.resources[hpId]?.current ?: 0, animal.resources[hpId]?.max ?: 0, c.loyalty, c.trainingLevel,
-                STATS.associate { (id, _) -> id to (animal.stats[id] ?: 0) }, animal.statPoints, c.attackId, attackLine,
+                c.entityId,
+                animal.name,
+                pkg.companions.bodies.firstOrNull { it.id == c.bodyType }?.name ?: c.bodyType,
+                c.bodyType,
+                animal.level,
+                animal.resources[hpId]?.current ?: 0,
+                animal.resources[hpId]?.max ?: 0,
+                c.loyalty,
+                c.trainingLevel,
+                STATS.associate { (id, _) -> id to (animal.stats[id] ?: 0) },
+                animal.statPoints,
+                c.attackId,
+                attackLine,
                 if (c.attackId == null) pkg.companionAttacks(c.bodyType).map { it.id to it.name } else emptyList(),
-                animal.abilityPoints, known, learnable, foods, !c.stabled && state.day > c.lastPetDay && c.loyalty < Companions.MAX_LOYALTY, isTurn, enemies,
-                stabled = c.stabled, canVisit = c.stabled && state.day > c.lastPetDay,
+                animal.abilityPoints,
+                known,
+                learnable,
+                foods,
+                !c.stabled && state.day > c.lastPetDay && c.loyalty < Companions.MAX_LOYALTY,
+                isTurn,
+                enemies,
+                stabled = c.stabled,
+                canVisit = c.stabled && state.day > c.lastPetDay,
             )
         }
     }

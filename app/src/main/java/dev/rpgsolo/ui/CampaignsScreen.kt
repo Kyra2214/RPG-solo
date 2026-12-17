@@ -90,7 +90,12 @@ fun CampaignsScreen(model: AppModel) {
                                 output.use { it.write(contents.toByteArray(StandardCharsets.UTF_8)) }
                             }
                             context.getString(R.string.backup_saved)
-                        }.getOrElse { context.getString(R.string.backup_export_failed, it.message ?: context.getString(R.string.error_write)) }
+                        }.getOrElse {
+                            context.getString(
+                                R.string.backup_export_failed,
+                                it.message ?: context.getString(R.string.error_write),
+                            )
+                        }
                     busy = false
                 }
             }
@@ -182,9 +187,19 @@ fun CampaignsScreen(model: AppModel) {
                                     } catch (e: Exception) {
                                         e.message ?: context.getString(R.string.error_unexpected)
                                     }
-                                failure?.let { context.getString(R.string.backup_restore_failed, it) } ?: context.getString(R.string.backup_restored)
+                                failure?.let {
+                                    context.getString(
+                                        R.string.backup_restore_failed,
+                                        it,
+                                    )
+                                } ?: context.getString(R.string.backup_restored)
                             },
-                            onFailure = { context.getString(R.string.backup_read_failed, it.message ?: context.getString(R.string.error_read)) },
+                            onFailure = {
+                                context.getString(
+                                    R.string.backup_read_failed,
+                                    it.message ?: context.getString(R.string.error_read),
+                                )
+                            },
                         )
                     busy = false
                 }
@@ -284,9 +299,21 @@ fun CampaignsScreen(model: AppModel) {
             stringResource(R.string.campaign_mode_help),
         )
         listOf(
-            dev.rpgsolo.engine.SourceMode.FAITHFUL to (stringResource(R.string.campaign_mode_faithful) to stringResource(R.string.campaign_mode_faithful_desc)),
-            dev.rpgsolo.engine.SourceMode.ALTERNATE to (stringResource(R.string.campaign_mode_alternate) to stringResource(R.string.campaign_mode_alternate_desc)),
-            dev.rpgsolo.engine.SourceMode.INSPIRED to (stringResource(R.string.campaign_mode_inspired) to stringResource(R.string.campaign_mode_inspired_desc)),
+            dev.rpgsolo.engine.SourceMode.FAITHFUL to (
+                stringResource(
+                    R.string.campaign_mode_faithful,
+                ) to stringResource(R.string.campaign_mode_faithful_desc)
+            ),
+            dev.rpgsolo.engine.SourceMode.ALTERNATE to (
+                stringResource(
+                    R.string.campaign_mode_alternate,
+                ) to stringResource(R.string.campaign_mode_alternate_desc)
+            ),
+            dev.rpgsolo.engine.SourceMode.INSPIRED to (
+                stringResource(
+                    R.string.campaign_mode_inspired,
+                ) to stringResource(R.string.campaign_mode_inspired_desc)
+            ),
         ).forEach { (mode, labels) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
@@ -455,7 +482,11 @@ fun CampaignsScreen(model: AppModel) {
                         try {
                             withContext(Dispatchers.IO) { model.exportBackup() }
                         } catch (e: Exception) {
-                            message = context.getString(R.string.backup_generate_failed, e.message ?: context.getString(R.string.error_unexpected))
+                            message =
+                                context.getString(
+                                    R.string.backup_generate_failed,
+                                    e.message ?: context.getString(R.string.error_unexpected),
+                                )
                             backup
                         }
                     busy = false

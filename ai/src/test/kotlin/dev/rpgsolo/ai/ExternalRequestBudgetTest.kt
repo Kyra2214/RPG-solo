@@ -12,8 +12,11 @@ class ExternalRequestBudgetTest {
     private var now = 1_000_000_000_000L
     private val events = mutableListOf<Triple<Int, Long, Int>>()
 
-    private fun budget(limit: Int = 10, day: Long = -1L, used: Int = 0) =
-        ExternalRequestBudget(limit, day, used, { now }, { 0 }) { l, d, u -> events += Triple(l, d, u) }
+    private fun budget(
+        limit: Int = 10,
+        day: Long = -1L,
+        used: Int = 0,
+    ) = ExternalRequestBudget(limit, day, used, { now }, { 0 }) { l, d, u -> events += Triple(l, d, u) }
 
     private class Counting : AiProvider {
         override val name = "net"

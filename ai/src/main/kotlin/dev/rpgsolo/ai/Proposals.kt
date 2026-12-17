@@ -149,13 +149,37 @@ object ProposalSchema {
 
     val TYPES =
         listOf(
-            "damage", "heal", "spend_resource", "add_item", "consume_item", "gain_xp", "revive",
-            "record_fact", "record_memory", "learn", "make_promise", "keep_promise", "add_condition", "remove_condition",
-            "change_relation", "create_clock", "advance_clock", "propose_rule",
-            "add_place", "connect_places", "discover_place", "skill_trial",
-            "record_milestone", "learn_milestone", "revise_milestone",
-            "issue_wanted", "register_relic", "transfer_relic",
-            "start_rumor", "change_fame", "advance_legend",
+            "damage",
+            "heal",
+            "spend_resource",
+            "add_item",
+            "consume_item",
+            "gain_xp",
+            "revive",
+            "record_fact",
+            "record_memory",
+            "learn",
+            "make_promise",
+            "keep_promise",
+            "add_condition",
+            "remove_condition",
+            "change_relation",
+            "create_clock",
+            "advance_clock",
+            "propose_rule",
+            "add_place",
+            "connect_places",
+            "discover_place",
+            "skill_trial",
+            "record_milestone",
+            "learn_milestone",
+            "revise_milestone",
+            "issue_wanted",
+            "register_relic",
+            "transfer_relic",
+            "start_rumor",
+            "change_fame",
+            "advance_legend",
         )
 }
 
@@ -456,7 +480,19 @@ object ProposalParser {
         }
         return if (errors.isEmpty()) {
             ParseResult.Ok(
-                TurnOutput(narrative!!.trim(), commands, suggestions, checkRequest, rollRequest, npcProposal ?: requestedNpc, requestCombat, powerRequest, requestedNpc != null, attackRequest, questRequest),
+                TurnOutput(
+                    narrative!!.trim(),
+                    commands,
+                    suggestions,
+                    checkRequest,
+                    rollRequest,
+                    npcProposal ?: requestedNpc,
+                    requestCombat,
+                    powerRequest,
+                    requestedNpc != null,
+                    attackRequest,
+                    questRequest,
+                ),
             )
         } else {
             ParseResult.Invalid(errors)
@@ -583,7 +619,9 @@ object ProposalParser {
             dossier = dossier,
             resources = intMap("resources", optional = true),
             threat =
-                o.str("threat")?.let { ThreatCategory.parse(it) ?: throw Bad("campo 'threat' deve ser capanga, comum, elite, chefe ou chefe-final") }
+                o.str(
+                    "threat",
+                )?.let { ThreatCategory.parse(it) ?: throw Bad("campo 'threat' deve ser capanga, comum, elite, chefe ou chefe-final") }
                     ?: ThreatCategory.COMUM,
             level = o.int("level")?.also { if (it !in 1..99) throw Bad("campo 'level' deve estar entre 1 e 99") } ?: 1,
             bossPercent = o.int("boss_percent"),
@@ -847,7 +885,10 @@ object ProposalParser {
             "connect_places" -> ConnectPlaces(slug(s("fromId")), slug(s("toId")))
             "discover_place" -> DiscoverPlace(slug(s("id")))
             "propose_rule" -> {
-                val rawEffects = o["effects"] as? JsonObject ?: throw Bad("propose_rule: campo 'effects' deve ser um objeto escopo -> bônus")
+                val rawEffects =
+                    o["effects"] as? JsonObject ?: throw Bad(
+                        "propose_rule: campo 'effects' deve ser um objeto escopo -> bônus",
+                    )
                 val effects =
                     rawEffects.mapValues { (scope, value) ->
                         val primitive = value as? JsonPrimitive

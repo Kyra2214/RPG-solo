@@ -48,9 +48,18 @@ object CanonMundo {
         val ids = (npcs.keys + ent.keys.filter { it.startsWith("npc.") }).distinct().filter { cidadeDe(it) == cidadeId }.sorted()
         for (id in ids) {
             val v = vivo(id)
-            out += FatoCanonMundo(chaveVivo(id), if (v) "sim" else "nao", "${nome(id)} " + if (v) "está vivo(a)." else "está morto(a).", deltaDe(id, "vivo"))
+            out +=
+                FatoCanonMundo(
+                    chaveVivo(id),
+                    if (v) "sim" else "nao",
+                    "${nome(id)} " + if (v) "está vivo(a)." else "está morto(a).",
+                    deltaDe(id, "vivo"),
+                )
         }
-        val gov = ent[cidadeId]?.get("governante")?.toString() ?: w.t.getValue("cidade").firstOrNull { it["id"] == cidadeId }?.get("governante")
+        val gov =
+            ent[cidadeId]?.get(
+                "governante",
+            )?.toString() ?: w.t.getValue("cidade").firstOrNull { it["id"] == cidadeId }?.get("governante")
         if (!gov.isNullOrBlank() && gov != "—") {
             out += FatoCanonMundo(chaveGovernante(cidadeId), gov, "${nome(gov)} governa a cidade hoje.", deltaDe(cidadeId, "governante"))
         }

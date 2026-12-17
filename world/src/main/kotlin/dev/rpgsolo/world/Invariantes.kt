@@ -175,7 +175,12 @@ object Invariantes {
                     )
                 }
             }
-            if (tipo == "campo" && d["entidade"] in setOf("city.torvelume", "posto.city.torvelume") && campo in setOf("governante", "titular")) {
+            if (tipo == "campo" && d["entidade"] in
+                setOf(
+                    "city.torvelume",
+                    "posto.city.torvelume",
+                ) && campo in setOf("governante", "titular")
+            ) {
                 for (x in s(ns).split(';')) {
                     val rx = estado.ent[x]?.get("reino")
                     if (rx != null && rx != "" && rk != null && rk != "" && rx != rk) v.add(Viol("I-10", "Torvelume trocou de dono: $x"))
@@ -277,7 +282,11 @@ object Invariantes {
                 v.add(Viol("I-24", "queda de coroa sem guerra ativa e causa correspondente"))
             }
         }
-        if (tipo == "campo" && entS.startsWith("crown.") && campo == "estado" && estado.ent[entS]?.get("estado") == "caida" && ns != "caida") {
+        if (tipo == "campo" &&
+            entS.startsWith(
+                "crown.",
+            ) && campo == "estado" && estado.ent[entS]?.get("estado") == "caida" && ns != "caida"
+        ) {
             v.add(Viol("I-24", "coroa caída não pode ser restaurada pela simulação"))
         }
         if (tipo == "era") {
@@ -294,7 +303,12 @@ object Invariantes {
             } else if (antigo == "poroso" && nr == "aberto") {
                 ok = ok && regra == "primeira-guerra" && idsC.any { it.startsWith("front.") && estado.ent[it]?.get("relacao") == "guerra" }
             } else if (antigo == "aberto" && nr == "aberto") {
-                ok = ok && regra == "queda-de-coroa-em-guerra" && idsC.any { it.startsWith("crown.") && estado.ent[it]?.get("estado") == "caida" }
+                ok = ok && regra == "queda-de-coroa-em-guerra" &&
+                    idsC.any {
+                        it.startsWith(
+                            "crown.",
+                        ) && estado.ent[it]?.get("estado") == "caida"
+                    }
             } else {
                 ok = false
             }
@@ -330,7 +344,10 @@ object Invariantes {
                 } else if (dia > Valores.numero(e["prazo"]) + 366) {
                     v.add(VBloco("I-04", k, "vacância além do prazo (${dia - Valores.numero(e["prazo"])} dias)"))
                 }
-            } else if (k.startsWith("npc.") && !(e["origem_npc"] == null || e["origem_npc"] == "") && e["vivo"] == true && (e["cidade"] == "—" || e["cidade"] == "?" || e["cidade"] == null)) {
+            } else if (k.startsWith(
+                    "npc.",
+                ) && !(e["origem_npc"] == null || e["origem_npc"] == "") && e["vivo"] == true && (e["cidade"] == "—" || e["cidade"] == "?" || e["cidade"] == null)
+            ) {
                 v.add(VBloco("I-15", k, "NPC simulado vivo sem cidade"))
             }
         }
@@ -433,7 +450,10 @@ object Invariantes {
             val anos =
                 maxOf(
                     1,
-                    Math.floorDiv((deltas.last()["dia_mundo"] as Number).toInt() - (deltas.first()["dia_mundo"] as Number).toInt(), 365) + 1,
+                    Math.floorDiv(
+                        (deltas.last()["dia_mundo"] as Number).toInt() - (deltas.first()["dia_mundo"] as Number).toInt(),
+                        365,
+                    ) + 1,
                 )
             for (r in world.reinos.keys.sortedWith(Ordem.CODIGO)) {
                 val c = porAno.filter { it.key.first == r }.values.sum()

@@ -13,7 +13,8 @@ class ProposalParserTest {
 
     @Test fun requestQuestPreservaGanchoDePerfil() {
         val hook = "perfil-quest:ferraria|Ferreiro|Na ferraria, alguém procura Ferreiro."
-        val output = ok("""{"narrative":"O ferreiro recebe um pedido.","request_quest":{"title":"Reparar a forja","profileHookId":"$hook"}}""")
+        val output =
+            ok("""{"narrative":"O ferreiro recebe um pedido.","request_quest":{"title":"Reparar a forja","profileHookId":"$hook"}}""")
         assertEquals(hook, output.questRequest?.profileHookId)
         assertTrue(errors("""{"narrative":"x","request_quest":{"title":"x","profileHookId":42}}""").any { "profileHookId" in it })
     }

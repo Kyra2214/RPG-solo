@@ -106,7 +106,8 @@ class LiteInvalidProposalsTest {
     @Test
     fun `intencao desconhecida ou campo faltando e ignorada sem derrubar o lote`() {
         val s = session()
-        val scripted = ScriptedProvider(listOf(lite("""{"tipo":"teleport","id":"x"}""", """{"tipo":"record_fact","key":"so_chave"}""", factOk)))
+        val scripted =
+            ScriptedProvider(listOf(lite("""{"tipo":"teleport","id":"x"}""", """{"tipo":"record_fact","key":"so_chave"}""", factOk)))
         val r = loop(scripted).play(s, input)
         assertTrue(r is PlayResult.Played)
         assertEquals(1, scripted.requests.size)

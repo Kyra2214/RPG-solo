@@ -246,7 +246,15 @@ class CombatActions(
                 }
                 if (target == attackStat || target == defenseStat) {
                     val shift = bonuses.conditionDiceShift(entity.id, target)
-                    if (shift != 0) extras += dev.rpgsolo.engine.Modifier("unified:${entity.id}:conditions:$target", "condições", target, shift)
+                    if (shift != 0) {
+                        extras +=
+                            dev.rpgsolo.engine.Modifier(
+                                "unified:${entity.id}:conditions:$target",
+                                "condições",
+                                target,
+                                shift,
+                            )
+                    }
                 }
                 if (target == attackStat && entity.id == attackerId && extraAttack != 0) {
                     extras += dev.rpgsolo.engine.Modifier("unified:${entity.id}:skill-extra", "habilidade", target, extraAttack)

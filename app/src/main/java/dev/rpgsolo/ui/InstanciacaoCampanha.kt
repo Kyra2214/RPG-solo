@@ -10,10 +10,10 @@ import dev.rpgsolo.engine.Entity
 import dev.rpgsolo.engine.EntityKind
 import dev.rpgsolo.engine.ExecResult
 import dev.rpgsolo.engine.GameState
-import dev.rpgsolo.engine.Place
 import dev.rpgsolo.engine.NpcDossier
-import dev.rpgsolo.engine.SetNpcDossier
+import dev.rpgsolo.engine.Place
 import dev.rpgsolo.engine.RecordFact
+import dev.rpgsolo.engine.SetNpcDossier
 import dev.rpgsolo.world.CenaInstanciavel
 
 /**
@@ -48,7 +48,12 @@ object InstanciacaoCampanha {
             }
         }
         for (n in cena.npcs) {
-            if (n.id !in state.entities) cmds += CreateEntity(Entity(n.id, n.nome, EntityKind.NPC, concept = n.conceito, rulesValidated = false))
+            if (n.id !in state.entities) {
+                cmds +=
+                    CreateEntity(
+                        Entity(n.id, n.nome, EntityKind.NPC, concept = n.conceito, rulesValidated = false),
+                    )
+            }
             val dossier = state.npcDossiers[n.id] ?: NpcDossier(n.id)
             if (dossier.presentPlaceId != id) cmds += SetNpcDossier(dossier.copy(presentPlaceId = id))
         }

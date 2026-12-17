@@ -48,12 +48,19 @@ class LocalLlmProviderTest {
     }
 
     private fun pedido(json: Boolean = false) =
-        AiRequest(listOf(AiMessage(Role.SYSTEM, "Você é o mestre."), AiMessage(Role.USER, "Abro a porta.")), maxTokens = 50, jsonMode = json)
+        AiRequest(
+            listOf(AiMessage(Role.SYSTEM, "Você é o mestre."), AiMessage(Role.USER, "Abro a porta.")),
+            maxTokens = 50,
+            jsonMode = json,
+        )
 
     @Test
     fun chatMlTerminaNaVezDoAssistente() {
         val t = ChatMlTemplate.render(pedido().messages)
-        assertEquals("<|im_start|>system\nVocê é o mestre.<|im_end|>\n<|im_start|>user\nAbro a porta.<|im_end|>\n<|im_start|>assistant\n", t)
+        assertEquals(
+            "<|im_start|>system\nVocê é o mestre.<|im_end|>\n<|im_start|>user\nAbro a porta.<|im_end|>\n<|im_start|>assistant\n",
+            t,
+        )
     }
 
     @Test

@@ -77,9 +77,15 @@ class SkillTreeProgressionTest {
         assertTrue(
             HybridClassRules.socialPenaltyScopes.containsAll(
                 setOf(
-                    "persuasao", "intimidacao", "lideranca",
-                    "atuacao", "enganacao", "diplomacia",
-                    "argumentacao", "mediacao", "comerciante",
+                    "persuasao",
+                    "intimidacao",
+                    "lideranca",
+                    "atuacao",
+                    "enganacao",
+                    "diplomacia",
+                    "argumentacao",
+                    "mediacao",
+                    "comerciante",
                 ),
             ),
         )

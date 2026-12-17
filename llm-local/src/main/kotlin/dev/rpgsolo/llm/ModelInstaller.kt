@@ -86,7 +86,10 @@ class ModelInstaller(
         val url = spec.url ?: return InstallResult.Failed(InstallResult.Kind.NO_URL, "modelo sem endereço de download")
         if (!url.startsWith("https://")) return InstallResult.Failed(InstallResult.Kind.INSECURE_URL, "o download exige https://")
         if (spec.sha256 == null) {
-            return InstallResult.Failed(InstallResult.Kind.HASH_PENDING, "hash oficial deste modelo ainda não foi registrado; importe o arquivo")
+            return InstallResult.Failed(
+                InstallResult.Kind.HASH_PENDING,
+                "hash oficial deste modelo ainda não foi registrado; importe o arquivo",
+            )
         }
         val part = store.partFile(spec)
         val have = if (part.isFile) part.length() else 0L

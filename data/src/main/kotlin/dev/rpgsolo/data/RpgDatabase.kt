@@ -255,7 +255,11 @@ abstract class RpgDatabase : RoomDatabase() {
             if (!file.exists()) return null
             val current =
                 runCatching {
-                    android.database.sqlite.SQLiteDatabase.openDatabase(file.path, null, android.database.sqlite.SQLiteDatabase.OPEN_READONLY)
+                    android.database.sqlite.SQLiteDatabase.openDatabase(
+                        file.path,
+                        null,
+                        android.database.sqlite.SQLiteDatabase.OPEN_READONLY,
+                    )
                         .use { it.version }
                 }.getOrNull() ?: return null
             if (current <= 0 || current >= targetVersion) return null
@@ -493,7 +497,15 @@ class RoomEventStore(private val db: RpgDatabase) : EventStore {
                 val ordem = dao.ultimaOrdem(campaignId) + 1
                 dao.salvar(
                     DiarioCenaRow(
-                        campaignId, ordem, eventIndex, day, placeId, npcIds.joinToString(";"), action, narration, narrator,
+                        campaignId,
+                        ordem,
+                        eventIndex,
+                        day,
+                        placeId,
+                        npcIds.joinToString(";"),
+                        action,
+                        narration,
+                        narrator,
                         System.currentTimeMillis(),
                     ),
                 )
@@ -512,7 +524,9 @@ class RoomEventStore(private val db: RpgDatabase) : EventStore {
             db.runInTransaction<Boolean> {
                 val dao = db.diarioCenas()
                 val last = dao.ultimas(campaignId, 1).firstOrNull() ?: return@runInTransaction false
-                dao.salvar(last.copy(eventoIndice = eventIndex, narracao = narration, narrador = narrator, criadoEm = System.currentTimeMillis()))
+                dao.salvar(
+                    last.copy(eventoIndice = eventIndex, narracao = narration, narrador = narrator, criadoEm = System.currentTimeMillis()),
+                )
                 true
             }
         }
@@ -571,8 +585,15 @@ class RoomEventStore(private val db: RpgDatabase) : EventStore {
                     dao.salvarFontes(
                         library.entries.map { entry ->
                             FonteRow(
-                                entry.id, entry.fileName, entry.format, entry.title, entry.sha256,
-                                entry.byteSize, entry.status.name, entry.error, entry.importedAt,
+                                entry.id,
+                                entry.fileName,
+                                entry.format,
+                                entry.title,
+                                entry.sha256,
+                                entry.byteSize,
+                                entry.status.name,
+                                entry.error,
+                                entry.importedAt,
                             )
                         },
                     )
@@ -789,7 +810,17 @@ class RoomMundoStore(private val db: RpgDatabase) : dev.rpgsolo.world.MundoStore
 
     private fun MundoRow.paraRegistro() =
         dev.rpgsolo.world.MundoRegistro(
-            id, moldeId, moldeHash, dinamicaHash, semente, criadoEm, atualizadoEm, proximoDia, totalDeltas, hashCronica, ultimoBloco,
+            id,
+            moldeId,
+            moldeHash,
+            dinamicaHash,
+            semente,
+            criadoEm,
+            atualizadoEm,
+            proximoDia,
+            totalDeltas,
+            hashCronica,
+            ultimoBloco,
         )
 
     private fun dev.rpgsolo.world.MundoRegistro.paraRow() =
@@ -846,13 +877,32 @@ class RoomMundoStore(private val db: RpgDatabase) : dev.rpgsolo.world.MundoStore
             val json = snapshot.paraJson()
             db.mundoSnapshots().salvar(
                 MundoSnapshotRow(
-                    mundoId, bloco, snapshot.dia, snapshot.hashEstado, snapshot.hashCronica, snapshot.deltas,
-                    json.toByteArray(Charsets.UTF_8).size, agora, json,
+                    mundoId,
+                    bloco,
+                    snapshot.dia,
+                    snapshot.hashEstado,
+                    snapshot.hashCronica,
+                    snapshot.deltas,
+                    json.toByteArray(Charsets.UTF_8).size,
+                    agora,
+                    json,
                 ),
             )
             if (linhas.isNotEmpty()) {
                 db.mundoCronica().anexar(
-                    linhas.map { MundoCronicaRow(mundoId, it.seq, it.deltaId, it.dia, it.nivel, it.importancia, it.tipo, it.entidade, it.linhaJson) },
+                    linhas.map {
+                        MundoCronicaRow(
+                            mundoId,
+                            it.seq,
+                            it.deltaId,
+                            it.dia,
+                            it.nivel,
+                            it.importancia,
+                            it.tipo,
+                            it.entidade,
+                            it.linhaJson,
+                        )
+                    },
                 )
             }
             db.mundos().atualizar(

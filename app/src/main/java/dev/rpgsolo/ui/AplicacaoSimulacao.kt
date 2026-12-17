@@ -42,7 +42,12 @@ object AplicacaoSimulacao {
             avancos += AdvanceDays(n)
             resta -= n
         }
-        return avancos + listOf(RecordFact(CHAVE_DIA, diaFim.toString()), RecordFact(CHAVE_ULTIMA, resumo(diaInicio, diaFim, feed)), RecordFact(CHAVE_MARCOS, marcos(feed)))
+        return avancos +
+            listOf(
+                RecordFact(CHAVE_DIA, diaFim.toString()),
+                RecordFact(CHAVE_ULTIMA, resumo(diaInicio, diaFim, feed)),
+                RecordFact(CHAVE_MARCOS, marcos(feed)),
+            )
     }
 
     fun resumo(
@@ -52,7 +57,9 @@ object AplicacaoSimulacao {
     ): String {
         val r = feed.resumo
         val caidos = if (r.reinosCaidos.isEmpty()) "nenhum" else r.reinosCaidos.joinToString(", ")
-        return "${Periodos.data(diaInicio)} até ${Periodos.data(diaFim)} (${diaFim - diaInicio} dias): marcos ${r.marcos}; reinos caídos: $caidos; " +
+        return "${Periodos.data(
+            diaInicio,
+        )} até ${Periodos.data(diaFim)} (${diaFim - diaInicio} dias): marcos ${r.marcos}; reinos caídos: $caidos; " +
             "pactos novos ${r.pactosNovos}; NPCs principais mortos ${r.npcsMortos}; empossados ${r.npcsEmpossados}"
     }
 

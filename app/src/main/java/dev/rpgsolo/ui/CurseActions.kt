@@ -116,8 +116,14 @@ class CurseActions(
                         )
                     val result = session().check(adjusted)
                     onChanged()
-                    resistanceSucceeded = result.outcome in setOf(dev.rpgsolo.engine.Outcome.SUCCESS, dev.rpgsolo.engine.Outcome.CRITICAL_SUCCESS)
-                    resistanceSummary = "Teste ${result.spec.label}: ${result.roll.expression} [${result.roll.dice.joinToString(", ")}] = ${result.roll.total}; dificuldade ${result.spec.difficulty}. "
+                    resistanceSucceeded = result.outcome in
+                        setOf(
+                            dev.rpgsolo.engine.Outcome.SUCCESS,
+                            dev.rpgsolo.engine.Outcome.CRITICAL_SUCCESS,
+                        )
+                    resistanceSummary = "Teste ${result.spec.label}: ${result.roll.expression} [${result.roll.dice.joinToString(
+                        ", ",
+                    )}] = ${result.roll.total}; dificuldade ${result.spec.difficulty}. "
                     if (resistanceSucceeded == true) {
                         if (combat != null) {
                             when (val advance = session().execute(dev.rpgsolo.engine.NextTurn)) {

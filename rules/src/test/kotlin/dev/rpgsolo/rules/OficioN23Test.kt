@@ -14,8 +14,16 @@ class OficioN23Test {
     private val exploracao = RulePackage.HAZARD_TREES
     private val comercio =
         listOf(
-            "comerciante", "contador", "estalajadeiro", "taverneiro", "diplomata-de-corte", "mediador", "advogado",
-            "organizador-de-eventos", "mestre-de-cerimonias", "escolta-profissional",
+            "comerciante",
+            "contador",
+            "estalajadeiro",
+            "taverneiro",
+            "diplomata-de-corte",
+            "mediador",
+            "advogado",
+            "organizador-de-eventos",
+            "mestre-de-cerimonias",
+            "escolta-profissional",
         )
     private val mecanismos = listOf("mecanico", "mecanico-de-artefatos", "inventor", "relojoeiro")
 

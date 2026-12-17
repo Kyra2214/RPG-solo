@@ -26,7 +26,9 @@ data class SamcheonCatalog(
     val generated: List<WorldSideQuest>,
 ) {
     val all: List<WorldSideQuest> get() = secondaries + principals + generated
+
     fun byId(id: String): WorldSideQuest? = all.firstOrNull { it.id == id }
+
     fun kindOf(quest: WorldSideQuest): SamcheonQuestKind =
         when {
             quest.id.startsWith("mission.gerada-") -> SamcheonQuestKind.GERADA
@@ -116,9 +118,12 @@ object SamcheonQuests {
                     body.startsWith("nivel>=") -> (player?.level ?: 1) >= (body.substringAfter(">=").toIntOrNull() ?: Int.MAX_VALUE)
                     body.startsWith("nivel<=") -> (player?.level ?: 1) <= (body.substringAfter("<=").toIntOrNull() ?: 0)
                     body.startsWith("evento:") -> clockActive(state, body.substringAfter(':'))
-                    body.startsWith("flag:") -> state.facts["samcheon.flag.${body.substringAfter(':')}"] != null ||
-                        state.facts[body.substringAfter(':')] != null
-                    body.startsWith("item:") -> player?.let { state.inventory[it.id]?.get(body.substringAfter(':')) ?: 0 }?.let { it > 0 } == true
+                    body.startsWith("flag:") ->
+                        state.facts["samcheon.flag.${body.substringAfter(':')}"] != null ||
+                            state.facts[body.substringAfter(':')] != null
+                    body.startsWith(
+                        "item:",
+                    ) -> player?.let { state.inventory[it.id]?.get(body.substringAfter(':')) ?: 0 }?.let { it > 0 } == true
                     body.startsWith("mapa:") -> body.substringAfter(':') in state.knownPlaces
                     body.startsWith("reputacao:") -> {
                         val bits = body.split(':')
@@ -175,6 +180,7 @@ object SamcheonQuests {
         val doneOrFailed =
             quests.filter { isSamcheonQuest(it) && it.status != QuestStatus.ACTIVE }
                 .mapNotNull { catalogIdOf(it.id) }.toSet()
+
         fun eligible(quest: WorldSideQuest): Boolean {
             if (quest.placeId != placeId) return false
             if (quest.id in doneOrFailed && quest.repeatable == "nao") return false
@@ -207,10 +213,16 @@ object SamcheonQuests {
             append("Fala de abertura: \"${q.openingLine}\" História da oferta: ${q.offerStory} ")
             append("Texto: ${q.text} Objetivo fechado: ${q.objective} Gancho: ${q.hook}. ${q.offerStory} ")
             append("Recompensa do motor (não altere, não narre como recebida): ${rewardSummary(q.effects)}. ")
-            append("O jogador pode recusar, adiar, falhar ou trocar de lado; o mundo cobra dentro do mundo (face, dívida, relógio), sem travar a campanha. ")
+            append(
+                "O jogador pode recusar, adiar, falhar ou trocar de lado; o mundo cobra dentro do mundo (face, dívida, relógio), sem travar a campanha. ",
+            )
             append("Só se o jogador aceitar na cena, envie request_quest sozinho com \"samcheonQuestId\":\"${q.id}\", ")
-            append("title e objectives copiados do objetivo acima. Se recusar/adiar/trocar de lado, narre a consequência e registre record_fact ")
-            append("samcheon.recusada.${q.id} / samcheon.adiada.${q.id} / samcheon.lado.${q.id} com o dia/força; não invente outra missão Samcheon.")
+            append(
+                "title e objectives copiados do objetivo acima. Se recusar/adiar/trocar de lado, narre a consequência e registre record_fact ",
+            )
+            append(
+                "samcheon.recusada.${q.id} / samcheon.adiada.${q.id} / samcheon.lado.${q.id} com o dia/força; não invente outra missão Samcheon.",
+            )
         }
     }
 
@@ -223,7 +235,9 @@ object SamcheonQuests {
                     part.startsWith("pedra_espiritual=") ->
                         "${part.substringAfter('=')} pedra(s) espiritual(is) (moeda e recurso de cultivo: gastar é gastar progresso)"
                     part.startsWith("ouro=") -> "${part.substringAfter('=')} de ouro (troco de pousada)"
-                    part.startsWith("conhecimento=") -> "técnica/conhecimento ${part.substringAfter('=')} (com pré-requisito, energia e tempo)"
+                    part.startsWith(
+                        "conhecimento=",
+                    ) -> "técnica/conhecimento ${part.substringAfter('=')} (com pré-requisito, energia e tempo)"
                     part.startsWith("reputacao:") -> {
                         val bits = part.split(':')
                         "face ${bits.getOrNull(2).orEmpty()} diante de ${bits.getOrNull(1).orEmpty()}"
@@ -262,7 +276,13 @@ object SamcheonQuests {
                 }
                 part.startsWith("conhecimento=") -> {
                     val key = part.substringAfter('=')
-                    commands += LearnKnowledge(key, "Técnica/conhecimento de Samcheon: $key. Aprender cobra energia espiritual, tempo e pré-requisito.", "missao:${quest.id}", believed = false)
+                    commands +=
+                        LearnKnowledge(
+                            key,
+                            "Técnica/conhecimento de Samcheon: $key. Aprender cobra energia espiritual, tempo e pré-requisito.",
+                            "missao:${quest.id}",
+                            believed = false,
+                        )
                 }
                 part.startsWith("reputacao:") -> {
                     val bits = part.split(':')
@@ -323,14 +343,15 @@ object SamcheonQuests {
         }
         val commands = mutableListOf<Command>()
         catalog.places.forEach { place ->
-            commands += AddPlace(
-                Place(
-                    id = place.id,
-                    name = place.name,
-                    description = "${place.continent}. ${place.identity}",
-                    secret = "Força dominante: ${place.force}. Missões nascem em cena-gatilho; salão de missões é lugar social, nunca quadro/lista.",
-                ),
-            )
+            commands +=
+                AddPlace(
+                    Place(
+                        id = place.id,
+                        name = place.name,
+                        description = "${place.continent}. ${place.identity}",
+                        secret = "Força dominante: ${place.force}. Missões nascem em cena-gatilho; salão de missões é lugar social, nunca quadro/lista.",
+                    ),
+                )
         }
         // Rotas: cadeia dentro de cada continente + fronteiras clássicas (Ponte de Ossos, Rio de Sangue, Três Marés).
         catalog.places.groupBy { it.continent }.values.forEach { places ->
@@ -350,20 +371,25 @@ object SamcheonQuests {
         commands += DiscoverPlace("city.seonggeom")
         commands += MoveToPlace("city.seonggeom")
         catalog.clocks.forEach { clock ->
-            commands += CreateClock(
-                id = clock.id,
-                name = clock.name.take(120),
-                segments = 6,
-                publicClue = "Preço, refugiado, ordem ou rumor anuncia a próxima onda antes de fechar.",
-                midClue = "A janela para escolher lado está estreitando.",
-                consequence = clock.objective.take(500),
-                questTick = 1,
-            )
+            commands +=
+                CreateClock(
+                    id = clock.id,
+                    name = clock.name.take(120),
+                    segments = 6,
+                    publicClue = "Preço, refugiado, ordem ou rumor anuncia a próxima onda antes de fechar.",
+                    midClue = "A janela para escolher lado está estreitando.",
+                    consequence = clock.objective.take(500),
+                    questTick = 1,
+                )
         }
         commands += RecordFact("mundo.id", WORLD_ID)
         commands += RecordFact("mundo.nome", WORLD_NAME)
         commands += RecordFact("mundo.origem", "preconfigurado")
-        commands += RecordFact("samcheon.missoes", "secundarias=${catalog.secondaries.size};principais=${catalog.principals.size};geradas=${catalog.generated.size}")
+        commands +=
+            RecordFact(
+                "samcheon.missoes",
+                "secundarias=${catalog.secondaries.size};principais=${catalog.principals.size};geradas=${catalog.generated.size}",
+            )
         return session.executeAll(commands)
     }
 }
