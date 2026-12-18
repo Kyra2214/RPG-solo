@@ -22,20 +22,25 @@ object NpcRumorCirculation {
     const val SOURCE_PREFIX = "npc-rumor:conversa:"
     const val INTERACTION_KIND = "RUMOR_SHARED_CONVERSATION"
 
-    fun plan(state: GameState, npcId: String, heroId: String): NpcRumorSharePlan? {
+    fun plan(
+        state: GameState,
+        npcId: String,
+        heroId: String,
+    ): NpcRumorSharePlan? {
         val hero = state.entities[heroId] ?: return null
         if (hero.kind != dev.rpgsolo.engine.EntityKind.PLAYER || !hero.alive) return null
         val candidate = NpcRumorSelection.select(state, npcId, heroId, 1).firstOrNull() ?: return null
         val interactionId = "rumor:${candidate.factKey}"
         if (interactionId.length > 180) return null
-        val record = NpcSocialInteractionRecord(
-            key = npcSocialInteractionKey(npcId, heroId, interactionId),
-            npcId = npcId,
-            heroId = heroId,
-            interactionId = interactionId,
-            kind = INTERACTION_KIND,
-            placeId = candidate.placeId,
-        )
+        val record =
+            NpcSocialInteractionRecord(
+                key = npcSocialInteractionKey(npcId, heroId, interactionId),
+                npcId = npcId,
+                heroId = heroId,
+                interactionId = interactionId,
+                kind = INTERACTION_KIND,
+                placeId = candidate.placeId,
+            )
         return NpcRumorSharePlan(
             candidate,
             listOf(

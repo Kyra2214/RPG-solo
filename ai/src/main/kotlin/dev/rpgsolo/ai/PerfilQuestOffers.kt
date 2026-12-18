@@ -11,14 +11,22 @@ object PerfilQuestOffers {
     fun id(point: PerfilGancho): String = "perfil-quest:${point.cenario}|${point.nome}|${point.gancho}"
 
     /** O primeiro gancho compatível segue a ordem editorial do perfil (ofício antes de classes). */
-    fun pointForScene(profile: PerfilPersonagem, placeName: String?): PerfilGancho? =
-        PerfilCenario.pontoDoLugar(profile, placeName)
+    fun pointForScene(
+        profile: PerfilPersonagem,
+        placeName: String?,
+    ): PerfilGancho? = PerfilCenario.pontoDoLugar(profile, placeName)
 
-    fun matches(profile: PerfilPersonagem, placeName: String?, hookId: String): Boolean =
-        pointForScene(profile, placeName)?.let { id(it) == hookId } == true
+    fun matches(
+        profile: PerfilPersonagem,
+        placeName: String?,
+        hookId: String,
+    ): Boolean = pointForScene(profile, placeName)?.let { id(it) == hookId } == true
 
     /** Contexto opcional para o mestre; não cria lugar nem gancho e não força uma missão. */
-    fun context(profile: PerfilPersonagem, placeName: String?): String? {
+    fun context(
+        profile: PerfilPersonagem,
+        placeName: String?,
+    ): String? {
         val point = pointForScene(profile, placeName) ?: return null
         val hookId = id(point)
         if (hookId.length > MAX_HOOK_ID_CHARS) return null

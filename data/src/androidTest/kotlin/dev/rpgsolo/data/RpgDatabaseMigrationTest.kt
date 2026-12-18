@@ -75,7 +75,9 @@ class RpgDatabaseMigrationTest {
     @Test
     fun migracao13Para14_criaDiarioDeCenasSemTocarNasCampanhas() {
         helper.createDatabase("migracao-13-14.db", 13).use { db ->
-            db.execSQL("INSERT INTO campanhas (id, nome, seed, configJson, estado, criadaEm, atualizadaEm) VALUES ('c1', 'Antiga', 1, '{}', 'ATIVA', 5, 6)")
+            db.execSQL(
+                "INSERT INTO campanhas (id, nome, seed, configJson, estado, criadaEm, atualizadaEm) VALUES ('c1', 'Antiga', 1, '{}', 'ATIVA', 5, 6)",
+            )
             db.execSQL("INSERT INTO eventos (campanhaId, seq, payload) VALUES ('c1', 0, '{}')")
         }
         val migrated = helper.runMigrationsAndValidate("migracao-13-14.db", 14, true, migration(13))

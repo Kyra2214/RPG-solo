@@ -232,7 +232,9 @@ class Economia(private val din: Dinamica) : Motor {
                 minOf(
                     impMax,
                     econ.map { e.ent.getValue(it) }.filter {
-                        it["recurso"] == c["recurso"] && it["reino"] == c["reino"] && it["papel"] == "produtor" && it["localidade"] != loc && it.str("localidade") in vz0
+                        it["recurso"] == c["recurso"] && it["reino"] == c["reino"] && it["papel"] == "produtor" && it["localidade"] != loc && it.str(
+                            "localidade",
+                        ) in vz0
                     }.sumOf { it.int("producao") },
                 )
             val esc = maxOf(0, minOf(escMax, (pcheia + rcheia) - (propria + recebida)))
@@ -486,7 +488,11 @@ class Fronteira(private val din: Dinamica) : Motor {
                         r ->
                     e.chaves("clock.").filter { e.ent.getValue(it)["reino"] == r && e.ent.getValue(it)["estourado"] == true }
                 }
-            val g = (fr["front_tensao_base"] ?: 1) + (fr["front_tensao_por_relogio"] ?: 1) * ids.size + ctx.rng.randrange((fr["front_tensao_jitter"] ?: 3) + 1)
+            val g =
+                (fr["front_tensao_base"] ?: 1) + (fr["front_tensao_por_relogio"] ?: 1) * ids.size +
+                    ctx.rng.randrange(
+                        (fr["front_tensao_jitter"] ?: 3) + 1,
+                    )
             val fator =
                 when (f["relacao"]) {
                     "tratado" -> d["dipl_tratado_fator_pm"] ?: 1000
@@ -707,7 +713,13 @@ class Povos(private val din: Dinamica) : Motor {
             val cid = l.str("cidade")
             val reino = l.str("reino")
             val pk = "pacto.${l.str("a")}+${l.str("b")}"
-            val meds = (mediadores[cid] ?: emptyList<String>()).filter { eh(e.ent.getValue(it), l.str("a")) || eh(e.ent.getValue(it), l.str("b")) }
+            val meds =
+                (mediadores[cid] ?: emptyList<String>()).filter {
+                    eh(
+                        e.ent.getValue(it),
+                        l.str("a"),
+                    ) || eh(e.ent.getValue(it), l.str("b"))
+                }
             val base = p.getValue("povos_tensao_base")
             var t = l.int("tensao")
             val dec = p.getValue("povos_decaimento")
@@ -838,6 +850,13 @@ object Motores {
     fun todos(din: Dinamica): List<Motor> =
         pessoas(din) +
             listOf(
-                Politica(din), Economia(din), Ecos(din), Misterios(din), Diplomacia(din), Fronteira(din), Guerra(din), Povos(din),
+                Politica(din),
+                Economia(din),
+                Ecos(din),
+                Misterios(din),
+                Diplomacia(din),
+                Fronteira(din),
+                Guerra(din),
+                Povos(din),
             )
 }

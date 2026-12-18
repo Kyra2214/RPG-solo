@@ -17,7 +17,6 @@ class ApiNarrator(
      */
     override val kind: NarratorKind = NarratorKind.API,
 ) : NarratorPort {
-
     override fun isAvailable(): Boolean = available()
 
     override fun narrate(turn: NarratorTurn): TurnOutcome {

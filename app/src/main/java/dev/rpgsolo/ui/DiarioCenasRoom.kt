@@ -12,7 +12,14 @@ class DiarioCenasRoom(
     override fun record(entry: SceneEntry) {
         if (campaignId.isBlank()) return
         store.appendScene(
-            campaignId, entry.eventIndex, entry.day, entry.placeId, entry.npcIds, entry.action, entry.narration, entry.narrator,
+            campaignId,
+            entry.eventIndex,
+            entry.day,
+            entry.placeId,
+            entry.npcIds,
+            entry.action,
+            entry.narration,
+            entry.narrator,
         )
     }
 

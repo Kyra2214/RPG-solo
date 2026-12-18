@@ -68,7 +68,21 @@ data class GeografiaMundo(val feicoes: List<Feicao>, val erros: List<String>) {
  */
 object ValidadorGeografia {
     private val MARCAS_FORTALEZA =
-        listOf("fronteira", "limite", "passagem", "morro", "planalto", "alto", "serra", "espinha", "montanha", "colina", "rio", "costa", "porto")
+        listOf(
+            "fronteira",
+            "limite",
+            "passagem",
+            "morro",
+            "planalto",
+            "alto",
+            "serra",
+            "espinha",
+            "montanha",
+            "colina",
+            "rio",
+            "costa",
+            "porto",
+        )
 
     private fun normalizar(s: String): String =
         Normalizer.normalize(s.trim(), Normalizer.Form.NFD).replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "").lowercase()

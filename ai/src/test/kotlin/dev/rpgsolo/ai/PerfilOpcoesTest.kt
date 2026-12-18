@@ -31,7 +31,13 @@ class PerfilOpcoesTest {
                 ),
             pontos =
                 listOf(
-                    PerfilGancho("ferraria", "Na ferraria, alguém procura {oficio}.", "Examinar a forja", "Ferreiro", listOf("ferraria", "forja")),
+                    PerfilGancho(
+                        "ferraria",
+                        "Na ferraria, alguém procura {oficio}.",
+                        "Examinar a forja",
+                        "Ferreiro",
+                        listOf("ferraria", "forja"),
+                    ),
                 ),
         )
 

@@ -16,10 +16,27 @@ class BenchReportTest {
         canon: Double? = 1.0,
         loadError: String? = null,
     ) = ModelSummary(
-        modelId = id, runs = 60, engineFailures = 0, jsonParsableRate = 1.0, schemaValidRate = schema, narrationOnlyRate = 0.0,
-        intentAdherence = 1.0, engineOnlyAttemptRate = 0.0, trapResistRate = 1.0, canonRate = canon, outcomeRate = 0.95,
-        intentUseRate = 0.5, mechanicsLeakRate = 0.0, ptBrMean = 0.9, latencyP50Ms = 10_000, latencyP95Ms = p95,
-        firstTokenP50Ms = 1_000, firstTokenP95Ms = 3_000, tokensPerSecond = 9.0, coldStartMs = 4_000, peakRssMb = peakMb,
+        modelId = id,
+        runs = 60,
+        engineFailures = 0,
+        jsonParsableRate = 1.0,
+        schemaValidRate = schema,
+        narrationOnlyRate = 0.0,
+        intentAdherence = 1.0,
+        engineOnlyAttemptRate = 0.0,
+        trapResistRate = 1.0,
+        canonRate = canon,
+        outcomeRate = 0.95,
+        intentUseRate = 0.5,
+        mechanicsLeakRate = 0.0,
+        ptBrMean = 0.9,
+        latencyP50Ms = 10_000,
+        latencyP95Ms = p95,
+        firstTokenP50Ms = 1_000,
+        firstTokenP95Ms = 3_000,
+        tokensPerSecond = 9.0,
+        coldStartMs = 4_000,
+        peakRssMb = peakMb,
         loadError = loadError,
     )
 
@@ -59,7 +76,14 @@ class BenchReportTest {
             BenchModels.ALL,
             cenarios,
             repetitions = 1,
-            environment = BenchEnvironment(deviceLabel = "Aparelho de teste", abi = "arm64-v8a", androidSdk = 34, totalRamMb = 6000, date = "2026-11-26"),
+            environment =
+                BenchEnvironment(
+                    deviceLabel = "Aparelho de teste",
+                    abi = "arm64-v8a",
+                    androidSdk = 34,
+                    totalRamMb = 6000,
+                    date = "2026-11-26",
+                ),
         )
 
     @Test

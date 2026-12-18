@@ -1,6 +1,7 @@
 package dev.rpgsolo.rules
 
 import dev.rpgsolo.engine.AeltharynWorld
+import dev.rpgsolo.engine.SamcheonQuests
 import dev.rpgsolo.engine.WorldChronicle
 import dev.rpgsolo.world.OrigemMundo
 import dev.rpgsolo.world.WorldTemplates
@@ -61,6 +62,30 @@ object WorldOptions {
                     )
                 },
             )
+        val samcheon =
+            runCatching { SamcheonCatalogLoader.catalog }.fold(
+                onSuccess = { c ->
+                    WorldOption(
+                        id = SamcheonQuests.WORLD_ID,
+                        name = "Samcheon — Murim, Abismo Carmesim e Terras Feras",
+                        summary =
+                            "Segundo mundo Murim/manhwa: 3 continentes, ${c.places.size} lugares, ${c.clocks.size} relógios e " +
+                                "${c.secondaries.size} secundárias + 99 principais + 20 extras + ${c.generated.size} geradas por estado. " +
+                                "Mundo leve jogável (lugares, relógios e missões); simulação viva completa em construção.",
+                        origin = OrigemMundo.PRECONFIGURADO,
+                    )
+                },
+                onFailure = { e ->
+                    WorldOption(
+                        id = SamcheonQuests.WORLD_ID,
+                        name = "Samcheon — Murim, Abismo Carmesim e Terras Feras",
+                        summary = "Catálogo de missões indisponível.",
+                        origin = OrigemMundo.PRECONFIGURADO,
+                        available = false,
+                        unavailableReason = e.message ?: "falha ao carregar missões Samcheon",
+                    )
+                },
+            )
         return listOf(
             WorldOption(
                 id = null,
@@ -75,6 +100,7 @@ object WorldOptions {
                 origin = OrigemMundo.PRECONFIGURADO,
             ),
             mythralis,
+            samcheon,
             WorldOption(
                 id = PREVIOUS,
                 name = "Mundo anterior",

@@ -136,8 +136,15 @@ class RulePackage internal constructor(val data: PackageData) {
         /** N-23: profissões de Exploração que reduzem o dano de perigos (degraus 3, 4 e 5: 10%, 20%, 30%). */
         val HAZARD_TREES: List<String> =
             listOf(
-                "cacador", "guia-de-montanha", "guia-de-floresta", "guia-de-deserto", "guarda-florestal",
-                "minerador", "geologo", "observador-do-clima", "cartografo-de-campo",
+                "cacador",
+                "guia-de-montanha",
+                "guia-de-floresta",
+                "guia-de-deserto",
+                "guarda-florestal",
+                "minerador",
+                "geologo",
+                "observador-do-clima",
+                "cartografo-de-campo",
             )
 
         /** N-23: profissões de Comércio que melhoram preços (degraus 2 a 5: 5%, 10%, 15%, 20%). */
@@ -224,7 +231,13 @@ class RulePackage internal constructor(val data: PackageData) {
         val recipe = recipe(recipeId) ?: return dev.rpgsolo.engine.CraftResult.Refused("receita inexistente: $recipeId")
         val ent = session.state.entities[ownerId] ?: return dev.rpgsolo.engine.CraftResult.Refused("entidade inexistente: $ownerId")
         recipeBlock(recipe, ent)?.let { return dev.rpgsolo.engine.CraftResult.Refused(it) }
-        val chance = craftChance(recipe, ent, tierBonus, guaranteed) ?: return dev.rpgsolo.engine.CraftResult.Refused("receita indisponível")
+        val chance =
+            craftChance(
+                recipe,
+                ent,
+                tierBonus,
+                guaranteed,
+            ) ?: return dev.rpgsolo.engine.CraftResult.Refused("receita indisponível")
         val result = session.attemptCraft(ownerId, recipe.kind, recipe.inputs, recipe.outputs, chance, recipe.keepOnFailure)
         // N-35: cada receita define o próprio tempo; o relógio avança quando o ofício foi realmente tentado.
         if (result is dev.rpgsolo.engine.CraftResult.Done && recipe.days > 0) session.execute(dev.rpgsolo.engine.AdvanceDays(recipe.days))
@@ -262,8 +275,10 @@ class RulePackage internal constructor(val data: PackageData) {
     }
 
     /** PF-07.2.2: custo de serviço NPC com o mesmo desconto mecânico usado nas compras. */
-    fun npcServicePrice(basePrice: Int, buyer: dev.rpgsolo.engine.Entity): Int? =
-        if (basePrice < 0) null else discountedPrice(basePrice, tradePercent(buyer))
+    fun npcServicePrice(
+        basePrice: Int,
+        buyer: dev.rpgsolo.engine.Entity,
+    ): Int? = if (basePrice < 0) null else discountedPrice(basePrice, tradePercent(buyer))
 
     /** N-23: valor total de venda com bônus de [percent]% (arredonda para baixo). */
     fun boostedSale(
@@ -347,7 +362,13 @@ class RulePackage internal constructor(val data: PackageData) {
         max: Int,
     ): Int? {
         val base = ItemRef.base(itemId)
-        val fixed = data.creation["item_${base}_quantidade"]?.toIntOrNull()?.takeIf { it > 0 }?.let { scaleByQuality(it, itemId) } ?: return null
+        val fixed =
+            data.creation["item_${base}_quantidade"]?.toIntOrNull()?.takeIf { it > 0 }?.let {
+                scaleByQuality(
+                    it,
+                    itemId,
+                )
+            } ?: return null
         val pct = data.creation["item_${base}_percentual"]?.toIntOrNull()?.takeIf { it > 0 } ?: return fixed
         val scaled = scaleByQuality(pct, itemId).coerceAtMost(100)
         return maxOf(fixed, ((max.toLong() * scaled + 99) / 100).toInt())
@@ -647,7 +668,12 @@ class RulePackage internal constructor(val data: PackageData) {
             if (v !in def.min..def.max) errors += "${def.name} fora do limite ${def.min}..${def.max}: $v"
             spent += (v - def.min) * statCost
             statSpent += (v - def.min) * statCost
-            if (isUncertain(def.id) && stats.containsKey(def.id)) warnings += "regra incerta em ${def.name}: ${uncertainById.getValue(def.id).note}"
+            if (isUncertain(
+                    def.id,
+                ) && stats.containsKey(def.id)
+            ) {
+                warnings += "regra incerta em ${def.name}: ${uncertainById.getValue(def.id).note}"
+            }
         }
         traits.groupBy { it }.filter { it.value.size > 1 }.keys.forEach { errors += "traço repetido: $it" }
         for (tid in traits.distinct()) {
@@ -805,21 +831,38 @@ class RulePackage internal constructor(val data: PackageData) {
             val luckId = data.creation["combate_atributo_sorte"] ?: "sorte"
             val luck = stats[luckId] ?: statById[luckId]?.default ?: 0
             return CheckSpec(
-                label = c.name, diceCount = 1, diceSides = 100,
-                modifier = dev.rpgsolo.engine.TestChance.raw(attribute, luck, level), difficulty = difficultyDiscount(difficulty),
-                comparison = Comparison.PERCENT, partialMargin = c.partialMargin,
-                criticalSuccessRange = c.critSuccess, criticalFailureRange = c.critFailure,
-                stat = c.stat, checkId = c.id, fortuneMode = c.fortuneMode, explodeOnMax = c.explodeOnMax,
+                label = c.name,
+                diceCount = 1,
+                diceSides = 100,
+                modifier = dev.rpgsolo.engine.TestChance.raw(attribute, luck, level),
+                difficulty = difficultyDiscount(difficulty),
+                comparison = Comparison.PERCENT,
+                partialMargin = c.partialMargin,
+                criticalSuccessRange = c.critSuccess,
+                criticalFailureRange = c.critFailure,
+                stat = c.stat,
+                checkId = c.id,
+                fortuneMode = c.fortuneMode,
+                explodeOnMax = c.explodeOnMax,
             )
         }
         val base = c.skill?.let { skills[it] ?: 0 } ?: c.stat?.let { (stats[it] ?: statById[it]?.default ?: 0) * c.mult } ?: 0
         // Teste de pontos não tem CD: a dificuldade escolhida troca o tamanho do dado (fácil d4, média d6, difícil d8...).
         val sides = if (c.comparison == Comparison.POINTS) poolDie(c.diceSides, difficulty) else c.diceSides
         return CheckSpec(
-            label = c.name, diceCount = c.diceCount, diceSides = sides, modifier = base, difficulty = difficulty,
-            comparison = c.comparison, partialMargin = c.partialMargin,
-            criticalSuccessRange = c.critSuccess, criticalFailureRange = c.critFailure,
-            stat = c.stat, checkId = c.id, fortuneMode = c.fortuneMode, explodeOnMax = c.explodeOnMax,
+            label = c.name,
+            diceCount = c.diceCount,
+            diceSides = sides,
+            modifier = base,
+            difficulty = difficulty,
+            comparison = c.comparison,
+            partialMargin = c.partialMargin,
+            criticalSuccessRange = c.critSuccess,
+            criticalFailureRange = c.critFailure,
+            stat = c.stat,
+            checkId = c.id,
+            fortuneMode = c.fortuneMode,
+            explodeOnMax = c.explodeOnMax,
         )
     }
 
@@ -952,7 +995,14 @@ class RulePackage internal constructor(val data: PackageData) {
             all += RuleSnippet("condicao", it.id, it.name, mechanics, score(it.name, mechanics))
         }
         data.stats.forEach {
-            all += RuleSnippet("atributo", it.id, it.name, if (it.uncapped) "Mínimo ${it.min}, sem teto; padrão ${it.default}." else "Limites ${it.min}..${it.max}; padrão ${it.default}.", score(it.name, it.id))
+            all +=
+                RuleSnippet(
+                    "atributo",
+                    it.id,
+                    it.name,
+                    if (it.uncapped) "Mínimo ${it.min}, sem teto; padrão ${it.default}." else "Limites ${it.min}..${it.max}; padrão ${it.default}.",
+                    score(it.name, it.id),
+                )
         }
         data.resources.forEach {
             val text = "Recurso ${it.name}; base ${it.base}; atributo ${it.stat ?: "nenhum"}; multiplicador ${it.mult}."
@@ -1298,7 +1348,12 @@ object PackageValidator {
                 "cura" -> {
                     if (!d.creation.containsKey(prefix + "recurso")) p += "criacao.txt: consumível ${item.id} sem recurso"
                     if (!d.creation.containsKey(prefix + "quantidade")) p += "criacao.txt: consumível ${item.id} sem quantidade"
-                    if (d.creation.containsKey(prefix + "percentual") && d.creation[prefix + "recurso"] == null) p += "criacao.txt: consumível ${item.id} sem recurso"
+                    if (d.creation.containsKey(
+                            prefix + "percentual",
+                        ) && d.creation[prefix + "recurso"] == null
+                    ) {
+                        p += "criacao.txt: consumível ${item.id} sem recurso"
+                    }
                 }
                 "remover-condicao", "aplicar-condicao" ->
                     if (!d.creation.containsKey(prefix + "condicao")) p += "criacao.txt: consumível ${item.id} sem condição"
@@ -1382,7 +1437,12 @@ object PackageValidator {
         d.creation["equilibrio_apos"]?.let {
             if (it != "dobrar" && it != "manter") p += "criacao.txt: 'equilibrio_apos' inválido (dobrar ou manter)"
         }
-        if (d.creation.containsKey("equilibrio_apos") && !d.creation.containsKey("equilibrio")) p += "criacao.txt: 'equilibrio_apos' sem 'equilibrio'"
+        if (d.creation.containsKey(
+                "equilibrio_apos",
+            ) && !d.creation.containsKey("equilibrio")
+        ) {
+            p += "criacao.txt: 'equilibrio_apos' sem 'equilibrio'"
+        }
         d.creation["minimo_opcoes"]?.let { if ((it.toIntOrNull() ?: -1) < 0) p += "criacao.txt: 'minimo_opcoes' inválido" }
         val everyId =
             stats + traits + d.resources.map { it.id } + d.checks.map { it.id } +

@@ -19,7 +19,17 @@ class BlocoSaude(
 ) {
     fun linha(): String =
         listOf(
-            numero, anoIni, anoFim, diaIni, diaFim, if (parcial) "sim" else "não", resultado, deltas, notificacoes, alertas.size, falhas.size,
+            numero,
+            anoIni,
+            anoFim,
+            diaIni,
+            diaFim,
+            if (parcial) "sim" else "não",
+            resultado,
+            deltas,
+            notificacoes,
+            alertas.size,
+            falhas.size,
             hashCronica.take(16),
         ).joinToString("|")
 }
@@ -140,7 +150,12 @@ class Simulador(
     init {
         if (retomada != null) {
             for ((k, e) in estado.ent) {
-                if (k.startsWith("npc.") && e["origem_npc"] != null && e["reino"] != null && e["reino"] != "") reinos.m[k] = e["reino"].toString()
+                if (k.startsWith(
+                        "npc.",
+                    ) && e["origem_npc"] != null && e["reino"] != null && e["reino"] != ""
+                ) {
+                    reinos.m[k] = e["reino"].toString()
+                }
                 if (k.startsWith("eco.")) reinos.eco[k] = e["reino"]?.toString()?.takeIf { it.isNotEmpty() } ?: "—"
             }
         }
@@ -159,10 +174,19 @@ class Simulador(
         val e = estado
         val d =
             linkedMapOf<String, Any?>(
-                "id" to "d%06d".format(Locale.ROOT, crono.total + 1), "dia_mundo" to dia, "era" to e.mundo["era"], "tipo" to dr.tipo,
-                "entidade" to dr.entidade, "campo" to dr.campo, "estado_anterior" to e.estadoAnteriorDe(dr.tipo, dr.entidade, dr.campo),
-                "estado_novo" to dr.estadoNovo, "causa" to dr.causa, "agentes" to dr.agentes.toMutableList(),
-                "quem_sabe" to dr.quemSabe.toMutableList(), "certeza" to dr.certeza, "origem" to dr.origem,
+                "id" to "d%06d".format(Locale.ROOT, crono.total + 1),
+                "dia_mundo" to dia,
+                "era" to e.mundo["era"],
+                "tipo" to dr.tipo,
+                "entidade" to dr.entidade,
+                "campo" to dr.campo,
+                "estado_anterior" to e.estadoAnteriorDe(dr.tipo, dr.entidade, dr.campo),
+                "estado_novo" to dr.estadoNovo,
+                "causa" to dr.causa,
+                "agentes" to dr.agentes.toMutableList(),
+                "quem_sabe" to dr.quemSabe.toMutableList(),
+                "certeza" to dr.certeza,
+                "origem" to dr.origem,
             )
         val viol = Invariantes.checarDelta(d, e, ultimoDia, crono.total, mundo, din)
         d["importancia"] = if (dr.tipo.isNotEmpty() && dr.entidade.isNotEmpty()) Importancia.calcular(d, e) else 0
@@ -173,7 +197,15 @@ class Simulador(
             violBloco.add(VBloco("F-00", d["id"].toString(), x.message ?: ""))
             return
         }
-        d["notificacao"] = if ((d["importancia"] as Int) >= Importancia.LIMIAR_NOTIFICACAO) "n%06d".format(Locale.ROOT, ++nNotificacoes) else null
+        d["notificacao"] =
+            if ((d["importancia"] as Int) >= Importancia.LIMIAR_NOTIFICACAO) {
+                "n%06d".format(
+                    Locale.ROOT,
+                    ++nNotificacoes,
+                )
+            } else {
+                null
+            }
         crono.anexar(d)
         deltasBloco.add(d)
         ultimoDia = dia
@@ -236,8 +268,16 @@ class Simulador(
                 CalendarioReino.anoBase(
                     blocoIni,
                 ),
-                CalendarioReino.anoBase(diaFim), blocoIni, diaFim, parcial, res,
-                bd.size, nNotificacoes - nNotifIni, al, ArrayList(v), crono.hash,
+                CalendarioReino.anoBase(diaFim),
+                blocoIni,
+                diaFim,
+                parcial,
+                res,
+                bd.size,
+                nNotificacoes - nNotifIni,
+                al,
+                ArrayList(v),
+                crono.hash,
             )
         saude.add(b)
         violTotal.addAll(v)

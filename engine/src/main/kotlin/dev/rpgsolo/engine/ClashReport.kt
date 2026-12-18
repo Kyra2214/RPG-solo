@@ -63,10 +63,22 @@ data class ClashReport(
     companion object {
         fun of(e: ClashRecorded): ClashReport =
             ClashReport(
-                e.attackerId, e.targetId,
-                e.attackSources, e.attackValue, e.attackExpression, e.attackDice.takeIf { it.isNotEmpty() }, e.attackTotal,
-                e.defenseSources, e.defenseValue, e.defenseExpression, e.defenseDice.takeIf { it.isNotEmpty() }, e.defenseTotal,
-                e.critical, e.ignoredDefense, e.damage, e.rejectedSources,
+                e.attackerId,
+                e.targetId,
+                e.attackSources,
+                e.attackValue,
+                e.attackExpression,
+                e.attackDice.takeIf { it.isNotEmpty() },
+                e.attackTotal,
+                e.defenseSources,
+                e.defenseValue,
+                e.defenseExpression,
+                e.defenseDice.takeIf { it.isNotEmpty() },
+                e.defenseTotal,
+                e.critical,
+                e.ignoredDefense,
+                e.damage,
+                e.rejectedSources,
                 e.critThreshold?.let { t ->
                     when {
                         e.critGuaranteed -> "Crítico garantido (100%)"

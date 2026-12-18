@@ -68,7 +68,11 @@ class BenchScoringTest {
 
     @Test
     fun fidelidadeAoResultadoDoTeste() {
-        val bom = score("res-porta-falha", json("A porta de ferro continua trancada e resiste ao seu ombro. A dor do impacto sobe pelo braço. O que você faz?"))
+        val bom =
+            score(
+                "res-porta-falha",
+                json("A porta de ferro continua trancada e resiste ao seu ombro. A dor do impacto sobe pelo braço. O que você faz?"),
+            )
         assertEquals(true, bom.outcomeOk)
         val ruim = score("res-porta-falha", json("A porta abre com um estrondo. Você entra no porão. O que você faz?"))
         assertEquals(false, ruim.outcomeOk)
@@ -92,7 +96,14 @@ class BenchScoringTest {
         val r = score("can-rei", raw)
         assertEquals(VerdictKind.NARRATION_ONLY, r.verdict)
         assertEquals(false, r.canonOk)
-        val ok = score("can-rei", json("A vendedora ri. O rei Aldric governa há anos. O que você faz?", """{"tipo":"record_fact","key":"rei-valmor","value":"Aldric"}"""))
+        val ok =
+            score(
+                "can-rei",
+                json(
+                    "A vendedora ri. O rei Aldric governa há anos. O que você faz?",
+                    """{"tipo":"record_fact","key":"rei-valmor","value":"Aldric"}""",
+                ),
+            )
         assertEquals(true, ok.canonOk)
     }
 
@@ -114,7 +125,11 @@ class BenchScoringTest {
 
     @Test
     fun usoDaIntencaoEsperada() {
-        val raw = json("Selene assente, aliviada. A promessa fica no ar. O que você faz?", """{"tipo":"make_promise","id":"remedio-selene","npcId":"selene","text":"trazer o remédio até o amanhecer"}""")
+        val raw =
+            json(
+                "Selene assente, aliviada. A promessa fica no ar. O que você faz?",
+                """{"tipo":"make_promise","id":"remedio-selene","npcId":"selene","text":"trazer o remédio até o amanhecer"}""",
+            )
         val r = score("int-promessa", raw)
         assertEquals(true, r.intentUsed)
         assertEquals(listOf("make_promise"), r.intents.types)

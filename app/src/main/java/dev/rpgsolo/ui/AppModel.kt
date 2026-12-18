@@ -146,8 +146,6 @@ data class NpcSocialGreetingView(val npcId: String, val npcName: String, val pla
 /** NPC com rumores públicos ainda não ouvidos pelo herói. */
 data class NpcRumorOption(val npcId: String, val npcName: String, val availableCount: Int)
 
-
-
 data class SpellShopEntry(val id: String, val name: String, val price: Int, val learned: Boolean)
 
 data class ShopView(
@@ -226,6 +224,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     init {
         modelManager.syncRegistration()
     }
+
     val usage = UsageTracker()
     lateinit var content: Content
         private set
@@ -383,7 +382,15 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     elementalAffinity = storedLoadout?.skillTreeElement.orEmpty(),
                 )
             }
-        val selectedIds = listOf(choices.raceId, choices.subraceId, choices.hybridId, choices.cursedClassBranchId, choices.classId, choices.professionId) + choices.additionalClassIds + choices.mixedRaceIds
+        val selectedIds =
+            listOf(
+                choices.raceId,
+                choices.subraceId,
+                choices.hybridId,
+                choices.cursedClassBranchId,
+                choices.classId,
+                choices.professionId,
+            ) + choices.additionalClassIds + choices.mixedRaceIds
         val selected = selectedIds.filter { it.isNotBlank() }.distinct().mapNotNull(CharacterCreationCatalog::find)
         val ancestryIds = selected.filter { it.id == choices.hybridId }.flatMap { it.hybridRaceIds }
         val ancestry = ancestryIds.mapNotNull(CharacterCreationCatalog::find)
@@ -398,8 +405,13 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             }
         val affinityName =
             mapOf(
-                "WATER" to "Água", "FIRE" to "Fogo", "WIND" to "Vento", "EARTH" to "Terra",
-                "METAL" to "Ferro", "YIN" to "Trevas", "YANG" to "Luz",
+                "WATER" to "Água",
+                "FIRE" to "Fogo",
+                "WIND" to "Vento",
+                "EARTH" to "Terra",
+                "METAL" to "Ferro",
+                "YIN" to "Trevas",
+                "YANG" to "Luz",
             )[choices.elementalAffinity] ?: "não definida"
         val unlockedSkills =
             runCatching {
@@ -1293,7 +1305,10 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 status = dev.rpgsolo.engine.FactStatus.UNKNOWN,
                 createdAt = System.currentTimeMillis(),
             )
-        val updated = store.canonFacts(campaignId).add(fact) ?: return "fato vazio ou acima de ${dev.rpgsolo.engine.CanonFacts.MAX_TEXT} caracteres"
+        val updated =
+            store.canonFacts(
+                campaignId,
+            ).add(fact) ?: return "fato vazio ou acima de ${dev.rpgsolo.engine.CanonFacts.MAX_TEXT} caracteres"
         return saveCanonFacts(campaignId, updated) ?: run {
             refreshSourceContext()
             null
@@ -1546,7 +1561,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** 4.1.1: a campanha tem mundo persistente e [id] é uma cidade do molde dele? Chamada bloqueante (consulta o banco). */
-    private fun isWorldCity(id: String): Boolean = activeWorld() != null && dev.rpgsolo.world.InstanciacaoCena.ehCidade(MythralisRuntime.mundo, id)
+    private fun isWorldCity(id: String): Boolean =
+        activeWorld() != null && dev.rpgsolo.world.InstanciacaoCena.ehCidade(MythralisRuntime.mundo, id)
 
     private fun approvedRuleBonus(scope: String): Int = bonuses.approvedRuleBonus(scope)
 
@@ -1904,7 +1920,10 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** PF-07.2.1: ofertas explícitas de NPC no mercado do local atual. */
     fun npcShopView(): NpcShopView? = inventory.npcShopView()
 
-    fun buyNpcOffer(offerId: String, qty: Int = 1): String? = inventory.buyNpcOffer(offerId, qty)
+    fun buyNpcOffer(
+        offerId: String,
+        qty: Int = 1,
+    ): String? = inventory.buyNpcOffer(offerId, qty)
 
     /** PF-07.2.2: serviços de reparo declarados no mercado atual. */
     fun npcServicesView(): List<NpcServiceEntry> = inventory.npcServicesView()
@@ -1919,15 +1938,22 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             .mapNotNull { dossier ->
                 val npc = state.entities[dossier.npcId] ?: return@mapNotNull null
                 if (npc.kind != EntityKind.NPC || !npc.alive) return@mapNotNull null
-                val count = dev.rpgsolo.ai.NpcRumorSelection.select(state, npc.id, playerId, dev.rpgsolo.ai.NpcRumorSelection.MAX_RUMORS).size
+                val count =
+                    dev.rpgsolo.ai.NpcRumorSelection.select(
+                        state,
+                        npc.id,
+                        playerId,
+                        dev.rpgsolo.ai.NpcRumorSelection.MAX_RUMORS,
+                    ).size
                 if (count == 0) null else NpcRumorOption(npc.id, npc.name, count)
             }.sortedBy { it.npcName }
     }
 
     /** Compartilha um candidato existente, registra o jogador como tendo ouvido um rumor não confirmado. */
     fun shareNpcRumor(npcId: String): String? {
-        val plan = dev.rpgsolo.ai.NpcRumorCirculation.plan(session.state, npcId, playerId)
-            ?: return "Esse NPC não tem um rumor novo e compatível para compartilhar."
+        val plan =
+            dev.rpgsolo.ai.NpcRumorCirculation.plan(session.state, npcId, playerId)
+                ?: return "Esse NPC não tem um rumor novo e compatível para compartilhar."
         return when (val result = session.executeAll(plan.commands)) {
             is dev.rpgsolo.engine.ExecResult.Accepted ->
                 "${session.state.entities[npcId]?.name ?: npcId} contou: ${plan.candidate.text} (rumor ainda não confirmado)."
@@ -1946,15 +1972,22 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 if (npc.kind != EntityKind.NPC || !npc.alive) return@mapNotNull null
                 val reaction = dev.rpgsolo.ai.NpcInitialReaction.resolve(state, playerId, npc.id, profile) ?: return@mapNotNull null
                 if (dev.rpgsolo.ai.NpcRelationEffects.plan(
-                    state, playerId, npc.id, profile,
-                    dev.rpgsolo.ai.NpcSocialInteraction.PROFESSIONAL_GREETING,
-                    "saudacao-profissional",
-                ) == null) return@mapNotNull null
-                val label = when (reaction.tone) {
-                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RECOGNITION -> "reconhecimento profissional"
-                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_WARMTH -> "reconhecimento caloroso"
-                    dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RESERVE -> "reserva profissional"
+                        state,
+                        playerId,
+                        npc.id,
+                        profile,
+                        dev.rpgsolo.ai.NpcSocialInteraction.PROFESSIONAL_GREETING,
+                        "saudacao-profissional",
+                    ) == null
+                ) {
+                    return@mapNotNull null
                 }
+                val label =
+                    when (reaction.tone) {
+                        dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RECOGNITION -> "reconhecimento profissional"
+                        dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_WARMTH -> "reconhecimento caloroso"
+                        dev.rpgsolo.ai.NpcReactionTone.PROFESSIONAL_RESERVE -> "reserva profissional"
+                    }
                 NpcSocialGreetingView(npc.id, npc.name, reaction.placeName, label)
             }.sortedBy { it.npcName }
     }
@@ -1965,8 +1998,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         interaction: dev.rpgsolo.ai.NpcSocialInteraction,
         interactionId: String,
     ): String? {
-        val plan = dev.rpgsolo.ai.NpcRelationEffects.plan(session.state, playerId, npcId, perfilPersonagem(), interaction, interactionId)
-            ?: return "não há regra aplicável ou esta interação já foi resolvida"
+        val plan =
+            dev.rpgsolo.ai.NpcRelationEffects.plan(session.state, playerId, npcId, perfilPersonagem(), interaction, interactionId)
+                ?: return "não há regra aplicável ou esta interação já foi resolvida"
         return when (val result = session.executeAll(plan.commands)) {
             is dev.rpgsolo.engine.ExecResult.Accepted -> "Interação social registrada."
             is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
@@ -2141,7 +2175,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             store.inTransaction {
                 importedCampaignId =
                     dev.rpgsolo.engine.Backup.import(
-                        store, raw, "import-${java.util.UUID.randomUUID()}",
+                        store,
+                        raw,
+                        "import-${java.util.UUID.randomUUID()}",
                     )
                 if (meta != null) {
                     store.saveMetadata(
@@ -2468,7 +2504,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 if (preset.isNotBlank()) {
                     ProviderFactory.buildFreeFallback(
                         ProviderConfig(
-                            endpoint.trim(), model.trim(), apiKey.trim(),
+                            endpoint.trim(),
+                            model.trim(),
+                            apiKey.trim(),
                             cacheSystemPrompt = false,
                             allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
                         ),
@@ -2482,7 +2520,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     ProviderFactory.buildRoles(
                         kind,
                         ProviderConfig(
-                            endpoint.trim(), model.trim(), apiKey.trim(),
+                            endpoint.trim(),
+                            model.trim(),
+                            apiKey.trim(),
                             cacheSystemPrompt = cacheSystemPrompt,
                             allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
                         ),
@@ -2574,11 +2614,20 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             return false
         }
         return applySettings(
-            ProviderKind.valueOf(s.kind), s.endpoint, s.model, s.apiKey,
-            s.cheapModel, s.premiumModel, s.cacheSystemPrompt,
-            s.inputPricePerMillion, s.outputPricePerMillion,
-            s.cacheReadPricePerMillion, s.cacheCreationPricePerMillion,
-            s.preset, s.fallbackModels, s.modelsRefreshedAt,
+            ProviderKind.valueOf(s.kind),
+            s.endpoint,
+            s.model,
+            s.apiKey,
+            s.cheapModel,
+            s.premiumModel,
+            s.cacheSystemPrompt,
+            s.inputPricePerMillion,
+            s.outputPricePerMillion,
+            s.cacheReadPricePerMillion,
+            s.cacheCreationPricePerMillion,
+            s.preset,
+            s.fallbackModels,
+            s.modelsRefreshedAt,
             acknowledgedNetworkNotice = true,
         )
     }
@@ -2613,7 +2662,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 ProviderFactory.build(
                     kind,
                     ProviderConfig(
-                        endpoint.trim(), model.trim(), apiKey.trim(),
+                        endpoint.trim(),
+                        model.trim(),
+                        apiKey.trim(),
                         cacheSystemPrompt = cacheSystemPrompt,
                         allowLoopbackHttp = BuildConfig.ALLOW_LOOPBACK_HTTP,
                     ),
@@ -2849,7 +2900,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 ?: return "O adversário não tem dados suficientes para esse teste."
         val result =
             controller?.resolveOpposed(
-                playerChoice.spec, targetChoice.spec, player.name, target.name, player.id, target.id,
+                playerChoice.spec,
+                targetChoice.spec,
+                player.name,
+                target.name,
+                player.id,
+                target.id,
             ) ?: return "O controlador da campanha não está disponível."
         campaignVersion++
         return when (result) {
@@ -2986,7 +3042,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 attackExecutor = { targetId -> combatActions.unifiedAttack(targetId) },
                 questExecutor = {
                         q ->
-                    if (q.profileHookId != null && (q.legacy || q.rival)) {
+                    if (q.samcheonQuestId != null) {
+                        addSamcheonQuest(q)
+                    } else if (q.profileHookId != null && (q.legacy || q.rival)) {
                         "profileHookId não pode ser combinado com missão de legado ou rival"
                     } else if (q.legacy) {
                         addLegacyQuest(q)
@@ -3048,7 +3106,24 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             craftOpportunity = { activePackage?.recipes()?.isNotEmpty() == true },
             sourceContext = { text -> sourceContextForScene(text) },
             mundoContext = {
-                listOfNotNull(gameMode().instrucao, legacyContextForMaster(), bodyLootContextForMaster(), reencounterContextForMaster(), legendsContextForMaster(), fameContextForMaster(), wantedContextForMaster(), progressionContextForMaster(), mundoContextForScene(), dev.rpgsolo.ai.PerfilQuestOffers.context(perfilPersonagem(), session.state.currentPlaceId?.let { session.state.places[it]?.name })).joinToString(
+                listOfNotNull(
+                    gameMode().instrucao,
+                    legacyContextForMaster(),
+                    samcheonContextForMaster(),
+                    bodyLootContextForMaster(),
+                    reencounterContextForMaster(),
+                    legendsContextForMaster(),
+                    fameContextForMaster(),
+                    wantedContextForMaster(),
+                    progressionContextForMaster(),
+                    mundoContextForScene(),
+                    dev.rpgsolo.ai.PerfilQuestOffers.context(
+                        perfilPersonagem(),
+                        session.state.currentPlaceId?.let {
+                            session.state.places[it]?.name
+                        },
+                    ),
+                ).joinToString(
                     "\n\n",
                 ).ifBlank {
                     null
@@ -3245,7 +3320,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 }
                 val rumorCandidates = dev.rpgsolo.ai.NpcRumorSelection.select(session.state, id, playerId)
                 if (rumorCandidates.isNotEmpty()) {
-                    append("; candidatos de rumor disponíveis ao sistema (canal: conversa direta; não apresentar automaticamente; só após interação RUMOR_SHARED_CONVERSATION). Se narrar, parafraseie fielmente apenas o texto fornecido, identifique-o como não confirmado e não acrescente fatos, pessoas, locais, serviços ou acontecimentos: ")
+                    append(
+                        "; candidatos de rumor disponíveis ao sistema (canal: conversa direta; não apresentar automaticamente; só após interação RUMOR_SHARED_CONVERSATION). Se narrar, parafraseie fielmente apenas o texto fornecido, identifique-o como não confirmado e não acrescente fatos, pessoas, locais, serviços ou acontecimentos: ",
+                    )
                     append(rumorCandidates.joinToString("; ") { "${it.factKey} [${it.topicId}]: ${it.text}" })
                 }
                 append(". Nunca exponha estes números nem nomes de mecânica ao jogador.")
@@ -3348,7 +3425,13 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun instantiateCity(cityId: String): String? {
         val world = activeWorld() ?: return "a campanha não tem mundo persistente"
         val estado = worldStore.ultimoSnapshot(world.id)?.snapshot?.estado
-        val cena = dev.rpgsolo.world.InstanciacaoCena.cena(MythralisRuntime.mundo, estado, cityId, perfil = perfilCena()) ?: return "cidade inexistente no mundo: $cityId"
+        val cena =
+            dev.rpgsolo.world.InstanciacaoCena.cena(
+                MythralisRuntime.mundo,
+                estado,
+                cityId,
+                perfil = perfilCena(),
+            ) ?: return "cidade inexistente no mundo: $cityId"
         val erro = InstanciacaoCampanha.instanciar(session, cena)
         val vida = VidaForaDeCena.comandos(session.state, estado)
         val erroVida =
@@ -3476,7 +3559,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun wantedList(): List<dev.rpgsolo.engine.WantedRecord> =
         session.state.wanted.values
             .filter {
-                it.targetId == playerId && (dev.rpgsolo.engine.Wanted.isLive(it, session.state.day) || it.status == dev.rpgsolo.engine.WantedStatus.HIDDEN)
+                it.targetId == playerId && (
+                    dev.rpgsolo.engine.Wanted.isLive(
+                        it,
+                        session.state.day,
+                    ) || it.status == dev.rpgsolo.engine.WantedStatus.HIDDEN
+                )
             }
             .sortedBy { it.id }
 
@@ -3582,6 +3670,66 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             q.spellRewardId,
             idOverride = dev.rpgsolo.engine.RivalQuests.questId(offer),
         )
+    }
+
+    @Volatile private var samcheonCatalogCache: dev.rpgsolo.engine.SamcheonCatalog? = null
+
+    private fun samcheonCatalog(): dev.rpgsolo.engine.SamcheonCatalog? {
+        if (session.state.facts["mundo.id"] != dev.rpgsolo.engine.SamcheonQuests.WORLD_ID) return null
+        samcheonCatalogCache?.let { return it }
+        return runCatching { dev.rpgsolo.rules.SamcheonCatalogLoader.catalog }
+            .getOrNull()
+            ?.also { samcheonCatalogCache = it }
+    }
+
+    private fun samcheonOffer(): dev.rpgsolo.engine.SamcheonOffer? {
+        val catalog = samcheonCatalog() ?: return null
+        return runCatching {
+            dev.rpgsolo.engine.SamcheonQuests.offer(catalog, session.state, playerId, quests.all(), session.engine.seed)
+        }.getOrNull()
+    }
+
+    /** Samcheon: oferta do motor no contexto do mestre; IA só narra a cena-gatilho. */
+    private fun samcheonContextForMaster(): String? = samcheonOffer()?.let { dev.rpgsolo.engine.SamcheonQuests.masterInstruction(it) }
+
+    /** Samcheon: registra só a missão oferecida pelo motor, com título/objetivo/recompensa do catálogo. */
+    private fun addSamcheonQuest(q: dev.rpgsolo.ai.QuestRequest): String? {
+        val offer = samcheonOffer() ?: return "não há missão Samcheon oferecida agora; não use \"samcheonQuestId\""
+        if (q.samcheonQuestId != offer.quest.id) {
+            return "samcheonQuestId não é a missão oferecida pelo motor (${offer.quest.id}); copie o id exato do contexto"
+        }
+        val player = session.state.entities[playerId]
+        val cap = dev.rpgsolo.engine.SamcheonQuests.xpCap(offer, session.engine.config.maxQuestXp(player?.level ?: 1))
+        return addQuest(
+            offer.quest.title,
+            listOf(offer.quest.objective.take(300)),
+            cap,
+            null,
+            null,
+            idOverride = offer.questId,
+        )
+    }
+
+    /** Samcheon: efeitos não-XP na conclusão e fato de falha; uma vez só por missão do QuestLog. */
+    private fun applySamcheonClosure(
+        questId: String,
+        status: dev.rpgsolo.engine.QuestStatus,
+    ): String? {
+        val catalogId = dev.rpgsolo.engine.SamcheonQuests.catalogIdOf(questId) ?: return null
+        val catalog = samcheonCatalog() ?: return null
+        val quest = catalog.byId(catalogId) ?: return "missão Samcheon fora do catálogo: $catalogId"
+        val guardKey = "samcheon.encerrada.$questId"
+        if (session.state.facts[guardKey] != null) return null
+        val commands =
+            when (status) {
+                dev.rpgsolo.engine.QuestStatus.DONE ->
+                    dev.rpgsolo.engine.SamcheonQuests.completionCommands(quest, session.state, playerId)
+                dev.rpgsolo.engine.QuestStatus.FAILED ->
+                    dev.rpgsolo.engine.SamcheonQuests.failureCommands(quest, session.state)
+                dev.rpgsolo.engine.QuestStatus.ACTIVE -> return null
+            } + dev.rpgsolo.engine.RecordFact(guardKey, status.name)
+        val result = session.executeAll(commands)
+        return if (result is dev.rpgsolo.engine.ExecResult.Rejected) result.reason else null
     }
 
     /** LG-03: oferta de quest de legado para hoje (gatilho do motor; a IA só propõe o que foi oferecido). */
@@ -3732,8 +3880,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val loadoutTreeIds =
             (
                 listOf(
-                    loadoutChoices.raceId, loadoutChoices.subraceId, loadoutChoices.hybridId,
-                    loadoutChoices.classId, loadoutChoices.professionId, loadoutChoices.cursedClassBranchId,
+                    loadoutChoices.raceId,
+                    loadoutChoices.subraceId,
+                    loadoutChoices.hybridId,
+                    loadoutChoices.classId,
+                    loadoutChoices.professionId,
+                    loadoutChoices.cursedClassBranchId,
                 ) + loadoutChoices.additionalClassIds + loadoutChoices.mixedRaceIds
             ).filter { it.isNotBlank() }.toSet()
         when (
@@ -3999,7 +4151,12 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val selected =
             (
                 listOf(
-                    choices.raceId, choices.subraceId, choices.classId, choices.professionId, choices.hybridId, choices.cursedClassBranchId,
+                    choices.raceId,
+                    choices.subraceId,
+                    choices.classId,
+                    choices.professionId,
+                    choices.hybridId,
+                    choices.cursedClassBranchId,
                 ) + choices.additionalClassIds + choices.mixedRaceIds
             ).filter { it.isNotBlank() }.toSet()
         val affinity =
@@ -4235,6 +4392,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 if (award is dev.rpgsolo.engine.ExecResult.Rejected) warning = award.reason
             }
             if (status == dev.rpgsolo.engine.QuestStatus.DONE) warning = awardQuestItems(questId) ?: warning
+            warning = applySamcheonClosure(questId, status) ?: warning
             val clockAdvance = session.advanceClocksAfterQuestClosure()
             if (clockAdvance is dev.rpgsolo.engine.ExecResult.Rejected && warning == null) warning = clockAdvance.reason
             saveMetadata()
@@ -4275,6 +4433,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     if (award is dev.rpgsolo.engine.ExecResult.Rejected) warning = award.reason
                 }
                 warning = awardQuestItems(questId) ?: warning
+                warning = applySamcheonClosure(questId, dev.rpgsolo.engine.QuestStatus.DONE) ?: warning
                 val clockAdvance = session.advanceClocksAfterQuestClosure()
                 if (clockAdvance is dev.rpgsolo.engine.ExecResult.Rejected && warning == null) warning = clockAdvance.reason
             }
@@ -4300,11 +4459,20 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         storedSettings?.takeIf { it.useExternal && it.externalConsentAt > 0L }?.let { saved ->
             runCatching {
                 applySettings(
-                    ProviderKind.valueOf(saved.kind), saved.endpoint, saved.model, saved.apiKey,
-                    saved.cheapModel, saved.premiumModel, saved.cacheSystemPrompt,
-                    saved.inputPricePerMillion, saved.outputPricePerMillion,
-                    saved.cacheReadPricePerMillion, saved.cacheCreationPricePerMillion,
-                    saved.preset, saved.fallbackModels, saved.modelsRefreshedAt,
+                    ProviderKind.valueOf(saved.kind),
+                    saved.endpoint,
+                    saved.model,
+                    saved.apiKey,
+                    saved.cheapModel,
+                    saved.premiumModel,
+                    saved.cacheSystemPrompt,
+                    saved.inputPricePerMillion,
+                    saved.outputPricePerMillion,
+                    saved.cacheReadPricePerMillion,
+                    saved.cacheCreationPricePerMillion,
+                    saved.preset,
+                    saved.fallbackModels,
+                    saved.modelsRefreshedAt,
                 )
             }
             // Sem busca automática de modelos: a sonda gasta cota e só roda por toque do jogador (Fase 1, A3/A4).

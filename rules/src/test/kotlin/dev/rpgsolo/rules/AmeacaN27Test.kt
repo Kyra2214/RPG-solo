@@ -22,11 +22,17 @@ class AmeacaN27Test {
         resources: Map<String, Int> = emptyMap(),
         level: Int = 1,
     ) = NpcProposal(
-        "m1", "Lobo", "fera",
+        "m1",
+        "Lobo",
+        "fera",
         mapOf(
             "resistencia" to 4,
         ),
-        emptyList(), resources, RuleSource.PACOTE, threat = threat, level = level,
+        emptyList(),
+        resources,
+        RuleSource.PACOTE,
+        threat = threat,
+        level = level,
     )
 
     @Test fun multiplicadoresDaCategoria() {

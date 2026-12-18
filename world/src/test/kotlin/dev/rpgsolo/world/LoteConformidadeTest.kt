@@ -79,7 +79,15 @@ class LoteConformidadeTest {
             val metricas = Metricas(Conformidade.mundo)
             val sim = Conformidade.simulador(semente, Motores::todos, 10, guardarDeltas = false, saida = metricas)
             val res = sim.rodar(500)
-            val obtido = listOf(res.resultado, sim.crono.total.toString(), sim.nNotificacoes.toString(), sim.crono.hash, sim.estado.hash(), sim.estado.ent.size.toString()) + metricas.campos()
+            val obtido =
+                listOf(
+                    res.resultado,
+                    sim.crono.total.toString(),
+                    sim.nNotificacoes.toString(),
+                    sim.crono.hash,
+                    sim.estado.hash(),
+                    sim.estado.ent.size.toString(),
+                ) + metricas.campos()
             assertEquals("semente $semente", c.drop(2), obtido)
             assertTrue("invariantes violadas na semente $semente", sim.violTotal.isEmpty())
         }

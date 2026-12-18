@@ -46,5 +46,8 @@ data class ExternalNarratorDisclosure(
 
 /** Regra única do consentimento: o narrador externo só ativa se já estava ativo ou se o jogador confirmou o aviso agora. */
 object ExternalNarratorConsent {
-    fun mayActivate(alreadyActive: Boolean, acknowledgedNow: Boolean): Boolean = alreadyActive || acknowledgedNow
+    fun mayActivate(
+        alreadyActive: Boolean,
+        acknowledgedNow: Boolean,
+    ): Boolean = alreadyActive || acknowledgedNow
 }

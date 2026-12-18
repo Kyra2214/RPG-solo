@@ -28,8 +28,7 @@ data class ProviderConfig(
         )}, cacheSystemPrompt=$cacheSystemPrompt)"
 }
 
-private fun isLoopbackHttp(endpoint: String): Boolean =
-    endpoint.startsWith("http://127.0.0.1") || endpoint.startsWith("http://localhost")
+private fun isLoopbackHttp(endpoint: String): Boolean = endpoint.startsWith("http://127.0.0.1") || endpoint.startsWith("http://localhost")
 
 /** Mostra só o final da chave: `••••••••wxyz`. Chave curta demais some inteira. */
 fun maskKey(key: String): String = if (key.length <= 8) "••••••••" else "••••••••" + key.takeLast(4)

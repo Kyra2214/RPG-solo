@@ -135,6 +135,7 @@ class CampaignIndex private constructor(
                 s.npcIds.distinct().forEach { npc.getOrPut(it) { mutableListOf() } += i }
                 s.placeId?.let { place.getOrPut(it) { mutableListOf() } += i }
             }
+
             fun sceneFor(eventIndex: Int): Int? = scenes.indexOfFirst { it.eventIndex >= eventIndex }.takeIf { it >= 0 }
             val made = marks.filter { !it.kept }.groupBy { it.promiseId }
             val kept = marks.filter { it.kept }.groupBy { it.promiseId }

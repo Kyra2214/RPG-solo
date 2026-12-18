@@ -15,8 +15,13 @@ import dev.rpgsolo.rules.TraitDef
 object PerfilDoCatalogo {
     private val afinidades =
         mapOf(
-            "WATER" to "Água", "FIRE" to "Fogo", "WIND" to "Vento", "EARTH" to "Terra",
-            "METAL" to "Ferro", "YIN" to "Trevas", "YANG" to "Luz",
+            "WATER" to "Água",
+            "FIRE" to "Fogo",
+            "WIND" to "Vento",
+            "EARTH" to "Terra",
+            "METAL" to "Ferro",
+            "YIN" to "Trevas",
+            "YANG" to "Luz",
         )
 
     /**
@@ -48,7 +53,9 @@ object PerfilDoCatalogo {
         val marcas =
             listOfNotNull(item(efetivas.cursedClassBranchId)) +
                 efetivas.curseIds.mapNotNull(::item) +
-                listOfNotNull(afinidades[efetivas.elementalAffinity]?.let { PerfilItem("afinidade:${efetivas.elementalAffinity}", "Afinidade: $it") })
+                listOfNotNull(
+                    afinidades[efetivas.elementalAffinity]?.let { PerfilItem("afinidade:${efetivas.elementalAffinity}", "Afinidade: $it") },
+                )
 
         // Mesmo critério de `selectedCatalogBonuses`: escolhas inválidas não geram efeito (o nome continua no perfil).
         val efeitos =
@@ -63,7 +70,10 @@ object PerfilDoCatalogo {
         // PF-02: tabela editorial por id/subgrupo/categoria. Ofício primeiro, depois os papéis na ordem do despertar.
         val editoriais =
             listOfNotNull(
-                efetivas.professionId.takeIf { it.isNotBlank() }?.let { id -> PerfilEditorial.entrada("profissoes", id)?.let { it to item(id)?.nome.orEmpty() } },
+                efetivas.professionId.takeIf { it.isNotBlank() }?.let {
+                        id ->
+                    PerfilEditorial.entrada("profissoes", id)?.let { it to item(id)?.nome.orEmpty() }
+                },
             ) + classes.mapNotNull { id -> PerfilEditorial.entrada("classes", id)?.let { it to item(id)?.nome.orEmpty() } }
         val pontos =
             editoriais.filter { !it.first.semGancho }.map { (e, nome) ->

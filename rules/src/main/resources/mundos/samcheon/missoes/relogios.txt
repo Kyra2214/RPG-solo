@@ -1,0 +1,18 @@
+# id|nome|objetivo
+clock.exploracao-imperial|A vanguarda que também é isca|Sondar rota, porto e prisioneiro vivo sem declarar exploração
+clock.guerra-ponte-de-ossos|A Ponte acorda antes do sino|Segurar cabeceira, torre de sinal e troca de prisioneiros na Ponte de Ossos
+clock.guerra-rio-de-sangue|O rio cobra reparação|Defender mercado de trégua, vau e reparação no Rio de Sangue
+clock.sucessao-imperial|Quem se curva para quem|Posicionar herdeiro, casamento político e garantia viva na sucessão
+clock.sucessao-abismo|O trono sem herdeiro aceito|Ler casas de pacto e sucessão ambígua do Rei dos Demônios
+clock.sucessao-mil-feras|Treze raios contam a lenda|Preparar moot, tributo e batismo de raios sem comprar o céu
+clock.sucessao-demonio-celestial|Herdeiros sem máscara|Observar guerra de herdeiros do Culto e proteger quem não quer trono
+clock.torneio-jovens-mestres|Apelido errado, desafiante certo|Entrar, vigiar ou corrigir lista do torneio de jovens mestres
+clock.manual-perdido|Manual perdido, caça permanente|Recuperar, esconder ou vender manual sem confessar roubo em público
+clock.tratado-norte|Tratado-respiro do norte|Manter trégua da Ponte com prisioneiro, pedágio e assassino contratado
+clock.tratado-sul|Lua cheia no mercado de trégua|Manter tratado do Rio de Sangue com reparação e mercado aberto
+clock.reclusao-anciao|A porta que não abriu|Guardar reclusão, recurso e sucessão do ancião
+clock.divida-de-sangue|A dívida acorda|Pagar, adiar ou transformar dívida de sangue em garantia viva
+clock.fome-e-refugiados|Grão, filhos e trouxa com manual|Evacuar celeiro, refugiado e manual sem virar saque
+clock.infiltrado-mendigos|Olho mendigo dentro do Culto|Proteger, expor ou extrair infiltrado dos Mendigos
+clock.segredos-do-estrategista|Segredo com três compradores|Comprar, vazar ou enterrar segredo do Segundo Pilar sem prova utilizável
+clock.jogo-imperial|Deixar os lados se enfraquecerem|Ler o jogo imperial: tributo, assassino negável e família imperial crescendo

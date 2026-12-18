@@ -7,7 +7,11 @@ import org.junit.Test
 
 /** PF-01: perfil montado do catálogo real (JVM). Escrito, não executado (sem Gradle no ambiente). */
 class PerfilDoCatalogoTest {
-    private fun trait(id: String, type: String, name: String) = TraitDef(id, type, name, 0, emptyList(), "")
+    private fun trait(
+        id: String,
+        type: String,
+        name: String,
+    ) = TraitDef(id, type, name, 0, emptyList(), "")
 
     @Test
     fun escolhasVaziasDaoPerfilVazio() {
@@ -35,7 +39,12 @@ class PerfilDoCatalogoTest {
     fun efeitosDeclaradosNoCatalogoAcompanhamAsEscolhas() {
         val p = PerfilDoCatalogo.resolver(CharacterChoices(raceId = "anao", professionId = "ferreiro"))
         assertTrue(p.efeitos.any { it.scope == "oficios" })
-        assertEquals(p.efeitos.size, p.efeitos.map { it.effectId }.filter { it.isNotBlank() }.distinct().size + p.efeitos.count { it.effectId.isBlank() })
+        assertEquals(
+            p.efeitos.size,
+            p.efeitos.map {
+                it.effectId
+            }.filter { it.isNotBlank() }.distinct().size + p.efeitos.count { it.effectId.isBlank() },
+        )
     }
 
     @Test
@@ -68,7 +77,12 @@ class PerfilDoCatalogoTest {
         val p =
             PerfilDoCatalogo.resolver(
                 CharacterChoices(),
-                traitDefs = listOf(trait("martelo-certeiro", "vantagem", "Martelo certeiro"), trait("orgulho-da-obra", "desvantagem", "Orgulho da obra"), trait("p1", "pericia", "Perícia")),
+                traitDefs =
+                    listOf(
+                        trait("martelo-certeiro", "vantagem", "Martelo certeiro"),
+                        trait("orgulho-da-obra", "desvantagem", "Orgulho da obra"),
+                        trait("p1", "pericia", "Perícia"),
+                    ),
             )
         assertEquals(listOf("martelo-certeiro"), p.vantagens.map { it.id })
         assertEquals(listOf("orgulho-da-obra"), p.desvantagens.map { it.id })
@@ -76,7 +90,15 @@ class PerfilDoCatalogoTest {
 
     @Test
     fun procedenciaEAfinidadeViramRotulos() {
-        val p = PerfilDoCatalogo.resolver(CharacterChoices(originKind = "native", originKingdomId = "kingdom.aeltharyn", originCity = "Vale", elementalAffinity = "FIRE"))
+        val p =
+            PerfilDoCatalogo.resolver(
+                CharacterChoices(
+                    originKind = "native",
+                    originKingdomId = "kingdom.aeltharyn",
+                    originCity = "Vale",
+                    elementalAffinity = "FIRE",
+                ),
+            )
         assertEquals("kingdom.aeltharyn", p.procedencia.reinoId)
         assertEquals("Vale", p.procedencia.cidade)
         assertEquals("Afinidade: Fogo", p.marcas.single().nome)

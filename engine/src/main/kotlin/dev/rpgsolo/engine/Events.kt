@@ -594,7 +594,17 @@ fun GameState.apply(e: Event): GameState {
                             Resource(if (r.current > 0) cur.coerceAtLeast(1).coerceAtMost(max) else cur, max)
                         }
                     }
-                val nextEntities = if (ent != null && e.maxDelta.isNotEmpty()) entities + (ent.id to ent.copy(resources = resources!!)) else entities
+                val nextEntities =
+                    if (ent != null && e.maxDelta.isNotEmpty()) {
+                        entities + (
+                            ent.id to
+                                ent.copy(
+                                    resources = resources!!,
+                                )
+                        )
+                    } else {
+                        entities
+                    }
                 copy(
                     equipped = if (nextOwner.isEmpty()) equipped - e.ownerId else equipped + (e.ownerId to nextOwner),
                     entities = nextEntities,
@@ -720,7 +730,20 @@ fun GameState.apply(e: Event): GameState {
                 val claim = "${e.questId}:${e.skillId}"
                 copy(
                     entities = entities + (current.id to current.copy(claimedQuestRewards = current.claimedQuestRewards + claim)),
-                    inventory = inventory + (current.id to (inventory[current.id].orEmpty() + (e.scrollId to ((inventory[current.id]?.get(e.scrollId) ?: 0) + 1)))),
+                    inventory =
+                        inventory + (
+                            current.id to (
+                                inventory[current.id].orEmpty() + (
+                                    e.scrollId to (
+                                        (
+                                            inventory[current.id]?.get(
+                                                e.scrollId,
+                                            ) ?: 0
+                                        ) + 1
+                                    )
+                                )
+                            )
+                        ),
                 )
             }
             is CurseApplied -> {
@@ -882,7 +905,15 @@ fun GameState.apply(e: Event): GameState {
             is CompanionXpGained -> {
                 val animal = entities.getValue(e.animalId)
                 copy(
-                    entities = entities + (e.animalId to animal.copy(xp = animal.xp + e.amount, level = e.newLevel, abilityPoints = animal.abilityPoints + e.abilityPointsGained)),
+                    entities =
+                        entities + (
+                            e.animalId to
+                                animal.copy(
+                                    xp = animal.xp + e.amount,
+                                    level = e.newLevel,
+                                    abilityPoints = animal.abilityPoints + e.abilityPointsGained,
+                                )
+                        ),
                     companions = companions + (e.animalId to companions.getValue(e.animalId).copy(loyalty = e.newLoyalty)),
                 )
             }
@@ -898,7 +929,14 @@ fun GameState.apply(e: Event): GameState {
             is CompanionLeveledUp -> {
                 val animal = entities.getValue(e.animalId)
                 copy(
-                    entities = entities + (e.animalId to animal.copy(level = e.newLevel, abilityPoints = animal.abilityPoints + if (e.abilityPointGained) 1 else 0)),
+                    entities =
+                        entities + (
+                            e.animalId to
+                                animal.copy(
+                                    level = e.newLevel,
+                                    abilityPoints = animal.abilityPoints + if (e.abilityPointGained) 1 else 0,
+                                )
+                        ),
                     companions = companions + (e.animalId to companions.getValue(e.animalId).copy(loyalty = e.newLoyalty)),
                 )
             }
@@ -909,7 +947,10 @@ fun GameState.apply(e: Event): GameState {
                         companions +
                             (
                                 e.animalId to
-                                    current.copy(tricks = if (e.success) current.tricks + e.trickId else current.tricks, lastLearnDay = e.day)
+                                    current.copy(
+                                        tricks = if (e.success) current.tricks + e.trickId else current.tricks,
+                                        lastLearnDay = e.day,
+                                    )
                             ),
                 )
             }
@@ -979,7 +1020,12 @@ fun GameState.apply(e: Event): GameState {
                 copy(
                     companions =
                         companions +
-                            (e.animalId to companions.getValue(e.animalId).copy(loyalty = e.newValue, lastPetDay = e.day, visitedWeek = e.week)),
+                            (
+                                e.animalId to
+                                    companions.getValue(
+                                        e.animalId,
+                                    ).copy(loyalty = e.newValue, lastPetDay = e.day, visitedWeek = e.week)
+                            ),
                 )
             is KennelWeekSettled -> {
                 var nextCompanions = companions
@@ -987,7 +1033,13 @@ fun GameState.apply(e: Event): GameState {
                 for (change in e.changes) {
                     val current = nextCompanions.getValue(change.animalId)
                     val gone = change.animalId in e.lost
-                    nextCompanions = nextCompanions + (change.animalId to current.copy(loyalty = change.newValue, lost = current.lost || gone))
+                    nextCompanions = nextCompanions + (
+                        change.animalId to
+                            current.copy(
+                                loyalty = change.newValue,
+                                lost = current.lost || gone,
+                            )
+                    )
                     if (gone) nextRelations = nextRelations - relationKey(change.animalId, current.ownerId)
                 }
                 copy(companions = nextCompanions, relations = nextRelations, kennelWeek = e.week)
@@ -995,7 +1047,14 @@ fun GameState.apply(e: Event): GameState {
             is CompanionLoyaltyChanged -> {
                 val current = companions.getValue(e.animalId)
                 copy(
-                    companions = companions + (e.animalId to current.copy(loyalty = e.newValue, lastPetDay = e.petDay ?: current.lastPetDay)),
+                    companions =
+                        companions + (
+                            e.animalId to
+                                current.copy(
+                                    loyalty = e.newValue,
+                                    lastPetDay = e.petDay ?: current.lastPetDay,
+                                )
+                        ),
                 )
             }
             is DaysAdvanced -> {
@@ -1008,7 +1067,18 @@ fun GameState.apply(e: Event): GameState {
                 copy(
                     scrollEnchants =
                         scrollEnchants +
-                            (e.ownerId to ((scrollEnchants[e.ownerId] ?: emptyMap()) + (e.slot to ScrollEnchant(e.itemId, e.element, day + e.days)))),
+                            (
+                                e.ownerId to (
+                                    (scrollEnchants[e.ownerId] ?: emptyMap()) + (
+                                        e.slot to
+                                            ScrollEnchant(
+                                                e.itemId,
+                                                e.element,
+                                                day + e.days,
+                                            )
+                                    )
+                                )
+                            ),
                 )
             is TattooApplied -> {
                 val marks = tattoos[e.ownerId].orEmpty()
@@ -1065,7 +1135,23 @@ fun GameState.apply(e: Event): GameState {
             is RelationChanged -> copy(relations = relations + (relationKey(e.fromId, e.toId) to e.value))
             is ClockCreated ->
                 copy(
-                    clocks = clocks + (e.id to Clock(e.id, e.name, e.segments, publicClue = e.publicClue, restTick = e.restTick, moveTick = e.moveTick, chapterTick = e.chapterTick, midClue = e.midClue, consequence = e.consequence, combatTick = e.combatTick, questTick = e.questTick)),
+                    clocks =
+                        clocks + (
+                            e.id to
+                                Clock(
+                                    e.id,
+                                    e.name,
+                                    e.segments,
+                                    publicClue = e.publicClue,
+                                    restTick = e.restTick,
+                                    moveTick = e.moveTick,
+                                    chapterTick = e.chapterTick,
+                                    midClue = e.midClue,
+                                    consequence = e.consequence,
+                                    combatTick = e.combatTick,
+                                    questTick = e.questTick,
+                                )
+                        ),
                 )
             is ClockAdvanced -> {
                 val c = requireNotNull(clocks[e.id]) { "relógio inexistente: ${e.id}" }

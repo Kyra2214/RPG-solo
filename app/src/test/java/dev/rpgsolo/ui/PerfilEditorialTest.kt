@@ -17,7 +17,12 @@ class PerfilEditorialTest {
 
     @Test
     fun todasAsClassesEProfissoesDoCatalogoResolvemUmaEntrada() {
-        CharacterCreationCatalog.professions.forEach { assertNotNull("sem entrada: ${it.id}", PerfilEditorial.entrada("profissoes", it.id)) }
+        CharacterCreationCatalog.professions.forEach {
+            assertNotNull(
+                "sem entrada: ${it.id}",
+                PerfilEditorial.entrada("profissoes", it.id),
+            )
+        }
         CharacterCreationCatalog.classes.forEach { assertNotNull("sem entrada: ${it.id}", PerfilEditorial.entrada("classes", it.id)) }
     }
 

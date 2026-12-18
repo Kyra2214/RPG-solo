@@ -399,7 +399,9 @@ private fun PlayContent(
 
         playError?.let { ErrorText(it) }
         BottomBar(
-            busy = busy, pendingRoll = pendingRoll, pendingCheck = pendingCheck,
+            busy = busy,
+            pendingRoll = pendingRoll,
+            pendingCheck = pendingCheck,
             fortuneSpendLabel =
                 fortuneSpendOption?.let {
                     "${it.cost} ${it.resourceName} para " +
@@ -414,7 +416,8 @@ private fun PlayContent(
                 text = it
                 playError = null
             },
-            suggestions = suggestions, warning = classifierWarning,
+            suggestions = suggestions,
+            warning = classifierWarning,
             onSend = { send(text) },
             onSuggestion = { send(it) },
             onRollCheck = {
@@ -666,7 +669,6 @@ private fun ShopPanel(
     }
 }
 
-
 @Composable
 private fun NpcShopPanel(
     model: AppModel,
@@ -696,7 +698,6 @@ private fun NpcShopPanel(
     }
 }
 
-
 @Composable
 private fun NpcServicesPanel(
     model: AppModel,
@@ -723,7 +724,6 @@ private fun NpcServicesPanel(
         message?.let { ErrorText(it) }
     }
 }
-
 
 @Composable
 private fun NpcSocialPanel(
@@ -759,7 +759,6 @@ private fun NpcSocialPanel(
         message?.let { Muted(it) }
     }
 }
-
 
 @Composable
 private fun NpcRumorPanel(
@@ -812,7 +811,11 @@ private fun PowersPanel(
                 Text(power.name)
                 Muted(power.description)
                 Muted(
-                    stringResource(R.string.powers_cost, power.cost, power.resourceName) + if (power.needsTarget) stringResource(R.string.powers_needs_target) else "",
+                    stringResource(
+                        R.string.powers_cost,
+                        power.cost,
+                        power.resourceName,
+                    ) + if (power.needsTarget) stringResource(R.string.powers_needs_target) else "",
                 )
                 if (power.needsTarget) {
                     if (targets.isEmpty()) Muted(stringResource(R.string.powers_no_targets))

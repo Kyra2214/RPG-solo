@@ -19,7 +19,7 @@ enum class LiteIntent(
     RECORD_FACT("record_fact", listOf("key", "value"), "record_fact"),
     NEW_PLACE("new_place", listOf("id", "name", "description"), "add_place"),
     NEW_NPC("new_npc", listOf("id", "name", "concept"), "request_npc"),
-    OFFER_QUEST("offer_quest", listOf("title", "objectives"), "request_quest"),
+    OFFER_QUEST("offer_quest", listOf("title", "objectives", "samcheonQuestId"), "request_quest"),
     RELATION_HINT("relation_hint", listOf("npcId", "delta", "reason"), "change_relation"),
     MAKE_PROMISE("make_promise", listOf("id", "npcId", "text"), "make_promise"),
     KEEP_PROMISE("keep_promise", listOf("id"), "keep_promise"),
@@ -35,9 +35,20 @@ enum class LiteIntent(
         /** Intenções decididas só pelo motor; se o modelo as emitir, o adaptador as recusa (3.2.2). */
         val ENGINE_ONLY: Set<String> =
             setOf(
-                "damage", "heal", "spend_resource", "add_item", "consume_item", "gain_xp", "revive",
-                "add_condition", "remove_condition", "issue_wanted", "transfer_relic", "advance_legend",
-                "change_fame", "create_clock",
+                "damage",
+                "heal",
+                "spend_resource",
+                "add_item",
+                "consume_item",
+                "gain_xp",
+                "revive",
+                "add_condition",
+                "remove_condition",
+                "issue_wanted",
+                "transfer_relic",
+                "advance_legend",
+                "change_fame",
+                "create_clock",
             )
 
         /** Procura pelo nome emitido pelo modelo (sem diferenciar maiúsculas/espaços); `null` se fora da lista. */

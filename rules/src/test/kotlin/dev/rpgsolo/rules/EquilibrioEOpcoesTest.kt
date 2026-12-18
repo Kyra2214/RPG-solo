@@ -24,9 +24,26 @@ class EquilibrioEOpcoesTest {
     private val vantagens = listOf("golpe-forte", "visao-noturna", "pele-dura", "aliado", "sortudo")
     private val desvantagens =
         listOf(
-            "atrapalhado", "audicao-ruim", "esquecido", "gago", "preguicoso", "guloso", "ganancioso", "mentiroso-compulsivo",
-            "claustrofobico", "medo-de-altura", "medo-de-fogo", "medo-de-bichos", "sono-pesado", "insonia", "estomago-fraco",
-            "alergico", "manco", "antipatico", "marcante", "procurado",
+            "atrapalhado",
+            "audicao-ruim",
+            "esquecido",
+            "gago",
+            "preguicoso",
+            "guloso",
+            "ganancioso",
+            "mentiroso-compulsivo",
+            "claustrofobico",
+            "medo-de-altura",
+            "medo-de-fogo",
+            "medo-de-bichos",
+            "sono-pesado",
+            "insonia",
+            "estomago-fraco",
+            "alergico",
+            "manco",
+            "antipatico",
+            "marcante",
+            "procurado",
         )
 
     private fun ficha(
@@ -208,7 +225,14 @@ class EquilibrioEOpcoesTest {
         val f = files()
         f["opcoes-arquetipo.txt"] =
             f.getValue("opcoes-arquetipo.txt").lines().joinToString("\n") { l ->
-                if (l.startsWith("alquimista|")) "alquimista|pocoes-rapidas,bomba-de-fumaca|efeitos-colaterais,nariz-queimado,alergico" else l
+                if (l.startsWith(
+                        "alquimista|",
+                    )
+                ) {
+                    "alquimista|pocoes-rapidas,bomba-de-fumaca|efeitos-colaterais,nariz-queimado,alergico"
+                } else {
+                    l
+                }
             }
         val r = PackageRegistry().install(f) as InstallResult.Failure
         assertTrue(r.errors.any { it.contains("alquimista") && it.contains("pelo menos 3 vantagens") })
@@ -218,7 +242,14 @@ class EquilibrioEOpcoesTest {
         val f = files()
         f["opcoes-arquetipo.txt"] =
             f.getValue("opcoes-arquetipo.txt").lines().joinToString("\n") { l ->
-                if (l.startsWith("batedor|")) "batedor|olho-de-aguia,golpe-forte,aviso-a-tempo|inquietacao-de-trilha,avesso-a-multidoes,solitario" else l
+                if (l.startsWith(
+                        "batedor|",
+                    )
+                ) {
+                    "batedor|olho-de-aguia,golpe-forte,aviso-a-tempo|inquietacao-de-trilha,avesso-a-multidoes,solitario"
+                } else {
+                    l
+                }
             }
         val r = PackageRegistry().install(f) as InstallResult.Failure
         assertTrue(r.errors.any { it.contains("batedor") && it.contains("golpe-forte") && it.contains("poder >= 2") })
@@ -228,7 +259,14 @@ class EquilibrioEOpcoesTest {
         val f = files()
         f["opcoes-arquetipo.txt"] =
             f.getValue("opcoes-arquetipo.txt").lines().joinToString("\n") { l ->
-                if (l.startsWith("ninja|")) "ninja|passo-de-sombra,mao-de-shuriken,escalada-silenciosa|lealdade-ao-cla,mao-de-shuriken,fantasma" else l
+                if (l.startsWith(
+                        "ninja|",
+                    )
+                ) {
+                    "ninja|passo-de-sombra,mao-de-shuriken,escalada-silenciosa|lealdade-ao-cla,mao-de-shuriken,fantasma"
+                } else {
+                    l
+                }
             }
         val r = PackageRegistry().install(f) as InstallResult.Failure
         assertTrue(r.errors.any { it.contains("ninja") && it.contains("não é desvantagem") })

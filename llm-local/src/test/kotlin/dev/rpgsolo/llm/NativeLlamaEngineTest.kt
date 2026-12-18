@@ -49,7 +49,11 @@ class NativeLlamaEngineTest {
         val bridge = FakeBridge(listOf(b("Olá"), b(", "), b("mundo")))
         val e = NativeLlamaEngine.withBridge(bridge, 1L)
         val got = mutableListOf<String>()
-        val r = e.generate("p", GenParams(maxTokens = 10), { got += it; true })
+        val r =
+            e.generate("p", GenParams(maxTokens = 10), {
+                got += it
+                true
+            })
         assertEquals("Olá, mundo", r.text)
         assertEquals(listOf("Olá", ", ", "mundo"), got)
         assertEquals(12, r.promptTokens)

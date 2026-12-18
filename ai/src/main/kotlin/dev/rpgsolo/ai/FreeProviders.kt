@@ -50,8 +50,23 @@ data class DiscoveredModel(
 object ModelDiscovery {
     private val notChat =
         listOf(
-            "whisper", "tts", "playai", "guard", "embed", "orpheus", "transcri", "moderation",
-            "-vl", "vl-", "vision", "image", "audio", "ocr", "video", "diffusion", "rerank",
+            "whisper",
+            "tts",
+            "playai",
+            "guard",
+            "embed",
+            "orpheus",
+            "transcri",
+            "moderation",
+            "-vl",
+            "vl-",
+            "vision",
+            "image",
+            "audio",
+            "ocr",
+            "video",
+            "diffusion",
+            "rerank",
         )
     private val reasoning = listOf("r1", "reason", "thinking", "qwq", "think")
     private val sizeRegex = Regex("""(?<![a-z0-9])(\d+(?:\.\d+)?)b(?![a-z])""")

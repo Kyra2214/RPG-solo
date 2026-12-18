@@ -39,7 +39,15 @@ class ResumeLocalTest {
 
     private val cenas =
         listOf(
-            SceneEntry(2, 1, "vila", listOf("ana", "bruno"), "falo com Ana", "Ana sorri e aponta a estrada. Ela parece apressada.", "LOCAL"),
+            SceneEntry(
+                2,
+                1,
+                "vila",
+                listOf("ana", "bruno"),
+                "falo com Ana",
+                "Ana sorri e aponta a estrada. Ela parece apressada.",
+                "LOCAL",
+            ),
             SceneEntry(5, 2, "taverna", listOf("ana", "hero"), "entro na taverna", "O salão cheira a fumaça.", "TEMPLATE"),
         )
 

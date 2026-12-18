@@ -86,7 +86,13 @@ fun SourcesSection(model: AppModel) {
                         try {
                             withContext(Dispatchers.IO) {
                                 val name =
-                                    context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                                    context.contentResolver.query(
+                                        uri,
+                                        arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+                                        null,
+                                        null,
+                                        null,
+                                    )
                                         ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
                                         ?: uri.lastPathSegment.orEmpty()
                                 val bytes =

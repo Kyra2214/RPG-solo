@@ -12,19 +12,31 @@ class TradePackageTest {
         val pkg =
             RulePackage(
                 PackageData(
-                    manifest = Manifest("trade-price", "teste", "1", "1.0.0", "autoral", "propria", LicenseStatus.VERIFICADA, PackageKind.TESTE),
-                    items = listOf(
-                        ItemDef("pocao", "Poção", "consumivel", null, "Desc", price = 99),
-                        ItemDef("sem-preco", "Amostra", "consumivel", null, "Desc"),
-                    ),
+                    manifest =
+                        Manifest(
+                            "trade-price",
+                            "teste",
+                            "1",
+                            "1.0.0",
+                            "autoral",
+                            "propria",
+                            LicenseStatus.VERIFICADA,
+                            PackageKind.TESTE,
+                        ),
+                    items =
+                        listOf(
+                            ItemDef("pocao", "Poção", "consumivel", null, "Desc", price = 99),
+                            ItemDef("sem-preco", "Amostra", "consumivel", null, "Desc"),
+                        ),
                 ),
             )
-        val buyer = Entity(
-            "hero",
-            "Herói",
-            EntityKind.PLAYER,
-            skillTreeLevels = mapOf("profissao-comerciante-2" to 1),
-        )
+        val buyer =
+            Entity(
+                "hero",
+                "Herói",
+                EntityKind.PLAYER,
+                skillTreeLevels = mapOf("profissao-comerciante-2" to 1),
+            )
         assertEquals(95, pkg.npcOfferPrice("pocao", buyer, 1))
         assertEquals(189, pkg.npcOfferPrice("pocao", buyer, 2))
         assertEquals(null, pkg.npcOfferPrice("sem-preco", buyer, 1))
@@ -39,17 +51,29 @@ class TradePackageTest {
         val pkg =
             RulePackage(
                 PackageData(
-                    manifest = Manifest("trade-test", "teste", "1", "1.0.0", "autoral", "propria", LicenseStatus.VERIFICADA, PackageKind.TESTE),
-                    items = listOf(
-                        ItemDef("pocao", "Poção", "consumivel", null, "Recupera vida"),
-                        ItemDef("bandagem", "Bandagem", "consumivel", null, "Curativo"),
-                    ),
+                    manifest =
+                        Manifest(
+                            "trade-test",
+                            "teste",
+                            "1",
+                            "1.0.0",
+                            "autoral",
+                            "propria",
+                            LicenseStatus.VERIFICADA,
+                            PackageKind.TESTE,
+                        ),
+                    items =
+                        listOf(
+                            ItemDef("pocao", "Poção", "consumivel", null, "Recupera vida"),
+                            ItemDef("bandagem", "Bandagem", "consumivel", null, "Curativo"),
+                        ),
                     recipes = listOf(RecipeDef("reparo", "Reparo", CraftKind.REPAIR, emptyMap(), emptyMap())),
-                    creation = mapOf(
-                        "item_pocao_acao" to "cura",
-                        "item_bandagem_acao" to "acao-inexistente",
-                        "item_fantasma_acao" to "cura",
-                    ),
+                    creation =
+                        mapOf(
+                            "item_pocao_acao" to "cura",
+                            "item_bandagem_acao" to "acao-inexistente",
+                            "item_fantasma_acao" to "cura",
+                        ),
                 ),
             )
 

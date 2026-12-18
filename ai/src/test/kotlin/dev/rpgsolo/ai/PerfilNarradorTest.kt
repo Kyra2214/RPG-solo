@@ -28,7 +28,10 @@ class PerfilNarradorTest {
             procedencia = PerfilProcedencia(tipo = "cidade", reinoId = "reino-id-interno", cidade = "Pedra Alta"),
             efeitos = listOf(PerfilEfeito("forca", 2, "Raça: Anão", "e1")),
             tags = setOf("oficio-forja"),
-            pontos = listOf(PerfilGancho("ferraria", "Na ferraria, alguém procura {oficio}.", "Examinar a forja", "Ferreiro", listOf("ferraria"))),
+            pontos =
+                listOf(
+                    PerfilGancho("ferraria", "Na ferraria, alguém procura {oficio}.", "Examinar a forja", "Ferreiro", listOf("ferraria")),
+                ),
         )
 
     private fun session() =
@@ -103,7 +106,10 @@ class PerfilNarradorTest {
     @Test
     fun `contexto inclui a secao do perfil no inicio das opcionais`() {
         val secao = PerfilNarrador.texto(perfil, lite = true)
-        val user = ContextAssembler.build(ContextInput(session().state, "hero", "olho ao redor", perfil = secao, lite = true)).messages.last().content
+        val user =
+            ContextAssembler.build(
+                ContextInput(session().state, "hero", "olho ao redor", perfil = secao, lite = true),
+            ).messages.last().content
         assertTrue(secao!! in user)
         assertTrue(user.indexOf(secao) < user.indexOf("olho ao redor"))
     }

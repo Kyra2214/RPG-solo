@@ -242,16 +242,31 @@ class GameEngine private constructor(
             listOf("base ${b.base}") + b.applied.map { "${it.label} ${if (it.value >= 0) "+" else ""}${it.value}" }
         recordEvent(
             ClashRecorded(
-                spec.attackerId, spec.targetId,
-                spec.attack.value, spec.attack.expression.toString(), clash.attackTotal,
-                spec.defense.value, spec.defense.expression.toString(), clash.defenseTotal,
-                clash.critical, clash.ignoredDefense, clash.damage,
-                sources(spec.attack), sources(spec.defense),
+                spec.attackerId,
+                spec.targetId,
+                spec.attack.value,
+                spec.attack.expression.toString(),
+                clash.attackTotal,
+                spec.defense.value,
+                spec.defense.expression.toString(),
+                clash.defenseTotal,
+                clash.critical,
+                clash.ignoredDefense,
+                clash.damage,
+                sources(spec.attack),
+                sources(spec.defense),
                 (spec.attack.rejected + spec.defense.rejected).map { "${it.modifier.label}: ${it.reason}" },
-                clash.attackRoll?.dice.orEmpty(), clash.defenseRoll?.dice.orEmpty(),
-                clash.crit?.threshold, clash.crit?.roll?.total, clash.crit?.guaranteed == true,
-                clash.ignore?.threshold, clash.ignore?.roll?.total, clash.ignore?.guaranteed == true,
-                clash.hit?.chance, clash.hit?.roll?.total, clash.missed,
+                clash.attackRoll?.dice.orEmpty(),
+                clash.defenseRoll?.dice.orEmpty(),
+                clash.crit?.threshold,
+                clash.crit?.roll?.total,
+                clash.crit?.guaranteed == true,
+                clash.ignore?.threshold,
+                clash.ignore?.roll?.total,
+                clash.ignore?.guaranteed == true,
+                clash.hit?.chance,
+                clash.hit?.roll?.total,
+                clash.missed,
             ),
         )
         recordEvent(AttackResolved(spec.attackerId, spec.targetId, clash.defenseTotal, clash.damage > 0, clash.damage))
@@ -507,7 +522,15 @@ class GameEngine private constructor(
         elementPercent: Int = 100,
     ): UnifiedAttackResult {
         val itemLuck = luckItemBonus.coerceAtLeast(0)
-        val luck = luckStat?.let { CombatantValues.breakdown(state, attackerId, it, providers)?.value }?.let { maxOf(0, it - itemLuck) } ?: 0
+        val luck =
+            luckStat?.let {
+                CombatantValues.breakdown(
+                    state,
+                    attackerId,
+                    it,
+                    providers,
+                )?.value
+            }?.let { maxOf(0, it - itemLuck) } ?: 0
         val hitSpec =
             if (hitStat != null && dodgeStat != null) {
                 HitSpec(
@@ -531,9 +554,20 @@ class GameEngine private constructor(
             }
         return unifiedAttack(
             UnifiedAttackSpec(
-                attackerId, targetId, attack, defense,
+                attackerId,
+                targetId,
+                attack,
+                defense,
                 CombatantValues.modifiers(state, attackerId, UnifiedCombat.CRIT_TARGET, providers),
-                guaranteedCrit, canCrit, ignore, damageResource, hitSpec, luck, itemLuck, damageReduction, elementPercent,
+                guaranteedCrit,
+                canCrit,
+                ignore,
+                damageResource,
+                hitSpec,
+                luck,
+                itemLuck,
+                damageReduction,
+                elementPercent,
             ),
         )
     }

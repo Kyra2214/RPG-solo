@@ -68,7 +68,14 @@ object ResumoNiveis {
             t == "criacao" -> "${d["entidade"]} criada"
             t in Niveis.TIPOS_LACO && m != null -> "$t: ${m["a"]} e ${m["b"]} em ${m["cidade"]}"
             (t == "alianca_de_povos" || t == "fim_de_alianca_de_povos") && m != null ->
-                "$t: ${m["a"]} e ${m["b"]}" + ((m["cidades"] as? List<*>)?.takeIf { it.isNotEmpty() }?.let { " (" + it.joinToString(", ") + ")" } ?: "")
+                "$t: ${m["a"]} e ${m["b"]}" + (
+                    (m["cidades"] as? List<*>)?.takeIf { it.isNotEmpty() }?.let {
+                        " (" +
+                            it.joinToString(
+                                ", ",
+                            ) + ")"
+                    } ?: ""
+                )
             else -> "$t: ${d["entidade"]}"
         }
     }
@@ -111,7 +118,9 @@ object ResumoNiveis {
         val l = ArrayList<String>()
         l += "# Relatório por níveis de relevância"
         l += ""
-        l += "Semente ${cab["semente"]}, anos $ano0 a ${CalendarioReino.anoBase(ult)}. Leitura derivada dos deltas (D-M14); não entra nos hashes."
+        l += "Semente ${cab["semente"]}, anos $ano0 a ${CalendarioReino.anoBase(
+            ult,
+        )}. Leitura derivada dos deltas (D-M14); não entra nos hashes."
         l += ""
         l +=
             "**Nível 1:** alianças e rupturas entre nações, raças e sub-raças, e reis (cada evento, abaixo). **Nível 2:** heróis, NPCs secundários, " +
@@ -159,14 +168,18 @@ object ResumoNiveis {
                         },
                     )
                 val cidades = cs.take(3).joinToString(", ") { "${it.first} ${it.second}" }.ifEmpty { "—" }
-                l += "- anos ${k * 10} a ${k * 10 + 9}, ${nomeRei[r] ?: r}: ${ds2.size} eventos (${ts.joinToString(", ") { "${it.first} ${it.second}" }}); cidades: $cidades."
+                l += "- anos ${k * 10} a ${k * 10 + 9}, ${nomeRei[r] ?: r}: ${ds2.size} eventos (${ts.joinToString(
+                    ", ",
+                ) { "${it.first} ${it.second}" }}); cidades: $cidades."
             }
             l += ""
             l += "### Nível 3 — resumo da virada de era"
             l += ""
             val d3 = n3.filter { dia(it) in ini until fim }
             val tc = contar(d3.map { if (it["tipo"] != "campo") it["tipo"].toString() else "campo:" + PyTexto.str(it["campo"]) })
-            l += "${d3.size} eventos de nível 3 (importância 2+): ${tc.take(8).joinToString(", ") { "${it.first} ${it.second}" }.ifEmpty { "nenhum" }}."
+            l += "${d3.size} eventos de nível 3 (importância 2+): ${tc.take(
+                8,
+            ).joinToString(", ") { "${it.first} ${it.second}" }.ifEmpty { "nenhum" }}."
             val cd = d3.filter { it["entidade"].toString() in cit }
             l += "Citados como causa de nível 1 ou 2: ${cd.size}."
             for (d in cd.take(20)) l += "- ano ${CalendarioReino.anoBase(dia(d)) - ano0}: ${texto(d)}"

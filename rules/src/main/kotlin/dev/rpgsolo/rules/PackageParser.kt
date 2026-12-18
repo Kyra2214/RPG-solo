@@ -30,8 +30,28 @@ object PackageFiles {
     const val ARCHETYPE_OPTIONS = "opcoes-arquetipo.txt"
     val ALL =
         setOf(
-            MANIFEST, STATS, RESOURCES, TRAITS, CHECKS, DIFFICULTIES, CONDITIONS, DAMAGE, ITEMS,
-            CREATION, PROGRESSION, UNCERTAIN, TUTORIAL, EXAMPLES, ARCHETYPES, ARCHETYPE_OPTIONS, POWERS, HAZARDS, ABILITIES, EXCEPTIONS, RECIPES, COMPANIONS,
+            MANIFEST,
+            STATS,
+            RESOURCES,
+            TRAITS,
+            CHECKS,
+            DIFFICULTIES,
+            CONDITIONS,
+            DAMAGE,
+            ITEMS,
+            CREATION,
+            PROGRESSION,
+            UNCERTAIN,
+            TUTORIAL,
+            EXAMPLES,
+            ARCHETYPES,
+            ARCHETYPE_OPTIONS,
+            POWERS,
+            HAZARDS,
+            ABILITIES,
+            EXCEPTIONS,
+            RECIPES,
+            COMPANIONS,
         )
 }
 
@@ -255,8 +275,14 @@ object PackageParser {
             }
         val manifest =
             Manifest(
-                id = pid, system = req("sistema"), edition = req("edicao"), version = req("versao"),
-                source = req("origem"), license = req("licenca"), licenseStatus = licenseStatus, kind = kind,
+                id = pid,
+                system = req("sistema"),
+                edition = req("edicao"),
+                version = req("versao"),
+                source = req("origem"),
+                license = req("licenca"),
+                licenseStatus = licenseStatus,
+                kind = kind,
                 extends = mf["estende"]?.takeIf { it.isNotBlank() },
                 deathResource = mf["morte"]?.takeIf { it.isNotBlank() },
                 deathMode =
@@ -318,7 +344,9 @@ object PackageParser {
                     traitBonuses(
                         f.getOrNull(6),
                     ),
-                    traitUses(f.getOrNull(7)), traitConditionals(f.getOrNull(8)), traitBonuses(f.getOrNull(9)),
+                    traitUses(f.getOrNull(7)),
+                    traitConditionals(f.getOrNull(8)),
+                    traitBonuses(f.getOrNull(9)),
                 )
             }
         val checks =
@@ -386,10 +414,25 @@ object PackageParser {
                     )
                 }
                 CheckDef(
-                    id(f[0], "id"), text(f[1], "nome"), count, sides, optId(f[4], "atributo"), int(f[5], "mult"),
-                    cmp, optInt(f[7], "parcial"), range(f[8], "crit_sucesso"), range(f[9], "crit_falha"),
-                    skill, fortune, explode, fortuneResource, fortuneCost, fortuneSpendMode,
-                    luckResource, luckCost, luckKinds,
+                    id(f[0], "id"),
+                    text(f[1], "nome"),
+                    count,
+                    sides,
+                    optId(f[4], "atributo"),
+                    int(f[5], "mult"),
+                    cmp,
+                    optInt(f[7], "parcial"),
+                    range(f[8], "crit_sucesso"),
+                    range(f[9], "crit_falha"),
+                    skill,
+                    fortune,
+                    explode,
+                    fortuneResource,
+                    fortuneCost,
+                    fortuneSpendMode,
+                    luckResource,
+                    luckCost,
+                    luckKinds,
                 )
             }
         val difficulties =
@@ -415,8 +458,13 @@ object PackageParser {
                     }?.let { id(it, "recurso de condição") } ?: (mf["morte"]?.takeIf { it.isNotBlank() } ?: "hp")
                 val removal = f.getOrNull(7)?.takeIf { !blank(it) }?.split(":", limit = 2)
                 ConditionDef(
-                    id(f[0], "id"), text(f[1], "nome"), f[2],
-                    f.getOrNull(3)?.let { conditionEffect(it) }, duration, damagePerRound, resource,
+                    id(f[0], "id"),
+                    text(f[1], "nome"),
+                    f[2],
+                    f.getOrNull(3)?.let { conditionEffect(it) },
+                    duration,
+                    damagePerRound,
+                    resource,
                     removalCheck = removal?.get(0)?.let { id(it, "teste de remoção") },
                     removalDifficulty = removal?.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { id(it, "dificuldade de remoção") },
                     damagePercent = damagePercent,
@@ -471,8 +519,16 @@ object PackageParser {
                 if (effect == PowerEffectKind.SHIELD && target != PowerTarget.SELF) bad("escudo só pode ter alvo self")
                 if (effect == PowerEffectKind.REMOVE_CONDITION && target != PowerTarget.SELF) bad("remover-condicao só pode ter alvo self")
                 PowerDef(
-                    id(f[0], "id"), text(f[1], "nome"), f[2], id(f[3], "traço"), id(f[4], "recurso"), cost,
-                    target, effect, param, f.getOrNull(9)?.takeIf { !blank(it) }?.let { id(it, "teste") },
+                    id(f[0], "id"),
+                    text(f[1], "nome"),
+                    f[2],
+                    id(f[3], "traço"),
+                    id(f[4], "recurso"),
+                    cost,
+                    target,
+                    effect,
+                    param,
+                    f.getOrNull(9)?.takeIf { !blank(it) }?.let { id(it, "teste") },
                 )
             }
         val abilities =
@@ -646,7 +702,15 @@ object PackageParser {
                                 "nao" -> false
                                 else -> bad("combate deve ser sim ou nao: '${f[5]}'")
                             }
-                        companionTricks += CompanionTrickDef(id(f[1], "id"), text(f[2], "nome"), difficulty, minLoyalty, combat, text(f[6], "descricao"))
+                        companionTricks +=
+                            CompanionTrickDef(
+                                id(f[1], "id"),
+                                text(f[2], "nome"),
+                                difficulty,
+                                minLoyalty,
+                                combat,
+                                text(f[6], "descricao"),
+                            )
                     }
                     "comida" -> {
                         if (f.size != 5) bad("comida exige 5 campos (comida|corpo|item|ganho|preferida)")
@@ -727,12 +791,22 @@ object PackageParser {
                         f[1],
                         "nome",
                     ),
-                    kind, slot,
+                    kind,
+                    slot,
                     text(
                         f[4],
                         "descricao",
                     ),
-                    effects, price, minLevel, weight, weaponType, hands, element, conditionId, conditionChance, scaleScope,
+                    effects,
+                    price,
+                    minLevel,
+                    weight,
+                    weaponType,
+                    hands,
+                    element,
+                    conditionId,
+                    conditionChance,
+                    scaleScope,
                 )
             }
         val creationRows = table(PackageFiles.CREATION, 2) { f -> text(f[0], "chave") to f[1] }
@@ -1084,8 +1158,28 @@ object PackageParser {
         if (errors.isNotEmpty()) return ParseResult.Fail(errors)
         return ParseResult.Ok(
             PackageData(
-                manifest, stats, resources, traits, checks, difficulties, conditions, damage, items,
-                creationMap, progression, uncertain, tutorial, examples, archetypes, archetypeOptions, powers, hazards, abilities, exceptions, recipes, companions,
+                manifest,
+                stats,
+                resources,
+                traits,
+                checks,
+                difficulties,
+                conditions,
+                damage,
+                items,
+                creationMap,
+                progression,
+                uncertain,
+                tutorial,
+                examples,
+                archetypes,
+                archetypeOptions,
+                powers,
+                hazards,
+                abilities,
+                exceptions,
+                recipes,
+                companions,
             ),
         )
     }

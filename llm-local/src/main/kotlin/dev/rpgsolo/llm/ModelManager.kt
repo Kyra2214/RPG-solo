@@ -94,7 +94,10 @@ class ModelManager(
     private val installer: ModelInstaller = ModelInstaller(store),
     private val catalog: List<ModelSpec> = ModelCatalog.ALL,
     private val openEngine: ((String) -> UnloadableEngine)? = null,
-    private val register: (modelPath: () -> String?, open: (String) -> UnloadableEngine) -> Boolean = { path, open -> LocalLlm.register(path, open) },
+    private val register: (
+        modelPath: () -> String?,
+        open: (String) -> UnloadableEngine,
+    ) -> Boolean = { path, open -> LocalLlm.register(path, open) },
     private val unregister: () -> Unit = LocalLlm::unregister,
     private val onChange: () -> Unit = {},
 ) {
@@ -164,7 +167,8 @@ class ModelManager(
         }
 
     /** Baixa (ou retoma) o modelo oficial. Devolve o resultado, ou null se ocupado. */
-    fun download(spec: ModelSpec): InstallResult? = run(spec) { installer.download(spec, cancelled = { cancel.get() }, onProgress = ::tick) }
+    fun download(spec: ModelSpec): InstallResult? =
+        run(spec) { installer.download(spec, cancelled = { cancel.get() }, onProgress = ::tick) }
 
     /**
      * Remove o modelo, o registro e o `.part`, e libera o motor. Recusa (false) se uma instalação estiver em curso.

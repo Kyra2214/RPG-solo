@@ -47,7 +47,10 @@ object CanonCampanha {
         campaignId: String,
         chave: String,
     ): String? {
-        val novo = model.canonFacts(campaignId).setStatus(idFato(chave), FactStatus.DIVERGENCE) ?: return "fato de cânone inexistente: $chave"
+        val novo =
+            model.canonFacts(
+                campaignId,
+            ).setStatus(idFato(chave), FactStatus.DIVERGENCE) ?: return "fato de cânone inexistente: $chave"
         return model.saveCanonFacts(campaignId, novo)
     }
 }

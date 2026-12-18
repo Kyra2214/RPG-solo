@@ -42,7 +42,13 @@ class CoberturaEscoposTest {
         val spec = p.data.checks.first { it.comparison != dev.rpgsolo.engine.Comparison.PERCENT }
         escoposDoCatalogo().forEach { escopo ->
             val base = p.check(spec.id, emptyMap(), 7)
-            val ajustado = p.adjustCheck(base, emptyList(), skill = escopo, additionalBonuses = listOf(ExternalBonus(escopo, 1, "Raça: Anão", "r#0")))
+            val ajustado =
+                p.adjustCheck(
+                    base,
+                    emptyList(),
+                    skill = escopo,
+                    additionalBonuses = listOf(ExternalBonus(escopo, 1, "Raça: Anão", "r#0")),
+                )
             assertTrue("Sem origem no cartão para $escopo: ${ajustado.label}", ajustado.label.contains("Raça: Anão"))
         }
     }

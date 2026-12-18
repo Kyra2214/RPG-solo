@@ -22,9 +22,12 @@ class Dinamica(private val fonte: MoldeFonte) : DinamicaEstado {
         tabela("classes_longevidade.txt").associate {
             it.getValue("classe") to
                 ClasseLongevidade(
-                    mat = it.getValue("maturidade").trim().toInt(), mad = it.getValue("madura_ini").trim().toInt(),
-                    ido = it.getValue("idosa_ini").trim().toInt(), max = it.getValue("vida_max").trim().toInt(),
-                    base = it.getValue("mortalidade_base_pm").trim().toInt(), mido = it.getValue("mortalidade_idosa_pm").trim().toInt(),
+                    mat = it.getValue("maturidade").trim().toInt(),
+                    mad = it.getValue("madura_ini").trim().toInt(),
+                    ido = it.getValue("idosa_ini").trim().toInt(),
+                    max = it.getValue("vida_max").trim().toInt(),
+                    base = it.getValue("mortalidade_base_pm").trim().toInt(),
+                    mido = it.getValue("mortalidade_idosa_pm").trim().toInt(),
                 )
         }
     val longev: Map<String, String> = tabela("longevidade.txt").associate { it.getValue("id") to it.getValue("classe") }
@@ -45,8 +48,10 @@ class Dinamica(private val fonte: MoldeFonte) : DinamicaEstado {
         tabela("relogios_dinamica.txt").associate {
             it.getValue("relogio") to
                 RegraRelogio(
-                    taxa = it.getValue("taxa_base_pm").trim().toInt(), pressoes = TabelaMolde.toks(it.getValue("pressoes")),
-                    travas = TabelaMolde.toks(it.getValue("travas")), eventos = TabelaMolde.toks(it.getValue("evento_ao_completar")),
+                    taxa = it.getValue("taxa_base_pm").trim().toInt(),
+                    pressoes = TabelaMolde.toks(it.getValue("pressoes")),
+                    travas = TabelaMolde.toks(it.getValue("travas")),
+                    eventos = TabelaMolde.toks(it.getValue("evento_ao_completar")),
                     inacao = it.getValue("inacao_pm").trim().toInt(),
                 )
         }

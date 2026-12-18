@@ -49,10 +49,23 @@ object LocalActions {
             LocalAction.SHEET to setOf("ficha", "ver ficha", "ver a ficha", "minha ficha", "abrir ficha", "status", "ver status"),
             LocalAction.INVENTORY to
                 setOf(
-                    "inventario", "ver inventario", "ver o inventario", "meu inventario", "abrir inventario", "mochila", "ver mochila",
+                    "inventario",
+                    "ver inventario",
+                    "ver o inventario",
+                    "meu inventario",
+                    "abrir inventario",
+                    "mochila",
+                    "ver mochila",
                 ),
             LocalAction.REST to setOf("descansar", "descanso", "descansar um pouco", "fazer um descanso"),
-            LocalAction.INN_REST to setOf("dormir na estalagem", "descansar na estalagem", "pousar", "dormir na pousada", "descansar na pousada"),
+            LocalAction.INN_REST to
+                setOf(
+                    "dormir na estalagem",
+                    "descansar na estalagem",
+                    "pousar",
+                    "dormir na pousada",
+                    "descansar na pousada",
+                ),
         )
 
     /** 3.3.1: também usado pelo classificador por regras (mesma normalização de acentos e pontuação). */

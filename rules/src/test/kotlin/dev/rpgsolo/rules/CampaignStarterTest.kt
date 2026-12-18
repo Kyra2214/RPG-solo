@@ -31,7 +31,9 @@ class CampaignStarterTest {
         (
             CatalogLoader.load(
                 res("catalog/estilos.txt").readText(),
-                res("catalog/sistemas.txt").readText() + "\nsistema-sem-pacote|semPacote|Sistema sem pacote|v1|generico|PENDENTE|PENDENTE|teste\n",
+                res(
+                    "catalog/sistemas.txt",
+                ).readText() + "\nsistema-sem-pacote|semPacote|Sistema sem pacote|v1|generico|PENDENTE|PENDENTE|teste\n",
                 res("catalog/compat.txt").readText(),
             ) as LoadResult.Success
         ).catalog
@@ -131,12 +133,19 @@ class CampaignStarterTest {
         val (cfg, rd) = ready(cat, "proprio", "sistema-proprio")
         val r =
             CampaignStarter.start(
-                InMemoryEventStore(), reg, cat, rd, cfg,
+                InMemoryEventStore(),
+                reg,
+                cat,
+                rd,
+                cfg,
                 fichaPadrao(
                     cat,
                     reg,
                 ),
-                "c1", "X", 1L, "cyberpunk com mineração em asteroides",
+                "c1",
+                "X",
+                1L,
+                "cyberpunk com mineração em asteroides",
             )
         assertEquals("cyberpunk com mineração em asteroides", (r as StartResult.Started).campanha.ambientacao.name)
     }
