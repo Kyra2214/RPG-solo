@@ -368,8 +368,8 @@ object SamcheonQuests {
                 commands += ConnectPlaces(a, b)
             }
         }
+        // DiscoverPlace já define o lugar atual; MoveToPlace para o mesmo lugar seria rejeitado (sem auto-passagem).
         commands += DiscoverPlace("city.seonggeom")
-        commands += MoveToPlace("city.seonggeom")
         catalog.clocks.forEach { clock ->
             commands +=
                 CreateClock(

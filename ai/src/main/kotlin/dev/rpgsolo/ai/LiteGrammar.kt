@@ -86,7 +86,12 @@ object LiteGrammar {
         }
         rule("intent", intents.joinToString(" | ") { ruleName(it) })
         intents.forEach { i ->
-            val fields = i.fields.joinToString(" ") { f -> "ws \",\" ws ${key(f)} ws \":\" ws ${valueRule(f)}" }
+            val fields =
+                i.fields.joinToString(" ") { f ->
+                    val segment = "ws \",\" ws ${key(f)} ws \":\" ws ${valueRule(f)}"
+                    // samcheonQuestId só existe quando o motor oferece missão Samcheon; fora disso é omitido.
+                    if (f == "samcheonQuestId") "($segment)?" else segment
+                }
             rule(ruleName(i), "\"{\" ws ${key(LiteSchema.KEY_TYPE)} ws \":\" ws ${lit("\"" + i.wire + "\"")} $fields ws \"}\"")
         }
         rule("texts", "\"[\" ws (text (ws \",\" ws text)*)? ws \"]\"")
