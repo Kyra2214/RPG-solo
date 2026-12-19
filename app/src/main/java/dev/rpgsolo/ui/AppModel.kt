@@ -2634,8 +2634,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     /** Progresso real do primeiro uso, derivado do provedor, ficha ativa e campanha ativa. */
     fun setupStatus(): SetupStatus =
+        // local por padrão: sempre há narrador
         SetupStatus(
-            providerReady = controller != null && roles != null, // local por padrão: sempre há narrador
+            providerReady = controller != null && roles != null,
             heroReady = activeFicha != null || fichas.isNotEmpty(),
             campaignReady = session.campaignId != "demo" && activeFicha != null,
         )

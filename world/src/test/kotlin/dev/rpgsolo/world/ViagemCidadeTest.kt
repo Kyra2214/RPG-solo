@@ -114,7 +114,7 @@ class ViagemCidadeTest {
         assertNotNull(cena)
         assertTrue(cena!!.faccoes.isNotEmpty())
         assertTrue(cena.faccoes.first().id in idsCompativeis)
-        assertTrue(cena.faccoes.first().descricao.contains("Liderança:"))
+        assertTrue(cena.faccoes.first().resumo.contains("Liderança:"))
     }
 
     @Test
@@ -183,7 +183,7 @@ class ViagemCidadeTest {
         assertNotNull(cena)
         assertTrue(cena!!.faccoes.isNotEmpty())
         assertTrue(cena.faccoes.first().id in idsCompativeis)
-        assertTrue(cena.faccoes.first().descricao.contains("Liderança:"))
+        assertTrue(cena.faccoes.first().resumo.contains("Liderança:"))
     }
 
     @Test

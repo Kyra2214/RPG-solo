@@ -22,30 +22,6 @@ CAL|kingdom.aeltharyn|729|743,365,Queda,0|743
 CAL|kingdom.aeltharyn|730|744,1,Silêncio,1|744
 CAL|kingdom.aeltharyn|36500|842,1,Silêncio,1|842
 CAL|kingdom.aeltharyn|182500|1242,1,Silêncio,1|1242
-CAL|kingdom.mythralis|-366|455,365,Ventania,0|740
-CAL|kingdom.mythralis|-365|456,1,Pousio,1|741
-CAL|kingdom.mythralis|-1|456,365,Ventania,0|741
-CAL|kingdom.mythralis|0|457,1,Pousio,1|742
-CAL|kingdom.mythralis|1|457,2,Pousio,1|742
-CAL|kingdom.mythralis|29|457,30,Pousio,1|742
-CAL|kingdom.mythralis|30|457,31,Pousio,2|742
-CAL|kingdom.mythralis|90|457,91,Pousio,0|742
-CAL|kingdom.mythralis|91|457,92,Sementeira,4|742
-CAL|kingdom.mythralis|92|457,93,Sementeira,4|742
-CAL|kingdom.mythralis|181|457,182,Sementeira,0|742
-CAL|kingdom.mythralis|182|457,183,Ceifa,7|742
-CAL|kingdom.mythralis|183|457,184,Ceifa,7|742
-CAL|kingdom.mythralis|272|457,273,Ceifa,0|742
-CAL|kingdom.mythralis|273|457,274,Ventania,10|742
-CAL|kingdom.mythralis|274|457,275,Ventania,10|742
-CAL|kingdom.mythralis|363|457,364,Ventania,0|742
-CAL|kingdom.mythralis|364|457,365,Ventania,0|742
-CAL|kingdom.mythralis|365|458,1,Pousio,1|743
-CAL|kingdom.mythralis|366|458,2,Pousio,1|743
-CAL|kingdom.mythralis|729|458,365,Ventania,0|743
-CAL|kingdom.mythralis|730|459,1,Pousio,1|744
-CAL|kingdom.mythralis|36500|557,1,Pousio,1|842
-CAL|kingdom.mythralis|182500|957,1,Pousio,1|1242
 CAL|kingdom.coroas-de-pedra|-366|514,365,Antes-da-Neve,0|740
 CAL|kingdom.coroas-de-pedra|-365|515,1,Gelo Fechado,1|741
 CAL|kingdom.coroas-de-pedra|-1|515,365,Antes-da-Neve,0|741
@@ -70,6 +46,30 @@ CAL|kingdom.coroas-de-pedra|729|517,365,Antes-da-Neve,0|743
 CAL|kingdom.coroas-de-pedra|730|518,1,Gelo Fechado,1|744
 CAL|kingdom.coroas-de-pedra|36500|616,1,Gelo Fechado,1|842
 CAL|kingdom.coroas-de-pedra|182500|1016,1,Gelo Fechado,1|1242
+CAL|kingdom.mythralis|-366|455,365,Ventania,0|740
+CAL|kingdom.mythralis|-365|456,1,Pousio,1|741
+CAL|kingdom.mythralis|-1|456,365,Ventania,0|741
+CAL|kingdom.mythralis|0|457,1,Pousio,1|742
+CAL|kingdom.mythralis|1|457,2,Pousio,1|742
+CAL|kingdom.mythralis|29|457,30,Pousio,1|742
+CAL|kingdom.mythralis|30|457,31,Pousio,2|742
+CAL|kingdom.mythralis|90|457,91,Pousio,0|742
+CAL|kingdom.mythralis|91|457,92,Sementeira,4|742
+CAL|kingdom.mythralis|92|457,93,Sementeira,4|742
+CAL|kingdom.mythralis|181|457,182,Sementeira,0|742
+CAL|kingdom.mythralis|182|457,183,Ceifa,7|742
+CAL|kingdom.mythralis|183|457,184,Ceifa,7|742
+CAL|kingdom.mythralis|272|457,273,Ceifa,0|742
+CAL|kingdom.mythralis|273|457,274,Ventania,10|742
+CAL|kingdom.mythralis|274|457,275,Ventania,10|742
+CAL|kingdom.mythralis|363|457,364,Ventania,0|742
+CAL|kingdom.mythralis|364|457,365,Ventania,0|742
+CAL|kingdom.mythralis|365|458,1,Pousio,1|743
+CAL|kingdom.mythralis|366|458,2,Pousio,1|743
+CAL|kingdom.mythralis|729|458,365,Ventania,0|743
+CAL|kingdom.mythralis|730|459,1,Pousio,1|744
+CAL|kingdom.mythralis|36500|557,1,Pousio,1|842
+CAL|kingdom.mythralis|182500|957,1,Pousio,1|1242
 CAL|kingdom.vale-palancar|-366|609,365,Reunião dos Rebanhos,0|740
 CAL|kingdom.vale-palancar|-365|610,1,Pasto Magro,1|741
 CAL|kingdom.vale-palancar|-1|610,365,Reunião dos Rebanhos,0|741
@@ -118,30 +118,30 @@ CAL|kingdom.veu-dos-malditos|729|390,365,Névoa Voltando,0|743
 CAL|kingdom.veu-dos-malditos|730|391,1,Névoa Fechada,1|744
 CAL|kingdom.veu-dos-malditos|36500|489,1,Névoa Fechada,1|842
 CAL|kingdom.veu-dos-malditos|182500|889,1,Névoa Fechada,1|1242
-ESTADO|sem_dinamica|de15baa7bc73ed33b4994c2daf1ebc40acfb7aa5a7492999cca7a02a66cd93b9|621
-ESTADO|com_dinamica|5ade2d58763494ff8021db1d7e7b97171b8d0f624a0d8f92bbaeac592175ca12|1908
-DELTA|{"id": "d000001", "dia_mundo": 0, "era": null, "tipo": "era", "entidade": "mundo", "campo": null, "estado_anterior": {"era": null, "regime": null}, "estado_novo": {"era": "era.001", "nome": "Fronteiras Seladas", "regime": "selado"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|f60ac361fccbfa21e5e41b61798a76443366ea159db7572b0db1ec751cdb29b6|621|0
-DELTA|{"id": "d000002", "dia_mundo": 10, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "saude", "estado_anterior": "sao", "estado_novo": "doente", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|d3ef7ac0c3475fda4f3f81f02445ca0f1c1b7cb8c921dee9258b084106bbf190|621|0
-DELTA|{"id": "d000003", "dia_mundo": 20, "era": "era.001", "tipo": "campo", "entidade": "npc.astrel-noite-clara", "campo": "saude", "estado_anterior": "sao", "estado_novo": "doente", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|c99dd87e6eaf08d8f99e5b04fe78c9636c749d65afba1a4e934e778f5e0f658e|622|1
-DELTA|{"id": "d000004", "dia_mundo": 30, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "vivo", "estado_anterior": true, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|75ed9c0ba95fff74a0fdfca4a959a4e44b6d0fc1bbd65a0f5e6b28fcc4e47cf3|623|2
-DELTA|{"id": "d000005", "dia_mundo": 40, "era": "era.001", "tipo": "campo", "entidade": "npc.astrel-noite-clara", "campo": "vivo", "estado_anterior": true, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|8eeee642a11f06157d8e279d5beb0dcf12b9daacfedda38a11dd092c6aa5c27f|624|3
-DELTA|{"id": "d000006", "dia_mundo": 50, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "vivo", "estado_anterior": false, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|de519b173645b5d5746c89e44b537970f7e754053639185db7dafb4816d696d2|625|4
-DELTA|{"id": "d000007", "dia_mundo": 60, "era": "era.001", "tipo": "criacao", "entidade": "npc.sim.0001", "campo": null, "estado_anterior": null, "estado_novo": {"vivo": true, "reino": "kingdom.aeltharyn", "cidade": "city.elarion", "papeis": "governante", "principal": false, "nome": "Novo"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|7351719f90832bb7d98d628bd560365622cf8bdd4ce4ad460ddd3e426adc55a2|627|5
-DELTA|{"id": "d000008", "dia_mundo": 61, "era": "era.001", "tipo": "criacao", "entidade": "npc.sim.0002", "campo": null, "estado_anterior": null, "estado_novo": {"vivo": true, "reino": "kingdom.aeltharyn", "papeis": "cidadao", "cargo": "ferreiro"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|31d146f4c0808f60d6df99f52103f18c93cb0e3e56d74f6f8acba49de6a76726|628|5
-DELTA|{"id": "d000009", "dia_mundo": 70, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "progresso", "estado_anterior": 2, "estado_novo": 5, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|b64a4a0ff280d44485f2041580a485628b9790172d25c7df4186f50170b17c5b|629|6
-DELTA|{"id": "d000010", "dia_mundo": 71, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "progresso", "estado_anterior": 5, "estado_novo": 1, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|f3bc27998ec9d4c53a3e7fb9b77a71f09df64b3b58044a06b1988bab3f369bad|629|6
-DELTA|{"id": "d000011", "dia_mundo": 72, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "estourado", "estado_anterior": false, "estado_novo": true, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|e64abc9c01627fdf2aa21449cbc136ee098595bfab3c7dc5cb5515955cee9f93|630|7
-DELTA|{"id": "d000012", "dia_mundo": 80, "era": "era.001", "tipo": "campo", "entidade": "par.faction.albergue-dos-chegados+faction.casa-dos-barqueiros", "campo": "relacao", "estado_anterior": "alian\u00e7a", "estado_novo": "rivalidade", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|10bbf193c2090a65445a34e258802f31c9b1295da6a72dc0f454fd1cdd58c7cc|631|8
-DELTA|{"id": "d000013", "dia_mundo": 81, "era": "era.001", "tipo": "campo", "entidade": "par.faction.albergue-dos-chegados+faction.casa-dos-barqueiros", "campo": "tensao", "estado_anterior": 20, "estado_novo": 77, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|6dec4ca3d1e2a5c80db6affba36fbfb77e1a62ae5ef0e8aa69aa8b5073e8ee8f|631|8
-DELTA|{"id": "d000014", "dia_mundo": 90, "era": "era.001", "tipo": "campo", "entidade": "event.acertos-orais-suspensos", "campo": "estado", "estado_anterior": "latente", "estado_novo": "em_cadeia", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|9f555689f7ff8cfa10daaeb520c8d4b182b4fff0c8d78ea5b8d9bdfe0cafaedb|632|9
-DELTA|{"id": "d000015", "dia_mundo": 91, "era": "era.001", "tipo": "campo", "entidade": "event.acertos-orais-suspensos", "campo": "estado", "estado_anterior": "em_cadeia", "estado_novo": "ocorrido", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|c888b9c161466d09c6a3b01631a2037b133dbb5daa4fdb5329c316ba5633f395|632|9
-DELTA|{"id": "d000016", "dia_mundo": 100, "era": "era.001", "tipo": "campo", "entidade": "city.altavento", "campo": "governante", "estado_anterior": "npc.vireo-vento-rapido", "estado_novo": "npc.sim.0001", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|37c0defb30defeb9821ae72022de01549301d1f12a94c41d3a08adb00ffd7887|633|10
-DELTA|{"id": "d000017", "dia_mundo": 101, "era": "era.001", "tipo": "campo", "entidade": "faction.albergue-dos-chegados", "campo": "lideranca", "estado_anterior": "npc.auriven-porta-acesa", "estado_novo": "npc.sim.0001", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|373bc27ef3c202fbe2594dd8b62585b4f6344dd1f18206a5ba30d26608905ef6|634|11
-DELTA|{"id": "d000018", "dia_mundo": 110, "era": "era.001", "tipo": "guerra", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|ebe7954ee6bd9e1138ddf9cd399e1bc6ac311cbf5ffe9af16aa76e4a7b73fb96|635|12
-DELTA|{"id": "d000019", "dia_mundo": 111, "era": "era.001", "tipo": "tratado", "entidade": "faction.albergue-dos-chegados", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|c8d17a45891a48d7946d5b0cea7b061a8d1b54cd985e87133934260f70924954|636|13
-DELTA|{"id": "d000020", "dia_mundo": 112, "era": "era.001", "tipo": "boato", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|c8d17a45891a48d7946d5b0cea7b061a8d1b54cd985e87133934260f70924954|636|13
-DELTA|{"id": "d000021", "dia_mundo": 113, "era": "era.001", "tipo": "laco_aliado", "entidade": "faction.albergue-dos-chegados", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|c8d17a45891a48d7946d5b0cea7b061a8d1b54cd985e87133934260f70924954|636|13
-DELTA|{"id": "d000022", "dia_mundo": 114, "era": "era.001", "tipo": "pista_de_misterio", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|31ba2387b15339c7cd923fa698e27b48591781096429782aa26650e3393059ad|637|14
-DELTA|{"id": "d000023", "dia_mundo": 115, "era": "era.001", "tipo": "tipo_desconhecido", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|31ba2387b15339c7cd923fa698e27b48591781096429782aa26650e3393059ad|637|14
-DELTA|{"id": "d000024", "dia_mundo": 116, "era": "era.001", "tipo": "incidente_fronteira", "entidade": "kingdom.aeltharyn", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|31ba2387b15339c7cd923fa698e27b48591781096429782aa26650e3393059ad|637|14
-DELTA|{"id": "d000025", "dia_mundo": 120, "era": "era.001", "tipo": "campo", "entidade": "eco.d000003", "campo": "difusao", "estado_anterior": {"passo": 0, "lugares": ["city.torreclara"], "certeza": "confirmado", "ativo": true}, "estado_novo": {"passo": 0, "lugares": ["city.torreclara"], "certeza": "confirmado", "ativo": false}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|0|825761f5d5b2728ba90d9247a9ee7450e60d606c3abc38a63421488547c936b8|637|13
+ESTADO|sem_dinamica|d4f06221fd6733f416f39b0d92d17d9a30404f4c220a1181144c99d3484d7ec2|621
+ESTADO|com_dinamica|4f1fc314cbd5f16ae9f4e7288d0079e83449226604403e1f5f5937d24cfc7325|1908
+DELTA|{"id": "d000001", "dia_mundo": 0, "era": null, "tipo": "era", "entidade": "mundo", "campo": null, "estado_anterior": {"era": null, "regime": null}, "estado_novo": {"era": "era.001", "nome": "Fronteiras Seladas", "regime": "selado"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|445f12d45636c26e1eb8df029c8db75a2546a0f1b3a18e88b2018307c34db243|621|0
+DELTA|{"id": "d000002", "dia_mundo": 10, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "saude", "estado_anterior": "sao", "estado_novo": "doente", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|76c2250444feeef1836a12046da9601efe24104569b4579f0dd0d3302abd0939|621|0
+DELTA|{"id": "d000003", "dia_mundo": 20, "era": "era.001", "tipo": "campo", "entidade": "npc.astrel-noite-clara", "campo": "saude", "estado_anterior": "sao", "estado_novo": "doente", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|1c63e4ca727dc7b6da7c13a30bf1acb3afdb570f8c338fdb3620e15befe9ffc4|622|1
+DELTA|{"id": "d000004", "dia_mundo": 30, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "vivo", "estado_anterior": true, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|5338dea2e8768731902c4a5337a5e1b6450a60210b8585c7e514fab1223193de|623|2
+DELTA|{"id": "d000005", "dia_mundo": 40, "era": "era.001", "tipo": "campo", "entidade": "npc.astrel-noite-clara", "campo": "vivo", "estado_anterior": true, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|1eae1142defa6ed42255ba32ecca26cac4b8b98560e270f3c5bb29e5723db638|624|3
+DELTA|{"id": "d000006", "dia_mundo": 50, "era": "era.001", "tipo": "campo", "entidade": "npc.aerendyl-vaelorian", "campo": "vivo", "estado_anterior": false, "estado_novo": false, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|16f772b3ce97bcf82c346f01d2a52e7ae43fdf84651e74ca2b60658b96701803|625|4
+DELTA|{"id": "d000007", "dia_mundo": 60, "era": "era.001", "tipo": "criacao", "entidade": "npc.sim.0001", "campo": null, "estado_anterior": null, "estado_novo": {"vivo": true, "reino": "kingdom.aeltharyn", "cidade": "city.elarion", "papeis": "governante", "principal": false, "nome": "Novo"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|c885321e2dd38eb8d7e7c4c3ca460b54c2ad345f049f255a93fba706a320b1cb|627|5
+DELTA|{"id": "d000008", "dia_mundo": 61, "era": "era.001", "tipo": "criacao", "entidade": "npc.sim.0002", "campo": null, "estado_anterior": null, "estado_novo": {"vivo": true, "reino": "kingdom.aeltharyn", "papeis": "cidadao", "cargo": "ferreiro"}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|4f57d78f1f4ed3c26cea4f5d26e288338a4639f4142e574b2d57f2c6c90f95a5|628|5
+DELTA|{"id": "d000009", "dia_mundo": 70, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "progresso", "estado_anterior": 2, "estado_novo": 5, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|0b642d75dc4105676a1656fe14ae63ad42cee99af7d5441282b336d2488e4c19|629|6
+DELTA|{"id": "d000010", "dia_mundo": 71, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "progresso", "estado_anterior": 5, "estado_novo": 1, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|ad6d44c27f2007bf9ba674e9d69c68ef6dadcf13751cff3c34c406f59d29287d|629|6
+DELTA|{"id": "d000011", "dia_mundo": 72, "era": "era.001", "tipo": "campo", "entidade": "clock.acertos-orais", "campo": "estourado", "estado_anterior": false, "estado_novo": true, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|be0dfffede0233a6a1ccc4f2b7c1f6e474848609640a946ee5eeb61980e2f0ad|630|7
+DELTA|{"id": "d000012", "dia_mundo": 80, "era": "era.001", "tipo": "campo", "entidade": "par.faction.albergue-dos-chegados+faction.casa-dos-barqueiros", "campo": "relacao", "estado_anterior": "alian\u00e7a", "estado_novo": "rivalidade", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|a6a2ef4447d80b72e6cf468ec0da3a70d2739cafb84c9833dccf38cbd24ef743|631|8
+DELTA|{"id": "d000013", "dia_mundo": 81, "era": "era.001", "tipo": "campo", "entidade": "par.faction.albergue-dos-chegados+faction.casa-dos-barqueiros", "campo": "tensao", "estado_anterior": 20, "estado_novo": 77, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|5de64669c26853a52595e4683a371d2c17244cd75ca2a8dca2289951ef6c877b|631|8
+DELTA|{"id": "d000014", "dia_mundo": 90, "era": "era.001", "tipo": "campo", "entidade": "event.acertos-orais-suspensos", "campo": "estado", "estado_anterior": "latente", "estado_novo": "em_cadeia", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|35c2159a5fb599e182466d0b0f37bac2ae4123af416e34a53af2c49dabfbe88b|632|9
+DELTA|{"id": "d000015", "dia_mundo": 91, "era": "era.001", "tipo": "campo", "entidade": "event.acertos-orais-suspensos", "campo": "estado", "estado_anterior": "em_cadeia", "estado_novo": "ocorrido", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|106f58de2556712ba233a56b02fcb05cd55d97c59086228f52d5241e4a9e9641|632|9
+DELTA|{"id": "d000016", "dia_mundo": 100, "era": "era.001", "tipo": "campo", "entidade": "city.altavento", "campo": "governante", "estado_anterior": "npc.vireo-vento-rapido", "estado_novo": "npc.sim.0001", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|27809dac186b62095eeed86b9ba47261a6098a2d97a4d3df90bad919c6d8f444|633|10
+DELTA|{"id": "d000017", "dia_mundo": 101, "era": "era.001", "tipo": "campo", "entidade": "faction.albergue-dos-chegados", "campo": "lideranca", "estado_anterior": "npc.auriven-porta-acesa", "estado_novo": "npc.sim.0001", "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|2f759de4419dc26f375d36b29cc19d69caafe80cefb7599b28d242e071592d6b|634|11
+DELTA|{"id": "d000018", "dia_mundo": 110, "era": "era.001", "tipo": "guerra", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|4|2b8808f491778789fd9ec9d2d4ac9f8811e1329332ecb943ef01b5efc268428a|635|12
+DELTA|{"id": "d000019", "dia_mundo": 111, "era": "era.001", "tipo": "tratado", "entidade": "faction.albergue-dos-chegados", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|ced85368f20cb9b02430773628dd41004c91f265a81441b4ad95722cbdab61bc|636|13
+DELTA|{"id": "d000020", "dia_mundo": 112, "era": "era.001", "tipo": "boato", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|1|ced85368f20cb9b02430773628dd41004c91f265a81441b4ad95722cbdab61bc|636|13
+DELTA|{"id": "d000021", "dia_mundo": 113, "era": "era.001", "tipo": "laco_aliado", "entidade": "faction.albergue-dos-chegados", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|ced85368f20cb9b02430773628dd41004c91f265a81441b4ad95722cbdab61bc|636|13
+DELTA|{"id": "d000022", "dia_mundo": 114, "era": "era.001", "tipo": "pista_de_misterio", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|596d5d9bf53bfa24c302f7b101f0fb43b10bc80aeff0917ad6095c9651b01ca2|637|14
+DELTA|{"id": "d000023", "dia_mundo": 115, "era": "era.001", "tipo": "tipo_desconhecido", "entidade": "city.altavento", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|2|596d5d9bf53bfa24c302f7b101f0fb43b10bc80aeff0917ad6095c9651b01ca2|637|14
+DELTA|{"id": "d000024", "dia_mundo": 116, "era": "era.001", "tipo": "incidente_fronteira", "entidade": "kingdom.aeltharyn", "campo": null, "estado_anterior": null, "estado_novo": null, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|3|596d5d9bf53bfa24c302f7b101f0fb43b10bc80aeff0917ad6095c9651b01ca2|637|14
+DELTA|{"id": "d000025", "dia_mundo": 120, "era": "era.001", "tipo": "campo", "entidade": "eco.d000003", "campo": "difusao", "estado_anterior": {"passo": 0, "lugares": ["city.torreclara"], "certeza": "confirmado", "ativo": true}, "estado_novo": {"passo": 0, "lugares": ["city.torreclara"], "certeza": "confirmado", "ativo": false}, "causa": "teste", "agentes": [], "quem_sabe": [], "certeza": "confirmado", "origem": "SIMULADO"}|0|8b540cda345ce570551fe678fd76faca6e709c1c5faf759413055d23c37917cd|637|13

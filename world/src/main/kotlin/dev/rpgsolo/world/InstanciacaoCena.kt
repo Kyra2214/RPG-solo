@@ -99,6 +99,7 @@ object InstanciacaoCena {
                     aqui.filter { papeis(it).any { p -> p in Niveis.PAPEIS_N1 || p in Niveis.PAPEIS_N2 } }
             ).distinct().take(maxNpcs)
 
+        // sortedWith é estável: em empate mantém a ordem canônica do molde.
         val faccoes =
             w.t.getValue("faccao").filter { cidadeId in it.getValue("presenca_cidades").split(';').map { c -> c.trim() } }
                 .sortedWith(
@@ -110,7 +111,7 @@ object InstanciacaoCena {
                             lider != null && lider in escolhidos -> 2
                             else -> 3
                         }
-                    }, // sortedWith é estável: em empate mantém a ordem canônica do molde.
+                    },
                 ).take(maxFaccoes)
 
         val descricao =
