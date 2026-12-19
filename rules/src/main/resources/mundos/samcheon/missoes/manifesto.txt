@@ -1,0 +1,8 @@
+# Samcheon missões — contagens esperadas
+secundarias=2970
+principais=99
+extras=20
+geradas=51
+lugares=30
+relogios=17
+continentes=3

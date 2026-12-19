@@ -27,8 +27,11 @@ class AberturaPerfilTest {
             pontos =
                 listOf(
                     PerfilGancho(
-                        "ferraria", "Na ferraria, alguém procura um aventureiro que também entenda de {oficio}.",
-                        "Pegar o martelo e examinar a forja", "Ferreiro", listOf("ferraria", "forja"),
+                        "ferraria",
+                        "Na ferraria, alguém procura um aventureiro que também entenda de {oficio}.",
+                        "Pegar o martelo e examinar a forja",
+                        "Ferreiro",
+                        listOf("ferraria", "forja"),
                     ),
                 ),
         )
@@ -48,7 +51,10 @@ class AberturaPerfilTest {
             )
         }
 
-    private fun draft(s: CampaignSession, perfil: PerfilPersonagem) = OpeningScene.draft(s.state, "hero", setOf("ana"), 1L, perfil)
+    private fun draft(
+        s: CampaignSession,
+        perfil: PerfilPersonagem,
+    ) = OpeningScene.draft(s.state, "hero", setOf("ana"), 1L, perfil)
 
     @Test fun lugarCombinandoComOCenarioUsaOGanchoComOOficio() {
         val d = draft(session("Ferraria do Velho Brás"), ferreiro)

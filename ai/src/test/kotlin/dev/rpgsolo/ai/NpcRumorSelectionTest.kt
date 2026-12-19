@@ -13,39 +13,47 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NpcRumorSelectionTest {
-    private fun state(alive: Boolean = true, presentPlaceId: String? = "forge"): GameState {
-        val knowledge = listOf(
-            NpcKnowledgeReference("fact:profession", NpcKnowledgeVisibility.PUBLIC, "forge", "ferreiro"),
-            NpcKnowledgeReference("fact:role", NpcKnowledgeVisibility.PUBLIC, "forge", "artesao"),
-            NpcKnowledgeReference("fact:local", NpcKnowledgeVisibility.PUBLIC, "forge", "local"),
-            NpcKnowledgeReference("fact:private", NpcKnowledgeVisibility.PRIVATE, "forge", "ferreiro"),
-            NpcKnowledgeReference("fact:other-place", NpcKnowledgeVisibility.PUBLIC, "village", "ferreiro"),
-            NpcKnowledgeReference("fact:unknown-topic", NpcKnowledgeVisibility.PUBLIC, "forge", "politica"),
-            NpcKnowledgeReference("fact:missing", NpcKnowledgeVisibility.PUBLIC, "forge", "ferreiro"),
-        )
+    private fun state(
+        alive: Boolean = true,
+        presentPlaceId: String? = "forge",
+    ): GameState {
+        val knowledge =
+            listOf(
+                NpcKnowledgeReference("fact:profession", NpcKnowledgeVisibility.PUBLIC, "forge", "ferreiro"),
+                NpcKnowledgeReference("fact:role", NpcKnowledgeVisibility.PUBLIC, "forge", "artesao"),
+                NpcKnowledgeReference("fact:local", NpcKnowledgeVisibility.PUBLIC, "forge", "local"),
+                NpcKnowledgeReference("fact:private", NpcKnowledgeVisibility.PRIVATE, "forge", "ferreiro"),
+                NpcKnowledgeReference("fact:other-place", NpcKnowledgeVisibility.PUBLIC, "village", "ferreiro"),
+                NpcKnowledgeReference("fact:unknown-topic", NpcKnowledgeVisibility.PUBLIC, "forge", "politica"),
+                NpcKnowledgeReference("fact:missing", NpcKnowledgeVisibility.PUBLIC, "forge", "ferreiro"),
+            )
         return GameState(
-            entities = mapOf(
-                "hero" to Entity("hero", "Herói", EntityKind.PLAYER),
-                "smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive),
-            ),
+            entities =
+                mapOf(
+                    "hero" to Entity("hero", "Herói", EntityKind.PLAYER),
+                    "smith" to Entity("smith", "Ferreiro", EntityKind.NPC, alive = alive),
+                ),
             places = mapOf("forge" to Place("forge", "Ferraria"), "village" to Place("village", "Vila")),
             currentPlaceId = "forge",
-            facts = mapOf(
-                "fact:profession" to "O minério chegou à ferraria.",
-                "fact:role" to "O artesão foi visto na praça.",
-                "fact:local" to "A ponte da vila está interditada.",
-                "fact:private" to "O ferreiro esconde uma dívida.",
-                "fact:other-place" to "O minério acabou na vila.",
-                "fact:unknown-topic" to "O conselho discutiu impostos.",
-            ),
-            npcDossiers = mapOf(
-                "smith" to NpcDossier(
-                    "smith",
-                    structuredIdentity = NpcStructuredIdentity(originId = "anao", roleId = "artesao", professionId = "ferreiro"),
-                    knowledge = knowledge,
-                    presentPlaceId = presentPlaceId,
+            facts =
+                mapOf(
+                    "fact:profession" to "O minério chegou à ferraria.",
+                    "fact:role" to "O artesão foi visto na praça.",
+                    "fact:local" to "A ponte da vila está interditada.",
+                    "fact:private" to "O ferreiro esconde uma dívida.",
+                    "fact:other-place" to "O minério acabou na vila.",
+                    "fact:unknown-topic" to "O conselho discutiu impostos.",
                 ),
-            ),
+            npcDossiers =
+                mapOf(
+                    "smith" to
+                        NpcDossier(
+                            "smith",
+                            structuredIdentity = NpcStructuredIdentity(originId = "anao", roleId = "artesao", professionId = "ferreiro"),
+                            knowledge = knowledge,
+                            presentPlaceId = presentPlaceId,
+                        ),
+                ),
         )
     }
 

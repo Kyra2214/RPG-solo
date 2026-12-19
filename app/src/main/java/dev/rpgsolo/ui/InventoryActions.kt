@@ -75,26 +75,46 @@ class InventoryActions(
         if (state.combat != null) return null
         val markets = state.tradeMarkets.values.filter { it.placeId == placeId }.associateBy { it.id }
         if (markets.isEmpty()) return null
-        val vendors = state.npcVendors.values
-            .filter { it.marketId in markets && state.entities[it.npcId]?.let { npc -> npc.kind == dev.rpgsolo.engine.EntityKind.NPC && npc.alive } == true }
-            .sortedBy { it.id }
-        val entries = vendors.flatMap { vendor ->
-            val npc = state.entities[vendor.npcId] ?: return@flatMap emptyList()
-            state.tradeOffers.values
-                .filter { it.vendorId == vendor.id && (it.remainingStock ?: 0) > 0 }
-                .mapNotNull { offer ->
-                    val item = pkg.item(offer.itemId) ?: return@mapNotNull null
-                    val basePrice = item.price ?: return@mapNotNull null
-                    if (basePrice <= 0) return@mapNotNull null
-                    val unitPrice = pkg.npcOfferPrice(offer.itemId, hero) ?: return@mapNotNull null
-                    NpcShopEntry(offer.id, vendor.id, npc.id, npc.name, offer.itemId, item.name, item.description, unitPrice, offer.remainingStock!!)
+        val vendors =
+            state.npcVendors.values
+                .filter {
+                    it.marketId in markets && state.entities[it.npcId]?.let {
+                            npc ->
+                        npc.kind == dev.rpgsolo.engine.EntityKind.NPC && npc.alive
+                    } == true
                 }
-        }.sortedWith(compareBy<NpcShopEntry>({ it.npcName }, { it.name }, { it.offerId }))
+                .sortedBy { it.id }
+        val entries =
+            vendors.flatMap { vendor ->
+                val npc = state.entities[vendor.npcId] ?: return@flatMap emptyList()
+                state.tradeOffers.values
+                    .filter { it.vendorId == vendor.id && (it.remainingStock ?: 0) > 0 }
+                    .mapNotNull { offer ->
+                        val item = pkg.item(offer.itemId) ?: return@mapNotNull null
+                        val basePrice = item.price ?: return@mapNotNull null
+                        if (basePrice <= 0) return@mapNotNull null
+                        val unitPrice = pkg.npcOfferPrice(offer.itemId, hero) ?: return@mapNotNull null
+                        NpcShopEntry(
+                            offer.id,
+                            vendor.id,
+                            npc.id,
+                            npc.name,
+                            offer.itemId,
+                            item.name,
+                            item.description,
+                            unitPrice,
+                            offer.remainingStock!!,
+                        )
+                    }
+            }.sortedWith(compareBy<NpcShopEntry>({ it.npcName }, { it.name }, { it.offerId }))
         return NpcShopView(placeId, entries)
     }
 
     /** Compra de uma oferta real. Preço exibido e cobrado usam o mesmo resolvedor; pagamento, item e estoque são atômicos. */
-    fun buyNpcOffer(offerId: String, qty: Int = 1): String? =
+    fun buyNpcOffer(
+        offerId: String,
+        qty: Int = 1,
+    ): String? =
         try {
             val pkg = requireNotNull(activePackage()) { "pacote de regras não está ativo" }
             val state = session().state
@@ -114,17 +134,22 @@ class InventoryActions(
             val total = requireNotNull(pkg.npcOfferPrice(offer.itemId, buyer, qty)) { "preço ou quantidade inválidos para a oferta" }
             val currencyId = requireNotNull(pkg.currencyItemId) { "o pacote não define moeda" }
             val wallet = state.inventory[playerId()]
-            val payment = pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
-                ?: return "saldo insuficiente (compra custa $total)"
-            val commands = buildList<dev.rpgsolo.engine.Command> {
-                if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
-                if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
-                if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
-                add(dev.rpgsolo.engine.AddItem(playerId(), offer.itemId, qty))
-                add(dev.rpgsolo.engine.DecreaseTradeOfferStock(offer.id, stock, qty))
-            }
+            val payment =
+                pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
+                    ?: return "saldo insuficiente (compra custa $total)"
+            val commands =
+                buildList<dev.rpgsolo.engine.Command> {
+                    if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
+                    if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
+                    if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
+                    add(dev.rpgsolo.engine.AddItem(playerId(), offer.itemId, qty))
+                    add(dev.rpgsolo.engine.DecreaseTradeOfferStock(offer.id, stock, qty))
+                }
             when (val result = session().executeAll(commands)) {
-                is dev.rpgsolo.engine.ExecResult.Accepted -> { onChanged(); null }
+                is dev.rpgsolo.engine.ExecResult.Accepted -> {
+                    onChanged()
+                    null
+                }
                 is dev.rpgsolo.engine.ExecResult.Rejected -> result.reason
             }
         } catch (e: IllegalArgumentException) {
@@ -153,12 +178,31 @@ class InventoryActions(
             if (recipe != null) {
                 if (recipe.kind != dev.rpgsolo.engine.CraftKind.REPAIR || recipe.inputs.isEmpty() || recipe.outputs.isEmpty()) return@mapNotNull null
                 if (pkg.recipeBlock(recipe, npc) != null) return@mapNotNull null
+
                 fun describe(items: Map<String, Int>) =
                     items.entries.sortedBy { it.key }.joinToString(", ") { (id, qty) -> "$qty× ${pkg.item(id)?.name ?: id}" }
-                NpcServiceEntry(service.id, vendor.id, npc.id, npc.name, recipe.name, fee, describe(recipe.inputs), describe(recipe.outputs))
+                NpcServiceEntry(
+                    service.id,
+                    vendor.id,
+                    npc.id,
+                    npc.name,
+                    recipe.name,
+                    fee,
+                    describe(recipe.inputs),
+                    describe(recipe.outputs),
+                )
             } else {
                 val operation = npcActionServiceOperation(pkg, state, service) ?: return@mapNotNull null
-                NpcServiceEntry(service.id, vendor.id, npc.id, npc.name, operation.title, fee, "Serviço prestado pelo NPC", operation.description)
+                NpcServiceEntry(
+                    service.id,
+                    vendor.id,
+                    npc.id,
+                    npc.name,
+                    operation.title,
+                    fee,
+                    "Serviço prestado pelo NPC",
+                    operation.description,
+                )
             }
         }.sortedWith(compareBy<NpcServiceEntry>({ it.npcName }, { it.name }, { it.serviceId }))
     }
@@ -182,7 +226,9 @@ class InventoryActions(
                 val actionOperation = if (recipe == null) npcActionServiceOperation(pkg, state, service) else null
                 if (recipe == null && actionOperation == null) return@atomically "serviço sem operação mecânica válida"
                 if (recipe != null) {
-                    require(recipe.kind == dev.rpgsolo.engine.CraftKind.REPAIR && recipe.inputs.isNotEmpty() && recipe.outputs.isNotEmpty()) {
+                    require(
+                        recipe.kind == dev.rpgsolo.engine.CraftKind.REPAIR && recipe.inputs.isNotEmpty() && recipe.outputs.isNotEmpty(),
+                    ) {
                         "o serviço não aponta para uma receita real de reparo"
                     }
                     pkg.recipeBlock(recipe, npc)?.let { return@atomically it }
@@ -192,20 +238,32 @@ class InventoryActions(
                 val total = requireNotNull(pkg.npcServicePrice(price, buyer)) { "custo do serviço inválido" }
                 val currencyId = requireNotNull(pkg.currencyItemId) { "o pacote não define moeda" }
                 val wallet = state.inventory[playerId()]
-                val payment = pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
-                    ?: return@atomically "saldo insuficiente (serviço custa $total)"
+                val payment =
+                    pkg.planPayment(wallet?.get(currencyId) ?: 0, pkg.goldItemId?.let { wallet?.get(it) } ?: 0, total)
+                        ?: return@atomically "saldo insuficiente (serviço custa $total)"
                 val mark = activeSession.mark()
-                val paymentCommands = buildList<dev.rpgsolo.engine.Command> {
-                    if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
-                    if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
-                    if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
-                }
+                val paymentCommands =
+                    buildList<dev.rpgsolo.engine.Command> {
+                        if (payment.silver > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), currencyId, payment.silver))
+                        if (payment.gold > 0) add(dev.rpgsolo.engine.ConsumeItem(playerId(), requireNotNull(pkg.goldItemId), payment.gold))
+                        if (payment.change > 0) add(dev.rpgsolo.engine.AddItem(playerId(), currencyId, payment.change))
+                    }
                 when (val paid = activeSession.executeAll(paymentCommands)) {
                     is dev.rpgsolo.engine.ExecResult.Rejected -> return@atomically paid.reason
                     is dev.rpgsolo.engine.ExecResult.Accepted -> Unit
                 }
                 if (recipe != null) {
-                    when (val repaired = activeSession.attemptCraft(playerId(), recipe.kind, recipe.inputs, recipe.outputs, 100, recipe.keepOnFailure)) {
+                    when (
+                        val repaired =
+                            activeSession.attemptCraft(
+                                playerId(),
+                                recipe.kind,
+                                recipe.inputs,
+                                recipe.outputs,
+                                100,
+                                recipe.keepOnFailure,
+                            )
+                    ) {
                         is dev.rpgsolo.engine.CraftResult.Refused -> {
                             activeSession.rollbackTo(mark)
                             return@atomically repaired.reason
@@ -263,12 +321,20 @@ class InventoryActions(
                 val current = hero.resources[resource] ?: return null
                 if (current.current >= current.max) return null
                 val amount = (pkg.healAmount(itemId, current.max) ?: pkg.scaleByQuality(base, itemId)).takeIf { it > 0 } ?: return null
-                NpcActionServiceOperation(item.name, "Restaura $amount de $resource", listOf(dev.rpgsolo.engine.Heal(hero.id, resource, amount)))
+                NpcActionServiceOperation(
+                    item.name,
+                    "Restaura $amount de $resource",
+                    listOf(dev.rpgsolo.engine.Heal(hero.id, resource, amount)),
+                )
             }
             "remover-condicao" -> {
                 val condition = pkg.data.creation["item_${baseId}_condicao"] ?: return null
                 if (condition !in state.conditions[hero.id].orEmpty()) return null
-                NpcActionServiceOperation(item.name, "Remove a condição $condition", listOf(dev.rpgsolo.engine.RemoveCondition(hero.id, condition)))
+                NpcActionServiceOperation(
+                    item.name,
+                    "Remove a condição $condition",
+                    listOf(dev.rpgsolo.engine.RemoveCondition(hero.id, condition)),
+                )
             }
             "aplicar-condicao" -> {
                 val condition = pkg.data.creation["item_${baseId}_condicao"] ?: return null
@@ -280,7 +346,16 @@ class InventoryActions(
                 NpcActionServiceOperation(
                     item.name,
                     "Aplica a condição $condition",
-                    listOf(dev.rpgsolo.engine.AddCondition(hero.id, definition.id, scaledDuration, definition.damagePerRound, definition.damageResource, definition.damagePercent)),
+                    listOf(
+                        dev.rpgsolo.engine.AddCondition(
+                            hero.id,
+                            definition.id,
+                            scaledDuration,
+                            definition.damagePerRound,
+                            definition.damageResource,
+                            definition.damagePercent,
+                        ),
+                    ),
                 )
             }
             "encantar" -> {
@@ -288,10 +363,15 @@ class InventoryActions(
                 val element = runCatching { dev.rpgsolo.engine.ElementChart.parse(elementText) }.getOrNull() ?: return null
                 val days = pkg.data.creation["item_${baseId}_dias"]?.toIntOrNull()?.takeIf { it > 0 } ?: return null
                 val equipped = state.equipped[hero.id].orEmpty()
-                val slot = listOf(dev.rpgsolo.rules.CHEST_SLOT, dev.rpgsolo.rules.WEAPON_SLOT)
-                    .firstOrNull { s -> equipped[s]?.let { pkg.scrollBlock(it) == null } == true } ?: return null
+                val slot =
+                    listOf(dev.rpgsolo.rules.CHEST_SLOT, dev.rpgsolo.rules.WEAPON_SLOT)
+                        .firstOrNull { s -> equipped[s]?.let { pkg.scrollBlock(it) == null } == true } ?: return null
                 val target = equipped[slot] ?: return null
-                NpcActionServiceOperation(item.name, "Encanta $target com $element por $days dias", listOf(dev.rpgsolo.engine.ApplyScrollEnchant(hero.id, slot, target, element, days)))
+                NpcActionServiceOperation(
+                    item.name,
+                    "Encanta $target com $element por $days dias",
+                    listOf(dev.rpgsolo.engine.ApplyScrollEnchant(hero.id, slot, target, element, days)),
+                )
             }
             else -> null
         }
@@ -692,7 +772,9 @@ class InventoryActions(
             val hero = requireNotNull(session().state.entities[playerId()]) { "herói inexistente" }
             val pay: List<dev.rpgsolo.engine.Command> =
                 if (viaNpc) {
-                    paymentCommands(dev.rpgsolo.engine.Gems.npcFee(gem)) ?: return "saldo insuficiente (o engaste custa ${dev.rpgsolo.engine.Gems.npcFee(gem)})"
+                    paymentCommands(
+                        dev.rpgsolo.engine.Gems.npcFee(gem),
+                    ) ?: return "saldo insuficiente (o engaste custa ${dev.rpgsolo.engine.Gems.npcFee(gem)})"
                 } else {
                     require(
                         dev.rpgsolo.engine.Gems.setterGrade(hero.skillTreeLevels) > 0,
@@ -725,7 +807,9 @@ class InventoryActions(
             val hero = requireNotNull(session().state.entities[playerId()]) { "herói inexistente" }
             val pay: List<dev.rpgsolo.engine.Command> =
                 if (viaNpc) {
-                    paymentCommands(dev.rpgsolo.engine.Gems.npcFee(gem)) ?: return "saldo insuficiente (a remoção custa ${dev.rpgsolo.engine.Gems.npcFee(gem)})"
+                    paymentCommands(
+                        dev.rpgsolo.engine.Gems.npcFee(gem),
+                    ) ?: return "saldo insuficiente (a remoção custa ${dev.rpgsolo.engine.Gems.npcFee(gem)})"
                 } else {
                     require(
                         dev.rpgsolo.engine.Gems.setterGrade(hero.skillTreeLevels) > 0,
@@ -934,7 +1018,6 @@ data class GemsView(val slots: List<GemSlotView>, val stock: List<GemStockView>,
     val isEmpty: Boolean get() = slots.all { it.gems.isEmpty() } && stock.isEmpty()
 }
 
-
 /** Oferta comercial estruturada para a interface; o estoque sempre é conhecido e positivo. */
 data class NpcShopEntry(
     val offerId: String,
@@ -951,7 +1034,6 @@ data class NpcShopEntry(
 /** Loja do mercado no local atual. Lista vazia significa que não há oferta comprável declarada. */
 data class NpcShopView(val placeId: String, val entries: List<NpcShopEntry>)
 
-
 /** Serviço de reparo oferecido por NPC existente, com custo em moeda base e receita real. */
 data class NpcServiceEntry(
     val serviceId: String,
@@ -963,7 +1045,6 @@ data class NpcServiceEntry(
     val inputs: String,
     val outputs: String,
 )
-
 
 private data class NpcActionServiceOperation(
     val title: String,

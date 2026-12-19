@@ -162,7 +162,8 @@ class CombatBonuses(
                     val (curse, effect) =
                         group.maxWithOrNull(
                             compareBy<Pair<dev.rpgsolo.rules.CurseDefinition, dev.rpgsolo.engine.SkillEffectSpec>>(
-                                { kotlin.math.abs(it.second.baseValue) }, { it.second.baseValue },
+                                { kotlin.math.abs(it.second.baseValue) },
+                                { it.second.baseValue },
                             ),
                         ) ?: return@mapNotNull null
                     dev.rpgsolo.rules.ExternalBonus(

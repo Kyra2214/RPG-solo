@@ -35,7 +35,12 @@ class LiteGuardTest {
 
     @Test
     fun `lote limpo e aceito sem descartes`() {
-        val v = LiteGuard.review("""{"narracao":"Mara sorri.","intencoes":[{"tipo":"note_memory","id":"mara","text":"sorriu"}]}""", ctx, guard)
+        val v =
+            LiteGuard.review(
+                """{"narracao":"Mara sorri.","intencoes":[{"tipo":"note_memory","id":"mara","text":"sorriu"}]}""",
+                ctx,
+                guard,
+            )
         v as LiteVerdict.Accepted
         assertEquals(1, v.output.proposals.size)
         assertEquals(1, v.converted.size)
@@ -61,7 +66,12 @@ class LiteGuardTest {
 
     @Test
     fun `tipo desconhecido e so ignorado mesmo na politica padrao`() {
-        val v = LiteGuard.review("""{"narracao":"Vento.","intencoes":[{"tipo":"teleport","id":"x"},{"tipo":"keep_promise","id":"p1"}]}""", ctx, guard)
+        val v =
+            LiteGuard.review(
+                """{"narracao":"Vento.","intencoes":[{"tipo":"teleport","id":"x"},{"tipo":"keep_promise","id":"p1"}]}""",
+                ctx,
+                guard,
+            )
         v as LiteVerdict.Accepted
         assertEquals(1, v.output.proposals.size)
         assertEquals("teleport", v.ignored.single().type)

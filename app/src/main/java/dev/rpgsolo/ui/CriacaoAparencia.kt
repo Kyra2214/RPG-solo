@@ -9,10 +9,27 @@ import kotlin.random.Random
 internal object CriacaoAparencia {
     val categorias: List<Pair<String, List<String>>> =
         listOf(
-            "Cabelo" to listOf("cabelo preto", "cabelo castanho", "cabelo ruivo", "cabelo loiro", "cabelo branco", "cabeça raspada", "tranças longas"),
+            "Cabelo" to
+                listOf(
+                    "cabelo preto",
+                    "cabelo castanho",
+                    "cabelo ruivo",
+                    "cabelo loiro",
+                    "cabelo branco",
+                    "cabeça raspada",
+                    "tranças longas",
+                ),
             "Olhos" to listOf("olhos castanhos", "olhos verdes", "olhos azuis", "olhos cinzentos", "olhos dourados"),
             "Porte" to listOf("porte esguio", "porte robusto", "porte alto", "porte baixo", "postura ereta", "postura curvada"),
-            "Marca" to listOf("cicatriz no rosto", "tatuagem no braço", "mãos calejadas", "sorriso fácil", "olhar desconfiado", "roupas gastas pela estrada"),
+            "Marca" to
+                listOf(
+                    "cicatriz no rosto",
+                    "tatuagem no braço",
+                    "mãos calejadas",
+                    "sorriso fácil",
+                    "olhar desconfiado",
+                    "roupas gastas pela estrada",
+                ),
         )
 
     private const val SEPARADOR = ", "
@@ -44,7 +61,15 @@ internal object CriacaoPersonalidade {
         listOf(
             "Temperamento" to listOf("calmo", "impulsivo", "curioso", "cauteloso", "ousado", "melancólico"),
             "Jeito" to listOf("bem-humorado", "sério", "leal", "desconfiado", "generoso", "orgulhoso"),
-            "Motivação" to listOf("busca fama", "busca vingança", "busca conhecimento", "protege os fracos", "foge do passado", "busca riqueza"),
+            "Motivação" to
+                listOf(
+                    "busca fama",
+                    "busca vingança",
+                    "busca conhecimento",
+                    "protege os fracos",
+                    "foge do passado",
+                    "busca riqueza",
+                ),
         )
 
     fun contem(

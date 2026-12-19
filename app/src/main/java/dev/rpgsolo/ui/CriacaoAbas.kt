@@ -425,7 +425,19 @@ internal fun CriacaoPorAbas(
                     pkg.engineConfig().initialAbilityPoints,
                 ) { est.passo = PassoCriacao.VANTAGENS }
             PassoCriacao.VANTAGENS -> PassoVantagens(est, pkg, draft) { est.passo = PassoCriacao.INFORMACOES }
-            PassoCriacao.INFORMACOES -> PassoInformacoes(est, dados, pkg, draft, relatorio.valid, statSobra, exigeOrigem, ocupado, mensagem, aoCriar)
+            PassoCriacao.INFORMACOES ->
+                PassoInformacoes(
+                    est,
+                    dados,
+                    pkg,
+                    draft,
+                    relatorio.valid,
+                    statSobra,
+                    exigeOrigem,
+                    ocupado,
+                    mensagem,
+                    aoCriar,
+                )
         }
     }
 }

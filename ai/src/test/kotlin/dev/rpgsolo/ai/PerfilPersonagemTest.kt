@@ -7,7 +7,10 @@ import org.junit.Test
 
 /** PF-01: tipos puros do perfil (sem catálogo). Escritos, não executados (sem Gradle no ambiente). */
 class PerfilPersonagemTest {
-    private fun item(id: String, nome: String = id) = PerfilItem(id, nome)
+    private fun item(
+        id: String,
+        nome: String = id,
+    ) = PerfilItem(id, nome)
 
     @Test
     fun fichaVaziaDaPerfilVazio() {
@@ -80,7 +83,13 @@ class PerfilPersonagemTest {
 
     @Test
     fun idsJuntaTudoSemRepetir() {
-        val p = PerfilPersonagem.montar(origens = listOf(item("a")), oficios = listOf(item("b")), vantagens = listOf(item("a")), marcas = listOf(item("c")))
+        val p =
+            PerfilPersonagem.montar(
+                origens = listOf(item("a")),
+                oficios = listOf(item("b")),
+                vantagens = listOf(item("a")),
+                marcas = listOf(item("c")),
+            )
         assertEquals(listOf("a", "b", "c"), p.ids())
     }
 

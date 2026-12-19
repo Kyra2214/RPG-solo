@@ -421,7 +421,19 @@ object CharacterCreationCatalog {
         ) {
             errors += "Profissão selecionada não existe no catálogo"
         }
-        if (choices.elementalAffinity.isNotBlank() && choices.elementalAffinity !in setOf("WATER", "FIRE", "WIND", "EARTH", "METAL", "YIN", "YANG")) errors += "Afinidade elemental inválida"
+        if (choices.elementalAffinity.isNotBlank() && choices.elementalAffinity !in
+            setOf(
+                "WATER",
+                "FIRE",
+                "WIND",
+                "EARTH",
+                "METAL",
+                "YIN",
+                "YANG",
+            )
+        ) {
+            errors += "Afinidade elemental inválida"
+        }
         if (choices.cursedClassBranchId.isNotBlank() &&
             cursedClassBranches.none {
                 it.id == choices.cursedClassBranchId
@@ -482,7 +494,15 @@ object CharacterCreationCatalog {
         pkg: RulePackage,
         choices: CharacterChoices,
     ): List<String> {
-        val selectedIds = listOf(choices.raceId, choices.subraceId, choices.hybridId, choices.cursedClassBranchId, choices.classId, choices.professionId) + choices.additionalClassIds + choices.mixedRaceIds
+        val selectedIds =
+            listOf(
+                choices.raceId,
+                choices.subraceId,
+                choices.hybridId,
+                choices.cursedClassBranchId,
+                choices.classId,
+                choices.professionId,
+            ) + choices.additionalClassIds + choices.mixedRaceIds
         // O resolvedor de testes só consome escopos de atributo, teste, perícia e combate.
         // Um ID de vantagem/poder não é, por si só, um escopo executável.
         val validScopes =

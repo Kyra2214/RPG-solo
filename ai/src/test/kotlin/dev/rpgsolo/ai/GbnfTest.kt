@@ -89,7 +89,15 @@ class GbnfTest {
 
     @Test
     fun `erros de sintaxe lancam com posicao`() {
-        listOf("root ::= \"aberto", "root ::= [abc", "root ::= (\"a\"", "root ::= \"a\" @", "root \"a\"", "root ::= [z-a]", "root ::= \"\\q\"")
+        listOf(
+            "root ::= \"aberto",
+            "root ::= [abc",
+            "root ::= (\"a\"",
+            "root ::= \"a\" @",
+            "root \"a\"",
+            "root ::= [z-a]",
+            "root ::= \"\\q\"",
+        )
             .forEach { src ->
                 try {
                     Gbnf.parse(src)

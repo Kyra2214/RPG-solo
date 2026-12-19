@@ -133,7 +133,12 @@ fun ConfigScreen(model: AppModel) {
                 }
             }
             val busy = discovering || testing || autoBusy || model.freeModelsBusy
-            val readyChain = stored?.takeIf { it.preset == p.name && it.apiKey == key.trim() }?.let { listOf(it.model) + it.fallbackModels }.orEmpty()
+            val readyChain =
+                stored?.takeIf { it.preset == p.name && it.apiKey == key.trim() }?.let {
+                    listOf(
+                        it.model,
+                    ) + it.fallbackModels
+                }.orEmpty()
             Button(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !busy && key.isNotBlank(),
@@ -325,9 +330,19 @@ fun ConfigScreen(model: AppModel) {
                     val baseInput = input ?: 0.0
                     saved =
                         model.applySettings(
-                            effKind, effEndpoint, modelName, key, effCheap, effPremium, effCache,
-                            baseInput, output ?: 0.0, cacheRead ?: baseInput, cacheCreation ?: baseInput,
-                            preset?.name.orEmpty(), freeModels.take(12).filter { it != modelName },
+                            effKind,
+                            effEndpoint,
+                            modelName,
+                            key,
+                            effCheap,
+                            effPremium,
+                            effCache,
+                            baseInput,
+                            output ?: 0.0,
+                            cacheRead ?: baseInput,
+                            cacheCreation ?: baseInput,
+                            preset?.name.orEmpty(),
+                            freeModels.take(12).filter { it != modelName },
                             System.currentTimeMillis(),
                             acknowledgedNetworkNotice = acknowledged,
                         )

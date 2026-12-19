@@ -14,8 +14,16 @@ class ChefeMultiplicadorN34Test {
         percent: Int?,
         pv: Int = 100,
     ) = NpcProposal(
-        "b1", "Ogro", "chefe", mapOf("resistencia" to 4), emptyList(), mapOf("pv" to pv), RuleSource.PACOTE,
-        threat = threat, level = 1, bossPercent = percent,
+        "b1",
+        "Ogro",
+        "chefe",
+        mapOf("resistencia" to 4),
+        emptyList(),
+        mapOf("pv" to pv),
+        RuleSource.PACOTE,
+        threat = threat,
+        level = 1,
+        bossPercent = percent,
     )
 
     @Test fun escalaComPercentualEscolhido() {

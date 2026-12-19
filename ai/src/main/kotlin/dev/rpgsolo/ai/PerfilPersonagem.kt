@@ -109,8 +109,16 @@ data class PerfilPersonagem(
                 vantagens = limpar(vantagens),
                 desvantagens = limpar(desvantagens),
                 marcas = limpar(marcas),
-                procedencia = procedencia.copy(tipo = procedencia.tipo.trim(), reinoId = procedencia.reinoId.trim(), cidade = procedencia.cidade.trim()),
-                efeitos = efeitos.filter { it.scope.isNotBlank() }.distinctBy { if (it.effectId.isNotBlank()) it.effectId else "${it.scope}|${it.bonus}|${it.origem}" },
+                procedencia =
+                    procedencia.copy(
+                        tipo = procedencia.tipo.trim(),
+                        reinoId = procedencia.reinoId.trim(),
+                        cidade = procedencia.cidade.trim(),
+                    ),
+                efeitos =
+                    efeitos.filter {
+                        it.scope.isNotBlank()
+                    }.distinctBy { if (it.effectId.isNotBlank()) it.effectId else "${it.scope}|${it.bonus}|${it.origem}" },
                 tags = tags.map { it.trim() }.filter { it.isNotEmpty() }.toSet(),
                 pontos = pontos.filter { it.cenario.isNotBlank() && it.gancho.isNotBlank() }.distinctBy { it.cenario to it.texto() },
             )

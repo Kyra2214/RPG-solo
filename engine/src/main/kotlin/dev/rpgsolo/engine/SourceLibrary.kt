@@ -45,14 +45,31 @@ data class SourceLibrary(val entries: List<SourceEntry> = emptyList(), val links
         entries.firstOrNull { it.sha256 == hash && it.status == SourceStatus.READY }?.let { return this to it }
         val entry =
             when (val r = SourceImporter.import(fileName, bytes)) {
-                is SourceImportResult.Ok -> SourceEntry(id, fileName, r.source.format.name, r.source.title, hash, bytes.size, SourceStatus.READY, null, now)
+                is SourceImportResult.Ok ->
+                    SourceEntry(
+                        id,
+                        fileName,
+                        r.source.format.name,
+                        r.source.title,
+                        hash,
+                        bytes.size,
+                        SourceStatus.READY,
+                        null,
+                        now,
+                    )
                 is SourceImportResult.Failed ->
                     SourceEntry(
-                        id, fileName,
+                        id,
+                        fileName,
                         SourceImporter.formatOf(
                             fileName,
                         )?.name,
-                        fileName, hash, bytes.size, SourceStatus.FAILED, r.reason, now,
+                        fileName,
+                        hash,
+                        bytes.size,
+                        SourceStatus.FAILED,
+                        r.reason,
+                        now,
                     )
             }
         return copy(entries = entries + entry) to entry

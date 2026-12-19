@@ -34,7 +34,9 @@ class TradeTest {
         assertTrue(accepts(RegisterNpcVendor(NpcVendor("vendor-2", "npc", "market"))))
         assertTrue(accepts(RegisterTradeOffer(TradeOffer("offer", "vendor", "pocao", initialStock = 3))))
         assertTrue(accepts(RegisterTradeService(TradeService("service-recipe", "vendor", recipeId = "reparo-armadura", price = 50))))
-        assertTrue(accepts(RegisterTradeService(TradeService("service-action", "vendor", actionItemId = "pocao", actionId = "cura", price = 0))))
+        assertTrue(
+            accepts(RegisterTradeService(TradeService("service-action", "vendor", actionItemId = "pocao", actionId = "cura", price = 0))),
+        )
         assertFalse(accepts(RegisterTradeService(TradeService("non-repair", "vendor", recipeId = "craft-item", price = 5))))
     }
 
@@ -62,25 +64,27 @@ class TradeTest {
 
     @Test
     fun compraEmLoteNaoAlteraPagamentoItemNemEstoqueSeUmComandoFalhar() {
-        val events = listOf<Event>(
-            EntityCreated(Entity("npc", "Mercador", EntityKind.NPC)),
-            EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
-            PlaceAdded(Place("town", "Vila")),
-            TradeMarketRegistered(TradeMarket("market", "town")),
-            NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
-            TradeOfferRegistered(TradeOffer("offer", "vendor", "pocao", initialStock = 3)),
-            ItemChanged("hero", "prata", 100),
-        )
+        val events =
+            listOf<Event>(
+                EntityCreated(Entity("npc", "Mercador", EntityKind.NPC)),
+                EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
+                PlaceAdded(Place("town", "Vila")),
+                TradeMarketRegistered(TradeMarket("market", "town")),
+                NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
+                TradeOfferRegistered(TradeOffer("offer", "vendor", "pocao", initialStock = 3)),
+                ItemChanged("hero", "prata", 100),
+            )
         val engine = GameEngine.restore(7L, config, events)
         val beforeCount = engine.eventCount
-        val result = engine.executeAll(
-            listOf(
-                ConsumeItem("hero", "prata", 10),
-                AddItem("hero", "pocao", 1),
-                DecreaseTradeOfferStock("offer", expectedStock = 3, quantity = 1),
-                ConsumeItem("hero", "prata", 1000),
-            ),
-        )
+        val result =
+            engine.executeAll(
+                listOf(
+                    ConsumeItem("hero", "prata", 10),
+                    AddItem("hero", "pocao", 1),
+                    DecreaseTradeOfferStock("offer", expectedStock = 3, quantity = 1),
+                    ConsumeItem("hero", "prata", 1000),
+                ),
+            )
         assertTrue(result is ExecResult.Rejected)
         assertEquals(beforeCount, engine.eventCount)
         assertEquals(100, engine.state.inventory["hero"]?.get("prata"))
@@ -90,41 +94,62 @@ class TradeTest {
 
     @Test
     fun ofertaLegadaMantemEstoqueInicialComoEstoqueAtual() {
-        val oldEvent = Codec.decodeEvent(
-            """{"t":"TradeOfferRegistered","offer":{"id":"old","vendorId":"vendor","itemId":"pocao","initialStock":5}}""",
-        ) as TradeOfferRegistered
+        val oldEvent =
+            Codec.decodeEvent(
+                """{"t":"TradeOfferRegistered","offer":{"id":"old","vendorId":"vendor","itemId":"pocao","initialStock":5}}""",
+            ) as TradeOfferRegistered
         assertEquals(5, oldEvent.offer.remainingStock)
-        val unknownEvent = Codec.decodeEvent(
-            """{"t":"TradeOfferRegistered","offer":{"id":"unknown","vendorId":"vendor","itemId":"pocao"}}""",
-        ) as TradeOfferRegistered
+        val unknownEvent =
+            Codec.decodeEvent(
+                """{"t":"TradeOfferRegistered","offer":{"id":"unknown","vendorId":"vendor","itemId":"pocao"}}""",
+            ) as TradeOfferRegistered
         assertEquals(null, unknownEvent.offer.remainingStock)
     }
 
     @Test
     fun recusaServicoSemReferenciaOuComReceitaOuAcaoInexistente() {
         assertFalse(accepts(RegisterTradeService(TradeService("no-ref", "vendor", price = 5))))
-        assertFalse(accepts(RegisterTradeService(TradeService("both", "vendor", recipeId = "reparo-armadura", actionItemId = "pocao", actionId = "cura", price = 5))))
+        assertFalse(
+            accepts(
+                RegisterTradeService(
+                    TradeService("both", "vendor", recipeId = "reparo-armadura", actionItemId = "pocao", actionId = "cura", price = 5),
+                ),
+            ),
+        )
         assertFalse(accepts(RegisterTradeService(TradeService("unknown-recipe", "vendor", recipeId = "receita-inventada", price = 5))))
-        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action", "vendor", actionItemId = "pocao", actionId = "acao-inventada", price = 5))))
-        assertFalse(accepts(RegisterTradeService(TradeService("unknown-action-item", "vendor", actionItemId = "bandagem", actionId = "cura", price = 5))))
+        assertFalse(
+            accepts(
+                RegisterTradeService(
+                    TradeService("unknown-action", "vendor", actionItemId = "pocao", actionId = "acao-inventada", price = 5),
+                ),
+            ),
+        )
+        assertFalse(
+            accepts(
+                RegisterTradeService(
+                    TradeService("unknown-action-item", "vendor", actionItemId = "bandagem", actionId = "cura", price = 5),
+                ),
+            ),
+        )
     }
 
     @Test
     fun taxaEReparoPodemSerConfirmadosJuntosOuEstornadosSeFaltarMaterial() {
-        fun engine(materialQty: Int) = GameEngine.restore(
-            11L,
-            config,
-            listOf(
-                EntityCreated(Entity("npc", "Ferreiro", EntityKind.NPC, skillTreeLevels = mapOf("profissao-ferreiro-1" to 1))),
-                EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
-                PlaceAdded(Place("town", "Vila")),
-                TradeMarketRegistered(TradeMarket("market", "town")),
-                NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
-                TradeServiceRegistered(TradeService("repair", "vendor", recipeId = "reparo-armadura", price = 10)),
-                ItemChanged("hero", "prata", 50),
-                ItemChanged("hero", "material", materialQty),
-            ),
-        )
+        fun engine(materialQty: Int) =
+            GameEngine.restore(
+                11L,
+                config,
+                listOf(
+                    EntityCreated(Entity("npc", "Ferreiro", EntityKind.NPC, skillTreeLevels = mapOf("profissao-ferreiro-1" to 1))),
+                    EntityCreated(Entity("hero", "Herói", EntityKind.PLAYER)),
+                    PlaceAdded(Place("town", "Vila")),
+                    TradeMarketRegistered(TradeMarket("market", "town")),
+                    NpcVendorRegistered(NpcVendor("vendor", "npc", "market")),
+                    TradeServiceRegistered(TradeService("repair", "vendor", recipeId = "reparo-armadura", price = 10)),
+                    ItemChanged("hero", "prata", 50),
+                    ItemChanged("hero", "material", materialQty),
+                ),
+            )
 
         val success = engine(1)
         val successMark = success.mark()
@@ -139,7 +164,9 @@ class TradeTest {
         val insufficient = engine(0)
         val mark = insufficient.mark()
         assertTrue(insufficient.execute(ConsumeItem("hero", "prata", 10)) is ExecResult.Accepted)
-        assertTrue(insufficient.attemptCraft("hero", CraftKind.REPAIR, mapOf("material" to 1), mapOf("armadura" to 1), 100) is CraftResult.Refused)
+        assertTrue(
+            insufficient.attemptCraft("hero", CraftKind.REPAIR, mapOf("material" to 1), mapOf("armadura" to 1), 100) is CraftResult.Refused,
+        )
         insufficient.rollbackTo(mark)
         assertEquals(50, insufficient.state.inventory["hero"]?.get("prata"))
         assertEquals(null, insufficient.state.inventory["hero"]?.get("armadura"))
@@ -154,7 +181,10 @@ class TradeTest {
 
     @Test
     fun mapasComerciaisAusentesEmEstadoAntigoUsamDefaultsVazios() {
-        val decoded = Codec.decodeState("""{"entities":{},"inventory":{},"equipped":{},"facts":{},"knowledge":{},"promises":{},"relations":{},"clocks":{},"conditions":{},"eventCount":0}""")
+        val decoded =
+            Codec.decodeState(
+                """{"entities":{},"inventory":{},"equipped":{},"facts":{},"knowledge":{},"promises":{},"relations":{},"clocks":{},"conditions":{},"eventCount":0}""",
+            )
         assertTrue(decoded.tradeMarkets.isEmpty())
         assertTrue(decoded.npcVendors.isEmpty())
         assertTrue(decoded.tradeOffers.isEmpty())

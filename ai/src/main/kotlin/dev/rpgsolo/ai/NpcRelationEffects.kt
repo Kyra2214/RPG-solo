@@ -37,35 +37,57 @@ data class NpcRelationEffectPlan(
  * Usa ChangeRelation do motor e grava chave idempotente no mesmo lote.
  */
 object NpcRelationEffects {
-    private val greeting = mapOf(
-        NpcReactionTone.PROFESSIONAL_RECOGNITION to 2,
-        NpcReactionTone.PROFESSIONAL_WARMTH to 1,
-        NpcReactionTone.PROFESSIONAL_RESERVE to 0,
-    )
-    private val help = mapOf(
-        NpcReactionTone.PROFESSIONAL_RECOGNITION to 4,
-        NpcReactionTone.PROFESSIONAL_WARMTH to 3,
-        NpcReactionTone.PROFESSIONAL_RESERVE to 1,
-    )
-    private val insult = mapOf(
-        NpcReactionTone.PROFESSIONAL_RECOGNITION to -4,
-        NpcReactionTone.PROFESSIONAL_WARMTH to -5,
-        NpcReactionTone.PROFESSIONAL_RESERVE to -3,
-    )
+    private val greeting =
+        mapOf(
+            NpcReactionTone.PROFESSIONAL_RECOGNITION to 2,
+            NpcReactionTone.PROFESSIONAL_WARMTH to 1,
+            NpcReactionTone.PROFESSIONAL_RESERVE to 0,
+        )
+    private val help =
+        mapOf(
+            NpcReactionTone.PROFESSIONAL_RECOGNITION to 4,
+            NpcReactionTone.PROFESSIONAL_WARMTH to 3,
+            NpcReactionTone.PROFESSIONAL_RESERVE to 1,
+        )
+    private val insult =
+        mapOf(
+            NpcReactionTone.PROFESSIONAL_RECOGNITION to -4,
+            NpcReactionTone.PROFESSIONAL_WARMTH to -5,
+            NpcReactionTone.PROFESSIONAL_RESERVE to -3,
+        )
 
     /** Valores iniciais propostos: pequenos deltas, limitados pelo motor a -100..100. */
     val DEFAULT_RULES: List<NpcRelationEffectRule> =
         listOf("ferreiro", "cacador", "curandeiro", "mercador", "soldado", "ladino").flatMap { profession ->
-            val identity = NpcInitialReactionRule(
-                id = "mesmo-oficio-$profession",
-                heroProfessionId = profession,
-                npcProfessionId = profession,
-                guidance = "Reconhecimento de prática profissional compartilhada.",
-            )
+            val identity =
+                NpcInitialReactionRule(
+                    id = "mesmo-oficio-$profession",
+                    heroProfessionId = profession,
+                    npcProfessionId = profession,
+                    guidance = "Reconhecimento de prática profissional compartilhada.",
+                )
             listOf(
-                NpcRelationEffectRule("saudacao-profissional-$profession", NpcSocialInteraction.PROFESSIONAL_GREETING, identity, greeting, "saudação profissional"),
-                NpcRelationEffectRule("ajuda-profissional-$profession", NpcSocialInteraction.PROFESSIONAL_HELP, identity, help, "ajuda profissional"),
-                NpcRelationEffectRule("insulto-profissional-$profession", NpcSocialInteraction.PROFESSIONAL_INSULT, identity, insult, "ofensa profissional"),
+                NpcRelationEffectRule(
+                    "saudacao-profissional-$profession",
+                    NpcSocialInteraction.PROFESSIONAL_GREETING,
+                    identity,
+                    greeting,
+                    "saudação profissional",
+                ),
+                NpcRelationEffectRule(
+                    "ajuda-profissional-$profession",
+                    NpcSocialInteraction.PROFESSIONAL_HELP,
+                    identity,
+                    help,
+                    "ajuda profissional",
+                ),
+                NpcRelationEffectRule(
+                    "insulto-profissional-$profession",
+                    NpcSocialInteraction.PROFESSIONAL_INSULT,
+                    identity,
+                    insult,
+                    "ofensa profissional",
+                ),
             )
         }
 
@@ -84,22 +106,24 @@ object NpcRelationEffects {
         val matched =
             rules.firstNotNullOfOrNull { rule ->
                 if (rule.interaction != interaction) return@firstNotNullOfOrNull null
-                val reaction = NpcInitialReaction.resolve(state, heroId, npcId, profile, listOf(rule.identityRule))
-                    ?: return@firstNotNullOfOrNull null
+                val reaction =
+                    NpcInitialReaction.resolve(state, heroId, npcId, profile, listOf(rule.identityRule))
+                        ?: return@firstNotNullOfOrNull null
                 val configuredDelta = rule.deltaByTone[reaction.tone] ?: return@firstNotNullOfOrNull null
                 val old = state.relations["$npcId\u0000$heroId"] ?: 0
                 val next = (old + configuredDelta).coerceIn(-100, 100)
                 val delta = next - old
                 if (delta == 0) return@firstNotNullOfOrNull null
                 val reason = "${rule.reason} [${rule.id}]"
-                val record = NpcSocialInteractionRecord(
-                    key = recordKey,
-                    npcId = npcId,
-                    heroId = heroId,
-                    interactionId = interactionId,
-                    kind = interaction.name,
-                    placeId = reaction.placeId,
-                )
+                val record =
+                    NpcSocialInteractionRecord(
+                        key = recordKey,
+                        npcId = npcId,
+                        heroId = heroId,
+                        interactionId = interactionId,
+                        kind = interaction.name,
+                        placeId = reaction.placeId,
+                    )
                 NpcRelationEffectPlan(
                     rule.id,
                     npcId,

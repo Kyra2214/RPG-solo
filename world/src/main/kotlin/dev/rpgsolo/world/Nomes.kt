@@ -9,7 +9,27 @@ import java.util.Locale
 object Nomes {
     private val SILABAS =
         listOf(
-            "ba", "ce", "da", "ei", "fi", "ga", "ha", "il", "ju", "ka", "le", "ma", "ne", "or", "pa", "re", "sa", "ta", "ul", "ve", "zo",
+            "ba",
+            "ce",
+            "da",
+            "ei",
+            "fi",
+            "ga",
+            "ha",
+            "il",
+            "ju",
+            "ka",
+            "le",
+            "ma",
+            "ne",
+            "or",
+            "pa",
+            "re",
+            "sa",
+            "ta",
+            "ul",
+            "ve",
+            "zo",
         )
     private val ESPACOS = Regex("\\s+")
 

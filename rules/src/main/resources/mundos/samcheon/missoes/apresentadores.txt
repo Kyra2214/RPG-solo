@@ -1,0 +1,314 @@
+# Apresentadores/mandantes das missoes Samcheon — base manhwa por seita/escalao (2026-12-18)
+# slug|nome|posto|casa|escalao|forca|fonte|missoes
+# fonte: B=especifico de obra, C=compilacao, PROPOSTO=criacao marcada onde a base nao sustenta nome, CANON=decisao do autor Samcheon
+bul-ran-clas-de-brasa-e-cinza|Bul Ran|discípulo/servo da casa|Clãs de Brasa e Cinza|1|abismo|PROPOSTO|12
+hwa-ho-clas-de-brasa-e-cinza|Hwa Ho|discípulo/servo da casa|Clãs de Brasa e Cinza|1|abismo|PROPOSTO|12
+jae-mi-clas-de-brasa-e-cinza|Jae Mi|discípulo/servo da casa|Clãs de Brasa e Cinza|2|abismo|PROPOSTO|13
+tan-seo-clas-de-brasa-e-cinza|Tan Seo|discípulo/servo da casa|Clãs de Brasa e Cinza|2|abismo|PROPOSTO|13
+mok-gyeong-un-clas-de-brasa-e-cinza|Mok Gyeong-un|possuído de brasa e cinza|Clãs de Brasa e Cinza|4|abismo|B|15
+yi-zaha-clas-de-brasa-e-cinza|Yi Zaha|espadachim de brasa e cinza|Clãs de Brasa e Cinza|4|abismo|B|15
+jin-woon-hwi-clas-de-brasa-e-cinza|Jin Woon-hwi|reformador que ouve espadas|Clãs de Brasa e Cinza|5|abismo|B|13
+hwa-jin-corte-carmesim|Hwa Jin|discípulo/servo da casa|Corte Carmesim|1|abismo|PROPOSTO|12
+seo-ran-corte-carmesim|Seo Ran|discípulo/servo da casa|Corte Carmesim|1|abismo|PROPOSTO|12
+ran-seo-corte-carmesim|Ran Seo|discípulo/servo da casa|Corte Carmesim|2|abismo|PROPOSTO|14
+yeo-mi-corte-carmesim|Yeo Mi|discípulo/servo da casa|Corte Carmesim|2|abismo|PROPOSTO|14
+cheon-yeo-woon-corte-carmesim|Cheon Yeo-woon|herdeiro contestado da corte de pacto|Corte Carmesim|5|abismo|B|13
+lee-cheon-sang-corte-carmesim|Lee Cheon-sang|regente silencioso|Corte Carmesim|5|abismo|B|13
+ma-yeon-hwa-corte-carmesim|Ma Yeon-hwa|fundadora morta lembrada em pacto|Corte Carmesim|5|abismo|B|13
+yeo-hwa-ran-corte-carmesim|Yeo Hwa-ran|Rei dos Demônios|Corte Carmesim|5|abismo|CANON|14
+bam-seo-cortes-da-noite|Bam Seo|discípulo/servo da casa|Cortes da Noite|1|abismo|PROPOSTO|12
+eum-ho-cortes-da-noite|Eum Ho|discípulo/servo da casa|Cortes da Noite|1|abismo|PROPOSTO|12
+nox-ran-cortes-da-noite|Nox Ran|discípulo/servo da casa|Cortes da Noite|2|abismo|PROPOSTO|13
+pyo-wol-cortes-da-noite|Pyo Wol|assassino da noite|Cortes da Noite|4|abismo|B|15
+so-gyeoksan-cortes-da-noite|So Gyeoksan|homem de muitos rostos|Cortes da Noite|4|abismo|B|15
+hong-ye-seol-cortes-da-noite|Hong Ye-seol|guardiã da lista negra|Cortes da Noite|5|abismo|B|13
+gil-ho-floresta-antiga|Gil Ho|discípulo/servo da casa|Floresta Antiga|1|abismo|PROPOSTO|12
+sup-ran-floresta-antiga|Sup Ran|discípulo/servo da casa|Floresta Antiga|1|abismo|PROPOSTO|12
+na-mi-floresta-antiga|Na Mi|discípulo/servo da casa|Floresta Antiga|2|abismo|PROPOSTO|15
+yeop-seo-floresta-antiga|Yeop Seo|discípulo/servo da casa|Floresta Antiga|2|abismo|PROPOSTO|15
+jin-ja-gang-floresta-antiga|Jin Ja Gang|campeão amaldiçoado|Floresta Antiga|4|abismo|B|17
+tang-so-hwa-floresta-antiga|Tang So-hwa|herdeira da floresta antiga|Floresta Antiga|4|abismo|B|17
+wi-soryong-floresta-antiga|Wi Soryong|coração da besta|Floresta Antiga|4|abismo|B|17
+tang-taesang-floresta-antiga|Tang Taesang|ancião da floresta antiga|Floresta Antiga|5|abismo|B|15
+cheol-mi-forjas-profundas|Cheol Mi|discípulo/servo da casa|Forjas Profundas|1|abismo|PROPOSTO|12
+seok-ran-forjas-profundas|Seok Ran|discípulo/servo da casa|Forjas Profundas|1|abismo|PROPOSTO|12
+bram-ferro-forjas-profundas|Bram Ferro|discípulo/servo da casa|Forjas Profundas|2|abismo|PROPOSTO|14
+gwang-ho-forjas-profundas|Gwang Ho|discípulo/servo da casa|Forjas Profundas|2|abismo|PROPOSTO|14
+namgung-seun-forjas-profundas|Namgung Seun|cativo da forja|Forjas Profundas|3|abismo|B|24
+gu-yaja-forjas-profundas|Gu Yaja|mestre de forja|Forjas Profundas|4|abismo|B|15
+bulgasari-forjas-profundas|Bulgasari|come-ferro|Forjas Profundas|5|abismo|B|13
+mul-ran-liga-da-mare-e-do-vento|Mul Ran|discípulo/servo da casa|Liga da Maré e do Vento|1|abismo|PROPOSTO|12
+pa-ho-liga-da-mare-e-do-vento|Pa Ho|discípulo/servo da casa|Liga da Maré e do Vento|1|abismo|PROPOSTO|12
+baram-mi-liga-da-mare-e-do-vento|Baram Mi|discípulo/servo da casa|Liga da Maré e do Vento|2|abismo|PROPOSTO|13
+seom-seo-liga-da-mare-e-do-vento|Seom Seo|discípulo/servo da casa|Liga da Maré e do Vento|2|abismo|PROPOSTO|13
+hyuk-cheon-man-liga-da-mare-e-do-vento|Hyuk Cheon-man|portador da placa da maré|Liga da Maré e do Vento|4|abismo|B|15
+gal-yong-liga-da-mare-e-do-vento|Gal Yong|senhor das dezoito casas|Liga da Maré e do Vento|5|abismo|B|13
+green-forest-king-liga-da-mare-e-do-vento|Green Forest King|rei da Floresta Verde do mar|Liga da Maré e do Vento|5|abismo|B|13
+byeol-ran-observatorios-estelares|Byeol Ran|discípulo/servo da casa|Observatórios Estelares|1|abismo|PROPOSTO|13
+seong-mi-observatorios-estelares|Seong Mi|discípulo/servo da casa|Observatórios Estelares|1|abismo|PROPOSTO|14
+cheon-ru-observatorios-estelares|Cheon Ru|discípulo/servo da casa|Observatórios Estelares|2|abismo|PROPOSTO|16
+wol-ha-observatorios-estelares|Wol Ha|discípulo/servo da casa|Observatórios Estelares|2|abismo|PROPOSTO|15
+temporal-spirit-god-observatorios-estelares|Temporal Spirit God|deus-espírito do tempo|Observatórios Estelares|5|abismo|B|15
+zhuge-observatorios-estelares|Zhuge|astrólogo-estrategista|Observatórios Estelares|5|abismo|B|14
+kkum-ran-sonhadores-e-despertos|Kkum Ran|discípulo/servo da casa|Sonhadores e Despertos|1|abismo|PROPOSTO|12
+jam-mi-sonhadores-e-despertos|Jam Mi|discípulo/servo da casa|Sonhadores e Despertos|2|abismo|PROPOSTO|13
+mong-seo-sonhadores-e-despertos|Mong Seo|discípulo/servo da casa|Sonhadores e Despertos|2|abismo|PROPOSTO|13
+anji-sonhadores-e-despertos|Anji|sonhadora lúcida|Sonhadores e Despertos|4|abismo|B|15
+zhuangzi-sonhadores-e-despertos|Zhuangzi|sonhador da borboleta|Sonhadores e Despertos|5|abismo|B|13
+am-seo-culto-demoniaco|Am Seo|discípulo/servo da casa|Culto Demoníaco|1|culto|PROPOSTO|7
+heuk-ran-culto-demoniaco|Heuk Ran|discípulo/servo da casa|Culto Demoníaco|1|culto|PROPOSTO|8
+hyeol-mi-culto-demoniaco|Hyeol Mi|discípulo/servo da casa|Culto Demoníaco|1|culto|PROPOSTO|7
+so-baek-culto-demoniaco|So Baek|discípulo/servo da casa|Culto Demoníaco|1|culto|PROPOSTO|7
+cheon-ran-culto-demoniaco|Cheon Ran|discípulo/servo da casa|Culto Demoníaco|2|culto|PROPOSTO|10
+dok-ho-culto-demoniaco|Dok Ho|discípulo/servo da casa|Culto Demoníaco|2|culto|PROPOSTO|10
+gwi-ran-culto-demoniaco|Gwi Ran|discípulo/servo da casa|Culto Demoníaco|2|culto|PROPOSTO|10
+ma-jin-culto-demoniaco|Ma Jin|discípulo/servo da casa|Culto Demoníaco|2|culto|PROPOSTO|11
+seol-hwi-culto-demoniaco|Seol-Hwi|discípulo candidato em simulação de sucessão|Culto Demoníaco|3|culto|B|12
+yu-pae-culto-demoniaco|Yu Pae|discípulo do Culto|Culto Demoníaco|3|culto|B|12
+chae-yeo-min-culto-demoniaco|Chae Yeo-Min|jovem mestre numerado|Culto Demoníaco|4|culto|B|6
+gwan-pyung-culto-demoniaco|Gwan Pyung|jovem mestre numerado|Culto Demoníaco|4|culto|B|7
+hong-eui-moon-culto-demoniaco|Hong Eui-Moon|jovem mestre numerado|Culto Demoníaco|4|culto|B|7
+jan-riyoung-culto-demoniaco|Jan Riyoung|jovem mestre numerado|Culto Demoníaco|4|culto|B|7
+jin-gwan-yong-culto-demoniaco|Jin Gwan-Yong|jovem mestre numerado|Culto Demoníaco|4|culto|B|6
+joo-seo-yoon-culto-demoniaco|Joo Seo-Yoon|jovem mestre numerado|Culto Demoníaco|4|culto|B|7
+ma-dong-pil-culto-demoniaco|Ma Dong-Pil|guarda do jovem mestre|Culto Demoníaco|4|culto|B|7
+cheon-jongsum-culto-demoniaco|Cheon Jongsum|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|2
+cheon-kyung-woon-culto-demoniaco|Cheon Kyung Woon|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|2
+cheon-mukeum-culto-demoniaco|Cheon Mukeum|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|1
+cheon-muyeon-culto-demoniaco|Cheon Muyeon|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|1
+cheon-wonryou-culto-demoniaco|Cheon Wonryou|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|1
+cheon-yeo-woon-culto-demoniaco|Cheon Yeo Woon|príncipe sem clã vencedor da sucessão|Culto Demoníaco|5|culto|B|1
+cheon-yuchan-culto-demoniaco|Cheon Yuchan|candidato a Demônio Celestial|Culto Demoníaco|5|culto|B|1
+cheong-ryeong-culto-demoniaco|Cheong-ryeong|Donzela Sagrada|Culto Demoníaco|5|culto|B|1
+chun-ah-young-culto-demoniaco|Chun Ah-Young|Donzela Divina|Culto Demoníaco|5|culto|B|1
+demon-lord-culto-demoniaco|Demon Lord|discípulo candidato|Culto Demoníaco|5|culto|B|1
+earth-demon-culto-demoniaco|Earth Demon|discípulo candidato|Culto Demoníaco|5|culto|B|1
+end-demon-culto-demoniaco|End Demon|discípulo candidato|Culto Demoníaco|5|culto|B|1
+fang-spirit-culto-demoniaco|Fang Spirit|discípulo candidato|Culto Demoníaco|5|culto|B|1
+geom-mugeuk-culto-demoniaco|Geom Mugeuk|filho candidato regressor|Culto Demoníaco|5|culto|B|2
+geom-muyang-culto-demoniaco|Geom Muyang|filho candidato do Culto|Culto Demoníaco|5|culto|B|1
+hyuk-woon-sung-culto-demoniaco|Hyuk Woon Sung|Demônio Celestial de outra linha|Culto Demoníaco|5|culto|B|1
+lee-hwamyung-culto-demoniaco|Lee Hwamyung|guardião de clã|Culto Demoníaco|5|culto|B|1
+marakyum-culto-demoniaco|Marakyum|guardião de clã|Culto Demoníaco|5|culto|B|1
+mun-ran-yeong-culto-demoniaco|Mun Ran-Yeong|grande anciã|Culto Demoníaco|5|culto|B|2
+seo-ryang-culto-demoniaco|Seo Ryang|jovem mestre numerado|Culto Demoníaco|5|culto|B|1
+seob-meng-culto-demoniaco|Seob Meng|guardião de clã|Culto Demoníaco|5|culto|B|1
+sima-myung-culto-demoniaco|Sima Myung|estrategista do Culto|Culto Demoníaco|5|culto|B|1
+yu-cheon-hyeok-culto-demoniaco|Yu Cheon-hyeok|Demônio Celestial|Culto Demoníaco|5|culto|CANON|1
+baek-oh-casa-medica|Baek Oh|especialista de veneno e antídoto|casa médica|4|culto|B|9
+pung-ho-aves|Pung Ho|discípulo/servo da casa|Aves|1|feras|PROPOSTO|12
+sae-ran-aves|Sae Ran|discípulo/servo da casa|Aves|1|feras|PROPOSTO|12
+nal-mi-aves|Nal Mi|discípulo/servo da casa|Aves|2|feras|PROPOSTO|13
+samjoko-aves|Samjoko|corvo de três pernas|Aves|4|feras|B|14
+wind-spirit-aves|Wind Spirit|espírito do vento|Aves|4|feras|B|15
+baek-ho-jun-circulo-de-ossos|Baek Ho-jun|Rei das Bestas|Círculo de Ossos|5|feras|CANON|15
+bi-ho-dragao-azure|Bi Ho|discípulo/servo da casa|Dragão Azure|1|feras|PROPOSTO|12
+yong-ran-dragao-azure|Yong Ran|discípulo/servo da casa|Dragão Azure|1|feras|PROPOSTO|12
+cheong-mi-dragao-azure|Cheong Mi|discípulo/servo da casa|Dragão Azure|2|feras|PROPOSTO|12
+imoogi-dragao-azure|Imoogi|quase-dragão|Dragão Azure|4|feras|B|15
+xiao-ning-er-dragao-azure|Xiao Ning-er|principal do Dragão Azure|Dragão Azure|4|feras|B|15
+qinglong-dragao-azure|Qinglong|Dragão Azure ancestral|Dragão Azure|5|feras|B|14
+bong-ran-fenix|Bong Ran|discípulo/servo da casa|Fênix|1|feras|PROPOSTO|13
+nat-ho-fenix|Nat Ho|discípulo/servo da casa|Fênix|1|feras|PROPOSTO|12
+hwa-mi-fenix|Hwa Mi|discípulo/servo da casa|Fênix|2|feras|PROPOSTO|12
+ye-ziyun-fenix|Ye Ziyun|principal da Fênix|Fênix|4|feras|B|15
+yu-yan-fenix|Yu Yan|principal da Fênix|Fênix|4|feras|B|15
+zhuque-fenix|Zhuque|Fênix ancestral|Fênix|5|feras|B|15
+ban-ho-haetae|Ban Ho|discípulo/servo da casa|Haetae|1|feras|PROPOSTO|12
+hae-ran-haetae|Hae Ran|discípulo/servo da casa|Haetae|1|feras|PROPOSTO|12
+jeo-mi-haetae|Jeo Mi|discípulo/servo da casa|Haetae|2|feras|PROPOSTO|12
+haetae-haetae|Haetae|juiz das Terras Feras|Haetae|5|feras|B|14
+neuk-ran-lobo|Neuk Ran|discípulo/servo da casa|Lobo|1|feras|PROPOSTO|14
+ul-ho-lobo|Ul Ho|discípulo/servo da casa|Lobo|1|feras|PROPOSTO|15
+dal-mi-lobo|Dal Mi|discípulo/servo da casa|Lobo|2|feras|PROPOSTO|15
+bulgae-lobo|Bulgae|lobo de fogo|Lobo|4|feras|B|17
+gi-ran-qilin|Gi Ran|discípulo/servo da casa|Qilin|1|feras|PROPOSTO|12
+sun-ho-qilin|Sun Ho|discípulo/servo da casa|Qilin|1|feras|PROPOSTO|12
+deok-mi-qilin|Deok Mi|discípulo/servo da casa|Qilin|2|feras|PROPOSTO|14
+du-ze-qilin|Du Ze|principal do Qilin|Qilin|4|feras|B|15
+qilin-celestial-qilin|Qilin Celestial|Qilin das cinco virtudes|Qilin|5|feras|B|16
+mi-ho-raposa-de-nove-caudas|Mi Ho|discípulo/servo da casa|Raposa de Nove Caudas|1|feras|PROPOSTO|12
+yeou-ran-raposa-de-nove-caudas|Yeou Ran|discípulo/servo da casa|Raposa de Nove Caudas|1|feras|PROPOSTO|12
+kko-mi-raposa-de-nove-caudas|Kko Mi|discípulo/servo da casa|Raposa de Nove Caudas|2|feras|PROPOSTO|13
+banya-raposa-de-nove-caudas|Banya|principal da Raposa de Nove Caudas|Raposa de Nove Caudas|4|feras|B|15
+daji-raposa-de-nove-caudas|Daji|raposa de nove caudas|Raposa de Nove Caudas|5|feras|B|15
+tamamo-raposa-de-nove-caudas|Tamamo|raposa de nove caudas|Raposa de Nove Caudas|5|feras|B|16
+heo-ho-serpente-venenosa|Heo Ho|discípulo/servo da casa|Serpente Venenosa|1|feras|PROPOSTO|15
+sa-ran-serpente-venenosa|Sa Ran|discípulo/servo da casa|Serpente Venenosa|1|feras|PROPOSTO|14
+dok-mi-serpente-venenosa|Dok Mi|discípulo/servo da casa|Serpente Venenosa|2|feras|PROPOSTO|15
+geo-ran-tartaruga-negra|Geo Ran|discípulo/servo da casa|Tartaruga Negra|1|feras|PROPOSTO|13
+neul-ho-tartaruga-negra|Neul Ho|discípulo/servo da casa|Tartaruga Negra|1|feras|PROPOSTO|13
+buk-mi-tartaruga-negra|Buk Mi|discípulo/servo da casa|Tartaruga Negra|2|feras|PROPOSTO|13
+hyeon-u-tartaruga-negra|Hyeon-u|principal da Tartaruga Negra|Tartaruga Negra|4|feras|B|14
+xuanwu-tartaruga-negra|Xuanwu|Tartaruga Negra ancestral|Tartaruga Negra|5|feras|B|15
+bal-ho-tigre-branco|Bal Ho|discípulo/servo da casa|Tigre Branco|1|feras|PROPOSTO|13
+beom-ran-tigre-branco|Beom Ran|discípulo/servo da casa|Tigre Branco|1|feras|PROPOSTO|13
+ho-mi-tigre-branco|Ho Mi|discípulo/servo da casa|Tigre Branco|2|feras|PROPOSTO|12
+baek-geon-tigre-branco|Baek Geon|principal do Tigre Branco|Tigre Branco|4|feras|B|14
+yal-cheok-tigre-branco|Yal Cheok|principal do Tigre Branco|Tigre Branco|4|feras|B|15
+baihu-tigre-branco|Baihu|Tigre Branco ancestral|Tigre Branco|5|feras|B|15
+baek-yeon-imperio|Baek Yeon|guarda imperial|Império|3|imperio|B|12
+chang-gong-imperio|Chang Gong|eunuco da corte|Império|3|imperio|B|13
+hong-jin-imperio|Hong Jin|eunuco da corte|Império|3|imperio|B|13
+jeong-hogun-imperio|Jeong Hogun|guarda imperial|Império|3|imperio|B|13
+ma-sambo-imperio|Ma Sambo|eunuco da corte|Império|3|imperio|B|13
+yoon-baek-ho-imperio|Yoon Baek Ho|espião imperial|Império|3|imperio|B|12
+baek-jagi-imperio|Baek Jagi|guarda imperial|Império|4|imperio|B|10
+hui-noh-imperio|Hui Noh|guarda secreto|Império|4|imperio|B|10
+hwan-imperio|Hwan|guarda secreto|Império|4|imperio|B|10
+lim-cheong-hwa-imperio|Lim Cheong-hwa|eunuco de polícia secreta|Império|4|imperio|B|11
+seo-tae-sik-imperio|Seo Tae-sik|eunuco de polícia secreta|Império|4|imperio|B|10
+yeongjo-imperio|Yeongjo|guarda imperial|Império|4|imperio|B|11
+yon-namgun-imperio|Yon Namgun|guarda imperial|Império|4|imperio|B|10
+yuk-cheong-un-imperio|Yuk Cheong-un|eunuco de polícia secreta|Império|4|imperio|B|11
+do-hyeon-imperio|Do-Hyeon|eunuco-chefe que meio tomou a corte|Império|5|imperio|B|2
+hwang-bo-ung-imperio|Hwang Bo-Ung|Grande General|Império|5|imperio|B|2
+lee-hyo-imperio|Lee Hyo|general imperial|Império|5|imperio|B|2
+ran-yeong-imperio|Ran-yeong|guardiã oculta|Império|5|imperio|B|2
+so-gong-hwi-imperio|So Gong-hwi|general imperial|Império|5|imperio|B|3
+sogyo-imperio|Sogyo|mestra oculta da corte|Império|5|imperio|B|2
+song-sang-baek-imperio|Song Sang-baek|general imperial|Império|5|imperio|B|2
+o-estrategista-nove-espadas|O Estrategista|Segunda Espada e Pilar traidor|Nove Espadas|5|imperio|CANON|3
+bi-familia-imperial|Bi|Consorte de Goryeo|família imperial|5|imperio|B|2
+joo-pyo-familia-imperial|Joo Pyo|herdeiro imperial|família imperial|5|imperio|B|2
+joo-tae-familia-imperial|Joo Tae|usurpador imperial|família imperial|5|imperio|B|3
+joo-yun-moon-familia-imperial|Joo Yun-Moon|príncipe deposto|família imperial|5|imperio|B|2
+ma-familia-imperial|Ma|Imperatriz|família imperial|5|imperio|B|2
+seo-mun-gyeol-familia-imperial|Seo Mun-gyeol|Imperador|família imperial|5|imperio|CANON|2
+zhu-bao-familia-imperial|Zhu Bao|irmão herdeiro|família imperial|5|imperio|B|2
+zhu-taikhan-familia-imperial|Zhu Taikhan|herdeiro novo|família imperial|5|imperio|B|2
+zhu-taiyoon-familia-imperial|Zhu Taiyoon|herdeiro deposto|família imperial|5|imperio|B|2
+zhu-tianyang-familia-imperial|Zhu Tianyang|herdeiro traidor|família imperial|5|imperio|B|2
+moyong-kang-cla-moyong|Moyong Kang|jovem do clã|Clã Moyong|3|justos|B|12
+moyong-yuu-cla-moyong|Moyong Yuu|jovem do clã|Clã Moyong|3|justos|B|12
+murong-yeonghwi-cla-moyong|Murong Yeonghwi|jovem do clã|Clã Moyong|3|justos|B|12
+moyong-wigyeong-cla-moyong|Moyong Wigyeong|especialista do clã|Clã Moyong|4|justos|B|8
+murong-baek-cla-moyong|Murong Baek|espadachim do clã|Clã Moyong|4|justos|B|9
+murong-wijin-cla-moyong|Murong Wijin|espadachim do clã|Clã Moyong|4|justos|B|8
+moyong-hyeon-cla-moyong|Moyong Hyeon|comandante das 36 Espadas|Clã Moyong|5|justos|B|3
+moyong-yul-cheon-cla-moyong|Moyong Yul-Cheon|patriarca oculto|Clã Moyong|5|justos|B|3
+namgung-dowi-cla-namgung|Namgung Dowi|jovem mestre|Clã Namgung|3|justos|B|12
+namgung-myung-cla-namgung|Namgung Myung|jovem do clã|Clã Namgung|3|justos|B|12
+namgung-ok-cla-namgung|Namgung Ok|jovem do clã|Clã Namgung|3|justos|B|12
+namgung-cheon-cla-namgung|Namgung Cheon|espadachim do clã|Clã Namgung|4|justos|B|8
+namgung-ryong-cla-namgung|Namgung Ryong|espadachim do clã|Clã Namgung|4|justos|B|8
+namgung-hwang-cla-namgung|Namgung Hwang|patriarca|Clã Namgung|5|justos|B|4
+peng-ho-jun-cla-peng|Peng Ho-jun|jovem do sabre|Clã Peng|3|justos|PROPOSTO|12
+peng-seo-yeon-cla-peng|Peng Seo-yeon|jovem do sabre|Clã Peng|3|justos|PROPOSTO|12
+peng-cheol-san-cla-peng|Peng Cheol-san|mestre do sabre|Clã Peng|4|justos|PROPOSTO|8
+peng-dae-ho-cla-peng|Peng Dae-ho|patriarca do sabre|Clã Peng|5|justos|PROPOSTO|4
+tang-ho-cla-tang|Tang Ho|jovem do Clã Tang|Clã Tang|3|justos|B|12
+tang-soso-cla-tang|Tang Soso|discípula do Clã Tang|Clã Tang|3|justos|B|12
+tang-zhan-cla-tang|Tang Zhan|jovem do Clã Tang|Clã Tang|3|justos|B|12
+jin-ja-gang-cla-tang|Jin Ja-gang|Dragão do Veneno ligado aos Tang|Clã Tang|4|justos|B|9
+tang-pae-cla-tang|Tang Pae|jovem patriarca|Clã Tang|4|justos|B|9
+tang-sadok-cla-tang|Tang Sadok|especialista de veneno|Clã Tang|4|justos|B|9
+tang-so-hwa-cla-tang|Tang So-Hwa|herdeira regressora|Clã Tang|4|justos|B|9
+tang-bo-cla-tang|Tang Bo|ancião|Clã Tang|5|justos|B|4
+tang-gunak-cla-tang|Tang Gunak|Rei do Veneno|Clã Tang|5|justos|B|4
+tang-woe-cla-tang|Tang Woe|ancião|Clã Tang|5|justos|B|4
+zhuge-seon-cla-zhuge|Zhuge Seon|estrategista jovem|Clã Zhuge|3|justos|PROPOSTO|12
+zhuge-rin-cla-zhuge|Zhuge Rin|estrategista de formações|Clã Zhuge|4|justos|PROPOSTO|9
+zhuge-mu-cla-zhuge|Zhuge Mu|patriarca estrategista|Clã Zhuge|5|justos|PROPOSTO|6
+emei-seo-rin-emei|Emei Seo-rin|discípula de Emei|Emei|3|justos|PROPOSTO|12
+emei-hwa-yeong-emei|Emei Hwa-yeong|mestra de Emei|Emei|4|justos|PROPOSTO|9
+emei-cheong-ha-emei|Emei Cheong-ha|abadessa de Emei|Emei|5|justos|PROPOSTO|4
+jin-mu-won-guarnicao-do-norte|Jin Mu-Won|herdeiro da guarnição descartada do norte|Guarnição do Norte|4|justos|B|2
+kongtong-baek-san-kongtong|Kongtong Baek-san|discípulo de Kongtong|Kongtong|3|justos|PROPOSTO|12
+kongtong-cheol-woo-kongtong|Kongtong Cheol-woo|ancião de Kongtong|Kongtong|5|justos|PROPOSTO|3
+kunlun-seol-ho-kunlun|Kunlun Seol-ho|discípulo da Montanha de Neve|Kunlun|3|justos|PROPOSTO|12
+kunlun-baek-un-kunlun|Kunlun Baek-un|ancião da Montanha de Neve|Kunlun|5|justos|PROPOSTO|4
+jo-gul-monte-hua|Jo Gul|discípulo de terceira classe|Monte Hua|2|justos|B|12
+yeom-jin-monte-hua|Yeom Jin|discípulo de terceira classe|Monte Hua|2|justos|B|12
+yunjong-monte-hua|Yunjong|discípulo de terceira classe|Monte Hua|2|justos|B|12
+baek-cheon-monte-hua|Baek Cheon|discípulo de segunda classe|Monte Hua|3|justos|B|12
+baek-sang-monte-hua|Baek Sang|discípulo de segunda classe|Monte Hua|3|justos|B|12
+yoo-iseol-monte-hua|Yoo Iseol|discípula de segunda classe|Monte Hua|3|justos|B|12
+cheongpung-monte-hua|Cheongpung|espadachim de Monte Hua|Monte Hua|4|justos|B|9
+chungeom-monte-hua|Chungeom|espadachim de Monte Hua|Monte Hua|4|justos|B|9
+damho-monte-hua|Damho|discípulo do Punho Demoníaco|Monte Hua|4|justos|B|9
+mae-jonghak-monte-hua|Mae Jonghak|espadachim de Monte Hua|Monte Hua|4|justos|B|9
+un-bang-monte-hua|Un Bang|discípulo de primeira classe|Monte Hua|4|justos|B|9
+un-gak-monte-hua|Un Gak|discípulo de primeira classe|Monte Hua|4|justos|B|9
+un-gum-monte-hua|Un Gum|discípulo de primeira classe|Monte Hua|4|justos|B|9
+unam-monte-hua|Unam|discípulo de primeira classe|Monte Hua|4|justos|B|9
+cheongmun-monte-hua|Cheongmun|líder anterior|Monte Hua|5|justos|B|4
+chung-myung-monte-hua|Chung Myung|santo retornado da espada florida|Monte Hua|5|justos|B|4
+hyun-jong-monte-hua|Hyun Jong|líder da seita|Monte Hua|5|justos|B|3
+hyun-sang-monte-hua|Hyun Sang|ancião|Monte Hua|5|justos|B|4
+hyun-young-monte-hua|Hyun Young|ancião|Monte Hua|5|justos|B|4
+qingcheng-do-yun-qingcheng|Qingcheng Do-yun|discípulo de Qingcheng|Qingcheng|3|justos|PROPOSTO|12
+qingcheng-mu-hwa-qingcheng|Qingcheng Mu-hwa|mestra de Qingcheng|Qingcheng|4|justos|PROPOSTO|8
+hye-bang-shaolin|Hye Bang|monge de Shaolin|Shaolin|3|justos|B|12
+hye-jong-shaolin|Hye Jong|monge de Shaolin|Shaolin|3|justos|B|12
+muyeong-shaolin|Muyeong|monge de Shaolin|Shaolin|3|justos|B|12
+bul-yeong-shaolin|Bul-Yeong|monge de Shaolin|Shaolin|4|justos|B|9
+hong-cheon-shaolin|Hong Cheon|monge de Shaolin|Shaolin|4|justos|B|9
+hong-dao-shaolin|Hong Dao|monge de Shaolin|Shaolin|4|justos|B|9
+hye-yeon-shaolin|Hye Yeon|futuro abade|Shaolin|4|justos|B|9
+hyesim-shaolin|Hyesim|monge de Shaolin|Shaolin|4|justos|B|9
+jang-geon-shaolin|Jang Geon|monge frugal do Punho Divino|Shaolin|4|justos|B|8
+jeok-song-shaolin|Jeok Song|monge de Shaolin|Shaolin|4|justos|B|9
+beopgye-shaolin|Beopgye|monge da disciplina|Shaolin|5|justos|B|4
+beopjeong-shaolin|Beopjeong|abade|Shaolin|5|justos|B|3
+jin-gong-wudang|Jin Gong|discípulo de Wudang|Wudang|3|justos|B|12
+jin-hwa-wudang|Jin Hwa|discípula de Wudang|Wudang|3|justos|B|12
+jin-mu-wudang|Jin Mu|discípulo de Wudang|Wudang|3|justos|B|12
+mu-jin-wudang|Mu Jin|discípulo de Wudang|Wudang|3|justos|B|12
+mu-yeon-wudang|Mu Yeon|discípula de Wudang|Wudang|3|justos|B|12
+hae-cheon-wudang|Hae Cheon|espadachim de Wudang|Wudang|4|justos|B|8
+jeok-yeob-wudang|Jeok-Yeob|espadachim de Wudang|Wudang|4|justos|B|8
+jin-hyeon-wudang|Jin Hyeon|Dragão da Espada|Wudang|4|justos|B|9
+myeong-woon-wudang|Myeong Woon|espadachim de Wudang|Wudang|4|justos|B|8
+heo-do-wudang|Heo Do|líder da seita|Wudang|5|justos|B|4
+heo-gong-wudang|Heo Gong|ancião|Wudang|5|justos|B|4
+heo-san-wudang|Heo San|ancião|Wudang|5|justos|B|3
+heo-won-wudang|Heo Won|ancião|Wudang|5|justos|B|3
+jinmu-wudang|Jinmu|vilão renascido de Wudang|Wudang|5|justos|B|3
+jin-geumryong-zhongnan|Jin Geumryong|discípulo de Zhongnan|Zhongnan|3|justos|B|12
+lee-songbaek-zhongnan|Lee Songbaek|discípulo de Zhongnan|Zhongnan|3|justos|B|12
+jin-chobaek-zhongnan|Jin Chobaek|ancião|Zhongnan|5|justos|B|4
+jong-rigok-zhongnan|Jong Rigok|líder da seita|Zhongnan|5|justos|B|3
+ki-mokseung-zhongnan|Ki Mokseung|ancião|Zhongnan|5|justos|B|4
+sama-seung-zhongnan|Sama Seung|ancião intrigante|Zhongnan|5|justos|B|4
+han-jinsoo-casa-medica|Han Jinsoo|cirurgião divino|casa médica|4|justos|B|8
+jin-cheonhee-casa-medica|Jin Cheonhee|médico renascido|casa médica|4|justos|B|9
+eun-seol-seita-pequena|Eun Seol|discípula da Agulha de Prata|seita pequena|1|justos|PROPOSTO|16
+geum-dal-seita-pequena|Geum Dal|discípulo do Punho Geumhwa|seita pequena|1|justos|PROPOSTO|16
+bang-yubok-seita-pequena|Bang Yubok|do Salão do Mestre da Espada|seita pequena|2|justos|B|13
+doh-gyeom-seita-pequena|Doh Gyeom|Leão de Ferro de Pungjin|seita pequena|2|justos|B|13
+eun-chim-ho-seita-pequena|Eun Chim-ho|mestre da Agulha de Prata|seita pequena|2|justos|PROPOSTO|13
+geum-ju-seok-seita-pequena|Geum Ju-seok|mestre do Punho Geumhwa|seita pequena|2|justos|PROPOSTO|13
+go-gwangrim-seita-pequena|Go Gwangrim|de Hewang|seita pequena|2|justos|B|13
+jo-bonggi-seita-pequena|Jo Bonggi|das Oito Espadas Imperiais|seita pequena|2|justos|B|13
+mo-eungjin-seita-pequena|Mo Eungjin|de Dancheon|seita pequena|2|justos|B|13
+mo-yung-seita-pequena|Mo Yung|da Lança Fênix|seita pequena|2|justos|B|13
+ne-zarim-seita-pequena|Ne Zarim|do Clã Ne do Trovão|seita pequena|2|justos|B|13
+sima-heum-seita-pequena|Sima Heum|espadachim de escola menor|seita pequena|2|justos|B|12
+gang-ryong-seita-pequena|Gang Ryong|herói de escola menor|seita pequena|3|justos|B|19
+jin-garyeong-seita-pequena|Jin Garyeong|de Baekma|seita pequena|3|justos|B|19
+guchil-cla-dos-mendigos|Guchil|informante mendigo|Clã dos Mendigos|2|mendigos|B|16
+jongpal-cla-dos-mendigos|Jongpal|informante mendigo|Clã dos Mendigos|2|mendigos|B|15
+wang-cho-cla-dos-mendigos|Wang Cho|informante mendigo|Clã dos Mendigos|2|mendigos|B|15
+hong-daekwang-cla-dos-mendigos|Hong Daekwang|chefe de filial|Clã dos Mendigos|3|mendigos|B|12
+zhao-gai-cla-dos-mendigos|Zhao Gai|chefe de filial|Clã dos Mendigos|3|mendigos|B|12
+gung-gibang-cla-dos-mendigos|Gung Gibang|sucessor dos Mendigos|Clã dos Mendigos|4|mendigos|B|13
+hyeonpung-cla-dos-mendigos|Hyeonpung|chefe anterior|Clã dos Mendigos|5|mendigos|B|12
+ilho-cla-dos-mendigos|Ilho|ancião mendigo|Clã dos Mendigos|5|mendigos|B|13
+neungsam-cla-dos-mendigos|Neungsam|ancião mendigo|Clã dos Mendigos|5|mendigos|B|12
+pungyeong-shingae-cla-dos-mendigos|Pungyeong Shingae|chefe oculto|Clã dos Mendigos|5|mendigos|B|12
+dam-yeohae-sapa-margem|Dam Yeohae|assassino infiltrador da Hao|Sapa/margem|3|mendigos|B|12
+dong-bongsu-sapa-margem|Dong Bongsu|psicopata do Murim|Sapa/margem|4|mendigos|B|13
+jeok-segwang-sapa-margem|Jeok Segwang|chefe pirata|Sapa/margem|4|mendigos|B|13
+suraje-sapa-margem|Suraje|senhor do Castelo de Ferro e Sangue|Sapa/margem|4|mendigos|B|14
+ho-gamyeong-sapa-margem|Ho Gamyeong|estrategista Sapa|Sapa/margem|5|mendigos|B|12
+im-sobyeong-sapa-margem|Im Sobyeong|rei da Floresta Verde|Sapa/margem|5|mendigos|B|13
+jang-ilso-sapa-margem|Jang Ilso|líder Sapa|Sapa/margem|5|mendigos|B|12
+lee-jaha-sapa-margem|Lee Jaha|Demônio Louco fundador da margem|Sapa/margem|5|mendigos|B|13
+noh-gajang-margem-dos-mendigos|Noh Gajang|guarda pai de trigêmeos|margem dos Mendigos|2|mendigos|B|15
+jin-sohan-margem-dos-mendigos|Jin Sohan|fanático da espada e trupe de informação|margem dos Mendigos|3|mendigos|B|12
+yongbi-margem-dos-mendigos|Yongbi|caçador de recompensas ex-lanceiro|margem dos Mendigos|3|mendigos|B|12
+dang-gwe-seita-pequena|Dang Gwe|do Bando Sol-Lua|seita pequena|1|mendigos|B|17
+gu-yeon-hwa-seita-pequena|Gu Yeon-hwa|escolta da Agência Nove Moedas|seita pequena|1|mendigos|PROPOSTO|17
+yang-samin-seita-pequena|Yang Samin|dos Cinco Dragões|seita pequena|1|mendigos|B|16
+gu-man-geum-seita-pequena|Gu Man-geum|dono da Agência Escolta Nove Moedas|seita pequena|2|mendigos|PROPOSTO|15

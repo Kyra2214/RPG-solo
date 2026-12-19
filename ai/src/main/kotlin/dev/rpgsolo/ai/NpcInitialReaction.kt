@@ -54,20 +54,21 @@ data class NpcInitialReactionResult(
     val knownFacts: List<NpcReactionKnownFact>,
 ) {
     /** Contexto privado do mestre; fatos privados nunca podem ser apresentados como conhecimento público. */
-    fun contextText(): String = buildString {
-        append("Reação inicial por regra explícita ").append(ruleId).append(": ").append(tone.name)
-        append(". Local confirmado: ").append(placeName).append(". Relação já registrada NPC→herói: ").append(recordedRelation)
-        append(". Orientação: ").append(guidance)
-        if (knownFacts.isNotEmpty()) {
-            append(". Conhecimento atribuído ao NPC: ")
-            append(
-                knownFacts.joinToString("; ") {
-                    "${it.key}=${it.text}" + if (it.visibility == NpcKnowledgeVisibility.PRIVATE) " [PRIVADO: não revelar ao jogador]" else " [público]"
-                },
-            )
+    fun contextText(): String =
+        buildString {
+            append("Reação inicial por regra explícita ").append(ruleId).append(": ").append(tone.name)
+            append(". Local confirmado: ").append(placeName).append(". Relação já registrada NPC→herói: ").append(recordedRelation)
+            append(". Orientação: ").append(guidance)
+            if (knownFacts.isNotEmpty()) {
+                append(". Conhecimento atribuído ao NPC: ")
+                append(
+                    knownFacts.joinToString("; ") {
+                        "${it.key}=${it.text}" + if (it.visibility == NpcKnowledgeVisibility.PRIVATE) " [PRIVADO: não revelar ao jogador]" else " [público]"
+                    },
+                )
+            }
+            append(". Não criar fatos, não alterar relação e não transformar orientação em bônus.")
         }
-        append(". Não criar fatos, não alterar relação e não transformar orientação em bônus.")
-    }
 }
 
 object NpcInitialReaction {
@@ -108,17 +109,18 @@ object NpcInitialReaction {
         val localKnowledge = dossier.knowledge.filter { it.placeId == null || it.placeId == placeId }
         val knownKeys = localKnowledge.map { it.factKey }.filter { it in state.facts }.toSet()
 
-        val rule = rules.firstOrNull { candidate ->
-            (candidate.heroOriginId == null || candidate.heroOriginId in heroOrigins) &&
-                (candidate.heroRoleId == null || candidate.heroRoleId in heroRoles) &&
-                (candidate.heroProfessionId == null || candidate.heroProfessionId in heroProfessions) &&
-                (candidate.npcOriginId == null || candidate.npcOriginId == identity.originId) &&
-                (candidate.npcRoleId == null || candidate.npcRoleId == identity.roleId) &&
-                (candidate.npcProfessionId == null || candidate.npcProfessionId == identity.professionId) &&
-                (candidate.heroOriginId == null || "hero-origin:$heroId:${candidate.heroOriginId}" in knownKeys) &&
-                (candidate.heroRoleId == null || "hero-role:$heroId:${candidate.heroRoleId}" in knownKeys) &&
-                (candidate.heroProfessionId == null || "hero-profession:$heroId:${candidate.heroProfessionId}" in knownKeys)
-        } ?: return null
+        val rule =
+            rules.firstOrNull { candidate ->
+                (candidate.heroOriginId == null || candidate.heroOriginId in heroOrigins) &&
+                    (candidate.heroRoleId == null || candidate.heroRoleId in heroRoles) &&
+                    (candidate.heroProfessionId == null || candidate.heroProfessionId in heroProfessions) &&
+                    (candidate.npcOriginId == null || candidate.npcOriginId == identity.originId) &&
+                    (candidate.npcRoleId == null || candidate.npcRoleId == identity.roleId) &&
+                    (candidate.npcProfessionId == null || candidate.npcProfessionId == identity.professionId) &&
+                    (candidate.heroOriginId == null || "hero-origin:$heroId:${candidate.heroOriginId}" in knownKeys) &&
+                    (candidate.heroRoleId == null || "hero-role:$heroId:${candidate.heroRoleId}" in knownKeys) &&
+                    (candidate.heroProfessionId == null || "hero-profession:$heroId:${candidate.heroProfessionId}" in knownKeys)
+            } ?: return null
 
         val relation = state.relations["$npcId\u0000$heroId"] ?: 0
         val tone =

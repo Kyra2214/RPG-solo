@@ -8,15 +8,18 @@ package dev.rpgsolo.ai
 object JsonGrammar {
     /** Qualquer objeto JSON. Usada pelo modelo local quando o pedido quer JSON mas não traz gramática própria. */
     val ANY_OBJECT: String =
-        """
-        root ::= object
-        value ::= object | array | string | number | ("true" | "false" | "null") ws
-        object ::= "{" ws (string ":" ws value ("," ws string ":" ws value)*)? "}" ws
-        array ::= "[" ws (value ("," ws value)*)? "]" ws
-        string ::= "\"" ([^"\\\x7F\x00-\x1F] | "\\" (["\\bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\"" ws
-        number ::= "-"? ([0-9] | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [-+]? [0-9]+)? ws
-        ws ::= [ \n]?
-        """.trimIndent() + "\n"
+        (
+            """
+            root ::= object
+            value ::= object | array | string | number | ("true" | "false" | "null") ws
+            object ::= "{" ws (string ":" ws value ("," ws string ":" ws value)*)? "}" ws
+            array ::= "[" ws (value ("," ws value)*)? "]" ws
+            string ::= "\"" ([^"\\\x7F\x00-\x1F] | "\\" (["\\bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* "\"" ws
+            number ::= "-"? ([0-9] | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [-+]? [0-9]+)? ws
+            ws ::= [ \n]?
+            """
+                .trimIndent() + "\n"
+        )
 }
 
 /**
@@ -65,9 +68,11 @@ object LiteGrammar {
         ) {
             sb.append(name).append(" ::= ").append(body).append('\n')
         }
+        val narrationKey = key(LiteSchema.KEY_NARRATION)
+        val intentsKey = key(LiteSchema.KEY_INTENTS)
         rule(
             "root",
-            "\"{\" ws ${key(LiteSchema.KEY_NARRATION)} ws \":\" ws text ws \",\" ws ${key(LiteSchema.KEY_INTENTS)} ws \":\" ws intents ws \"}\"",
+            "\"{\" ws $narrationKey ws \":\" ws text ws \",\" ws $intentsKey ws \":\" ws intents ws \"}\"",
         )
         // Lista de 0 a maxIntents intenções, por regras encadeadas (rest1 ... rest{n-1}).
         if (maxIntents == 1) {
@@ -81,7 +86,12 @@ object LiteGrammar {
         }
         rule("intent", intents.joinToString(" | ") { ruleName(it) })
         intents.forEach { i ->
-            val fields = i.fields.joinToString(" ") { f -> "ws \",\" ws ${key(f)} ws \":\" ws ${valueRule(f)}" }
+            val fields =
+                i.fields.joinToString(" ") { f ->
+                    val segment = "ws \",\" ws ${key(f)} ws \":\" ws ${valueRule(f)}"
+                    // samcheonQuestId só existe quando o motor oferece missão Samcheon; fora disso é omitido.
+                    if (f == "samcheonQuestId") "($segment)?" else segment
+                }
             rule(ruleName(i), "\"{\" ws ${key(LiteSchema.KEY_TYPE)} ws \":\" ws ${lit("\"" + i.wire + "\"")} $fields ws \"}\"")
         }
         rule("texts", "\"[\" ws (text (ws \",\" ws text)*)? ws \"]\"")

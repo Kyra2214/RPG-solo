@@ -57,12 +57,18 @@ object BenchReport {
         return buildString {
             appendLine("# Bateria Qwen2.5-1.5B × Llama 3.2 1B (Narrador-Lite)")
             appendLine()
-            appendLine("Cenários: versão ${results.scenarioSetVersion} · repetições por cenário: ${results.repetitions} · temperatura: ${results.temperature ?: "padrão do motor"}.")
-            appendLine("Aparelho: ${env.deviceLabel.ifBlank { NOT_MEASURED }} · ABI: ${env.abi.ifBlank { NOT_MEASURED }} · Android SDK: ${env.androidSdk ?: NOT_MEASURED} · RAM: ${env.totalRamMb?.let { "$it MB" } ?: NOT_MEASURED}.")
+            appendLine(
+                "Cenários: versão ${results.scenarioSetVersion} · repetições por cenário: ${results.repetitions} · temperatura: ${results.temperature ?: "padrão do motor"}.",
+            )
+            appendLine(
+                "Aparelho: ${env.deviceLabel.ifBlank { NOT_MEASURED }} · ABI: ${env.abi.ifBlank { NOT_MEASURED }} · Android SDK: ${env.androidSdk ?: NOT_MEASURED} · RAM: ${env.totalRamMb?.let { "$it MB" } ?: NOT_MEASURED}.",
+            )
             appendLine("llama.cpp: ${env.llamaCppPin.ifBlank { NOT_MEASURED }} · data: ${env.date.ifBlank { NOT_MEASURED }}.")
             if (env.notes.isNotBlank()) appendLine("Notas: ${env.notes}")
             appendLine()
-            appendLine("Os limites de aprovação são propostas iniciais e devem ser calibradas nos aparelhos de referência. As heurísticas de português, resultado e cânone comparam os candidatos entre si e não certificam a narração.")
+            appendLine(
+                "Os limites de aprovação são propostas iniciais e devem ser calibradas nos aparelhos de referência. As heurísticas de português, resultado e cânone comparam os candidatos entre si e não certificam a narração.",
+            )
             appendLine()
             if (summaries.isEmpty()) {
                 appendLine("Nenhum modelo foi executado.")
@@ -110,8 +116,12 @@ object BenchReport {
             val undetermined = summaries.any { BenchSummaries.verdict(it, limits) == ModelVerdict.UNDETERMINED }
             appendLine(
                 when {
-                    rec != null && !undetermined -> "Recomendado: **${name(rec.modelId)}** (maior nota composta entre os aprovados; nota ${"%.3f".format(rec.composite)})."
-                    rec != null -> "Entre os aprovados, ${name(rec.modelId)} tem a maior nota, mas há modelo indeterminado: a decisão só vale depois de medir todos os critérios."
+                    rec != null && !undetermined -> "Recomendado: **${name(
+                        rec.modelId,
+                    )}** (maior nota composta entre os aprovados; nota ${"%.3f".format(rec.composite)})."
+                    rec != null -> "Entre os aprovados, ${name(
+                        rec.modelId,
+                    )} tem a maior nota, mas há modelo indeterminado: a decisão só vale depois de medir todos os critérios."
                     undetermined -> "Indeterminado: há critérios não medidos. Complete a medição no aparelho antes de decidir."
                     else -> "Nenhum modelo atende aos limites; revisar limites, gramática e prompt, ou considerar outro candidato."
                 },
@@ -126,7 +136,15 @@ object BenchReport {
                 val cells =
                     summaries.map { s ->
                         val rs = results.runs.filter { it.modelId == s.modelId && it.scenarioId in ids }
-                        if (rs.isEmpty()) NOT_MEASURED else pct(rs.count { it.score.verdict == VerdictKind.ACCEPTED || it.score.verdict == VerdictKind.NARRATION_ONLY }.toDouble() / rs.size)
+                        if (rs.isEmpty()) {
+                            NOT_MEASURED
+                        } else {
+                            pct(
+                                rs.count {
+                                    it.score.verdict == VerdictKind.ACCEPTED || it.score.verdict == VerdictKind.NARRATION_ONLY
+                                }.toDouble() / rs.size,
+                            )
+                        }
                     }
                 appendLine("| ${cat.label} | ${cells.joinToString(" | ")} |")
             }
@@ -302,5 +320,8 @@ object BenchReport {
 
     private fun JsonObject.int0(k: String): Int = (this[k] as? JsonPrimitive)?.intOrNull ?: 0
 
-    private fun JsonObject.bool(k: String): Boolean? = (this[k] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.let { runCatching { it.boolean }.getOrNull() }
+    private fun JsonObject.bool(k: String): Boolean? =
+        (this[k] as? JsonPrimitive)?.takeIf {
+            it !is JsonNull
+        }?.let { runCatching { it.boolean }.getOrNull() }
 }

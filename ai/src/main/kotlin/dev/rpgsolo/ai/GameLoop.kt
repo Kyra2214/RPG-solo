@@ -393,9 +393,13 @@ class GameLoop(
                                 checkId = opposed.checkId,
                                 difficultyId = opposed.difficultyId ?: req.difficultyId,
                                 label = opposed.label ?: target.name,
-                                opposed = null, group = null,
-                                targetNpcId = null, revealSecretId = null, targetPlaceId = null,
-                                revealPlaceSecret = false, requiredStat = null,
+                                opposed = null,
+                                group = null,
+                                targetNpcId = null,
+                                revealSecretId = null,
+                                targetPlaceId = null,
+                                revealPlaceSecret = false,
+                                requiredStat = null,
                             )
                         val targetSpec =
                             menu?.build(targetRequest, target.stats, target.skills)
@@ -603,8 +607,15 @@ class GameLoop(
         input = input.copy(mechanicalNotes = mechanicalNotes)
         val markAfterRoll = session.mark()
         return narrate(
-            session, input, check, markBefore, markAfterRoll, chainDepth(history), onNarrativeChunk,
-            fortuneAlternatives = resolution.alternatives, advancedChecks = advancedChecks,
+            session,
+            input,
+            check,
+            markBefore,
+            markAfterRoll,
+            chainDepth(history),
+            onNarrativeChunk,
+            fortuneAlternatives = resolution.alternatives,
+            advancedChecks = advancedChecks,
         )
             .also { if (it is PlayResult.Played) history += it.record }
     }
@@ -800,7 +811,10 @@ class GameLoop(
                                 if (lite) {
                                     null
                                 } else {
-                                    PerfilOpcoes.botaoDaCena(input.perfil, session.state.currentPlaceId?.let { session.state.places[it]?.name })
+                                    PerfilOpcoes.botaoDaCena(
+                                        input.perfil,
+                                        session.state.currentPlaceId?.let { session.state.places[it]?.name },
+                                    )
                                 },
                         ),
                     budgetTokens = input.budgetTokens ?: defaultBudget(lite),
@@ -828,7 +842,11 @@ class GameLoop(
         if (routed.outcome is TurnOutcome.Applied) {
             lastNarratorInfo =
                 routed.narrator?.let { n ->
-                    NarratorInfo(n.kind, n.name, routed.skipped.takeIf { it.isNotEmpty() }?.joinToString("; ") { "${it.name}: ${it.reason}" })
+                    NarratorInfo(
+                        n.kind,
+                        n.name,
+                        routed.skipped.takeIf { it.isNotEmpty() }?.joinToString("; ") { "${it.name}: ${it.reason}" },
+                    )
                 }
         }
         return when (val o = routed.outcome) {
@@ -861,7 +879,18 @@ class GameLoop(
                         else -> null
                     }
                 PlayResult.Played(
-                    TurnRecord(input, markBefore, markAfterRoll, check, o.narrative, o.suggestions, pending, fortuneAlternatives, advancedChecks, o.powerUse),
+                    TurnRecord(
+                        input,
+                        markBefore,
+                        markAfterRoll,
+                        check,
+                        o.narrative,
+                        o.suggestions,
+                        pending,
+                        fortuneAlternatives,
+                        advancedChecks,
+                        o.powerUse,
+                    ),
                 )
             }
             is TurnOutcome.Refused -> fail(session, markBefore, o.reason, null)

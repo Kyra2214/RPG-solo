@@ -507,9 +507,14 @@ internal fun decideCompanion(
             Decision.Ok(
                 listOf(
                     CompanionRetrained(
-                        cmd.animalId, attempt, chance, cmd.percentRoll, success,
+                        cmd.animalId,
+                        attempt,
+                        chance,
+                        cmd.percentRoll,
+                        success,
                         newLoyalty = if (success) cmd.loyaltyRoll else companion.loyalty,
-                        stabledIds = toStable, week = Kennel.weekOf(state.day),
+                        stabledIds = toStable,
+                        week = Kennel.weekOf(state.day),
                         abandoned = !success && attempt >= Companions.RETRAIN_MAX_ATTEMPTS,
                     ),
                 ),

@@ -37,7 +37,24 @@ class NewCampaignFlowTest {
     private val registry =
         PackageRegistry(catalog).also {
             val files =
-                listOf("manifest", "atributos", "recursos", "tracos", "testes", "dificuldades", "condicoes", "dano", "itens", "criacao", "progressao", "incerto", "tutorial", "exemplos", "arquetipos", "opcoes-arquetipo")
+                listOf(
+                    "manifest",
+                    "atributos",
+                    "recursos",
+                    "tracos",
+                    "testes",
+                    "dificuldades",
+                    "condicoes",
+                    "dano",
+                    "itens",
+                    "criacao",
+                    "progressao",
+                    "incerto",
+                    "tutorial",
+                    "exemplos",
+                    "arquetipos",
+                    "opcoes-arquetipo",
+                )
                     .mapNotNull { f -> runCatching { "$f.txt" to res("packages/sistema-proprio/$f.txt") }.getOrNull() }.toMap()
             val installed = it.install(files)
             assertTrue("pacote sistema-proprio deve instalar: $installed", installed is InstallResult.Success)

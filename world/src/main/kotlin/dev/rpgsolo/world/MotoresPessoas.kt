@@ -75,7 +75,14 @@ class Relogios(private val din: Dinamica) : Motor {
         for (i in e.ent.keys.filter { it.startsWith("clock.") }.sortedWith(Ordem.CODIGO)) {
             val c = e.ent.getValue(i)
             if (c["estourado"] == true) continue
-            val reg = din.relogios[i] ?: RegraRelogio(taxa = 20, pressoes = emptyList(), travas = emptyList(), eventos = emptyList(), inacao = 12)
+            val reg =
+                din.relogios[i] ?: RegraRelogio(
+                    taxa = 20,
+                    pressoes = emptyList(),
+                    travas = emptyList(),
+                    eventos = emptyList(),
+                    inacao = 12,
+                )
             val pres = reg.pressoes.count { ativa(ctx, it) }
             val trav = reg.travas.count { ativa(ctx, it) }
             val pressaoPm = l["relogio_pressao_pm"] ?: 4
@@ -433,7 +440,11 @@ class Sucessao(private val din: Dinamica) : Motor {
         val w = ctx.mundo
         val racas = w.catalogo.racas.toSet()
         val povos =
-            (w.t.getValue("povo_no_reino").filter { it.getValue("reino") == p["reino"] }.map { it.getValue("povo") }.toSet() intersect racas)
+            (
+                w.t.getValue(
+                    "povo_no_reino",
+                ).filter { it.getValue("reino") == p["reino"] }.map { it.getValue("povo") }.toSet() intersect racas
+            )
                 .sortedWith(Ordem.CODIGO)
         val povo = if (povos.isNotEmpty()) rng.choice(povos) else "humano"
         val subs = w.catalogo.subracas.filter { it.value == povo }.keys.sortedWith(Ordem.CODIGO)
@@ -455,10 +466,20 @@ class Sucessao(private val din: Dinamica) : Motor {
                 .joinToString(";").ifEmpty { "—" }
         val novo =
             linkedMapOf<String, Any?>(
-                "vivo" to true, "reino" to p["reino"], "cidade" to cidade, "faccao" to (if (p["tipo"] == "faccao") p["alvo"] else "—"),
-                "cargo" to cargo, "papeis" to papeis, "principal" to false, "povo" to povo, "subraca" to sub,
+                "vivo" to true,
+                "reino" to p["reino"],
+                "cidade" to cidade,
+                "faccao" to (if (p["tipo"] == "faccao") p["alvo"] else "—"),
+                "cargo" to cargo,
+                "papeis" to papeis,
+                "principal" to false,
+                "povo" to povo,
+                "subraca" to sub,
                 "nome" to Nomes.gerar(rng, e, novos.values.map { it.str("nome") }),
-                "saude" to "sao", "classe" to classe, "nasc_dia" to nasc, "origem_npc" to "nomeacao",
+                "saude" to "sao",
+                "classe" to classe,
+                "nasc_dia" to nasc,
+                "origem_npc" to "nomeacao",
             )
         novos[nid] = novo
         out.add(

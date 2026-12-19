@@ -80,8 +80,15 @@ object InstanciacaoCena {
             profissao(id)?.let { it in perfil.professionIds } == true ||
                 papeis(id).any { it in perfil.roleIds }
 
-
-        val aqui = (npcs.keys + ent.keys.filter { it.startsWith("npc.") }).distinct().filter { cidadeDe(it) == cidadeId && vivo(it) }.sorted()
+        val aqui =
+            (
+                npcs.keys +
+                    ent.keys.filter {
+                        it.startsWith(
+                            "npc.",
+                        )
+                    }
+            ).distinct().filter { cidadeDe(it) == cidadeId && vivo(it) }.sorted()
         val governante = ent[cidadeId]?.get("governante")?.toString() ?: cidade["governante"]
         val compativeisComPerfil = aqui.filter(::compativelPerfil)
         val escolhidos =
@@ -92,6 +99,7 @@ object InstanciacaoCena {
                     aqui.filter { papeis(it).any { p -> p in Niveis.PAPEIS_N1 || p in Niveis.PAPEIS_N2 } }
             ).distinct().take(maxNpcs)
 
+        // sortedWith é estável: em empate mantém a ordem canônica do molde.
         val faccoes =
             w.t.getValue("faccao").filter { cidadeId in it.getValue("presenca_cidades").split(';').map { c -> c.trim() } }
                 .sortedWith(
@@ -103,7 +111,7 @@ object InstanciacaoCena {
                             lider != null && lider in escolhidos -> 2
                             else -> 3
                         }
-                    }, // sortedWith é estável: em empate mantém a ordem canônica do molde.
+                    },
                 ).take(maxFaccoes)
 
         val descricao =
@@ -135,17 +143,20 @@ object InstanciacaoCena {
                 val liderId = faccao["lideranca"]
                 val liderNome = liderId?.let { id -> ent[id]?.get("nome")?.toString() ?: npcs[id]?.get("nome") ?: id }
                 val papeisLider = liderId?.let { id -> papeis(id).filter { it != "principal" }.sorted().joinToString(", ") }
-                val detalhesLider = listOfNotNull(
-                    liderId?.let(::profissao)?.let { "ofício: $it" },
-                    papeisLider?.takeIf { it.isNotBlank() }?.let { "papéis: $it" },
-                ).joinToString("; ")
-                val liderTexto = liderNome?.let { nome ->
-                    "Liderança: $nome" + detalhesLider.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()
-                }
-                val descricaoFaccao = listOfNotNull(
-                    "${faccao.getValue("nome")}: ${faccao["objetivo"].orEmpty()}",
-                    liderTexto,
-                ).joinToString(". ")
+                val detalhesLider =
+                    listOfNotNull(
+                        liderId?.let(::profissao)?.let { "ofício: $it" },
+                        papeisLider?.takeIf { it.isNotBlank() }?.let { "papéis: $it" },
+                    ).joinToString("; ")
+                val liderTexto =
+                    liderNome?.let { nome ->
+                        "Liderança: $nome" + detalhesLider.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()
+                    }
+                val descricaoFaccao =
+                    listOfNotNull(
+                        "${faccao.getValue("nome")}: ${faccao["objetivo"].orEmpty()}",
+                        liderTexto,
+                    ).joinToString(". ")
                 FaccaoCena(faccao.getValue("id"), faccao.getValue("nome"), descricaoFaccao.take(500))
             },
             RumoresEcos.doLugar(w, estado, cidadeId),

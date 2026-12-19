@@ -48,7 +48,11 @@ class ProcMemoryProbe(private val status: File = File("/proc/self/status")) : Me
     override fun peakKb(): Long? = field("VmHWM")
 
     /** Escrever 5 em `clear_refs` zera o `VmHWM` no Linux; no Android pode ser negado (então devolve false). */
-    override fun resetPeak(): Boolean = runCatching { File("/proc/self/clear_refs").writeText("5"); true }.getOrDefault(false)
+    override fun resetPeak(): Boolean =
+        runCatching {
+            File("/proc/self/clear_refs").writeText("5")
+            true
+        }.getOrDefault(false)
 }
 
 /** Identificação do ambiente da medição; vai para o relatório. Texto livre, preenchido por quem roda. */

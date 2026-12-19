@@ -197,6 +197,7 @@ object LocalProposalAdapter {
                         put("xpReward", 0)
                         put("legacy", false)
                         put("rival", false)
+                        text("samcheonQuestId")?.let { put("samcheonQuestId", it) }
                     },
                 )
             }

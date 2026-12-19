@@ -64,7 +64,10 @@ class BenchRunnerTest {
     @Test
     fun falhaNoAquecimentoViraErroDeCargaESemJogadas() {
         val r =
-            BenchRunner(benchEngines(BenchModels.QWEN25_1_5B to BenchFakeEngine(failWith = LlamaException("contexto cheio"))), nanoTime = BenchFakeClock())
+            BenchRunner(
+                benchEngines(BenchModels.QWEN25_1_5B to BenchFakeEngine(failWith = LlamaException("contexto cheio"))),
+                nanoTime = BenchFakeClock(),
+            )
                 .run(listOf(BenchModels.QWEN25_1_5B), duas, repetitions = 1)
         // O aquecimento falha: o modelo é marcado com erro de carga e nenhuma jogada roda.
         assertEquals(0, r.runs.size)
@@ -100,7 +103,20 @@ class BenchRunnerTest {
         var feitas = 0
         val r =
             BenchRunner(benchEngines(BenchModels.QWEN25_1_5B to BenchFakeEngine()), nanoTime = BenchFakeClock())
-                .run(listOf(BenchModels.QWEN25_1_5B), BenchScenarios.STANDARD, repetitions = 2, isCancelled = { feitas >= 3 }, onProgress = { d, _ -> feitas = d })
+                .run(
+                    listOf(
+                        BenchModels.QWEN25_1_5B,
+                    ),
+                    BenchScenarios.STANDARD,
+                    repetitions = 2,
+                    isCancelled = { feitas >= 3 },
+                    onProgress = {
+                            d,
+                            _,
+                        ->
+                        feitas = d
+                    },
+                )
         assertEquals(3, r.runs.size)
     }
 

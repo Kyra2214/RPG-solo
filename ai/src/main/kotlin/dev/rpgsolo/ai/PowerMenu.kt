@@ -171,7 +171,10 @@ class PowerMenu(
             }
         val check =
             def.checkId?.let { id ->
-                val difficulty = pkg.defaultDifficulty() ?: return PowerBuild.Invalid("o pacote não define dificuldades para o teste do poder")
+                val difficulty =
+                    pkg.defaultDifficulty() ?: return PowerBuild.Invalid(
+                        "o pacote não define dificuldades para o teste do poder",
+                    )
                 val base = pkg.check(id, user.stats, difficulty, user.skills)
                 pkg.adjustCheck(base, state.conditions[userId].orEmpty(), traitIds)
             }

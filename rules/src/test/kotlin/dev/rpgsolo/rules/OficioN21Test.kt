@@ -16,8 +16,18 @@ import java.io.File
 class OficioN21Test {
     private val trees =
         listOf(
-            "ferreiro", "armeiro", "armeiro-de-armaduras", "perito-em-arcos", "fabricante-de-arcos", "fabricante-de-flechas",
-            "alfaiate", "tecelao", "curtidor", "sapateiro", "cordoeiro", "preparador-de-peles",
+            "ferreiro",
+            "armeiro",
+            "armeiro-de-armaduras",
+            "perito-em-arcos",
+            "fabricante-de-arcos",
+            "fabricante-de-flechas",
+            "alfaiate",
+            "tecelao",
+            "curtidor",
+            "sapateiro",
+            "cordoeiro",
+            "preparador-de-peles",
         )
 
     private fun pkg(): RulePackage {

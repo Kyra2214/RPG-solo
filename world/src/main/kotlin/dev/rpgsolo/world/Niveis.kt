@@ -56,7 +56,11 @@ class Niveis(
 
     init {
         for (n in w.t.getValue("npc")) {
-            papeis[n.getValue("id")] = n.getValue("papeis").split(';').toSet() + (if (n.getValue("principal") == "sim") setOf("principal") else emptySet())
+            papeis[
+                n.getValue(
+                    "id",
+                ),
+            ] = n.getValue("papeis").split(';').toSet() + (if (n.getValue("principal") == "sim") setOf("principal") else emptySet())
             npcCidade[n.getValue("id")] = n.getValue("cidade")
         }
         for (d in deltas) ver(d)
@@ -73,7 +77,18 @@ class Niveis(
         val e = d["entidade"].toString()
         val n = d["estado_novo"] as? Map<*, *>
         if (d["tipo"] == "criacao" && e.startsWith("npc.") && n != null) {
-            papeis[e] = (n["papeis"]?.toString() ?: "").split(';').toSet() + (if (Valores.verdadeiro(n["principal"]) || (n["principal"] != null && n["principal"] != false && n["principal"] != "")) setOf("principal") else emptySet())
+            papeis[e] = (n["papeis"]?.toString() ?: "").split(
+                ';',
+            ).toSet() + (
+                if (Valores.verdadeiro(
+                        n["principal"],
+                    ) || (n["principal"] != null && n["principal"] != false && n["principal"] != "")
+                ) {
+                    setOf("principal")
+                } else {
+                    emptySet()
+                }
+            )
             npcCidade[e] = (n["cidade"] ?: "—").toString()
         }
     }
@@ -81,7 +96,10 @@ class Niveis(
     private fun npc(e: String): Pair<Set<String>, String?> {
         papeis[e]?.let { return it to npcCidade[e] }
         val x = estado?.ent?.get(e) ?: emptyMap()
-        val p = (x["papeis"]?.toString() ?: "").split(';').toSet() + (if (x["principal"] != null && x["principal"] != false && x["principal"] != "") setOf("principal") else emptySet())
+        val p =
+            (x["papeis"]?.toString() ?: "").split(
+                ';',
+            ).toSet() + (if (x["principal"] != null && x["principal"] != false && x["principal"] != "") setOf("principal") else emptySet())
         return p to x["cidade"]?.toString()
     }
 
@@ -92,7 +110,12 @@ class Niveis(
         if (e.startsWith("posto.city.")) return e.substring(6)
         if (e.startsWith("npc.")) return npc(e).second?.takeIf { it.startsWith("city.") }
         val n = d["estado_novo"] as? Map<*, *>
-        if (e.startsWith("pacto.") && n != null && (n["cidades"] as? List<*>)?.isNotEmpty() == true) return (n["cidades"] as List<*>)[0].toString()
+        if (e.startsWith(
+                "pacto.",
+            ) && n != null && (n["cidades"] as? List<*>)?.isNotEmpty() == true
+        ) {
+            return (n["cidades"] as List<*>)[0].toString()
+        }
         if (e.startsWith("econ.") && "@city." in e) return e.split('@')[1]
         return null
     }
@@ -127,7 +150,14 @@ class Niveis(
         if ((e.startsWith("city.") || e.startsWith("posto.city.")) && c in setOf("governante", "titular", "vago_desde", "interino")) {
             return if ((cid != null && cid in capitais) || GOVERNANTE_DE_CIDADE_N1) 1 else 2
         }
-        if ((e.startsWith("faction.") || e.startsWith("posto.faction.")) && c in setOf("lideranca", "titular", "vago_desde", "interino")) return 2
+        if ((
+                e.startsWith(
+                    "faction.",
+                ) || e.startsWith("posto.faction.")
+            ) && c in setOf("lideranca", "titular", "vago_desde", "interino")
+        ) {
+            return 2
+        }
         if (e.startsWith("par.") && t in setOf("tratado", "ruptura", "disputa_aberta", "campo")) return 2
         return 3
     }

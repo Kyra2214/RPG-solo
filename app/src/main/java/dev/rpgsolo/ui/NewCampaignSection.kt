@@ -349,7 +349,10 @@ fun NewCampaignSection(model: AppModel) {
                         step = result
                         if (result is NewCampaignFlow.Step.Started && chosenCustom != null) {
                             // MP-08: o mundo próprio só entra depois da campanha criada; o motor valida de novo ao instalar.
-                            customWorldMessage = withContext(Dispatchers.IO) { model.exclusiveTurn { model.installCustomWorld(chosenCustom) } }
+                            customWorldMessage =
+                                withContext(
+                                    Dispatchers.IO,
+                                ) { model.exclusiveTurn { model.installCustomWorld(chosenCustom) } }
                         }
                         if (result is NewCampaignFlow.Step.Started && bringLegends) {
                             // LG-05: as lendas entram depois da campanha criada; o motor valida cada comando.

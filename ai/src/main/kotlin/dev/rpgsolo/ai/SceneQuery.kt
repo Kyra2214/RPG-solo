@@ -67,7 +67,12 @@ object SceneQuery {
                         shown += list.map { it.id }
                         "Presentes:\n" +
                             list.joinToString("\n") { e ->
-                                val rel = state.relations["${e.id}\u0000$playerId"]?.let { ", ${ContextAssembler.relationWord(it)}" }.orEmpty()
+                                val rel =
+                                    state.relations["${e.id}\u0000$playerId"]?.let {
+                                        ", ${ContextAssembler.relationWord(
+                                            it,
+                                        )}"
+                                    }.orEmpty()
                                 val concept = e.concept.trim().take(CONCEPT_MAX).let { if (it.isBlank()) "" else " — $it" }
                                 "- ${e.name} (${e.id}): ${ContextAssembler.healthWord(e, healthResource)}$rel$concept"
                             }
@@ -87,7 +92,7 @@ object SceneQuery {
                 Section("facts", 3) { n ->
                     state.facts.entries.filter { (k, _) -> INTERNAL_FACT_PREFIXES.none { k.startsWith(it) } }
                         .toList().takeLast(n).takeIf { it.isNotEmpty() }
-                        ?.let { fs -> "Fatos:\n" + fs.joinToString("\n") { "- ${it.second.take(NOTE_MAX)}" } }
+                        ?.let { fs -> "Fatos:\n" + fs.joinToString("\n") { "- ${it.value.take(NOTE_MAX)}" } }
                 },
                 Section("lastScene", 1) {
                     lastScene?.trim()?.takeIf { it.isNotBlank() }?.let { "Última cena: ${it.take(LAST_SCENE_MAX)}" }

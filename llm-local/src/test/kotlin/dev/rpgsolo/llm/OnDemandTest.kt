@@ -41,7 +41,11 @@ class OnDemandTest {
     @Test
     fun carregaSoNaPrimeiraGeracaoEReusaDepois() {
         var cargas = 0
-        val od = OnDemandEngine(load = { cargas++; Motor() })
+        val od =
+            OnDemandEngine(load = {
+                cargas++
+                Motor()
+            })
         assertFalse(od.isLoaded)
         assertEquals(0, cargas)
         val p = LocalLlmProvider(od)

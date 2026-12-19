@@ -63,7 +63,20 @@ object SorteioNomes {
 
     private val epitetoBase =
         listOf(
-            "Arco", "Fio", "Raiz", "Vento", "Pedra", "Brasa", "Lume", "Maré", "Cinza", "Trigo", "Sombra", "Ferro", "Pena", "Musgo",
+            "Arco",
+            "Fio",
+            "Raiz",
+            "Vento",
+            "Pedra",
+            "Brasa",
+            "Lume",
+            "Maré",
+            "Cinza",
+            "Trigo",
+            "Sombra",
+            "Ferro",
+            "Pena",
+            "Musgo",
         )
     private val epitetoComplemento =
         listOf("Longa", "Baixa", "Viva", "Funda", "Mansa", "Clara", "Velha", "Alta", "Cega", "Firme")
@@ -84,7 +97,10 @@ object SorteioNomes {
             when (silabas) {
                 1 -> tom.inicios.random(aleatorio) + tom.fins.random(aleatorio)
                 2 -> tom.inicios.random(aleatorio) + tom.meios.random(aleatorio) + tom.fins.random(aleatorio)
-                else -> tom.inicios.random(aleatorio) + tom.meios.random(aleatorio) + tom.meios.random(aleatorio) + tom.fins.random(aleatorio)
+                else ->
+                    tom.inicios.random(
+                        aleatorio,
+                    ) + tom.meios.random(aleatorio) + tom.meios.random(aleatorio) + tom.fins.random(aleatorio)
             }
         return texto.lowercase().replaceFirstChar { it.uppercaseChar() }
     }

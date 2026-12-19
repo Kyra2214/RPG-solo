@@ -38,7 +38,8 @@ class LiteEndToEndTest {
         sides: Int = 20,
     ) = CheckOption(id, description, CheckSpec(description, 1, sides, 0, 10))
 
-    private val options = listOf(opt("ataque", "Ataque (usa Destreza)"), opt("forca", "Teste de força (usa Poder)"), opt("sorte", "Teste de sorte"))
+    private val options =
+        listOf(opt("ataque", "Ataque (usa Destreza)"), opt("forca", "Teste de força (usa Poder)"), opt("sorte", "Teste de sorte"))
     private val ctx = LiteContext(playerId = "hero")
 
     private val lite =
@@ -83,7 +84,10 @@ class LiteEndToEndTest {
     fun `acao sem teste narra e grava a intencao permitida`() {
         val s = session()
         val before = s.mark()
-        val r = loopWith(ScriptedProvider(listOf(lite))).play(s, PlayInput("hero", "Pergunto ao vigia o que ele viu", null, healthResource = "pv"))
+        val r =
+            loopWith(
+                ScriptedProvider(listOf(lite)),
+            ).play(s, PlayInput("hero", "Pergunto ao vigia o que ele viu", null, healthResource = "pv"))
         r as PlayResult.Played
         assertNull(r.record.check)
         assertTrue(s.mark() > before)

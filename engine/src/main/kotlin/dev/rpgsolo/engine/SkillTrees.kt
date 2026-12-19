@@ -107,9 +107,19 @@ object HybridClassRules {
     val socialPenaltyScopes: Set<String> =
         setOf(
             // IDs das perícias do pacote próprio e escopos sociais usados pelas árvores.
-            "persuasao", "diplomacia", "negociacao", "lideranca", "intimidacao",
-            "atuacao", "enganacao", "etiqueta", "carisma", "convencimento",
-            "argumentacao", "mediacao", "comerciante",
+            "persuasao",
+            "diplomacia",
+            "negociacao",
+            "lideranca",
+            "intimidacao",
+            "atuacao",
+            "enganacao",
+            "etiqueta",
+            "carisma",
+            "convencimento",
+            "argumentacao",
+            "mediacao",
+            "comerciante",
         )
 
     fun unlockedClassCount(

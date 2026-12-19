@@ -28,12 +28,23 @@ class PersistenceTest {
     @Test fun todoEventoTemCodecIdaEVolta() {
         val samples =
             listOf<Event>(
-                EntityCreated(hero()), ResourceChanged("hero", "hp", 3, -7), EntityDied("orc"),
-                EntityRevived("orc", "milagre"), ItemChanged("hero", "pocao", 2), XpGained("hero", 5),
-                LevelGained("hero", 2), FactRecorded("k", "v"),
-                KnowledgeGained("s", "texto", "pista", true), PromiseMade("p", "orc", "poupar"), PromiseKept("p"),
-                ConditionAdded("hero", "cego"), ConditionRemoved("hero", "cego"), CombatStarted(listOf("hero", "orc")),
-                TurnAdvanced(1, 2), CombatEnded, RollRecorded("t", "2d6+1", listOf(3, 4), 1, 8),
+                EntityCreated(hero()),
+                ResourceChanged("hero", "hp", 3, -7),
+                EntityDied("orc"),
+                EntityRevived("orc", "milagre"),
+                ItemChanged("hero", "pocao", 2),
+                XpGained("hero", 5),
+                LevelGained("hero", 2),
+                FactRecorded("k", "v"),
+                KnowledgeGained("s", "texto", "pista", true),
+                PromiseMade("p", "orc", "poupar"),
+                PromiseKept("p"),
+                ConditionAdded("hero", "cego"),
+                ConditionRemoved("hero", "cego"),
+                CombatStarted(listOf("hero", "orc")),
+                TurnAdvanced(1, 2),
+                CombatEnded,
+                RollRecorded("t", "2d6+1", listOf(3, 4), 1, 8),
             )
         for (e in samples) assertEquals(e, Codec.decodeEvent(Codec.encode(e)))
     }

@@ -164,14 +164,30 @@ private fun Creator(
     var progressoAbas by remember(key) { mutableIntStateOf(0) }
     var confirmarSaida by remember(key) { mutableStateOf(false) }
     val choices =
-        CharacterChoices(raceId, subraceId, classId, professionId, curseIds.toList(), hybridId, elementalAffinity, cursedClassBranchId, additionalClassIds, ageText.toIntOrNull() ?: 0, sex)
+        CharacterChoices(
+            raceId,
+            subraceId,
+            classId,
+            professionId,
+            curseIds.toList(),
+            hybridId,
+            elementalAffinity,
+            cursedClassBranchId,
+            additionalClassIds,
+            ageText.toIntOrNull() ?: 0,
+            sex,
+        )
     val ageSexErrors =
         listOfNotNull(
             if (choices.age !in 1..MAX_HERO_AGE) stringResource(R.string.char_age_required, MAX_HERO_AGE) else null,
             if (choices.sex.isBlank()) stringResource(R.string.char_sex_required) else null,
         )
     val choiceErrors =
-        (CharacterCreationCatalog.validateChoices(choices) + CharacterCreationCatalog.validateEffectScopes(pkg, choices)).distinct() + ageSexErrors
+        (
+            CharacterCreationCatalog.validateChoices(
+                choices,
+            ) + CharacterCreationCatalog.validateEffectScopes(pkg, choices)
+        ).distinct() + ageSexErrors
     @Suppress("UNUSED_EXPRESSION")
     version
 
@@ -792,7 +808,15 @@ private fun Creator(
                 Muted("${f.concept.ifBlank { stringResource(R.string.char_no_concept) }} · ${f.system.editionId}")
                 val savedChoices = model.characterChoices(f.id)
                 val savedNames =
-                    (listOf(savedChoices.raceId, savedChoices.subraceId, savedChoices.hybridId, savedChoices.classId, savedChoices.professionId) + savedChoices.curseIds)
+                    (
+                        listOf(
+                            savedChoices.raceId,
+                            savedChoices.subraceId,
+                            savedChoices.hybridId,
+                            savedChoices.classId,
+                            savedChoices.professionId,
+                        ) + savedChoices.curseIds
+                    )
                         .filter { it.isNotBlank() }.mapNotNull { CharacterCreationCatalog.find(it)?.name }
                 if (savedNames.isNotEmpty()) Muted(stringResource(R.string.char_origin, savedNames.joinToString(" · ")))
                 TextButton(onClick = { expandedFichaId = if (expandedFichaId == f.id) null else f.id }) {

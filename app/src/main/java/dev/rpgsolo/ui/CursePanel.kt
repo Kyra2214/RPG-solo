@@ -107,7 +107,12 @@ fun CursePanel(
                     stringResource(
                         R.string.curse_source_duration,
                         selectedCurse.sourceType,
-                        selectedCurse.durationRounds?.let { stringResource(R.string.curse_rounds, it) } ?: stringResource(R.string.curse_until_removed),
+                        selectedCurse.durationRounds?.let {
+                            stringResource(
+                                R.string.curse_rounds,
+                                it,
+                            )
+                        } ?: stringResource(R.string.curse_until_removed),
                     ),
                 )
                 selectedCurse.effects.forEach { effect ->
@@ -150,7 +155,12 @@ fun CursePanel(
                             stringResource(
                                 R.string.curse_applied_info,
                                 applied.sourceId,
-                                applied.remainingRounds?.let { stringResource(R.string.curse_rounds, it) } ?: stringResource(R.string.curse_permanent),
+                                applied.remainingRounds?.let {
+                                    stringResource(
+                                        R.string.curse_rounds,
+                                        it,
+                                    )
+                                } ?: stringResource(R.string.curse_permanent),
                             ),
                         )
                         val method = applied.curse.removalMethods.firstOrNull()

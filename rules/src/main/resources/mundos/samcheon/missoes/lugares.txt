@@ -1,0 +1,31 @@
+# id|nome|continente|forca|identidade
+city.haneulgyeong|Haneulgyeong|Murim|forca.imperio|capital imperial de muralhas duplas onde tributo de todo o continente vira banquete, carimbo e sucessão sussurrada; lutador acima de Segunda Classe se registra na porta ou vira suspeito
+city.bukmun|Bukmun|Murim|forca.imperio|cidade-fortaleza na cabeceira humana da Ponte de Ossos; guerra como rotina, névoa do Estreito do Véu, preço do grão subindo antes do primeiro grito
+city.namgang|Namgang|Murim|forca.justos|porto fluvial de fronteira sul, paliçada e mata; mercado de trégua com as Terras Feras onde humano e fera negociam, comerciam e se matam conforme a lua
+city.seonggeom|Seonggeom|Murim|forca.justos|cidade-seita na montanha; o começo clássico de manhwa — exame de entrada, rival de linhagem, mestre severo, primeira técnica, balde de água subindo a escada
+city.haepo|Haepo|Murim|forca.imperio|porto marítimo de salinas e estaleiros onde a exploração futura ganha forma de madeira, vela e ferro — doca de guerra disfarçada de doca comercial
+city.geumhwa|Geumhwa|Murim|forca.justos|cidade comercial de caravanas, câmbio e leilão legal com imposto e carimbo; onde reputação vira preço e preço vira poder, e dívida é arma defensiva
+city.cheolmae|Cheolmae|Murim|forca.justos|cidade mineira onde encomenda de fronteira e do mercado negro saem da mesma forja em turnos diferentes; quem controla Cheolmae controla o preço de lutar
+city.yakcho|Yakcho|Murim|forca.justos|cidade médica sem muralha e com muitos favores — ninguém ataca a cidade que costura os herdeiros de todo mundo; quem chega ferido sai devedor
+city.yeomhwa|Yeomhwa|Murim|forca.mendigos|cidade do Sapa no Sertão Cinzento, sem muralha: útil demais para destruir, perigosa demais para ocupar; liberdade, dívida e segunda chance à venda
+city.deulnyeok|Deulnyeok|Murim|forca.imperio|cidade agrícola de cruzamento de estradas, o Murim comum de onde o protagonista pobre vem e para onde a guerra cobra em grão e filhos
+city.coracao-do-abismo|Coração do Abismo|Abismo Carmesim|forca.rei-dos-demonios|capital-corte na borda da Fenda Carmesim; registro de pactos, mercado de técnica e cristal, sucessão sem herdeiro aceito
+city.ponte-de-ossos|Ponte de Ossos|Abismo Carmesim|forca.rei-dos-demonios|fortaleza do outro lado do desfiladeiro; mercado de trégua, pedágio, resgate e cemitério que lembra o custo
+city.porto-do-veu|Porto do Véu|Abismo Carmesim|forca.rei-dos-demonios|porto do Estreito do Véu onde névoa defende melhor que muralha; comércio em trégua, contrabando em guerra
+city.silvaria-antiga|Silvaria Antiga|Abismo Carmesim|forca.rei-dos-demonios|cidade-floresta onde o caminho muda e a lei antiga pune invasor sem precisar de exército
+city.forja-profunda|Forja Profunda|Abismo Carmesim|forca.rei-dos-demonios|cidade-montanha industrial; ferro negro, núcleo de formação e cristal lapidado — o preço real de armar um exército
+city.torres-estrelares|Torres Estrelares|Abismo Carmesim|forca.rei-dos-demonios|cidade-observatório no platô do Céu Partido; profecia com número — calendário de maré de qi que decide campanha e legitima tratado
+city.corte-da-meia-noite|Corte da Meia-Noite|Abismo Carmesim|forca.rei-dos-demonios|cidade noturna de sangue, arquivo e diplomacia depois da meia-noite; dívida longa e segredo de família como moeda
+city.cidade-dos-sonhos-partidos|Cidade dos Sonhos Partidos|Abismo Carmesim|forca.rei-dos-demonios|cidade-vale de névoa onde rua muda e exército comum se perde sem guia; cura de desvio mental e memória antiga à venda
+city.brasa-viva|Brasa Viva|Abismo Carmesim|forca.rei-dos-demonios|cidade-clã militar no Deserto de Cinza e Brasa; arena, fera de guerra e infantaria que não recua
+city.mare-errante|Maré Errante|Abismo Carmesim|forca.rei-dos-demonios|porto livre e mercado flutuante que pode simplesmente zarpar e deixar o porto vazio; pirataria tolerada e notícia das Terras Feras
+city.circulo-de-ossos|Círculo de Ossos|Terras Feras|forca.rei-das-bestas|capital tribal e arena de moot; muralha de osso e pedra, mercado de núcleo selado, notícia dos três continentes chegando primeiro
+city.vau-do-sangue|Vau do Sangue|Terras Feras|forca.rei-das-bestas|cidade de fronteira e mercado de trégua no Rio de Sangue; balsa, sal, ferro humano e contrabando de núcleo
+city.porto-da-mare-lenta|Porto da Maré Lenta|Terras Feras|forca.rei-das-bestas|porto da Costa das Três Marés; pérola de qi, seda e comércio com o Abismo sob recife e canto
+city.labirinto-de-pedra|Labirinto de Pedra|Terras Feras|forca.rei-das-bestas|fortaleza de montanha de ruas que fecham; juiz neutro de disputa e passagem pedagiada
+city.colmeia-de-ambar|Colmeia de Âmbar|Terras Feras|forca.rei-das-bestas|cidade-colmeia de selva em escala não-humana; mel de qi, cera e negociação coletiva onde indivíduo é casta
+settlement.toca-dos-mil-graos|Toca dos Mil Grãos|Terras Feras|forca.rei-das-bestas|cidade-toca agrícola de túneis de fuga e reserva de inverno; a presa que sustenta o continente
+settlement.poco-seco|Poço Seco|Terras Feras|forca.rei-das-bestas|fortaleza de poço na estepe; água guardada, sal, caravana e honra orcana — guerra por um gole
+city.teia-alta|Teia Alta|Terras Feras|forca.rei-das-bestas|cidade de copa e desfiladeiro; seda, veneno controlado e informação de travessia vendida por predador paciente
+settlement.lama-negra|Lama Negra|Terras Feras|forca.rei-das-bestas|povoado de pântano e farmácia; lama medicinal, cogumelo-elixir e rota que muda — invasão que afunda
+settlement.pico-da-nuvem-fria|Pico da Nuvem Fria|Terras Feras|forca.rei-das-bestas|refúgio de alta montanha e toca de ancião; trilha única, frio e presença de especialista — mestre recluso e lenda viva

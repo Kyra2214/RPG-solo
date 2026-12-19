@@ -58,7 +58,15 @@ fun SystemsScreen(model: AppModel) {
         importStatus?.let {
             Text(
                 it,
-                color = if (it.startsWith("Pacote ") && !it.startsWith("Pacote recusado")) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error,
+                color =
+                    if (it.startsWith(
+                            "Pacote ",
+                        ) && !it.startsWith("Pacote recusado")
+                    ) {
+                        MaterialTheme.colorScheme.tertiary
+                    } else {
+                        MaterialTheme.colorScheme.error
+                    },
             )
         }
         SectionTitle(stringResource(R.string.systems_installed_title), stringResource(R.string.systems_installed_help))

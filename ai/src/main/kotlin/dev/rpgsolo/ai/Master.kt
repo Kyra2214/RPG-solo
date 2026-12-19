@@ -265,7 +265,12 @@ object ContextAssembler {
                     null
                 },
                 input.mechanicalNotes.takeIf { it.isNotEmpty() }
-                    ?.let { "Notas mecânicas desta resolução (obrigatórias; não exponha termos técnicos):\n" + it.joinToString("\n") { note -> "- $note" } },
+                    ?.let {
+                        "Notas mecânicas desta resolução (obrigatórias; não exponha termos técnicos):\n" +
+                            it.joinToString(
+                                "\n",
+                            ) { note -> "- $note" }
+                    },
             ) + input.npcPrivate
         val count: (String) -> Int = if (input.lite) TokenEstimator::estimateLocal else TokenEstimator::estimate
         val systemCost = if (input.lite) MasterPromptLite.estimatedTokens() else TokenEstimator.estimate(MasterPrompt.SYSTEM)

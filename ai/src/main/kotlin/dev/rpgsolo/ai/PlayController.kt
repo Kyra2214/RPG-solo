@@ -146,7 +146,10 @@ class PlayController(
             loop.play(
                 session,
                 PlayInput(
-                    playerId, OPENING_PROMPT, null, healthResource,
+                    playerId,
+                    OPENING_PROMPT,
+                    null,
+                    healthResource,
                     sceneNpcIds = npcIds,
                     opening = openingDraft,
                     chapterSummary = chapterSummary(),
@@ -275,7 +278,10 @@ class PlayController(
             loop.play(
                 session,
                 PlayInput(
-                    playerId, text, checkFor(text), healthResource,
+                    playerId,
+                    text,
+                    checkFor(text),
+                    healthResource,
                     ruleSnippets = ruleLookup(text).take(5),
                     chapterSummary = chapterSummary(),
                     npcPrivate = npcContext(text),
@@ -320,7 +326,10 @@ class PlayController(
             loop.resolvePending(
                 session,
                 PlayInput(
-                    playerId, pending.playerText, null, healthResource,
+                    playerId,
+                    pending.playerText,
+                    null,
+                    healthResource,
                     ruleSnippets = ruleLookup(pending.playerText).take(5),
                     chapterSummary = chapterSummary(),
                     npcPrivate = npcContext(pending.playerText),
@@ -607,10 +616,19 @@ class PlayController(
                 }
             val result = session.checkGroup(preparedChecks, requiredSuccesses)
             synchronized(chat) { entries.addLast(Entry(start, localMark = mark, viaLoop = false)) }
-            chat += ChatLine(Author.SYSTEM, "Teste de grupo: ${checks.size} participantes; necessários ${result.requiredSuccesses} sucessos.")
+            chat +=
+                ChatLine(
+                    Author.SYSTEM,
+                    "Teste de grupo: ${checks.size} participantes; necessários ${result.requiredSuccesses} sucessos.",
+                )
             result.individual.forEachIndexed { index, check ->
                 result.alternatives.getOrNull(index).orEmpty().forEach { alternative ->
-                    chat += ChatLine(Author.ROLL, "Não escolhido · " + participantNames[index] + " · " + rollText(alternative), rollView(alternative))
+                    chat +=
+                        ChatLine(
+                            Author.ROLL,
+                            "Não escolhido · " + participantNames[index] + " · " + rollText(alternative),
+                            rollView(alternative),
+                        )
                 }
                 chat += ChatLine(Author.ROLL, participantNames[index] + " · " + rollText(check), rollView(check))
             }
@@ -930,9 +948,16 @@ class PlayController(
             c: CheckResult,
             plain: Boolean = false,
         ) = RollView(
-            label = c.spec.label, sides = c.spec.diceSides, dice = c.roll.dice, modifier = c.roll.modifier,
-            total = c.roll.total, difficulty = c.spec.difficulty, outcome = c.outcome,
-            outcomeWord = if (plain) "" else word(c.outcome), margin = c.margin, plain = plain,
+            label = c.spec.label,
+            sides = c.spec.diceSides,
+            dice = c.roll.dice,
+            modifier = c.roll.modifier,
+            total = c.roll.total,
+            difficulty = c.spec.difficulty,
+            outcome = c.outcome,
+            outcomeWord = if (plain) "" else word(c.outcome),
+            margin = c.margin,
+            plain = plain,
             chance = if (plain || c.spec.fortuneMode != FortuneMode.NORMAL || c.spec.explodeOnMax) null else c.spec.successChance(),
             chips = if (plain) emptyList() else rollChips(c.spec),
         )

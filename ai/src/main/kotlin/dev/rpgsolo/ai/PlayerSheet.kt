@@ -167,7 +167,10 @@ class PlayerSheet(
         val base = if (t.description.isBlank()) t.name else "${t.name}: ${t.description}"
         if (t.bonuses.isEmpty()) return base
         // O motor soma isso sozinho; o mestre só informa a situação em "skill" quando couber.
-        return "$base [bônus nos testes: " + t.bonuses.joinToString(", ") { "${if (it.bonus > 0) "+" else ""}${it.bonus} em ${it.scope}" } + "]"
+        return "$base [bônus nos testes: " +
+            t.bonuses.joinToString(
+                ", ",
+            ) { "${if (it.bonus > 0) "+" else ""}${it.bonus} em ${it.scope}" } + "]"
     }
 
     private fun statName(id: String) = pkg?.stat(id)?.name ?: id

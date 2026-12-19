@@ -53,7 +53,16 @@ class AdventureBookTest {
         GameState(
             entities =
                 mapOf(
-                    "hero" to Entity("hero", "Aria", EntityKind.PLAYER, resources = mapOf("hp" to Resource(7, 10)), xp = 30, level = 2, skills = mapOf("furtividade" to 2)),
+                    "hero" to
+                        Entity(
+                            "hero",
+                            "Aria",
+                            EntityKind.PLAYER,
+                            resources = mapOf("hp" to Resource(7, 10)),
+                            xp = 30,
+                            level = 2,
+                            skills = mapOf("furtividade" to 2),
+                        ),
                     "orc" to Entity("orc", "Orc", EntityKind.NPC, concept = "SEGREDO-CONCEITO"),
                 ),
             inventory = mapOf("hero" to mapOf("espada" to 1, "pocao" to 2), "orc" to mapOf("tesouro-oculto" to 1)),

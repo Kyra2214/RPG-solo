@@ -83,6 +83,5 @@ data class BenchScenario(
      * Mensagens do pedido. A de sistema é um marcador: o `LiteProposalProvider(litePrompt = true)` a troca pelo
      * `MasterPromptLite.SYSTEM`, o caminho real de produção.
      */
-    fun messages(): List<AiMessage> =
-        listOf(AiMessage(Role.SYSTEM, "(substituída pelo prompt Lite)"), AiMessage(Role.USER, sceneText()))
+    fun messages(): List<AiMessage> = listOf(AiMessage(Role.SYSTEM, "(substituída pelo prompt Lite)"), AiMessage(Role.USER, sceneText()))
 }

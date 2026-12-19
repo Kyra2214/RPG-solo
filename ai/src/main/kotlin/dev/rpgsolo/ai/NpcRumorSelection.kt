@@ -42,12 +42,13 @@ object NpcRumorSelection {
         if (dossier.presentPlaceId != placeId) return emptyList()
 
         val identity = dossier.structuredIdentity
-        val relevanceByTopic = buildMap {
-            identity.professionId.takeIf { it.isNotBlank() }?.let { put(it, PROFESSION_RELEVANCE) }
-            identity.roleId.takeIf { it.isNotBlank() }?.let { put(it, maxOf(get(it) ?: 0, ROLE_RELEVANCE)) }
-            identity.originId.takeIf { it.isNotBlank() }?.let { put(it, maxOf(get(it) ?: 0, ORIGIN_RELEVANCE)) }
-            put("local", maxOf(get("local") ?: 0, LOCAL_RELEVANCE))
-        }
+        val relevanceByTopic =
+            buildMap {
+                identity.professionId.takeIf { it.isNotBlank() }?.let { put(it, PROFESSION_RELEVANCE) }
+                identity.roleId.takeIf { it.isNotBlank() }?.let { put(it, maxOf(get(it) ?: 0, ROLE_RELEVANCE)) }
+                identity.originId.takeIf { it.isNotBlank() }?.let { put(it, maxOf(get(it) ?: 0, ORIGIN_RELEVANCE)) }
+                put("local", maxOf(get("local") ?: 0, LOCAL_RELEVANCE))
+            }
         return dossier.knowledge.mapNotNull { reference ->
             if (reference.visibility != NpcKnowledgeVisibility.PUBLIC || reference.placeId != placeId) return@mapNotNull null
             if (reference.factKey in state.knowledge) return@mapNotNull null

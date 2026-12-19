@@ -179,8 +179,19 @@ class Estado {
             )
         val PUBLICOS =
             setOf(
-                "alianca_de_povos", "fim_de_alianca_de_povos", "revolta", "bloqueio_de_rota", "guerra", "queda_de_coroa", "tratado",
-                "ruptura", "disputa_aberta", "evento_ocorrido", "fim_de_cadeia", "incidente_fronteira", "quebra_de_contrato",
+                "alianca_de_povos",
+                "fim_de_alianca_de_povos",
+                "revolta",
+                "bloqueio_de_rota",
+                "guerra",
+                "queda_de_coroa",
+                "tratado",
+                "ruptura",
+                "disputa_aberta",
+                "evento_ocorrido",
+                "fim_de_cadeia",
+                "incidente_fronteira",
+                "quebra_de_contrato",
             )
 
         private fun sim(v: String) = v.trim().lowercase() == "sim"
@@ -198,10 +209,17 @@ class Estado {
             for (r in w.t.getValue("npc")) {
                 val e =
                     linkedMapOf<String, Any?>(
-                        "vivo" to sim(r.getValue("vivo")), "reino" to r.getValue("reino"), "cidade" to r.getValue("cidade"),
-                        "faccao" to r.getValue("faccao"), "cargo" to r.getValue("cargo"), "papeis" to r.getValue("papeis"),
-                        "principal" to sim(r.getValue("principal")), "povo" to r.getValue("povo"), "subraca" to r.getValue("subraca"),
-                        "nome" to r.getValue("nome"), "saude" to "sao",
+                        "vivo" to sim(r.getValue("vivo")),
+                        "reino" to r.getValue("reino"),
+                        "cidade" to r.getValue("cidade"),
+                        "faccao" to r.getValue("faccao"),
+                        "cargo" to r.getValue("cargo"),
+                        "papeis" to r.getValue("papeis"),
+                        "principal" to sim(r.getValue("principal")),
+                        "povo" to r.getValue("povo"),
+                        "subraca" to r.getValue("subraca"),
+                        "nome" to r.getValue("nome"),
+                        "saude" to "sao",
                     )
                 if (din != null && comDin) {
                     val classe = din.classeDe(r.getValue("povo"), r.getValue("subraca"))
@@ -213,8 +231,10 @@ class Estado {
             for (r in w.t.getValue("relogio")) {
                 s.ent[r.getValue("id")] =
                     linkedMapOf(
-                        "reino" to r.getValue("reino"), "segmentos" to r.getValue("segmentos").trim().toInt(),
-                        "progresso" to r.getValue("progresso").trim().toInt(), "estourado" to false,
+                        "reino" to r.getValue("reino"),
+                        "segmentos" to r.getValue("segmentos").trim().toInt(),
+                        "progresso" to r.getValue("progresso").trim().toInt(),
+                        "estourado" to false,
                     )
             }
             for (r in w.t.getValue(
@@ -238,7 +258,11 @@ class Estado {
                 val total = maxOf(1, r.getValue("cadeia").split(" > ").count { it.isNotBlank() })
                 s.ent[r.getValue("id")] =
                     linkedMapOf(
-                        "reino" to r.getValue("reino"), "estado" to "latente", "passo" to 0, "inicio_dia" to null, "total" to total,
+                        "reino" to r.getValue("reino"),
+                        "estado" to "latente",
+                        "passo" to 0,
+                        "inicio_dia" to null,
+                        "total" to total,
                     )
             }
             if (din != null && comDin && (din.front["front_tensao_limiar"] ?: 0) != 0) s.fronteiras(w)
@@ -279,8 +303,13 @@ class Estado {
                     if ((sub[a] ?: a) == (sub[b] ?: b)) continue
                     ent["laco.$cid@$a+$b"] =
                         linkedMapOf(
-                            "reino" to reino, "cidade" to cid, "a" to a, "b" to b, "relacao" to "neutra",
-                            "tensao" to p.getValue("povos_tensao_base"), "desde" to null,
+                            "reino" to reino,
+                            "cidade" to cid,
+                            "a" to a,
+                            "b" to b,
+                            "relacao" to "neutra",
+                            "tensao" to p.getValue("povos_tensao_base"),
+                            "desde" to null,
                         )
                     pares.getOrPut(a to b) { ArrayList() }.add(cid)
                 }
@@ -292,8 +321,14 @@ class Estado {
             val reinos = cs.mapNotNull { w.reinoDe(it) }.toSet().sortedWith(Ordem.CODIGO)
             ent["pacto.${par.first}+${par.second}"] =
                 linkedMapOf(
-                    "reino" to (if (reinos.size == 1) reinos[0] else null), "reinos" to reinos.toMutableList(), "cidade" to cs[0],
-                    "a" to par.first, "b" to par.second, "cidades" to cs.toMutableList(), "estado" to "nenhum", "desde" to null,
+                    "reino" to (if (reinos.size == 1) reinos[0] else null),
+                    "reinos" to reinos.toMutableList(),
+                    "cidade" to cs[0],
+                    "a" to par.first,
+                    "b" to par.second,
+                    "cidades" to cs.toMutableList(),
+                    "estado" to "nenhum",
+                    "desde" to null,
                 )
         }
     }
@@ -305,8 +340,14 @@ class Estado {
                 ent["crown." + a.substring(8)] = linkedMapOf("reino" to a, "estado" to "firme", "caida_dia" to null)
                 ent["front.${a.substring(8)}+${b.substring(8)}"] =
                     linkedMapOf(
-                        "reino" to a, "reinos" to mutableListOf<Any?>(a, b), "tensao" to 0, "incidentes" to 0, "ultimo_dia" to null,
-                        "relacao" to "neutra", "relacao_dia" to null, "pendente" to false,
+                        "reino" to a,
+                        "reinos" to mutableListOf<Any?>(a, b),
+                        "tensao" to 0,
+                        "incidentes" to 0,
+                        "ultimo_dia" to null,
+                        "relacao" to "neutra",
+                        "relacao_dia" to null,
+                        "pendente" to false,
                     )
             }
         }
@@ -325,8 +366,11 @@ class Estado {
         for (r in w.t.getValue("rota")) {
             ent[r.getValue("id")] =
                 linkedMapOf(
-                    "reino" to r.getValue("reino"), "de" to r.getValue("de"), "para" to r.getValue("para"),
-                    "evidencia" to r.getValue("estado"), "estado" to "aberta",
+                    "reino" to r.getValue("reino"),
+                    "de" to r.getValue("de"),
+                    "para" to r.getValue("para"),
+                    "evidencia" to r.getValue("estado"),
+                    "estado" to "aberta",
                 )
         }
         for (r in w.t.getValue("recurso")) {
@@ -344,8 +388,15 @@ class Estado {
                 )
             ent[k] =
                 linkedMapOf(
-                    "reino" to reino, "recurso" to r.getValue("recurso"), "localidade" to loc, "papel" to r.getValue("papel"),
-                    "producao" to p0, "producao_atual" to p0, "demanda" to d0, "escassez" to 0, "estacoes_criticas" to 0,
+                    "reino" to reino,
+                    "recurso" to r.getValue("recurso"),
+                    "localidade" to loc,
+                    "papel" to r.getValue("papel"),
+                    "producao" to p0,
+                    "producao_atual" to p0,
+                    "demanda" to d0,
+                    "escassez" to 0,
+                    "estacoes_criticas" to 0,
                 )
         }
     }
@@ -365,8 +416,15 @@ class Estado {
                 val t = titulares(r.getValue(campo)) ?: continue
                 ent["posto." + r.getValue("id")] =
                     linkedMapOf(
-                        "reino" to r.getValue("reino"), "tipo" to tipo, "alvo" to r.getValue("id"), "papel" to papel,
-                        "titular" to t.joinToString(";"), "vago_desde" to null, "prazo" to null, "interino" to "—", "anterior" to "—",
+                        "reino" to r.getValue("reino"),
+                        "tipo" to tipo,
+                        "alvo" to r.getValue("id"),
+                        "papel" to papel,
+                        "titular" to t.joinToString(";"),
+                        "vago_desde" to null,
+                        "prazo" to null,
+                        "interino" to "—",
+                        "anterior" to "—",
                     )
                 usados.addAll(t)
             }
@@ -376,9 +434,15 @@ class Estado {
             if (r.getValue("id") !in usados && ent.getValue(r.getValue("id"))["vivo"] == true && ("governante" in p || "general" in p)) {
                 ent["posto." + r.getValue("id")] =
                     linkedMapOf(
-                        "reino" to r.getValue("reino"), "tipo" to "npc", "alvo" to r.getValue("id"),
-                        "papel" to (if ("governante" in p) "governante" else "general"), "titular" to r.getValue("id"),
-                        "vago_desde" to null, "prazo" to null, "interino" to "—", "anterior" to "—",
+                        "reino" to r.getValue("reino"),
+                        "tipo" to "npc",
+                        "alvo" to r.getValue("id"),
+                        "papel" to (if ("governante" in p) "governante" else "general"),
+                        "titular" to r.getValue("id"),
+                        "vago_desde" to null,
+                        "prazo" to null,
+                        "interino" to "—",
+                        "anterior" to "—",
                     )
             }
         }
@@ -415,7 +479,14 @@ class Estado {
                     "rivalidade" -> lim("tensao_base_rivalidade", 50)
                     else -> lim("tensao_inicial_ambigua", 40)
                 }
-            ent["par.$a+$b"] = linkedMapOf("reino" to ent.getValue(a).getValue("reino"), "a" to a, "b" to b, "relacao" to rel, "tensao" to t0)
+            ent["par.$a+$b"] =
+                linkedMapOf(
+                    "reino" to ent.getValue(a).getValue("reino"),
+                    "a" to a,
+                    "b" to b,
+                    "relacao" to rel,
+                    "tensao" to t0,
+                )
         }
     }
 }

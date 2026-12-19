@@ -35,7 +35,14 @@ class AberturaDeterministicaTest {
             if (withWorld) {
                 it.executeAll(
                     listOf(
-                        AddPlace(Place("vila", "Vila das Brumas", "Casas de pedra cercam uma praça de terra batida.", secret = "O poço esconde um cofre")),
+                        AddPlace(
+                            Place(
+                                "vila",
+                                "Vila das Brumas",
+                                "Casas de pedra cercam uma praça de terra batida.",
+                                secret = "O poço esconde um cofre",
+                            ),
+                        ),
                         AddPlace(Place("bosque", "Bosque Velho", "Árvores altas.")),
                         AddPlace(Place("mina", "Mina Selada", "Fechada há anos.")),
                         ConnectPlaces("vila", "bosque"),
@@ -115,7 +122,10 @@ class AberturaDeterministicaTest {
         val chunks = mutableListOf<String>()
         val turn =
             NarratorTurn(
-                s, request, input = PlayInput("hero", PlayController.OPENING_PROMPT, opening = d), playerEntityId = "hero",
+                s,
+                request,
+                input = PlayInput("hero", PlayController.OPENING_PROMPT, opening = d),
+                playerEntityId = "hero",
                 onNarrativeChunk = { chunks += it },
             )
         val out = TemplateNarrator().narrate(turn) as TurnOutcome.Applied
@@ -129,7 +139,9 @@ class AberturaDeterministicaTest {
     private fun controller(
         s: CampaignSession,
         narrator: NarratorPort,
-    ) = PlayController(s, GameLoop(ScriptedProvider(emptyList()), narrator = narrator), "hero", "pv", { null }, openingNpcIds = { setOf("ana") })
+    ) = PlayController(s, GameLoop(ScriptedProvider(emptyList()), narrator = narrator), "hero", "pv", {
+        null
+    }, openingNpcIds = { setOf("ana") })
 
     @Test fun controladorAbreComFrasesModeloEMostraAsOpcoes() {
         val c = controller(session(), NarratorRouter(TemplateNarrator()))

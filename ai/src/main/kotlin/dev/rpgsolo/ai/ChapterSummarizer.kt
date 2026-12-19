@@ -100,8 +100,16 @@ object ExtractiveChapterSummary {
                 add("Capítulo \"${title.trim()}\".")
                 if (leads.isNotEmpty()) add(leads.joinToString(" "))
                 if (digest.deaths.isNotEmpty()) add("Morreram: ${digest.deaths.distinct().joinToString { name(it) }}.")
-                if (digest.promisesMade.isNotEmpty()) add("Promessas feitas: ${digest.promisesMade.distinct().joinToString("; ") { promiseLabel(it) }}.")
-                if (digest.promisesKept.isNotEmpty()) add("Promessas cumpridas: ${digest.promisesKept.distinct().joinToString("; ") { promiseLabel(it) }}.")
+                if (digest.promisesMade.isNotEmpty()) {
+                    add(
+                        "Promessas feitas: ${digest.promisesMade.distinct().joinToString("; ") { promiseLabel(it) }}.",
+                    )
+                }
+                if (digest.promisesKept.isNotEmpty()) {
+                    add(
+                        "Promessas cumpridas: ${digest.promisesKept.distinct().joinToString("; ") { promiseLabel(it) }}.",
+                    )
+                }
                 if (gained.isNotEmpty()) add("Ganhou: ${gained.joinToString()}.")
                 if (lost.isNotEmpty()) add("Perdeu: ${lost.joinToString()}.")
             }
